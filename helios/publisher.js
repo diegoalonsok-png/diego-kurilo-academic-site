@@ -1,0 +1,44 @@
+(() => {
+  'use strict';
+  // One manual placement, in normal flow, only on the designated page(s).
+  const publisher = 'ca-pub-3749469018894262';
+  const url = new URL(location.href);
+  if (url.origin !== 'https://diegoalonsok-png.github.io' ||
+      !/^\/diego-kurilo-academic-site\/helios\/(?:index\.html)?$/.test(url.pathname)) return;
+  // Shared observing sessions can carry coordinates. Keep those views ad-free.
+  if (Array.from(url.searchParams.keys()).some(k => !/^(?:lang|utm_[a-z_]+)$/.test(k))) return;
+  const slot = '8690697479';
+  const band = document.getElementById('publisher-band');
+  if (!band || band.dataset.started || window.top !== window.self || matchMedia('(max-width:319px)').matches) return;
+  band.dataset.started = '1';
+  const label = band.querySelector('.publisher-label');
+  const translateLabel = () => {
+    const en = document.documentElement.lang.startsWith('en');
+    label.lang = en ? 'en' : 'es';
+    label.textContent = en ? 'Advertisement' : 'Publicidad';
+  };
+  translateLabel();
+  new MutationObserver(translateLabel).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  const script = document.createElement('script');
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + publisher;
+  script.onload = () => {
+    if (!band.isConnected || matchMedia('(max-width:319px)').matches) return;
+    const unit = document.createElement('ins');
+    unit.className = 'adsbygoogle publisher-slot';
+    unit.dataset.adClient = publisher;
+    unit.dataset.adSlot = slot;
+    band.append(unit);
+    band.hidden = false;
+    const watch = new MutationObserver(() => {
+      if (unit.dataset.adStatus === 'unfilled') band.hidden = true;
+      if (unit.dataset.adStatus) watch.disconnect();
+    });
+    watch.observe(unit, {attributes:true, attributeFilter:['data-ad-status']});
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+    catch { band.hidden = true; watch.disconnect(); }
+  };
+  script.onerror = () => { band.hidden = true; };
+  document.head.append(script);
+})();
