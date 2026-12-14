@@ -1,4 +1,4 @@
-/* Reference observing sites. All coordinates and elevations are approximate, not survey-grade. Links provide institutional or published provenance; not every value has been independently cross-checked. */
+/* Educational reference locations; coordinates and elevations approximate. Official links and selected data resources. Some individual links and values still require independent checking. */
 window.HELIOS_OBSERVATORIES=[
   {
     "id": "casleo",
@@ -10,7 +10,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2552,
     "tz": "America/Argentina/Buenos_Aires",
     "type": "optical",
-    "source": "https://casleo.conicet.gov.ar/coordenadas-del-complejo-astronomico-el-leoncito/"
+    "source": "https://casleo.conicet.gov.ar/coordenadas-del-complejo-astronomico-el-leoncito/",
+    "website": "https://casleo.conicet.gov.ar/"
   },
   {
     "id": "bosque",
@@ -22,7 +23,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 1250,
     "tz": "America/Argentina/Buenos_Aires",
     "type": "optical",
-    "source": "https://oac.unc.edu.ar/investigacion/eaba/"
+    "source": "https://oac.unc.edu.ar/investigacion/eaba/",
+    "website": "https://oac.unc.edu.ar/"
   },
   {
     "id": "laplata",
@@ -34,7 +36,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 20,
     "tz": "America/Argentina/Buenos_Aires",
     "type": "historical",
-    "source": "https://web.astronomicalheritage.net/index.php/show-entity?identity=122"
+    "source": "https://web.astronomicalheritage.net/index.php/show-entity?identity=122",
+    "website": "https://www.fcaglp.unlp.edu.ar/"
   },
   {
     "id": "paranal",
@@ -46,7 +49,10 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2637,
     "tz": "America/Santiago",
     "type": "optical",
-    "source": "https://www.eso.org/sci/facilities/paranal/astroclimate/site.html"
+    "source": "https://www.eso.org/sci/facilities/paranal/astroclimate/site.html",
+    "website": "https://www.eso.org/public/teles-instr/paranal-observatory/",
+    "archive": "https://archive.eso.org/scienceportal/",
+    "webcam": "https://www.eso.org/public/outreach/webcams/"
   },
   {
     "id": "lasilla",
@@ -58,7 +64,10 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2400,
     "tz": "America/Santiago",
     "type": "optical",
-    "source": "https://www.eso.org/sci/facilities/lasilla/site/aboutls.html"
+    "source": "https://www.eso.org/sci/facilities/lasilla/site/aboutls.html",
+    "website": "https://www.eso.org/public/teles-instr/lasilla/",
+    "archive": "https://archive.eso.org/scienceportal/",
+    "webcam": "https://www.eso.org/public/outreach/webcams/"
   },
   {
     "id": "alma",
@@ -70,7 +79,10 @@ window.HELIOS_OBSERVATORIES=[
     "height": 5000,
     "tz": "America/Santiago",
     "type": "radio",
-    "source": "https://almascience.eso.org/about-alma/alma-site"
+    "source": "https://almascience.eso.org/about-alma/alma-site",
+    "website": "https://www.almaobservatory.org/en/",
+    "archive": "https://almascience.eso.org/alma-data/archive",
+    "webcam": "https://www.eso.org/public/outreach/webcams/"
   },
   {
     "id": "geminis",
@@ -82,7 +94,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2722,
     "tz": "America/Santiago",
     "type": "optical",
-    "source": "https://www2.gemini.edu/observing/telescopes-and-sites/sites"
+    "source": "https://www2.gemini.edu/observing/telescopes-and-sites/sites",
+    "website": "https://www.gemini.edu/",
+    "archive": "https://archive.gemini.edu/"
   },
   {
     "id": "tololo",
@@ -94,7 +108,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2380,
     "tz": "America/Santiago",
     "type": "optical",
-    "source": "https://academic.oup.com/view-large/562373905"
+    "source": "https://academic.oup.com/view-large/562373905",
+    "website": "https://noirlab.edu/public/programs/ctio/",
+    "archive": "https://astroarchive.noirlab.edu/"
   },
   {
     "id": "campanas",
@@ -106,7 +122,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2270,
     "tz": "America/Santiago",
     "type": "optical",
-    "source": "https://academic.oup.com/view-large/562373905"
+    "source": "https://academic.oup.com/view-large/562373905",
+    "website": "https://www.lco.cl/"
   },
   {
     "id": "armazones",
@@ -118,7 +135,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2706,
     "tz": "America/Santiago",
     "type": "optical",
-    "source": "https://academic.oup.com/view-large/562373905"
+    "source": "https://academic.oup.com/view-large/562373905",
+    "website": "https://elt.eso.org/",
+    "webcam": "https://www.eso.org/public/outreach/webcams/"
   },
   {
     "id": "geminin",
@@ -130,7 +149,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 4213,
     "tz": "Pacific/Honolulu",
     "type": "optical",
-    "source": "https://www2.gemini.edu/observing/telescopes-and-sites/sites"
+    "source": "https://www2.gemini.edu/observing/telescopes-and-sites/sites",
+    "website": "https://www.gemini.edu/",
+    "archive": "https://archive.gemini.edu/"
   },
   {
     "id": "keck",
@@ -142,7 +163,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 4145,
     "tz": "Pacific/Honolulu",
     "type": "optical",
-    "source": "https://legacy.ifa.hawaii.edu/mko-coordinates/coordinates.shtml"
+    "source": "https://legacy.ifa.hawaii.edu/mko-coordinates/coordinates.shtml",
+    "website": "https://www.keckobservatory.org/",
+    "archive": "https://koa.ipac.caltech.edu/"
   },
   {
     "id": "mcdonald",
@@ -154,7 +177,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2103,
     "tz": "America/Chicago",
     "type": "optical",
-    "source": "https://academic.oup.com/view-large/562373905"
+    "source": "https://academic.oup.com/view-large/562373905",
+    "website": "https://mcdonaldobservatory.org/"
   },
   {
     "id": "palomar",
@@ -166,7 +190,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 1712,
     "tz": "America/Los_Angeles",
     "type": "optical",
-    "source": "https://www.astro.caltech.edu/palomar/"
+    "source": "https://www.astro.caltech.edu/palomar/",
+    "website": "https://www.astro.caltech.edu/palomar/"
   },
   {
     "id": "kittpeak",
@@ -178,7 +203,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2096,
     "tz": "America/Phoenix",
     "type": "optical",
-    "source": "https://noirlab.edu/public/programs/kitt-peak-national-observatory/"
+    "source": "https://noirlab.edu/public/programs/kitt-peak-national-observatory/",
+    "website": "https://noirlab.edu/public/programs/kitt-peak-national-observatory/",
+    "archive": "https://astroarchive.noirlab.edu/"
   },
   {
     "id": "vla",
@@ -190,7 +217,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2124,
     "tz": "America/Denver",
     "type": "radio",
-    "source": "https://public.nrao.edu/telescopes/vla/"
+    "source": "https://public.nrao.edu/telescopes/vla/",
+    "website": "https://public.nrao.edu/telescopes/vla/",
+    "archive": "https://data.nrao.edu/"
   },
   {
     "id": "roque",
@@ -202,7 +231,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2396,
     "tz": "Atlantic/Canary",
     "type": "optical",
-    "source": "https://iac.es/en/observatorios-de-canarias/roque-de-los-muchachos-observatory"
+    "source": "https://iac.es/en/observatorios-de-canarias/roque-de-los-muchachos-observatory",
+    "website": "https://www.iac.es/en/observatorios-de-canarias/roque-de-los-muchachos-observatory"
   },
   {
     "id": "teide",
@@ -214,7 +244,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2390,
     "tz": "Atlantic/Canary",
     "type": "optical",
-    "source": "https://iac.es/en/observatorios-de-canarias/teide-observatory"
+    "source": "https://iac.es/en/observatorios-de-canarias/teide-observatory",
+    "website": "https://www.iac.es/en/observatorios-de-canarias/teide-observatory"
   },
   {
     "id": "greenwich",
@@ -226,7 +257,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 46,
     "tz": "Europe/London",
     "type": "historical",
-    "source": "https://www.rmg.co.uk/royal-observatory"
+    "source": "https://www.rmg.co.uk/royal-observatory",
+    "website": "https://www.rmg.co.uk/royal-observatory"
   },
   {
     "id": "pic",
@@ -238,7 +270,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2877,
     "tz": "Europe/Paris",
     "type": "optical",
-    "source": "https://picdumidi.com/"
+    "source": "https://picdumidi.com/",
+    "website": "https://picdumidi.com/"
   },
   {
     "id": "saao",
@@ -250,7 +283,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 1740,
     "tz": "Africa/Johannesburg",
     "type": "optical",
-    "source": "https://academic.oup.com/view-large/562373905"
+    "source": "https://academic.oup.com/view-large/562373905",
+    "website": "https://www.saao.ac.za/"
   },
   {
     "id": "siding",
@@ -262,7 +296,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 1165,
     "tz": "Australia/Sydney",
     "type": "optical",
-    "source": "https://www.siding-spring-observatory.com.au/"
+    "source": "https://www.siding-spring-observatory.com.au/",
+    "website": "https://www.siding-spring-observatory.com.au/"
   },
   {
     "id": "parkes",
@@ -274,7 +309,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 415,
     "tz": "Australia/Sydney",
     "type": "radio",
-    "source": "https://www.csiro.au/en/about/facilities-collections/ATNF/Parkes-radio-telescope"
+    "source": "https://www.csiro.au/en/about/facilities-collections/ATNF/Parkes-radio-telescope",
+    "website": "https://www.csiro.au/en/about/facilities-collections/ATNF/Parkes-radio-telescope"
   },
   {
     "id": "subaru",
@@ -286,7 +322,9 @@ window.HELIOS_OBSERVATORIES=[
     "height": 4139,
     "tz": "Pacific/Honolulu",
     "type": "optical",
-    "source": "https://legacy.ifa.hawaii.edu/mko-coordinates/coordinates.shtml"
+    "source": "https://legacy.ifa.hawaii.edu/mko-coordinates/coordinates.shtml",
+    "website": "https://subarutelescope.org/en/",
+    "archive": "https://smoka.nao.ac.jp/"
   },
   {
     "id": "fast",
@@ -298,7 +336,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 1000,
     "tz": "Asia/Shanghai",
     "type": "radio",
-    "source": "https://fast.bao.ac.cn/"
+    "source": "https://fast.bao.ac.cn/",
+    "website": "https://fast.bao.ac.cn/"
   },
   {
     "id": "hanle",
@@ -310,7 +349,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 4500,
     "tz": "Asia/Kolkata",
     "type": "optical",
-    "source": "https://www.iiap.res.in/"
+    "source": "https://www.iiap.res.in/",
+    "website": "https://www.iiap.res.in/"
   },
   {
     "id": "nobeyama",
@@ -322,7 +362,8 @@ window.HELIOS_OBSERVATORIES=[
     "height": 1350,
     "tz": "Asia/Tokyo",
     "type": "radio",
-    "source": "https://www.nro.nao.ac.jp/en/"
+    "source": "https://www.nro.nao.ac.jp/en/",
+    "website": "https://www.nro.nao.ac.jp/en/"
   },
   {
     "id": "southpole",
@@ -334,6 +375,228 @@ window.HELIOS_OBSERVATORIES=[
     "height": 2835,
     "tz": "UTC",
     "type": "radio",
-    "source": "https://pole.uchicago.edu/"
+    "source": "https://pole.uchicago.edu/",
+    "website": "https://pole.uchicago.edu/"
+  },
+  {
+    "id": "rubin",
+    "name": "Vera C. Rubin Observatory",
+    "country": "Chile",
+    "region": "SA",
+    "lat": -30.244633,
+    "lon": -70.749417,
+    "height": 2647,
+    "tz": "America/Santiago",
+    "type": "optical",
+    "website": "https://rubinobservatory.org/",
+    "source": "https://rubinobservatory.org/for-scientists/rubin-101"
+  },
+  {
+    "id": "iar",
+    "name": "Instituto Argentino de Radioastronomía · IAR",
+    "country": "Argentina",
+    "region": "SA",
+    "lat": -34.867,
+    "lon": -58.14,
+    "height": 20,
+    "tz": "America/Argentina/Buenos_Aires",
+    "type": "radio",
+    "website": "https://www.iar.unlp.edu.ar/",
+    "source": "https://www.iar.unlp.edu.ar/"
+  },
+  {
+    "id": "auger",
+    "name": "Pierre Auger Observatory",
+    "country": "Argentina",
+    "region": "SA",
+    "lat": -35.2,
+    "lon": -69.3,
+    "height": 1400,
+    "tz": "America/Argentina/Buenos_Aires",
+    "type": "particle",
+    "website": "https://www.auger.org/",
+    "source": "https://www.auger.org/"
+  },
+  {
+    "id": "soar",
+    "name": "SOAR · Cerro Pachón",
+    "country": "Chile",
+    "region": "SA",
+    "lat": -30.238,
+    "lon": -70.733,
+    "height": 2738,
+    "tz": "America/Santiago",
+    "type": "optical",
+    "website": "https://noirlab.edu/public/programs/ctio/soar-telescope/",
+    "source": "https://noirlab.edu/public/programs/ctio/soar-telescope/"
+  },
+  {
+    "id": "apex",
+    "name": "APEX · Chajnantor",
+    "country": "Chile",
+    "region": "SA",
+    "lat": -23.006,
+    "lon": -67.759,
+    "height": 5105,
+    "tz": "America/Santiago",
+    "type": "radio",
+    "website": "https://www.apex-telescope.org/",
+    "source": "https://www.apex-telescope.org/"
+  },
+  {
+    "id": "lbt",
+    "name": "Large Binocular Telescope",
+    "country": "USA",
+    "region": "NA",
+    "lat": 32.701,
+    "lon": -109.892,
+    "height": 3192,
+    "tz": "America/Phoenix",
+    "type": "optical",
+    "website": "https://www.lbto.org/",
+    "source": "https://www.lbto.org/"
+  },
+  {
+    "id": "lowell",
+    "name": "Lowell Observatory",
+    "country": "USA",
+    "region": "NA",
+    "lat": 35.202,
+    "lon": -111.664,
+    "height": 2210,
+    "tz": "America/Phoenix",
+    "type": "historical",
+    "website": "https://lowell.edu/",
+    "source": "https://lowell.edu/"
+  },
+  {
+    "id": "greenbank",
+    "name": "Green Bank Observatory",
+    "country": "USA",
+    "region": "NA",
+    "lat": 38.433,
+    "lon": -79.84,
+    "height": 807,
+    "tz": "America/New_York",
+    "type": "radio",
+    "website": "https://greenbankobservatory.org/",
+    "source": "https://greenbankobservatory.org/"
+  },
+  {
+    "id": "jodrell",
+    "name": "Jodrell Bank Observatory",
+    "country": "UK",
+    "region": "EU",
+    "lat": 53.236,
+    "lon": -2.307,
+    "height": 78,
+    "tz": "Europe/London",
+    "type": "radio",
+    "website": "https://www.jodrellbank.net/",
+    "source": "https://www.jodrellbank.net/"
+  },
+  {
+    "id": "iram",
+    "name": "IRAM 30 m · Pico Veleta",
+    "country": "España / Spain",
+    "region": "EU",
+    "lat": 37.066,
+    "lon": -3.393,
+    "height": 2850,
+    "tz": "Europe/Madrid",
+    "type": "radio",
+    "website": "https://www.iram-institute.org/",
+    "source": "https://www.iram-institute.org/"
+  },
+  {
+    "id": "effelsberg",
+    "name": "Effelsberg 100 m",
+    "country": "Germany",
+    "region": "EU",
+    "lat": 50.525,
+    "lon": 6.883,
+    "height": 319,
+    "tz": "Europe/Berlin",
+    "type": "radio",
+    "website": "https://www.mpifr-bonn.mpg.de/effelsberg",
+    "source": "https://www.mpifr-bonn.mpg.de/effelsberg"
+  },
+  {
+    "id": "lofar",
+    "name": "LOFAR · core",
+    "country": "Netherlands",
+    "region": "EU",
+    "lat": 52.916,
+    "lon": 6.869,
+    "height": 15,
+    "tz": "Europe/Amsterdam",
+    "type": "radio",
+    "website": "https://www.astron.nl/",
+    "source": "https://www.astron.nl/"
+  },
+  {
+    "id": "meerkat",
+    "name": "MeerKAT · Karoo",
+    "country": "South Africa",
+    "region": "AF",
+    "lat": -30.714,
+    "lon": 21.444,
+    "height": 1050,
+    "tz": "Africa/Johannesburg",
+    "type": "radio",
+    "website": "https://www.sarao.ac.za/",
+    "source": "https://www.sarao.ac.za/"
+  },
+  {
+    "id": "skaau",
+    "name": "SKA-Low · Murchison site",
+    "country": "Australia",
+    "region": "OC",
+    "lat": -26.7,
+    "lon": 116.67,
+    "height": 350,
+    "tz": "Australia/Perth",
+    "type": "radio",
+    "website": "https://www.skao.int/",
+    "source": "https://www.skao.int/"
+  },
+  {
+    "id": "lijiang",
+    "name": "Lijiang Observatory · Yunnan",
+    "country": "China",
+    "region": "AS",
+    "lat": 26.695,
+    "lon": 100.031,
+    "height": 3193,
+    "tz": "Asia/Shanghai",
+    "type": "optical",
+    "website": "https://english.ynao.cas.cn/",
+    "source": "https://english.ynao.cas.cn/"
+  },
+  {
+    "id": "kiso",
+    "name": "Kiso Observatory",
+    "country": "Japan",
+    "region": "AS",
+    "lat": 35.797,
+    "lon": 137.625,
+    "height": 1130,
+    "tz": "Asia/Tokyo",
+    "type": "optical",
+    "website": "https://www.ioa.s.u-tokyo.ac.jp/kisohp/",
+    "source": "https://www.ioa.s.u-tokyo.ac.jp/kisohp/"
+  },
+  {
+    "id": "icecube",
+    "name": "IceCube Neutrino Observatory",
+    "country": "Antarctica",
+    "region": "AN",
+    "lat": -90,
+    "lon": 0,
+    "height": 2835,
+    "tz": "UTC",
+    "type": "particle",
+    "website": "https://icecube.wisc.edu/",
+    "source": "https://icecube.wisc.edu/"
   }
 ];
