@@ -23,3 +23,5 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/deep-space.
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sextant.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/radio.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/satellites.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/labs.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/research.html
