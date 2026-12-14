@@ -29,3 +29,4 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/weather.htm
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/traffic.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/earth-live.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/radiation.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/academic-ai.html
