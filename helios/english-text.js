@@ -452,3 +452,5 @@ Object.assign(window.HELIOS_EN,{
 });
 
 Object.assign(window.HELIOS_EN,{"EDICIÓN 1.9":"EDITION 1.9","45 observatorios":"45 observatories"});
+
+Object.assign(window.HELIOS_EN,{"EDICIÓN 2.0":"EDITION 2.0","LABORATORIOS / 01–07":"LABORATORIES / 01–07","Satélites y sondas":"Satellites & probes","07 / EXPLORACIÓN":"07 / EXPLORATION","Voyager, órbitas y misiones.":"Voyager, orbits and missions."});
