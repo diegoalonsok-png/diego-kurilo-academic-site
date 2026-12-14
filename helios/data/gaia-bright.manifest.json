@@ -1,0 +1,10 @@
+{
+  "release": "Gaia DR3",
+  "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "query": "SELECT TOP 10000 source_id,ra,dec,ref_epoch,pmra,pmdec,parallax,phot_g_mean_mag,parallax_error,pmra_error,pmdec_error,radial_velocity,radial_velocity_error,ruwe,ra_error,dec_error FROM gaiadr3.gaia_source WHERE phot_g_mean_mag <= 8 AND pmra IS NOT NULL AND pmdec IS NOT NULL ORDER BY phot_g_mean_mag ASC, source_id ASC",
+  "acquired": "2026-12-14T23:53:04.914Z",
+  "rows": 10000,
+  "sha256": "3bd14ba0745ad02c056bf485f9f283e50d29ee7a66cd0b7f4207e80fc1a2ba4e",
+  "selection": "Brightness-limited sample, not a complete census; G band; excludes sources without proper motion",
+  "credit": "ESA Gaia DPAC"
+}
