@@ -1,0 +1,349 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HELIOS//Lunar Phases 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:HELIOS Lunar phases 2027
+BEGIN:VEVENT
+UID:helios-lunar-20270107T202505Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270107T202505Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270115T203505Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270115T203505Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270122T121750Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270122T121750Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270129T105606Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270129T105606Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270206T155647Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270206T155647Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270214T075902Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270214T075902Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270220T232407Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270220T232407Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270228T051707Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270228T051707Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270308T093007Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270308T093007Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270315T162543Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270315T162543Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270322T104419Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270322T104419Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270330T005436Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270330T005436Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270406T235145Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270406T235145Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270413T225712Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270413T225712Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270420T222744Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270420T222744Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270428T201833Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270428T201833Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270506T105910Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270506T105910Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270513T044428Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270513T044428Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270520T105939Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270520T105939Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270528T135835Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270528T135835Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270604T194051Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270604T194051Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270611T105642Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270611T105642Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270619T004501Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270619T004501Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270627T045456Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270627T045456Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270704T030232Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270704T030232Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270710T183936Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270710T183936Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270718T154536Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270718T154536Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270726T165528Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270726T165528Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270802T100542Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270802T100542Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270809T045448Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270809T045448Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270817T072919Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270817T072919Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270825T022754Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270825T022754Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270831T174140Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270831T174140Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270907T183157Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270907T183157Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270915T230409Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270915T230409Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270923T102100Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270923T102100Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20270930T023634Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20270930T023634Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271007T114803Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271007T114803Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271015T134734Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271015T134734Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271022T172942Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271022T172942Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271029T133704Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271029T133704Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271106T080040Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271106T080040Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271114T032625Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271114T032625Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271121T004846Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271121T004846Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271128T032459Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271128T032459Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271206T052247Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271206T052247Z
+SUMMARY:First quarter / Cuarto creciente
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271213T160918Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271213T160918Z
+SUMMARY:Full Moon / Luna llena
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271220T091127Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271220T091127Z
+SUMMARY:Last quarter / Cuarto menguante
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+BEGIN:VEVENT
+UID:helios-lunar-20271227T201256Z@diegoalonsok-png.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20271227T201256Z
+SUMMARY:New Moon / Luna nueva
+DESCRIPTION:Computed with Astronomy Engine. Event time is UTC.
+END:VEVENT
+END:VCALENDAR
