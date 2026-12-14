@@ -1,0 +1,38 @@
+name: HELIOS Gaia DR3 catalogue
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/helios-gaia-catalog.yml'
+permissions:
+  contents: write
+concurrency:
+  group: helios-gaia-catalog
+  cancel-in-progress: false
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Acquire ESA archive selection and validate
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),crypto=require('node:crypto'),S=require('./helios/stellar-core.js');
+          const query='SELECT TOP 10000 source_id,ra,dec,ref_epoch,pmra,pmdec,parallax,phot_g_mean_mag,parallax_error,pmra_error,pmdec_error,radial_velocity,radial_velocity_error,ruwe,ra_error,dec_error FROM gaiadr3.gaia_source WHERE phot_g_mean_mag <= 8 AND pmra IS NOT NULL AND pmdec IS NOT NULL ORDER BY phot_g_mean_mag ASC, source_id ASC';
+          const endpoint='https://gea.esac.esa.int/tap-server/tap/sync';
+          (async()=>{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({REQUEST:'doQuery',LANG:'ADQL',FORMAT:'csv',QUERY:query}),signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('ESA TAP HTTP '+r.status);const raw=await r.text(),rows=S.parse(raw);if(rows.length<100||rows.length>10000||rows.some(x=>x.ref_epoch!==2016||x.phot_g_mean_mag>8||x.pmra==null||x.pmdec==null))throw Error('Unexpected selection');const p=S.propagate({ra:0,dec:0,ref_epoch:2000,pmra:1000,pmdec:0},2001);if(Math.abs(p.ra-1/3600)>1e-10)throw Error('Motion sanity check failed');for(const row of rows){const p=S.propagate(row,2027);if(!Number.isFinite(p.ra)||!Number.isFinite(p.dec))throw Error('Invalid propagation')}const sha256=crypto.createHash('sha256').update(raw).digest('hex');fs.mkdirSync('helios/data',{recursive:true});fs.writeFileSync('helios/data/gaia-bright.csv',raw);fs.writeFileSync('helios/data/gaia-bright.manifest.json',JSON.stringify({release:'Gaia DR3',endpoint,query,acquired:new Date().toISOString(),rows:rows.length,sha256,selection:'Brightness-limited sample, not a complete census; G band; excludes sources without proper motion',credit:'ESA Gaia DPAC'},null,2)+'\n');console.log('Verified rows:',rows.length)})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Publish validated catalogue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add helios/data/gaia-bright.csv helios/data/gaia-bright.manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'HELIOS: archive verified Gaia DR3 stellar selection'
+          git pull --rebase origin main
+          git push origin HEAD:main
