@@ -380,3 +380,22 @@ Object.assign(window.HELIOS_EN,{
 });
 
 Object.assign(window.HELIOS_EN,{"EDICIÓN 1.4":"EDITION 1.4","HELIOS · Laboratorio independiente · Edición 1.4":"HELIOS · Independent laboratory · Edition 1.4","Nota técnica · Versión 1.4 · Modelo computacional y fuentes abiertas":"Technical note · Version 1.4 · Computational model and open sources","Helios · Observatorio del Sistema Solar":"Helios · Solar System Observatory","HELIOS | Cronología y ciclos astronómicos":"HELIOS | Chronology and astronomical cycles","HELIOS | Laboratorio de fenómenos astronómicos":"HELIOS | Astronomical events laboratory","HELIOS | Metodología científica":"HELIOS | Scientific methodology","Jesús, Nazaret, Ajenatón, Vitruvio…":"Jesus, Nazareth, Akhenaten, Vitruvius…","Metónico, Babilonia, eclipses, Venus, Anticitera…":"Metonic, Babylon, eclipses, Venus, Antikythera…","Marte, Orión, Sirius, Andrómeda…":"Mars, Orion, Sirius, Andromeda…","HELIOS · Edición académica 1.4 · Instrumento didáctico e investigación exploratoria. Sin atribución de afiliación universitaria ni certificación externa.":"HELIOS · Academic edition 1.4 · Teaching and exploratory research instrument. No claimed university affiliation or external certification."});
+
+Object.assign(window.HELIOS_EN,{
+  "A pie de observador · 360°": "Ground-level sky · 360°",
+  "Cielo 360°": "360° sky",
+  "Proyección del cielo": "Sky projection",
+  "Vista a pie de observador": "Ground-level perspective",
+  "Panorama 360° de la bóveda": "360° celestial dome panorama",
+  "Azimut de cámara": "Camera azimuth",
+  "Elevación de cámara": "Camera elevation",
+  "Campo visual": "Field of view",
+  "Brillo diurno aproximado": "Approximate daylight brightness",
+  "Norte": "North",
+  "Este": "East",
+  "Sur": "South",
+  "Oeste": "West",
+  "PANORAMA 360° · 0–90°": "360° PANORAMA · 0–90°",
+  "Arrastrá para mirar alrededor. Panorama 360° muestra el hemisferio visible completo, del horizonte al cenit. El terreno es un horizonte ideal, no un paisaje geográfico real.": "Drag to look around. The 360° panorama displays the complete visible hemisphere, from horizon to zenith. The ground is an ideal horizon, not a geographical landscape.",
+  "Vista topocéntrica desde el suelo. La dirección y altura de los astros se calculan para la fecha y coordenadas elegidas. Brillo atmosférico y suelo esquemáticos; tamaños simbólicos. No es una fotografía ni predice visibilidad real con clima, relieve o contaminación lumínica.": "Topocentric ground-level view. Object directions and altitudes are computed for the selected date and coordinates. Atmospheric brightness and ground are schematic; marker sizes are symbolic. Not a photograph or a prediction of actual visibility accounting for weather, terrain or light pollution."
+});
