@@ -1,0 +1,60 @@
+name: HELIOS planetary image assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/helios-planetary-textures.yml'
+permissions:
+  contents: write
+concurrency:
+  group: helios-planetary-image-assets
+  cancel-in-progress: false
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and validate planetary textures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p helios/assets/planet-maps
+          python - <<'PY'
+          import subprocess, pathlib, tempfile
+          from PIL import Image
+          out=pathlib.Path("helios/assets/planet-maps")
+          maps=["sun","mercury","venus_atmosphere","earth_daymap","moon","mars","jupiter","saturn","uranus","neptune"]
+          for name in maps:
+              urls=[]
+              if name=="jupiter":
+                  urls.append("https://photojournal.jpl.nasa.gov/jpeg/PIA07782.jpg")
+              urls.append("https://www.solarsystemscope.com/textures/download/2k_"+name+".jpg")
+              for url in urls:
+                  try:
+                      with tempfile.NamedTemporaryFile(suffix=".jpg") as tmp:
+                          subprocess.run(["curl","-fLsS","--retry","2","--max-time","60",url,"-o",tmp.name],check=True)
+                          with Image.open(tmp.name) as im:
+                              if im.width<800 or im.height<400 or not 1.8<im.width/im.height<2.2:
+                                  raise ValueError("not a suitable global map")
+                              im=im.convert("RGB")
+                              im.thumbnail((2048,1024),Image.Resampling.LANCZOS)
+                              im.save(out/(name+".jpg"),quality=91,optimize=True)
+                          (out/(name+".source.txt")).write_text(url+"\n",encoding="utf-8")
+                      print(name,url)
+                      break
+                  except Exception as err:
+                      print(name,err)
+              else:
+                  print("WARNING: no texture downloaded for",name)
+          PY
+      - name: Publish local image assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add helios/assets/planet-maps
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'HELIOS: cache validated planetary image maps'
+          git pull --rebase origin main
+          git push origin HEAD:main
