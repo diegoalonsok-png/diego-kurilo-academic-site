@@ -15,3 +15,4 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/science.htm
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/solar.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/spaceflight.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/stellarium.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/starman.html
