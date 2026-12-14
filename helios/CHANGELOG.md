@@ -13,3 +13,8 @@
 - Stellar proper motion, parallax and expanded licensed catalogues; distinguish epoch and frame.
 - Historical ΔT sensitivity analysis and documented uncertainty.
 - Offline completeness, visual review of all modules, independent numerical validation and formal versioned release with permanent archival identifier.
+
+## 2026-12-14 — verified JPL benchmark and stellar laboratory
+- JPL snapshot workflow 49423203928 completed successfully. Published manifest contains 80 real reference vectors, 10 targets, 14–21 December 2026 TDB. Angular RMS spans 0.558 to 15.056 arcsec for this interval; not a universal accuracy claim.
+- Added Gaia DR3 CSV laboratory with source identifiers, G magnitude, proper motion, parallax, uncertainties and epoch propagation. Selection acquisition workflow added; availability subject to verified archive result. No annual parallax correction or historical extrapolation claimed.
+- Offline cache includes reference archives and Gaia dataset when available; bounded requests and previous-cache fallback. Browser acceptance tests still pending.
