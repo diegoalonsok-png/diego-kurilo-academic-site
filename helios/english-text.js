@@ -399,3 +399,23 @@ Object.assign(window.HELIOS_EN,{
   "Arrastrá para mirar alrededor. Panorama 360° muestra el hemisferio visible completo, del horizonte al cenit. El terreno es un horizonte ideal, no un paisaje geográfico real.": "Drag to look around. The 360° panorama displays the complete visible hemisphere, from horizon to zenith. The ground is an ideal horizon, not a geographical landscape.",
   "Vista topocéntrica desde el suelo. La dirección y altura de los astros se calculan para la fecha y coordenadas elegidas. Brillo atmosférico y suelo esquemáticos; tamaños simbólicos. No es una fotografía ni predice visibilidad real con clima, relieve o contaminación lumínica.": "Topocentric ground-level view. Object directions and altitudes are computed for the selected date and coordinates. Atmospheric brightness and ground are schematic; marker sizes are symbolic. Not a photograph or a prediction of actual visibility accounting for weather, terrain or light pollution."
 });
+
+Object.assign(window.HELIOS_EN,{
+  "Planetario inmersivo ⛶": "Immersive planetarium ⛶",
+  "Planetario": "Planetarium",
+  "Buscar un astro…": "Search a celestial object…",
+  "Buscar un astro": "Search a celestial object",
+  "Salir del modo inmersivo": "Exit immersive view",
+  "Retroceder": "Step back",
+  "Animar": "Play",
+  "Avanzar": "Step forward",
+  "Fecha UTC": "UTC date",
+  "Paso temporal": "Time step",
+  "Atmósfera": "Atmosphere",
+  "Vía Láctea": "Milky Way",
+  "Eclíptica": "Ecliptic",
+  "Ecuador celeste": "Celestial equator",
+  "Banda galáctica esquemática": "Schematic Galactic band",
+  "Centrar astro": "Centre object",
+  "Arrastrar · rueda para zoom · flechas para girar · Esc para salir": "Drag · scroll to zoom · arrow keys to pan · Esc to exit"
+});
