@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "engine": "Astronomy Engine 2.1.19 (vendored)",
+  "engineSha256": "f41139a87941ea017ab902b954c9389fa27ea72083d7fab4971756d7769d14e6",
+  "startTDB": "2026-12-14",
+  "stopTDB": "2026-12-21",
+  "frame": "ICRF geometric Earth-centred AU-D; TT approximates TDB",
+  "entries": [
+    {
+      "id": "10",
+      "body": "Sun",
+      "file": "10.json",
+      "acquired": "2026-12-14T23:50:00.399Z",
+      "sha256": "49ee96659771db44a718638380917f711bafc612d83b965e6da201ff1141b8d1",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 0.5578955937210744,
+        "max": 0.7586887663685145,
+        "rmsKm": 561.4441480339655
+      }
+    },
+    {
+      "id": "199",
+      "body": "Mercury",
+      "file": "199.json",
+      "acquired": "2026-12-14T23:50:01.710Z",
+      "sha256": "ac160d38fd4d554a0474c8e195b9b90eba5252d20f009c6df98e64d7a23c1383",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 2.066091877342552,
+        "max": 3.314486072525543,
+        "rmsKm": 2533.0586332971184
+      }
+    },
+    {
+      "id": "299",
+      "body": "Venus",
+      "file": "299.json",
+      "acquired": "2026-12-14T23:50:03.004Z",
+      "sha256": "9c3d756bddf1c3d612072c54286c194eaf2acbe670f710b446d49fc482d47c3f",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 1.868122013472918,
+        "max": 2.544454155439771,
+        "rmsKm": 3700.7176103771526
+      }
+    },
+    {
+      "id": "301",
+      "body": "Moon",
+      "file": "301.json",
+      "acquired": "2026-12-14T23:50:04.312Z",
+      "sha256": "1cb266feea4740e3e3da0acffcb39580774ed678ed2f1585e3856a4278f6b451",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 1.0595831554840842,
+        "max": 1.4174999074628092,
+        "rmsKm": 10.268831131723944
+      }
+    },
+    {
+      "id": "499",
+      "body": "Mars",
+      "file": "499.json",
+      "acquired": "2026-12-14T23:50:05.615Z",
+      "sha256": "a2a3e450c218fbf52a8c17bd4087c922f6b7076d4df1a7d39742b76f04a70feb",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 0.7850628973768187,
+        "max": 1.0246182912111215,
+        "rmsKm": 1466.1493411592028
+      }
+    },
+    {
+      "id": "599",
+      "body": "Jupiter",
+      "file": "599.json",
+      "acquired": "2026-12-14T23:50:06.907Z",
+      "sha256": "b47b3f696d77eb5bc07b9bf4719434afe82d2da2c4bf701afc959355af0300b0",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 2.8778954830891252,
+        "max": 2.913977940684883,
+        "rmsKm": 15652.130090319923
+      }
+    },
+    {
+      "id": "699",
+      "body": "Saturn",
+      "file": "699.json",
+      "acquired": "2026-12-14T23:50:08.205Z",
+      "sha256": "67de5f00617de3cf05fbfd0c76a76185dfd33b78d730b4bc4ce636467ad92b44",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 10.466267118765206,
+        "max": 10.549310204246387,
+        "rmsKm": 69461.0292302028
+      }
+    },
+    {
+      "id": "799",
+      "body": "Uranus",
+      "file": "799.json",
+      "acquired": "2026-12-14T23:50:09.499Z",
+      "sha256": "3c6d3fac9c61fb6d6ae22d950e442f764bea4062c43faa85cbb704dd1328709c",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 6.021228230653451,
+        "max": 6.0374201255138225,
+        "rmsKm": 85442.67739649754
+      }
+    },
+    {
+      "id": "899",
+      "body": "Neptune",
+      "file": "899.json",
+      "acquired": "2026-12-14T23:50:10.796Z",
+      "sha256": "897e961678e6452a9cff86810aed11cb4d9e7aee2b6b6476a2a84614aa701ef4",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 15.05629630436251,
+        "max": 15.09882614979964,
+        "rmsKm": 334201.83500464907
+      }
+    },
+    {
+      "id": "999",
+      "body": "Pluto",
+      "file": "999.json",
+      "acquired": "2026-12-14T23:50:12.093Z",
+      "sha256": "a4f4fa3588f4c98748f1822372524b430be1732048dd8622066f72450cf2b3c4",
+      "apiVersion": "1.2",
+      "stats": {
+        "n": 8,
+        "rms": 1.542472169346345,
+        "max": 1.6082781898856282,
+        "rmsKm": 141120.2499523735
+      }
+    }
+  ]
+}
