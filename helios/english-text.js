@@ -419,3 +419,34 @@ Object.assign(window.HELIOS_EN,{
   "Centrar astro": "Centre object",
   "Arrastrar · rueda para zoom · flechas para girar · Esc para salir": "Drag · scroll to zoom · arrow keys to pan · Esc to exit"
 });
+
+Object.assign(window.HELIOS_EN,{
+  "EDICIÓN 1.8": "EDITION 1.8",
+  "El universo,": "The universe,",
+  "desde tu horizonte.": "from your horizon.",
+  "Explorar el cielo ↗": "Explore the sky ↗",
+  "Elegir observatorio": "Choose observatory",
+  "Observatorios": "Observatories",
+  "LABORATORIOS / 01–06": "LABORATORIES / 01–06",
+  "Explorá el universo": "Explore the universe",
+  "01 / CIELO": "01 / SKY",
+  "Planetario 360°": "360° planetarium",
+  "La bóveda celeste desde la Tierra.": "The celestial dome from Earth.",
+  "02 / ÓRBITAS": "02 / ORBITS",
+  "Sistema solar 3D": "3D Solar System",
+  "Trayectorias heliocéntricas.": "Heliocentric trajectories.",
+  "03 / GEOGRAFÍA": "03 / GEOGRAPHY",
+  "28 observatorios": "28 observatories",
+  "Elegí tu estación de observación.": "Choose an observing site.",
+  "04 / HISTORIA": "04 / HISTORY",
+  "Atlas histórico": "Historical atlas",
+  "100 personajes y sus cielos.": "100 figures and their skies.",
+  "05 / MECÁNICA": "05 / MECHANICS",
+  "Anticitera": "Antikythera",
+  "Engranajes y ciclos antiguos.": "Gears and ancient cycles.",
+  "06 / EFEMÉRIDES": "06 / EPHEMERIDES",
+  "Fenómenos": "Events",
+  "Eclipses, fases y alineaciones.": "Eclipses, phases and alignments.",
+  "Observatorios astronómicos": "Astronomical observatories",
+  "Atlas de observatorios ↗": "Observatory atlas ↗"
+});
