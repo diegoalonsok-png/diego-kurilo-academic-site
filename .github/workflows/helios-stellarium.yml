@@ -1,0 +1,21 @@
+name: Verify Stellarium Web Engine build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'helios/tools/build-stellarium.sh'
+      - '.github/workflows/helios-stellarium.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pinned original engine
+        run: bash helios/tools/build-stellarium.sh
+      - name: Verify manifest and syntax
+        run: |
+          cat helios/stellarium-engine/manifest.json
+          node --check helios/stellarium-engine/stellarium-web-engine.js
