@@ -18,3 +18,5 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/stellarium.
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/starman.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/volcanoes.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/seismic.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/earth-dual.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/deep-space.html
