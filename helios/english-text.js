@@ -450,3 +450,5 @@ Object.assign(window.HELIOS_EN,{
   "Observatorios astronómicos": "Astronomical observatories",
   "Atlas de observatorios ↗": "Observatory atlas ↗"
 });
+
+Object.assign(window.HELIOS_EN,{"EDICIÓN 1.9":"EDITION 1.9","45 observatorios":"45 observatories"});
