@@ -1,0 +1,15 @@
+# HELIOS — Scientific change log
+
+## 2026-12-14 — development snapshot (not a certified release)
+- Planetary atlas: 36 catalogued objects; reference physical and orbital parameters, sidereal-time rotation controls, axial tilt, observation-derived maps where available, ring geometry and spectral mode. No invented texture fallback. Source and rendering limitations remain documented.
+- Starman: original SpaceX audiovisual archive replaces schematic vehicle geometry.
+- Home: 33 navigation entries grouped in five scientific areas, bilingual module search, observation sharing, keyboard access and bounded catalogue requests.
+- Validation: retained manual JPL vector comparison and added a local archived-reference comparison. Acquisition script and GitHub Actions configuration request a fixed TDB interval (2026-12-14 through 2026-12-21), sequentially, for ten targets; raw responses and SHA-256 hashes are preserved, together with engine checksum and residual statistics when successful. No numeric results are asserted until successful acquisition and comparison.
+- Engine: vendored Astronomy Engine identified in site documentation as 2.1.19. Its file hash is recorded by the reference builder. Geometry uses ICRF Earth-centred vectors and AU-D; TT approximates TDB.
+- Prior documented internal tests are not equivalent to independent JPL reference validation. See methodology.html and QUALITY-REVIEW.md.
+
+## Outstanding
+- Confirm acquisition workflow, actual reference outputs and browser rendering.
+- Stellar proper motion, parallax and expanded licensed catalogues; distinguish epoch and frame.
+- Historical ΔT sensitivity analysis and documented uncertainty.
+- Offline completeness, visual review of all modules, independent numerical validation and formal versioned release with permanent archival identifier.
