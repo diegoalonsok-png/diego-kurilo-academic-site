@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Install image validation dependency
+        run: python -m pip install Pillow
       - name: Download and validate planetary textures
         shell: bash
         run: |
@@ -28,8 +30,6 @@ jobs:
           maps=["sun","mercury","venus_atmosphere","earth_daymap","moon","mars","jupiter","saturn","uranus","neptune"]
           for name in maps:
               urls=[]
-              if name=="jupiter":
-                  urls.append("https://photojournal.jpl.nasa.gov/jpeg/PIA07782.jpg")
               urls.append("https://www.solarsystemscope.com/textures/download/2k_"+name+".jpg")
               for url in urls:
                   try:
@@ -48,6 +48,25 @@ jobs:
                       print(name,err)
               else:
                   print("WARNING: no texture downloaded for",name)
+          assets={
+              "jupiter-cassini": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia07/pia07782/PIA07782.jpg?fit=clip&h=1024&w=2048",
+              "jupiter-nir": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2023/10/STScI-01HCX1B69H5ZEF6S18S0F6PM1V.png?fit=clip&h=1615&w=1603"
+          }
+          for name,url in assets.items():
+              try:
+                  with tempfile.NamedTemporaryFile() as tmp:
+                      subprocess.run(["curl","-fLsS","--retry","2","--max-time","60",url,"-o",tmp.name],check=True)
+                      with Image.open(tmp.name) as im:
+                          if im.width<800 or im.height<400:
+                              raise ValueError("image resolution too low")
+                          if name=="jupiter-cassini" and not 1.8<im.width/im.height<2.2:
+                              raise ValueError("invalid global map")
+                          im=im.convert("RGB")
+                          im.thumbnail((2048,2048),Image.Resampling.LANCZOS)
+                          im.save(out/(name+".jpg"),quality=94,optimize=True)
+                      (out/(name+".source.txt")).write_text(url+"\n",encoding="utf-8")
+              except Exception as err:
+                  print("WARNING:",name,err)
           PY
       - name: Publish local image assets
         run: |
