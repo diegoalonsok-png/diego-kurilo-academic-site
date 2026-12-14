@@ -30,3 +30,32 @@ main{padding-top:20px}section,.panel{background:linear-gradient(140deg,#132030,#
 
 /* Field observing mode; display luminance still depends on hardware. */
 html.helios-red{filter:url("#helios-red-filter");background:#000}html.helios-red body{background:#000}#nightToggle{font-size:11px;padding:5px 8px;cursor:pointer}#nightToggle[aria-pressed=true]{border-color:#ff6644}#offlineStatus,#networkState{font-size:11px;color:var(--muted)}.field-controls{margin-bottom:12px;border:1px solid var(--line);border-radius:7px;padding:9px}.field-controls summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:600}.field-controls>section{margin-top:10px}.helios-offline #networkState{color:var(--gold)}
+
+/* 2.2 — neutral graphite observatory; preserve red field mode and ad layout. */
+:root{--bg:#0a0b0d;--panel:#16181c;--line:#373b42;--ink:#eef0f3;--muted:#b0b7c0;--accent:#abd9eb;--gold:#d7c29d}
+body,.helios-home{background:var(--bg);color:var(--ink)}
+.helios-home .helios-mast,.helios-mast{background:#101114;border-color:var(--line);padding-block:12px;display:grid;grid-template-columns:auto 1fr auto auto;gap:8px 14px}
+.helios-brand b{font-family:system-ui,sans-serif;font-size:26px;font-weight:750;letter-spacing:.18em}
+.helios-brand svg{width:37px;height:37px}.helios-brand small{color:#aeb3ba}
+.helios-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%;min-width:0}
+.helios-nav a{font-size:12px;padding:5px 9px;color:#d4d8de}.helios-nav a:hover,.helios-nav a[aria-current=page]{color:#fff;background:#30343b}
+.helios-version{grid-column:2;grid-row:1;justify-self:end}.helios-languages{grid-column:3;grid-row:1}#nightToggle{grid-column:4;grid-row:1}
+.hero-observatory{background:radial-gradient(ellipse at 80% 52%,#2d3036 0%,#181a1e 30%,#0a0b0d 72%);border-color:#393d44;min-height:315px}
+.hero-observatory h1{font:650 clamp(34px,5.4vw,76px)/1.04 system-ui,sans-serif;letter-spacing:-.055em}
+.hero-observatory p{color:#c3c8cf}.hero-orbits{opacity:.85}
+.helios-research-strip,.helios-home .notice,#orbitalControls,#skyContext{background:#15171b;border-color:#3b4048}
+section,.panel,.helios-home #historical{background:var(--panel);border-color:var(--line)}
+#frontLunation,#frontSolar{background:#17191d!important;border-color:#3b4148!important}
+.helios-modules>a{background:linear-gradient(150deg,#22262b,#121417);border-color:#3c4047}
+.module-art{background:radial-gradient(ellipse at center,#535b6480,transparent 70%);border-color:#41454c}
+.helios-modules{grid-template-columns:repeat(4,minmax(0,1fr))}
+.helios-modules>a{min-height:145px}.helios-modules strong{font:600 17px/1.2 system-ui,sans-serif}
+.helios-home button,.helios-home input:not([type=checkbox]):not([type=range]),.helios-home select{background:#23262c;border-color:#484e57}
+.helios-home button:hover,.helios-home .tabs button.active{background:#394650;border-color:#b3d6e6;color:#fff}
+.helios-home #view{border-color:#4a5058}
+.helios-home .metric>div,.helios-home th{background:#202329;border-color:#393d45}
+.helios-home .tabs{gap:5px}.helios-home .tabs button{min-height:38px}
+.helios-home :focus-visible{outline:2px solid #b4dced;outline-offset:3px}
+@media(max-width:1000px){.helios-modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.helios-home .helios-mast,.helios-mast{display:flex;flex-wrap:wrap;gap:7px}.helios-nav{order:3;flex-basis:100%;overflow:auto;flex-wrap:nowrap;white-space:nowrap;justify-content:flex-start}.helios-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.helios-modules>a{min-height:128px}.hero-observatory h1{font-size:clamp(32px,8vw,47px)}.hero-orbits{opacity:.35}.helios-home button{min-height:38px}}
+@media(prefers-reduced-motion:reduce){.helios-modules>a:hover{transform:none}}
