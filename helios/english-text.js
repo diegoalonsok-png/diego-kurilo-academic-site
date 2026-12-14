@@ -454,3 +454,5 @@ Object.assign(window.HELIOS_EN,{
 Object.assign(window.HELIOS_EN,{"EDICIÓN 1.9":"EDITION 1.9","45 observatorios":"45 observatories"});
 
 Object.assign(window.HELIOS_EN,{"EDICIÓN 2.0":"EDITION 2.0","LABORATORIOS / 01–07":"LABORATORIES / 01–07","Satélites y sondas":"Satellites & probes","07 / EXPLORACIÓN":"07 / EXPLORATION","Voyager, órbitas y misiones.":"Voyager, orbits and missions."});
+
+Object.assign(window.HELIOS_EN,{"EDICIÓN 2.1":"EDITION 2.1","Edición 2.1":"Edition 2.1","Validación JPL":"JPL validation","Laboratorio de residuos JPL ↗":"JPL residuals laboratory ↗","Tiempo y observador · controles desplegables":"Time and observer · collapsible controls","Visión nocturna":"Night vision","Motor local · preparando visor…":"Local engine · preparing view…","Calendario regional · cálculo local al iniciar.":"Regional calendar · local calculation at startup."});
