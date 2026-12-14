@@ -1,6 +1,6 @@
 /* Offline shell; live ephemeris providers are never intercepted. */
-const CACHE='helios-field-2.1.1',ROOT=new URL('./',self.location.href);
-const CORE=["index.html","historical.html","observatories.html","science.html","science-core.js","academic.css?v=2.1","academic.css?v=1.8","academic.css?v=1.9","english-text.js?v=2.1","language.js?v=1.4","field-tools.js?v=2.1","history-catalog.js","observatory-catalog.js?v=1.9","vendor/astronomy.browser.min.js","manifest.webmanifest","helios-icon.svg","data/stars.6.json","data/constellations.json","data/constellations.lines.json","data/starnames.json"];
+const CACHE='helios-field-2.2.0',ROOT=new URL('./',self.location.href);
+const CORE=["index.html","historical.html","observatories.html","science.html","science-core.js","academic.css?v=2.1","academic.css?v=1.8","academic.css?v=1.9","english-text.js?v=2.1","language.js?v=1.5","field-tools.js?v=2.2","history-catalog.js","observatory-catalog.js?v=1.9","vendor/astronomy.browser.min.js","manifest.webmanifest","helios-icon.svg","data/stars.6.json","data/constellations.json","data/constellations.lines.json","data/starnames.json"];
 const REMOTE=new Set(['https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js','https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json']);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE.map(x=>new URL(x,ROOT)));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('helios-field-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
