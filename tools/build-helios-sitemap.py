@@ -22,3 +22,5 @@ ET.indent(urls, space="  ")
 output = ET.tostring(urls, encoding="utf-8", xml_declaration=True)
 (root / "helios/sitemap.xml").write_bytes(output + b"\n")
 print(f"HELIOS sitemap contains {len(seen)} URLs")
+# Standard UTF-8 text format for crawlers that cannot retrieve the XML feed.
+(root / "helios/urls.txt").write_text("\\n".join(sorted(seen)) + "\\n", encoding="utf-8")
