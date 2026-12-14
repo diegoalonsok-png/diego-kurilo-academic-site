@@ -59,3 +59,41 @@ section,.panel,.helios-home #historical{background:var(--panel);border-color:var
 @media(max-width:1000px){.helios-modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.helios-home .helios-mast,.helios-mast{display:flex;flex-wrap:wrap;gap:7px}.helios-nav{order:3;flex-basis:100%;overflow:auto;flex-wrap:nowrap;white-space:nowrap;justify-content:flex-start}.helios-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.helios-modules>a{min-height:128px}.hero-observatory h1{font-size:clamp(32px,8vw,47px)}.hero-orbits{opacity:.35}.helios-home button{min-height:38px}}
 @media(prefers-reduced-motion:reduce){.helios-modules>a:hover{transform:none}}
+
+/* HELIOS 2.3 — graphite UI across modules; scientific drawings and logo unchanged. */
+@media screen {
+:root{--bg:#131313!important;--panel:#202020!important;--line:#404040!important;--ink:#f2f2f2!important;--muted:#bcbcbc!important;--accent:#b7dce8!important;--gold:#d7c29d!important;--surface-raised:#292929;--surface-inset:#191919;--surface-hover:#343434;color-scheme:dark}
+body,.helios-home{background:var(--bg)!important;color:var(--ink)!important}
+.helios-home .helios-mast,.helios-mast{background:#191919!important;border-color:var(--line)!important}
+.helios-nav a{color:#dedede!important}
+.helios-nav a:hover,.helios-nav a[aria-current=page]{background:var(--surface-hover)!important;border-color:#595959!important;color:#fff!important}
+.hero-observatory{background:radial-gradient(ellipse at 80% 52%,#363636 0%,#222 35%,#131313 74%)!important;border-color:var(--line)!important}
+.hero-observatory p,.hero-observatory aside{color:var(--muted)!important}
+.hero-actions a:not(.hero-primary){background:#292929d9!important;border-color:#555!important;color:var(--ink)!important}
+section,.panel,.helios-home #historical,.site-card,.camera-card,.tile,.mission,.atlas-chart,.month,.readout,.static-directory-wrap{background:var(--panel)!important;border-color:var(--line)!important}
+#frontLunation,#frontSolar{background:var(--panel)!important;border-color:var(--line)!important}
+.helios-modules>a{background:linear-gradient(145deg,#2d2d2d,#1c1c1c)!important;border-color:var(--line)!important}
+.module-art{background:radial-gradient(ellipse at center,#66666660,transparent 70%)!important;border-color:var(--line)!important}
+.helios-modules a>span:last-child,.site-card p,.mission p,.camera-card small,.note,.sub,.muted,.metrics small,.week,.week span{color:var(--muted)!important}
+.helios-research-strip,.helios-home .notice,#orbitalControls,#skyContext,.readout,.helios-document aside{background:var(--surface-inset)!important;border-color:var(--line)!important}
+#skyContext,.readout{border-left-color:var(--accent)!important}
+body button,body input:not([type=checkbox]):not([type=radio]):not([type=range]),body select,body textarea,.helios-home button,.helios-home input:not([type=checkbox]):not([type=range]),.helios-home select{background:var(--surface-raised)!important;color:var(--ink)!important;border-color:#4d4d4d!important}
+body button:not(:disabled):hover,body button.active,body button[aria-pressed=true],.helios-home .tabs button.active{background:var(--surface-hover)!important;border-color:#a6c0c8!important;color:#fff!important}
+button.primary,.site-primary{background:#d7c29d!important;color:#171717!important;border-color:#d7c29d!important}
+.day{background:var(--surface-raised)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.day:hover,.day[aria-pressed=true],.day:focus-visible{background:var(--surface-hover)!important;border-color:var(--accent)!important}
+.day.major{border-color:var(--gold)!important}
+.metric>div,.metrics>div,.helios-home .metric>div{background:var(--surface-inset)!important;border-color:var(--line)!important}
+.metric strong,.metrics b,strong.value{color:var(--accent)!important}
+table th,.helios-home th{background:var(--surface-raised)!important;border-color:var(--line)!important;color:var(--muted)!important}
+td,.tablewrap,.scroll,.helios-foot,.helios-docmeta{border-color:var(--line)!important}
+table tbody tr:nth-child(even){background:#ffffff05!important}
+tr[data-key]:hover{background:var(--surface-hover)!important}
+.tile img,canvas,#dome,.stage{background:#080808!important;border-color:var(--line)!important}
+.planet-top{background:linear-gradient(180deg,#111111ef,transparent)!important}
+.planet-bottom{background:linear-gradient(0deg,#111111f5,transparent)!important}
+#planetResults,#planetObject,#planetExit,.bar,.stage .bar,#skyPanel:fullscreen{background:#191919ef!important;border-color:#4a4a4a!important}
+.stage #status{background:#202020ed!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.helios-red body{background:#000!important}
+}
