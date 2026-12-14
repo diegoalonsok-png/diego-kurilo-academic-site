@@ -71,7 +71,7 @@ function frontCosmos(n,days,years){
  const sunAngle=TAU*mod(years,1);
  for(const [key,name,r,period,color] of series){circle(cx,cy,r,'none','#725d44',.7);let a=key==='Moon'?sunAngle+TAU*mod(n,1):sunAngle;
  if(key!=='Moon'&&key!=='Sun'){
- const planet=TAU*days/period,earth=TAU*years,R={Mercury:.387,Venus:.723,Mars:1.524,Jupiter:5.203,Saturn:9.537}[key];a=Math.atan2(R*Math.sin(planet)-Math.sin(earth),R*Math.cos(planet)-Math.cos(earth));}
+ const planet=TAU*days/period,earth=TAU*years+Math.PI,R={Mercury:.387,Venus:.723,Mars:1.524,Jupiter:5.203,Saturn:9.537}[key];a=Math.atan2(R*Math.sin(planet)-Math.sin(earth),R*Math.cos(planet)-Math.cos(earth));}
  if(epoch){a=A.Ecliptic(A.GeoVector(key,epoch,true)).elon*Math.PI/180}
  const p=point(cx,cy,r,a);line(cx,cy,...p,color,.65);circle(...p,key==='Sun'?6:4,color,'#0b1420');txt(p[0]+8,p[1]-6,name,9,color,'start')}
  const cal=TAU*mod(days/ring,1);line(...point(cx,cy,215,cal),...point(cx,cy,239,cal),'#94d9ec',3);
