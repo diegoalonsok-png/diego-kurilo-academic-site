@@ -67,6 +67,14 @@ jobs:
                       (out/(name+".source.txt")).write_text(url+"\n",encoding="utf-8")
               except Exception as err:
                   print("WARNING:",name,err)
+          url="https://atmos.nmsu.edu/PDS/data/PDS4/co_iss_global-maps/browse/Browse_Cassini_ISS_MT3_Jupiter_global_map_1.png"
+          with tempfile.NamedTemporaryFile(suffix=".png") as tmp:
+              subprocess.run(["curl","-fLsS","--retry","2","--max-time","90",url,"-o",tmp.name],check=True)
+              with Image.open(tmp.name) as im:
+                  if im.size!=(1000,750):
+                      raise ValueError("unexpected PDS browse layout")
+                  im.save(out/"jupiter-mt3-browse.png")
+              (out/"jupiter-mt3-browse.source.txt").write_text(url+"\nDOI: 10.17189/rkkb-6y30\n",encoding="utf-8")
           PY
       - name: Publish local image assets
         run: |
