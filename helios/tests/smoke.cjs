@@ -34,6 +34,13 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
   for(const link of links) await test('sitemap '+new URL(link).pathname,async()=>{
     const target=new URL(link.split('/helios/')[1]||'',root);
     const res=await fetch(target);assert.equal(res.status,200);
+    const html=await res.text(),head=html.split(/<\/head>/i)[0];
+    assert.match(head,/<title>[^<]+<\/title>/i,'Missing title');
+    assert.match(head,/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+["']/i,'Missing description');
+    const canonical=[...head.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/gi)];
+    assert.equal(canonical.length,1,'Expected one canonical');
+    assert.equal(canonical[0][1],link,'Canonical does not match sitemap');
+    assert(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head),'Unexpected noindex');
   });
   const extra=await browser.newPage();
   await test('radio calculator hydrogen line',async()=>{
