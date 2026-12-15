@@ -2,6 +2,7 @@ name: HELIOS JPL reference validation
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/helios-jpl-reference.yml'
 permissions:
@@ -12,6 +13,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,17 +22,21 @@ jobs:
         with:
           node-version: '22'
       - name: Acquire and verify reference vectors
-        run: node helios/tools/build-jpl-reference.cjs
+        run: |
+          node helios/tools/build-jpl-reference.cjs
+          node helios/tools/build-jpl-reference.cjs --decades
       - name: Archive numerical results
         uses: actions/upload-artifact@v4
         with:
-          name: helios-jpl-reference-2026-12
-          path: helios/data/jpl-reference
+          name: helios-jpl-reference
+          path: |
+            helios/data/jpl-reference
+            helios/data/jpl-epochs
       - name: Publish verified snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add helios/data/jpl-reference
+          git add helios/data/jpl-reference helios/data/jpl-epochs
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'HELIOS: archive validated JPL reference vectors and residuals'
           git pull --rebase origin main
