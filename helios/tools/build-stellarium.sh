@@ -7,7 +7,18 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 git clone --no-checkout https://github.com/Stellarium/stellarium-web-engine.git "$TMP/upstream"
 git -C "$TMP/upstream" checkout --detach "$REV"
-docker build -f "$TMP/upstream/apps/web-frontend/Dockerfile.jsbuild" -t helios-swe:"$REV" "$TMP/upstream/apps/web-frontend"
+# The pinned Emscripten image uses Debian Buster, now moved to the official
+# signed archive. Keep the original compiler and do not disable signature checks.
+cat > "$TMP/Dockerfile.helios" <<'DOCKER'
+FROM emscripten/emsdk:1.39.17
+RUN printf '%s\n' 'deb http://archive.debian.org/debian buster main' > /etc/apt/sources.list \
+    && rm -f /etc/apt/sources.list.d/*.list \
+    && apt-get -o Acquire::Check-Valid-Until=false update \
+    && apt-get install -y --no-install-recommends wget build-essential apt-transport-https scons \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+DOCKER
+docker build -f "$TMP/Dockerfile.helios" -t helios-swe:"$REV" "$TMP/upstream/apps/web-frontend"
 docker run --rm -v "$TMP/upstream:/app" -w /app helios-swe:"$REV" /bin/bash -lc 'source /emsdk/emsdk_env.sh && make js'
 OUT="$TMP/output"
 mkdir -p "$OUT/fonts"
