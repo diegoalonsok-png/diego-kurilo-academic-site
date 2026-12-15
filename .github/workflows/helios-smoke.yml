@@ -1,0 +1,33 @@
+name: HELIOS browser smoke tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['helios/**', '.github/workflows/helios-smoke.yml']
+  pull_request:
+    paths: ['helios/**', '.github/workflows/helios-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Serve repository
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/helios-http.log 2>&1 &
+          for n in {1..20}; do curl -fsS http://127.0.0.1:8765/helios/ > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - run: node helios/tests/smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: helios-smoke-results
+          path: helios-smoke-results.json
+          if-no-files-found: warn
