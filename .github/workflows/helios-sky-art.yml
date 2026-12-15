@@ -1,0 +1,54 @@
+name: HELIOS constellation artwork archive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - helios/data/sky-art.json
+      - .github/workflows/helios-sky-art.yml
+permissions:
+  contents: write
+concurrency:
+  group: helios-sky-art-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original licensed artwork from pinned revision
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, pathlib, hashlib, re, concurrent.futures
+          pack=json.loads(pathlib.Path('helios/data/sky-art.json').read_text())
+          rev=pack['revision']
+          assert re.fullmatch('[a-f0-9]{40}',rev)
+          out=pathlib.Path('helios/assets/sky-art')
+          out.mkdir(parents=True,exist_ok=True)
+          base='https://raw.githubusercontent.com/Stellarium/stellarium-skycultures/'+rev+'/western/'
+          def download(item):
+              name=item['file']
+              assert re.fullmatch(r'illustrations/[a-z0-9_-]+\.webp',name)
+              with urllib.request.urlopen(base+name,timeout=40) as response:
+                  b=response.read(5_000_001)
+              assert len(b)<5_000_001 and b[:4]==b'RIFF' and b[8:12]==b'WEBP',name
+              p=out/pathlib.Path(name).name
+              p.write_bytes(b)
+              return p.name,hashlib.sha256(b).hexdigest()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              hashes=dict(pool.map(download,pack['images']))
+          assert len(hashes)==85
+          (out/'manifest.json').write_text(json.dumps({'revision':rev,'images':len(hashes),'artist':pack['artist'],'license':pack['license'],'source':pack['source'],'sha256':hashes},indent=2)+'\n')
+          print('Verified '+str(len(hashes))+' WEBP files.')
+          PY
+      - name: Archive without replacing unrelated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add helios/assets/sky-art
+          if ! git diff --cached --quiet; then
+            git commit -m "HELIOS: archive licensed constellation images"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
