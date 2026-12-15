@@ -3,7 +3,12 @@
 'use strict';
 const DAY=86400000,AU=149597870.7,phases=[['New Moon','Luna nueva'],['Waxing crescent','Creciente'],['First quarter','Cuarto creciente'],['Waxing gibbous','Gibosa creciente'],['Full Moon','Luna llena'],['Waning gibbous','Gibosa menguante'],['Last quarter','Cuarto menguante'],['Waning crescent','Menguante']];
 function civil(y,m,d,h=0){const t=new Date(0);t.setUTCFullYear(y,m-1,d);t.setUTCHours(h,0,0,0);return t}
-function phaseIndex(a){return Math.floor((a+22.5)/45)%8}
+// Reserve the four principal phase names for their event angles. Between
+// them use the waxing/waning interval, even on the day of a quarter.
+function phaseIndex(a){
+ const angle=((a%360)+360)%360,quadrant=Math.floor(angle/90);
+ return quadrant*2+(angle%90===0?0:1);
+}
 function localISO(t,offset){return new Date(+t+offset*3600000).toISOString()}
 function month(A,y,m,offset,lat,lon,height){
  if(!Number.isInteger(y)||y<1||y>2500||!Number.isInteger(m)||m<1||m>12||![offset,lat,lon,height].every(Number.isFinite)||Math.abs(lat)>90||Math.abs(lon)>180||offset< -12||offset>14)throw Error('Invalid month or observer');

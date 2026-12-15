@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How date selection changes an ephemeris comparison · HELIOS</title>
+<meta name="description" content="A reproducible comparison of 180 Earth-centred vectors against JPL Horizons. Explore how individual dates affect angular residuals for ten Solar System bodies.">
+<meta name="author" content="HELIOS Computational Astronomy Laboratory">
+<meta name="citation_title" content="How date selection changes an ephemeris comparison">
+<meta name="citation_author" content="HELIOS Computational Astronomy Laboratory">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_technical_report_number" content="01">
+<meta name="citation_technical_report_institution" content="HELIOS Computational Astronomy Laboratory">
+<meta name="citation_public_url" content="https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sampling.html">
+<link rel="canonical" href="https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sampling.html">
+<link rel="alternate" hreflang="en" href="https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sampling.html">
+<link rel="alternate" hreflang="es" href="https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sampling.html?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sampling.html">
+<link rel="icon" href="helios-icon.svg?v=2.4">
+<link rel="stylesheet" href="academic.css?v=2.6">
+<link rel="stylesheet" href="scholar.css?v=1">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Report",
+  "reportNumber":"01",
+  "headline":"How date selection changes an ephemeris comparison",
+  "alternativeHeadline":"Cómo influye la selección de fechas al comparar efemérides",
+  "author":{"@type":"Organization","name":"HELIOS Computational Astronomy Laboratory","url":"https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/"},
+  "datePublished":"2026-12-15","version":"1.0","inLanguage":["en","es"],"isAccessibleForFree":true,
+  "url":"https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sampling.html",
+  "citation":["https://ssd.jpl.nasa.gov/horizons/manual.html","https://github.com/cosinekitty/astronomy/tree/v2.1.19","https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/science.html"],
+  "hasPart":{"@type":"Dataset","name":"HELIOS note 01. Geocentric vectors and angular separations","description":"180 pairs of position vectors at selected TDB epochs and the angle between each pair in arcseconds.","distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/data/sampling-01.csv"}}
+}
+</script>
+<script defer src="scholar.js?v=1"></script>
+<script defer src="field-tools.js?v=2.3"></script>
+<script defer src="sampling-ui.js?v=1"></script>
+</head>
+<body class="scholar paper">
+<header class="helios-mast">
+<a href="./" class="helios-brand"><span><b>HELIOS</b><small data-es="Laboratorio de astronomía computacional">Computational Astronomy Laboratory</small></span></a>
+<nav class="helios-nav" aria-label="HELIOS">
+<a href="./" data-es="Planetario">Planetarium</a>
+<a href="research.html" data-es="Investigación">Research</a>
+<a href="science.html#reference" data-es="Laboratorio de cálculo">Numerical lab</a>
+<a href="methodology.html#technical" data-es="Métodos">Methods</a>
+<a href="#cite" data-es="Citar">Cite</a>
+</nav>
+<div class="helios-languages"><a href="?lang=es" hreflang="es" lang="es">ES</a><a href="?lang=en" hreflang="en" lang="en">EN</a></div>
+</header>
+<main>
+<article>
+<div class="folio"><a href="research.html" data-es="Nota técnica 01">Technical note 01</a><time datetime="2026-12-15" data-es="15 dic 2026">15 Dec 2026</time><span>v1.0</span></div>
+<h1 data-es="Cómo influye la selección de fechas al comparar efemérides">How date selection changes an ephemeris comparison</h1>
+<p class="byline"><span data-es="Laboratorio de Astronomía Computacional HELIOS">HELIOS Computational Astronomy Laboratory</span> · <span data-es="Documento de trabajo sin revisión por pares">Working paper · Not peer reviewed</span></p>
+<div class="lead">
+<p data-es="¿Alcanza una semana para describir cuánto difieren dos modelos planetarios? Al comparar HELIOS con JPL Horizons, la discrepancia angular cuadrática media (RMS) de Marte pasa de 0,785″ en ocho días consecutivos a 4,166″ en diez fechas distribuidas entre 1950 y 2040. En Neptuno ocurre lo contrario.">Can a week describe how closely two planetary models agree? For Mars, the root mean square (RMS) angular separation between HELIOS and JPL Horizons rises from 0.785″ over eight consecutive days to 4.166″ at ten dates spread across 1950–2040. Neptune shows the opposite pattern.</p>
+</div>
+<nav class="toc" aria-label="Sections" data-label-es="Secciones">
+<a href="#figure" data-es="01   Resultados">01   Results</a>
+<a href="#method" data-es="02   Método y límites">02   Method and limitations</a>
+<a href="#reproduce" data-es="03   Reproducir">03   Reproduce</a>
+<a href="#cite" data-es="04   Cita y fuentes">04   Citation and sources</a>
+</nav>
+<section id="figure" class="paired" aria-labelledby="fig-title">
+<div class="folio"><span data-es="Figura 1  /  Separación angular">Figure 1  /  Angular separation</span><span data-es="Segundos de arco (″)">Arcseconds (″)</span></div>
+<h2 id="fig-title" data-es="Dos muestras de los mismos diez astros">Two samples of the same ten bodies</h2>
+<div class="metrics" role="group" aria-label="Statistic" data-label-es="Estadístico" hidden>
+<button type="button" data-stat="rms" aria-pressed="true" aria-controls="pairs">RMS</button>
+<button type="button" data-stat="max" aria-pressed="false" aria-controls="pairs" data-es="Máximo">Maximum</button>
+<button type="button" data-stat="reduced" aria-pressed="false" aria-controls="pairs" data-es="RMS sin el máximo">RMS without peak</button>
+</div>
+<div class="legend">
+<span class="daily" data-es="A · 14–21 dic 2026, a diario">A · 14–21 Dec 2026, daily</span>
+<span class="decades" data-es="B · 1950–2040, una fecha por década">B · 1950–2040, one date per decade</span>
+</div>
+<table id="pairs" aria-describedby="fig-status">
+<caption class="sr" data-es="Separación angular por astro y por muestra, en segundos de arco">Angular separation by body and sample in arcseconds</caption>
+<thead><tr><th scope="col" data-es="Astro">Body</th><th aria-hidden="true"><div id="ruler"><span>0</span><span>4</span><span>8</span><span>12</span><span>16″</span></div></th>
+<th scope="col" class="daily">A</th><th scope="col" class="decades">B</th></tr></thead>
+<tbody>
+<!-- begin paired data -->
+<tr data-naif="10" data-a-rms="0.55789559" data-a-max="0.75868877" data-a-reduced="0.52295470" data-a-date="2026-12-21" data-a-share="23.11699918" data-b-rms="0.72895289" data-b-max="1.02750006" data-b-reduced="0.68782805" data-b-date="1970-07-01" data-b-share="19.86848654"><th scope="row"><span data-es="Sol">Sun</span></th><td class="plot" aria-hidden="true"><div style="--a:3.48685%;--b:4.55596%"><i></i></div></td><td class="daily"><a href="science.html?target=10&amp;sample=daily#reference">0.558</a></td><td class="decades"><a href="science.html?target=10&amp;sample=decades#reference">0.729</a></td></tr>
+<tr data-naif="199" data-a-rms="2.06609188" data-a-max="3.31448607" data-a-reduced="1.81910760" data-a-date="2026-12-21" data-a-share="32.16941396" data-b-rms="3.55795729" data-b-max="6.19317128" data-b-reduced="3.13112033" data-b-date="1970-07-01" data-b-share="30.29875063"><th scope="row"><span data-es="Mercurio">Mercury</span></th><td class="plot" aria-hidden="true"><div style="--a:12.91307%;--b:22.23723%"><i></i></div></td><td class="daily"><a href="science.html?target=199&amp;sample=daily#reference">2.066</a></td><td class="decades"><a href="science.html?target=199&amp;sample=decades#reference">3.558</a></td></tr>
+<tr data-naif="299" data-a-rms="1.86812201" data-a-max="2.54445416" data-a-reduced="1.75029760" data-a-date="2026-12-14" data-a-share="23.18936186" data-b-rms="3.29384256" data-b-max="7.22354267" data-b-reduced="2.50143112" data-b-date="2030-01-01" data-b-share="48.09443344"><th scope="row"><span data-es="Venus">Venus</span></th><td class="plot" aria-hidden="true"><div style="--a:11.67576%;--b:20.58652%"><i></i></div></td><td class="daily"><a href="science.html?target=299&amp;sample=daily#reference">1.868</a></td><td class="decades"><a href="science.html?target=299&amp;sample=decades#reference">3.294</a></td></tr>
+<tr data-naif="301" data-a-rms="1.05958316" data-a-max="1.41749991" data-a-reduced="0.99802847" data-a-date="2026-12-20" data-a-share="22.37103103" data-b-rms="1.19953629" data-b-max="2.07707909" data-b-reduced="1.05801783" data-b-date="2040-04-01" data-b-share="29.98328973"><th scope="row"><span data-es="Luna">Moon</span></th><td class="plot" aria-hidden="true"><div style="--a:6.62239%;--b:7.49710%"><i></i></div></td><td class="daily"><a href="science.html?target=301&amp;sample=daily#reference">1.060</a></td><td class="decades"><a href="science.html?target=301&amp;sample=decades#reference">1.200</a></td></tr>
+<tr data-naif="499" data-a-rms="0.78506290" data-a-max="1.02461829" data-a-reduced="0.74457537" data-a-date="2026-12-14" data-a-share="21.29243433" data-b-rms="4.16577433" data-b-max="11.91636159" data-b-reduced="1.87192960" data-b-date="2020-10-01" data-b-share="81.82685663"><th scope="row"><span data-es="Marte">Mars</span></th><td class="plot" aria-hidden="true"><div style="--a:4.90664%;--b:26.03609%"><i></i></div></td><td class="daily"><a href="science.html?target=499&amp;sample=daily#reference">0.785</a></td><td class="decades"><a href="science.html?target=499&amp;sample=decades#reference">4.166</a></td></tr>
+<tr data-naif="599" data-a-rms="2.87789548" data-a-max="2.91397794" data-a-reduced="2.87270385" data-a-date="2026-12-19" data-a-share="12.81540978" data-b-rms="5.08076485" data-b-max="9.17925476" data-b-reduced="4.39549007" data-b-date="1990-01-01" data-b-share="32.64048905"><th scope="row"><span data-es="Júpiter">Jupiter</span></th><td class="plot" aria-hidden="true"><div style="--a:17.98685%;--b:31.75478%"><i></i></div></td><td class="daily"><a href="science.html?target=599&amp;sample=daily#reference">2.878</a></td><td class="decades"><a href="science.html?target=599&amp;sample=decades#reference">5.081</a></td></tr>
+<tr data-naif="699" data-a-rms="10.46626712" data-a-max="10.54931020" data-a-reduced="10.45434997" data-a-date="2026-12-14" data-a-share="12.69914582" data-b-rms="11.96852943" data-b-max="20.00214564" data-b-reduced="10.71017759" data-b-date="1950-01-01" data-b-share="27.93004184"><th scope="row"><span data-es="Saturno">Saturn</span></th><td class="plot" aria-hidden="true"><div style="--a:65.41417%;--b:74.80331%"><i></i></div></td><td class="daily"><a href="science.html?target=699&amp;sample=daily#reference">10.466</a></td><td class="decades"><a href="science.html?target=699&amp;sample=decades#reference">11.969</a></td></tr>
+<tr data-naif="799" data-a-rms="6.02122823" data-a-max="6.03742013" data-a-reduced="6.01891155" data-a-date="2026-12-14" data-a-share="12.56731877" data-b-rms="9.28585184" data-b-max="17.20891997" data-b-reduced="7.93111676" data-b-date="1950-01-01" data-b-share="34.34501651"><th scope="row"><span data-es="Urano">Uranus</span></th><td class="plot" aria-hidden="true"><div style="--a:37.63268%;--b:58.03657%"><i></i></div></td><td class="daily"><a href="science.html?target=799&amp;sample=daily#reference">6.021</a></td><td class="decades"><a href="science.html?target=799&amp;sample=decades#reference">9.286</a></td></tr>
+<tr data-naif="899" data-a-rms="15.05629630" data-a-max="15.09882615" data-a-reduced="15.05021080" data-a-date="2026-12-14" data-a-share="12.57071778" data-b-rms="12.97538085" data-b-max="19.84141170" data-b-reduced="11.97183483" data-b-date="2010-07-01" data-b-share="23.38325195"><th scope="row"><span data-es="Neptuno">Neptune</span></th><td class="plot" aria-hidden="true"><div style="--a:94.10185%;--b:81.09613%"><i></i></div></td><td class="daily"><a href="science.html?target=899&amp;sample=daily#reference">15.056</a></td><td class="decades"><a href="science.html?target=899&amp;sample=decades#reference">12.975</a></td></tr>
+<tr data-naif="999" data-a-rms="1.54247217" data-a-max="1.60827819" data-a-reduced="1.53284071" data-a-date="2026-12-21" data-a-share="13.58931871" data-b-rms="1.99484031" data-b-max="3.54449810" data-b-reduced="1.73942557" data-b-date="2040-04-01" data-b-share="31.57135519"><th scope="row"><span data-es="Plutón">Pluto</span></th><td class="plot" aria-hidden="true"><div style="--a:9.64045%;--b:12.46775%"><i></i></div></td><td class="daily"><a href="science.html?target=999&amp;sample=daily#reference">1.542</a></td><td class="decades"><a href="science.html?target=999&amp;sample=decades#reference">1.995</a></td></tr>
+<!-- end paired data -->
+</tbody>
+</table>
+<p class="reading" id="fig-status" role="status" data-es="RMS de todas las fechas. En 9 de los 10 astros la separación es mayor en B. La excepción es Neptuno.">RMS across all dates. Nine of ten bodies have a larger RMS in B. Neptune is the exception.</p>
+<p class="minor" data-es="Cada cifra abre las fechas y los vectores de su muestra. La línea une dos resúmenes del mismo astro. El eje horizontal mide ángulos, sin representar el paso del tiempo.">Open any value to inspect the dates and vectors behind it. Each line connects two summary values for one body. The horizontal axis measures angles, with no time dimension.</p>
+</section>
+<div class="reading-grid">
+<div>
+<h2 data-es="El peso de una sola fecha">The weight of a single date</h2>
+<p data-es="El 1 de octubre de 2020, la separación para Marte llegó a 11,916″. Esa fecha aporta el 81,8 % de la suma de los cuadrados de las diez separaciones de la muestra B. Si se la omite, el RMS baja de 4,166″ a 1,872″.">On 1 October 2020 the separation for Mars reached 11.916″. That date accounts for 81.8% of the sum of the ten squared separations in sample B. Omitting it lowers the RMS from 4.166″ to 1.872″.</p>
+<p data-es="En Neptuno, el máximo es mayor en B (19,841″ frente a 15,099″), mientras que el RMS es menor (12,975″ frente a 15,056″). La fecha con mayor discrepancia y el comportamiento del conjunto responden a preguntas distintas.">For Neptune the maximum is higher in B (19.841″ versus 15.099″), while the RMS is lower (12.975″ versus 15.056″). The worst discrepancy and the behaviour of the whole sample answer different questions.</p>
+<a href="science.html?target=499&amp;sample=decades#reference" data-es="Examinar las diez fechas de Marte">Inspect all ten Mars dates</a>
+</div>
+<div id="method">
+<h2 data-es="Método y límites">Method and limitations</h2>
+<p data-es="Comparamos 180 pares de vectores geométricos desde el centro de la Tierra. Horizons usa el marco ICRF. HELIOS calcula coordenadas ecuatoriales J2000 con Astronomy Engine 2.1.19 y aproxima el tiempo dinámico baricéntrico (TDB) por tiempo terrestre (TT). Las épocas corresponden a las 00:00 TDB.">We compare 180 pairs of geometric vectors from the centre of Earth. Horizons uses the ICRF. HELIOS computes equatorial J2000 coordinates using Astronomy Engine 2.1.19 and approximates barycentric dynamical time (TDB) with terrestrial time (TT). All epochs are at 00:00 TDB.</p>
+<div class="math"><span>θ = atan2(‖u × v‖, u · v)</span><span>RMS = √(Σ θᵢ² / n)</span></div>
+<p data-es="u y v son las direcciones unitarias. Convertimos θ de radianes a segundos de arco. Cada fecha pesa lo mismo. Para medir la sensibilidad se repite el cálculo sin la separación máxima de cada astro en cada serie (7 y 9 fechas). Se conservan las 180 filas originales.">Here u and v are unit directions. We convert θ from radians to arcseconds and give each date equal weight. For the sensitivity check we omit the largest separation per body in each series (7 and 9 dates remain). The source table retains all 180 rows.</p>
+</div>
+</div>
+<aside class="limit" data-es="Las muestras difieren en fechas, cantidad de puntos y separación temporal. Por eso no podemos aislar el efecto de la duración ni inferir un deterioro a lo largo de los años. Los resultados describen diferencias entre cálculos. La precisión frente a observaciones requiere otra prueba.">The samples differ in dates, size and spacing. We cannot isolate the effect of duration or infer a drift over time. These results describe differences between calculations. Accuracy against observations requires a separate test.</aside>
+<section id="reproduce">
+<h2 data-es="Reproducir el análisis">Reproduce the analysis</h2>
+<p data-es="Descargá las 180 filas o repetí el cálculo con las veinte respuestas archivadas de Horizons. La verificación comprueba las huellas SHA-256 de los archivos de referencia y del motor, y coteja las tres medidas de la figura.">Download the 180 rows or repeat the calculation with the twenty archived Horizons responses. Verification checks the SHA-256 hashes of the reference data and engine and compares all three statistics in the figure.</p>
+<div class="actions">
+<button id="verify" type="button" hidden data-es="Recalcular y comprobar">Recalculate and check</button>
+<a href="data/sampling-01.csv" download data-es="Vectores y ángulos · CSV">Vectors and angles · CSV</a>
+<a href="data/jpl-reference/manifest.json" data-es="Muestra A · JSON">Sample A · JSON</a>
+<a href="data/jpl-epochs/manifest.json" data-es="Muestra B · JSON">Sample B · JSON</a>
+</div>
+<p role="status" id="verification"></p>
+<details>
+<summary data-es="Campos del CSV, código y reproducción local">CSV columns, source code and local reproduction</summary>
+<p data-es="Cada fila incluye serie, identificador NAIF, astro, fecha y día juliano TDB, dos vectores XYZ en unidades astronómicas, separación en segundos de arco, indicador del máximo por astro y serie (1) y huella de la respuesta original. El CSV usa punto decimal.">Rows include sample, NAIF identifier, object, date and Julian day in TDB, both XYZ vectors in astronomical units, separation in arcseconds, a flag for the maximum per object and sample (1), and the original response hash. The CSV uses a decimal point.</p>
+<p data-es="En una copia del repositorio con Node.js 22 o posterior, desde la raíz, ejecutá las pruebas. El segundo comando vuelve a generar el CSV y la tabla sin acceder a la red.">In a local checkout with Node.js 22 or later, run the tests from the repository root. The second command regenerates the CSV and table offline.</p>
+<pre>node --test helios/tests/validation.cjs
+node helios/tools/build-sampling.cjs</pre>
+<a href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/tree/main/helios" data-es="Código fuente">Source code</a> ·
+<a href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/tree/96ba6472b8d5c13dbc341aaad632c15c48c0bb14/helios/data" data-es="Datos de entrada en la revisión original">Input data at the original revision</a>
+</details>
+</section>
+<section id="cite">
+<h2 data-es="Cita y fuentes">Citation and sources</h2>
+<blockquote>HELIOS Computational Astronomy Laboratory (2026). <cite lang="en">How date selection changes an ephemeris comparison</cite>. Technical note 01, v1.0. <a href="sampling.html">https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sampling.html</a></blockquote>
+<div class="actions">
+<a href="sampling-01.bib" download>BibTeX</a><a href="sampling-01.ris" download>RIS</a>
+<button type="button" id="printPaper" data-es="Imprimir nota" hidden>Print note</button>
+</div>
+<ol>
+<li>NASA Jet Propulsion Laboratory. <a href="https://ssd.jpl.nasa.gov/horizons/manual.html" lang="en">Horizons System Manual</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">Horizons API</a>.</li>
+<li>Cross, D. <a href="https://github.com/cosinekitty/astronomy/tree/v2.1.19">Astronomy Engine 2.1.19</a> · <a href="methodology.html#technical" data-es="Modelos y marcos de referencia de HELIOS">HELIOS models and frames</a>.</li>
+<li>Kurilo, D. (2026). <a href="science.html#cite" lang="en">HELIOS. Ephemerides and stellar motion</a> [2026-12-15.1].</li>
+</ol>
+</section>
+</article>
+</main>
+<footer class="helios-foot"><a href="research.html" data-es="Centro de investigación">Research centre</a><a href="./" data-es="Volver al observatorio">Back to the observatory</a></footer>
+</body>
+</html>

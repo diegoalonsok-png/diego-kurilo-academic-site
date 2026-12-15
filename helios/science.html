@@ -5,7 +5,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "HELIOS · Ephemeris and astrometry benchmarks", "description": "Two geocentric vector samples from JPL Horizons and an ICRS propagation test against ERFA at J2050.0. Computed differences between models.", "version": "2026-12-15.1", "url": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/science.html", "isAccessibleForFree": true, "creator": {"@type": "Person", "name": "Diego Kurilo", "url": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/"}, "inLanguage": ["es", "en"], "citation": ["https://ssd.jpl.nasa.gov/horizons/manual.html", "https://doi.org/10.1051/0004-6361/202243940", "https://github.com/liberfa/erfa/blob/9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3/src/starpm.c", "https://github.com/cosinekitty/astronomy/blob/v2.1.19/source/js/astronomy.ts"], "distribution": [{"@type": "DataDownload", "name": "JPL discrete epochs", "encodingFormat": "application/json", "contentUrl": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/data/jpl-epochs/manifest.json"}, {"@type": "DataDownload", "name": "JPL daily epochs", "encodingFormat": "application/json", "contentUrl": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/data/jpl-reference/manifest.json"}, {"@type": "DataDownload", "name": "ERFA J2050.0", "encodingFormat": "text/csv", "contentUrl": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/data/erfa-2050.csv"}, {"@type": "DataDownload", "name": "Gaia DR3 subset", "encodingFormat": "text/csv", "contentUrl": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/data/gaia-bright.csv"}]}</script></head><body class="bench">
 <header class="helios-mast"><a class="helios-brand" href="./"><span><b>HELIOS</b><small data-es="Laboratorio de astronomía computacional">Computational Astronomy Laboratory</small></span></a>
 <nav class="helios-nav" aria-label="HELIOS"><a href="./">Atlas</a>
-<a href="research.html" data-es="Centro de investigación">Research desk</a>
+<a href="research.html" data-es="Centro de investigación">Research centre</a>
+<a href="sampling.html" data-es="Nota técnica 01">Technical note 01</a>
 <a href="methodology.html#technical" data-es="Métodos">Methods</a>
 <a href="stellar.html" data-es="Explorar Gaia">Gaia explorer</a>
 <a href="#cite" data-es="Citar">Cite</a></nav>
@@ -37,7 +38,7 @@
 <p id="rangeStats" class="note"></p>
 <div class="scroll"><table class="numbers"><thead><tr><th data-es="Época (TDB)">Epoch (TDB)</th><th>θ (″)</th><th>‖Δr‖ (km)</th><th>Δρ (km)</th></tr></thead><tbody id="epochRows"></tbody></table></div>
 <p class="note" id="worst"></p>
-<div class="bench-links"><a href="data/jpl-epochs/manifest.json" id="snapshot" data-es="Respuesta original">Raw response</a>
+<div class="bench-links"><a href="sampling.html#figure" data-es="Comparar ambas muestras">Compare both samples</a><a href="data/jpl-epochs/manifest.json" id="snapshot" data-es="Respuesta original">Raw response</a>
 <a href="https://ssd.jpl.nasa.gov/horizons/" id="official" target="_blank" rel="noopener" data-es="Repetir en JPL ↗">Repeat at JPL ↗</a></div></div></div>
 <div class="bench-tools bench-export"><strong id="fileLabel"></strong>
 <div class="bench-actions"><button type="button" id="vectorsCSV" data-es="Vectores y diferencias · CSV">Vectors &amp; differences · CSV</button><button type="button" id="archiveJSON" data-es="Registro completo · JSON">Full record · JSON</button>

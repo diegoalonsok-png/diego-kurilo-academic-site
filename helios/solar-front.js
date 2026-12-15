@@ -1,1 +1,24 @@
-(function(){'use strict';const $=id=>document.getElementById(id),es=()=>new URLSearchParams(location.search).get('lang')==='es',L=(a,b)=>es()?b:a;const im=$('frontSunImage');if(!im)return;function refresh(){const t=(Date.UTC(2035,9,1)-Date.now())/(365.2425*86400000);$('frontSolarCountdown').textContent=t>0?'~'+Math.round(t)+' '+L('years to nominal 2035 peak','años hasta máximo orientativo 2035'):L('Nominal epoch reached; check observations','Época orientativa alcanzada; consultar observaciones');im.src='https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0193.jpg?refresh='+Math.floor(Date.now()/300000)}im.onload=()=>{$('frontSolarStatus').textContent=L('Latest available frame · check image timestamp. Not a live video.','Último fotograma disponible · consultar sello temporal. No es video en vivo.')};im.onerror=()=>{$('frontSolarStatus').textContent=L('NASA image unavailable; open source link.','Imagen NASA no disponible; abrir fuente.')};refresh();setInterval(refresh,300000)})();
+/* A successful download only establishes availability, not time of acquisition. */
+(() => {
+  'use strict';
+  const im = document.getElementById('frontSunImage');
+  const status = document.getElementById('frontSolarStatus');
+  const es = window.HeliosLanguage === 'es';
+  const src = im.src;
+  function state(ok) {
+    im.style.display = ok ? 'block' : 'none';
+    status.textContent = ok
+      ? (es ? 'Consultá la hora de captura en la imagen de SDO.' : 'Check the SDO image for its acquisition time.')
+      : (es ? 'Imagen de SDO no disponible. Consultá el archivo de la misión.' : 'SDO image unavailable. See the mission archive.');
+    if (!ok) {
+      const link = document.createElement('a');
+      link.href = 'https://sdo.gsfc.nasa.gov/data/';
+      link.textContent = 'NASA SDO';
+      status.append(' ',link);
+    }
+  }
+  im.onload = () => state(true);
+  im.onerror = () => state(false);
+  if (im.complete) state(im.naturalWidth>0);
+  setInterval(()=>{if(!document.hidden) im.src = src+'?refresh='+Math.floor(Date.now()/300000);},300000);
+})();

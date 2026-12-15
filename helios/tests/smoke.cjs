@@ -32,6 +32,44 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
         // External moon photos are optional on a disconnected runner.
         assert.equal(layout.moons.length,4);
       });
+      await check('academic cover, Moon and observer defaults',async()=>{
+        await page.locator('#frontMoonNext').waitFor();
+        assert.match(await page.locator('#frontMoonNext').innerText(),/UTC/);
+        assert.equal(await page.locator('#tz').inputValue(),'UTC');
+        assert.equal(await page.locator('#frontSolarCountdown').count(),0);
+        assert.equal(await page.locator('.cover-study tbody tr').count(),2);
+        const link=new URL(await page.locator('.study-link').evaluate(a=>a.href));
+        assert.equal(link.searchParams.get('lang')||'en',lang);
+        assert.equal(link.hash,'#figure');
+        assert.ok(await page.locator('#eclipseLocal').innerText());
+      });
+      await check('observation notebook, local restore, JSON and undo',async()=>{
+        await page.locator('#openBook').click();
+        const before=await page.locator('#date').inputValue();
+        await page.locator('#bookTarget').selectOption('Mars');
+        await page.locator('#bookNote').fill('Mars <example>');
+        await page.locator('#bookSave').click();
+        const li=page.locator('#bookEntries li');
+        assert.equal(await li.count(),1);
+        assert.match(await li.innerText(),/Mars <example>/);
+        assert.equal(await page.locator('#bookEntries example').count(),0);
+        const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#bookDownload').click()]);
+        const entries=JSON.parse(fs.readFileSync(await download.path(),'utf8')).entries;
+        assert.equal(entries[0].body,'Mars');
+        assert.equal(entries[0].state.observer.latitude,51.4779);
+        assert.ok(entries[0].state.objects.some(o=>o.id==='Mars' && Number.isFinite(o.altDeg)));
+        await page.locator('#next').click();
+        assert.notEqual(await page.locator('#date').inputValue(),before);
+        const address=page.url();
+        await li.locator('button').first().click();
+        assert.equal(await page.locator('#date').inputValue(),before);
+        assert.equal(page.url(),address);
+        await li.locator('button').last().click();
+        assert.equal(await li.count(),0);
+        await page.locator('#bookUndo').click();
+        assert.equal(await li.count(),1);
+        await page.locator('#openBook').click();
+      });
       await check('quick guide opens and closes',async()=>{await page.locator('#uxGuide').click();assert(await page.locator('#uxTour').isVisible());await page.locator('#uxCloseGuide').click();assert(!(await page.locator('#uxTour').isVisible()))});
       await check('date step and now',async()=>{await page.locator('#now').click();const a=await page.locator('#date').inputValue();await page.locator('#next').click();assert.notEqual(await page.locator('#date').inputValue(),a);await page.locator('#back').click();assert.equal(await page.locator('#date').inputValue(),a)});
       await check('projection controls',async()=>{for(const m of ['sky','ground','solar','orbit3d','equatorial']){const b=page.locator('[data-mode="'+m+'"]');await b.click();assert.equal(await b.getAttribute('aria-pressed'),'true');}await page.locator('[data-mode="orbit3d"]').click();await page.locator('#camTop').click();assert.equal(await page.locator('#camProjection').inputValue(),'orthographic');await page.locator('#camSide').click();await page.locator('#camReset').click();await page.locator('#camCloser').click();await page.locator('#camFarther').click();});
@@ -63,6 +101,49 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     page.on('pageerror',err=>errors.push(String(err)));
     const label=lang+' '+width+' ';
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow');
+    await test(label+'research centre and reproducible queries',async()=>{
+      await page.goto(root+'research.html?lang='+lang,{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('h1').innerText(),lang==='es'?'Centro de investigación':'Research centre');
+      await fits();
+      for(const [btn,part] of [['rExoMake','pscomppars'],['rGaiaMake','gaiadr3.gaia_source'],['rJplMake','500@10']]) {
+        await page.locator('#'+btn).click();
+        assert.ok((await page.locator('#rQuery').inputValue()).includes(part));
+        assert(await page.locator('#rExport').isEnabled());
+        assert.match(await page.locator('#rStatus').innerText(),lang==='es'?/sin ejecutar/:/not executed/);
+      }
+      await page.locator('#rBody').selectOption('599');
+      assert.ok(await page.locator('#rExport').isDisabled());
+      await page.locator('#rRadius').fill('8');
+      await page.locator('#rGaiaMake').click();
+      assert.ok(await page.locator('#rOpen').isHidden());
+      await fits();
+    });
+    await test(label+'paired study, sensitivity, replay, citation files and language state',async()=>{
+      await page.goto(root+'sampling.html?lang='+lang,{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('#pairs tbody tr').count(),10);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      const cell=page.locator('tr[data-naif="499"] .decades a');
+      await page.locator('[data-stat="max"]').click();
+      assert.match(await cell.innerText(),/11[.,]916/);
+      await page.locator('[data-stat="reduced"]').click();
+      assert.match(await cell.innerText(),/1[.,]872/);
+      assert.ok(page.url().includes('stat=reduced'));
+      await fits();
+      await page.locator('#verify').click();
+      await page.waitForFunction(()=>!document.getElementById('verify').disabled,null,{timeout:30000});
+      assert.match(await page.locator('#verification').innerText(),/180.*60/);
+      await fits();
+      for(const ext of ['bib','ris','csv']){
+        const [file]=await Promise.all([page.waitForEvent('download'),page.locator('a[download][href$=".'+ext+'"]').click()]);
+        const data=fs.readFileSync(await file.path(),'utf8');
+        if(ext==='csv')assert.equal(data.trim().split(/\r?\n/).length,181);
+        else assert.ok(data.includes('sampling.html'));
+      }
+      await page.locator('.helios-languages a[hreflang="'+(lang==='es'?'en':'es')+'"]').click();
+      await page.locator('[data-stat="reduced"][aria-pressed="true"]').waitFor();
+      assert.match(await cell.innerText(),lang==='es'?/1\.872/:/1,872/);
+      await fits();
+    });
     await test(label+'Horizons archive, selected body and exports',async()=>{
       await page.goto(root+'science.html?lang='+lang+'&target=699',{waitUntil:'domcontentloaded'});
       await page.locator('#archiveResults').waitFor();

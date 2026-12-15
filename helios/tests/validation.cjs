@@ -73,3 +73,45 @@ test('Published comparison tables agree with both manifests',async()=>{
     }
   }
 });
+
+test('Technical note 01 reproduces the paired figure, CSV and sensitivity result',async()=>{
+  const report=require('../sampling.js');
+  const {table}=require('../tools/build-sampling.cjs');
+  const {data,archives}=await report.reproduce(read);
+  assert.equal(data.length,10);
+  assert.deepEqual(data.filter(x=>x.decades.rms<=x.daily.rms).map(x=>x.name),['Neptune']);
+  assert.ok(data.every(x=>x.decades.max>x.daily.max));
+  const mars=data.find(x=>x.name==='Mars');
+  assert.equal(mars.decades.date,'2020-10-01');
+  assert.equal(mars.decades.share.toFixed(1),'81.8');
+  assert.equal(mars.decades.reduced.toFixed(3),'1.872');
+  const page=await read('sampling.html');
+  assert.equal(page.split('<!-- begin paired data -->')[1].split('<!-- end paired data -->')[0].trim(),table(data));
+  const csv=(await read('data/sampling-01.csv')).trim().split(/\r?\n/);
+  const expected=report.csv(archives).trim().split(/\r?\n/);
+  assert.equal(csv.length,181);
+  assert.equal(csv[0],expected[0]);
+  for(let i=1;i<csv.length;i++) {
+    const a=csv[i].split(','), b=expected[i].split(',');
+    assert.deepEqual(a.slice(0,8),b.slice(0,8));
+    assert.deepEqual(a.slice(12),b.slice(12));
+    for(let j=8;j<=11;j++) assert.ok(Math.abs(Number(a[j])-Number(b[j]))<(j===11?1e-6:1e-10));
+  }
+  const cover=await read('index.html');
+  for(const entry of data.filter(x=>['Mars','Neptune'].includes(x.name))) {
+    const row=cover.split('>'+entry.name+'</a></th>')[1].split('</tr>')[0];
+    for(const sample of [entry.daily,entry.decades]) assert.ok(row.includes('>'+sample.rms.toFixed(3)+'″</td>'));
+  }
+});
+test('Moon display distinguishes phase intervals from principal events',()=>{
+  require('../lunar-core.js');
+  const C=globalThis.HeliosLunar;
+  assert.deepEqual([0,1,70,89,90,92,179,180,181,269,270,273,359,360].map(C.phaseIndex),
+    [0,1,1,1,2,3,3,4,5,5,6,7,7,0]);
+  const d=new Date('2026-12-15T18:00:00Z');
+  assert.equal(C.phaseIndex(A.MoonPhase(d)),1);
+  assert.equal(A.SearchMoonQuarter(d).time.date.toISOString().slice(0,16),'2026-12-17T05:43');
+  const month=C.month(A,2026,12,0,51.4779,0,0);
+  assert.equal(month.days[14].index,1);
+  assert.equal(month.days[16].quarters[0].index,2);
+});
