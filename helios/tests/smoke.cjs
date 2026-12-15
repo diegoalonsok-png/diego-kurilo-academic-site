@@ -18,6 +18,20 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     try {
       await page.goto(root+'?lang='+lang,{waitUntil:'domcontentloaded',timeout:30000});
       await check('engine and ephemerides',async()=>{await page.waitForFunction(()=>document.querySelectorAll('#rows tr').length>0,{timeout:20000});assert.equal(await page.locator('html').getAttribute('lang'),lang)});
+      await check('Jupiter figure, labels and responsive controls',async()=>{
+        const layout=await page.evaluate(()=>{
+          const figure=document.getElementById('heroJupiterPortrait');
+          const bounds=figure.getBoundingClientRect();
+          const sizes=Array.from(figure.querySelectorAll('.hero-moon'),x=>x.getBoundingClientRect().width);
+          return {width:bounds.width,moons:sizes,overflow:document.documentElement.scrollWidth-innerWidth,
+            controls:[...document.querySelectorAll('.controls>div')].map(x=>x.getBoundingClientRect().right)};
+        });
+        assert.ok(layout.width>200,JSON.stringify(layout));
+        assert.ok(layout.overflow<=1,JSON.stringify(layout));
+        assert.ok(layout.controls.every(x=>x<=width+1),JSON.stringify(layout));
+        // External moon photos are optional on a disconnected runner.
+        assert.equal(layout.moons.length,4);
+      });
       await check('quick guide opens and closes',async()=>{await page.locator('#uxGuide').click();assert(await page.locator('#uxTour').isVisible());await page.locator('#uxCloseGuide').click();assert(!(await page.locator('#uxTour').isVisible()))});
       await check('date step and now',async()=>{await page.locator('#now').click();const a=await page.locator('#date').inputValue();await page.locator('#next').click();assert.notEqual(await page.locator('#date').inputValue(),a);await page.locator('#back').click();assert.equal(await page.locator('#date').inputValue(),a)});
       await check('projection controls',async()=>{for(const m of ['sky','ground','solar','orbit3d','equatorial']){const b=page.locator('[data-mode="'+m+'"]');await b.click();assert.equal(await b.getAttribute('aria-pressed'),'true');}await page.locator('[data-mode="orbit3d"]').click();await page.locator('#camTop').click();assert.equal(await page.locator('#camProjection').inputValue(),'orthographic');await page.locator('#camSide').click();await page.locator('#camReset').click();await page.locator('#camCloser').click();await page.locator('#camFarther').click();});

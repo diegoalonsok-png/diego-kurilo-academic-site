@@ -68,10 +68,45 @@
 .evidence-nav a small{font-weight:400;font-size:12px;color:var(--muted)}
 .evidence-nav a:first-child{color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .evidence-nav a:last-child{margin-left:auto}
-.helios-home .hero-moon.photographed.one{width:12%;bottom:8%;left:8%}
-.helios-home .hero-moon.photographed .moon-name{color:#fff;text-shadow:0 1px 4px #000,0 0 6px #000;bottom:-14px}
-.helios-home .hero-moon.photographed{border-radius:50%;mix-blend-mode:normal}
-.helios-home .editorial-portrait .hero-moon.photographed img{border-radius:50%;mix-blend-mode:normal}
+/* Give the figure a real width when the cover switches from grid to flex.
+   A grid track with a zero minimum also keeps the square canvas inside the link. */
+.helios-home .hero-observatory #heroJupiterPortrait{width:100%;max-width:740px;justify-self:center}
+.helios-home #heroJupiterPortrait>a{inset:-5% 12% 5%;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+.helios-home #heroJupiterPortrait :is(#heroGlobe,#heroJupiterImage){min-height:0;min-width:0;max-width:100%;object-fit:contain}
+.helios-home #heroJupiterPortrait .hero-moon.one{width:12%;left:11%;bottom:17%}
+.helios-home #heroJupiterPortrait .hero-moon.two{width:10%;left:5%;top:16%}
+.helios-home #heroJupiterPortrait .hero-moon.three{width:10%;right:19%;top:3%}
+.helios-home #heroJupiterPortrait .hero-moon.four{width:12.5%;right:6%;bottom:18%}
+.helios-home #heroJupiterPortrait .hero-moon .moon-name{bottom:-14px;font-size:10px;letter-spacing:.02em;color:#edf3fa;text-shadow:0 1px 3px #000}
+.helios-home #heroJupiterPortrait .hero-target{top:24%;right:0;padding:6px 10px}
+.helios-home #heroJupiterPortrait .hero-art-credit{bottom:-4px;max-width:100%;width:100%;text-align:center;font-size:10px;text-shadow:0 1px 5px #000}
+.helios-home .controls>div,.helios-home .grid>div{min-width:0;overflow-wrap:anywhere}
+.helios-home .controls :is(input,select,button){max-width:100%}
+.helios-home .controls input[type=range]{margin-inline:0}
+@media(min-width:1100px){
+ .bench .helios-mast .helios-nav{order:0;flex:1;justify-content:center}
+ .bench .bench-heading{padding-block:32px 22px}
+}
+@media(max-width:1140px){
+ .helios-home #heroJupiterPortrait .hero-target{display:none}
+ .helios-home #heroJupiterPortrait .hero-moon.three{right:7%;top:8%}
+ .helios-home #heroJupiterPortrait .hero-moon.one{left:6%;bottom:21%}
+ .helios-home #heroJupiterPortrait .hero-moon.four{bottom:24%}
+}
+@media(max-width:850px){
+ .helios-home .controls,.helios-home .grid{grid-template-columns:minmax(0,1fr)}
+ .helios-home .controls .row>.wide{min-width:min(180px,100%)}
+ .helios-home #heroJupiterPortrait{max-width:500px}
+ .helios-home #heroJupiterPortrait .hero-art-credit{font-size:9px;line-height:1.25;bottom:0}
+}
+@media(max-width:500px){
+ .helios-home #heroJupiterPortrait>a{inset:0 13% 10%}
+ .helios-home #heroJupiterPortrait .hero-moon .moon-name{font-size:9px}
+ .helios-home #heroJupiterPortrait .hero-moon.one{width:14%;left:3%}
+ .helios-home #heroJupiterPortrait .hero-moon.four{width:14%;right:3%}
+ .helios-home .controls .row:has(#date) .wide{flex-basis:100%}
+ .helios-home .controls .row:has(#date) button{flex:1}
+}
 .evidence-table{margin:18px 0}
 .evidence-table th,.evidence-table td{font-variant-numeric:tabular-nums;padding:8px 12px;white-space:nowrap}
 .evidence-table td.compare{background:linear-gradient(to right,#a1ccea24 var(--w),transparent var(--w))}

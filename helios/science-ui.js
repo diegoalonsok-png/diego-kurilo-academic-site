@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const $ = id=>document.getElementById(id);
+  const jumps=[...document.querySelectorAll('a[href^="#"]')];
   const V=window.HeliosValidation, S=window.HeliosScience;
   const url=new URL(location.href), es=url.searchParams.get('lang')==='es';
   const t=(en,spanish)=>es?spanish:en;
@@ -69,6 +70,11 @@
     here.searchParams.set('sample',archive.sample);
     here.searchParams.set('target',b.id);
     history.replaceState(null,'',here);
+    for(const link of jumps) {
+      const anchor=new URL(here);
+      anchor.hash=link.hash;
+      link.href=anchor;
+    }
     for(const a of document.querySelectorAll('.helios-languages a')) {
       const next=new URL(here);
       next.searchParams.set('lang',a.hreflang);
