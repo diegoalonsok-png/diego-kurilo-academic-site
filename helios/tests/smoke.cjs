@@ -35,6 +35,26 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     const target=new URL(link.split('/helios/')[1]||'',root);
     const res=await fetch(target);assert.equal(res.status,200);
   });
+  const extra=await browser.newPage();
+  await test('radio calculator hydrogen line',async()=>{
+    await extra.goto(new URL('radio.html',root).href);
+    await extra.locator('#hydrogen').click();
+    assert.match(await extra.locator('#result').innerText(),/0\.211/);
+    await extra.locator('#freq').fill('300');
+    await extra.locator('#radioForm button[type=submit]').click();
+    assert.match(await extra.locator('#result').innerText(),/0\.999/);
+  });
+  await test('airport lookup and no-results state',async()=>{
+    await extra.goto(new URL('traffic.html',root).href);
+    assert.match(await extra.locator('#results').innerText(),/EZE.*SAEZ/);
+    await extra.locator('#airportQuery').fill('LHR');
+    await extra.locator('#airportForm button[type=submit]').click();
+    assert.match(await extra.locator('#results').innerText(),/Heathrow/);
+    await extra.locator('#airportQuery').fill('zzzz_no_match');
+    await extra.locator('#airportForm button[type=submit]').click();
+    assert.match(await extra.locator('#results').innerText(),/Sin coincidencias/);
+  });
+  await extra.close();
   await browser.close();
   fs.writeFileSync('helios-smoke-results.json',JSON.stringify(report,null,2));
   console.log(JSON.stringify(report,null,2));if(report.some(x=>x.status==='FAIL'))process.exitCode=1;
