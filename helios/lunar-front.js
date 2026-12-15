@@ -1,9 +1,49 @@
-/* Live lunar summary: global geocentric phase, civil date and event times in UTC-03:00. */
-(function(){
-'use strict';
-const DAY=86400000,OFFSET=-3,phaseNames=[['New Moon','Luna nueva'],['Waxing crescent','Creciente'],['First quarter','Cuarto creciente'],['Waxing gibbous','Gibosa creciente'],['Full Moon','Luna llena'],['Waning gibbous','Gibosa menguante'],['Last quarter','Cuarto menguante'],['Waning crescent','Menguante']];
-const $=id=>document.getElementById(id),es=()=>window.HeliosLanguage==='es'||new URLSearchParams(location.search).get('lang')==='es',L=(a,b)=>es()?b:a,name=i=>phaseNames[i][es()?1:0],local=d=>new Date(+d+OFFSET*3600000),fmt=(d,opts)=>new Intl.DateTimeFormat(es()?'es-AR':'en-GB',{...opts,timeZone:'UTC'}).format(local(d));
-function paint(a){const svg=$('frontMoonDisk'),NS='http://www.w3.org/2000/svg',sign=a<=180?1:-1,c=Math.cos(a*Math.PI/180),points=[];for(let i=0;i<=48;i++){const y=-46+92*i/48,x=Math.sqrt(Math.max(0,46*46-y*y));points.push([50+sign*x,50+y])}for(let i=48;i>=0;i--){const y=-46+92*i/48,x=Math.sqrt(Math.max(0,46*46-y*y));points.push([50+sign*c*x,50+y])}svg.querySelector('polygon').setAttribute('points',points.map(p=>p.join(',')).join(' '))}
-function refresh(){try{const A=window.Astronomy;if(!A)throw Error('Engine unavailable');const now=new Date(),a=A.MoonPhase(now),illum=A.Illumination('Moon',now).phase_fraction,last=A.SearchMoonPhase(0,now,-40),next=A.SearchMoonQuarter(now),i=Math.floor((a+22.5)/45)%8,day=local(now).toISOString().slice(0,10);paint(a);$('frontMoonDate').textContent=fmt(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('frontMoonPhase').textContent=name(i);$('frontMoonIllum').textContent=(illum*100).toFixed(1)+'%';$('frontMoonAge').textContent=last?((+now-+last.date)/DAY).toFixed(2)+' '+L('days','días'):'—';$('frontMoonNext').textContent=name(next.quarter*2)+' · '+fmt(next.time.date,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' (UTC−03)';$('frontMoonUpdated').textContent=L('Calculated at ','Calculado a las ')+fmt(now,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' (UTC−03) · '+L('Buenos Aires reference','Referencia Buenos Aires');const u=new URL('lunar.html',location.href);for(const [k,v] of Object.entries({year:day.slice(0,4),month:+day.slice(5,7),day,offset:OFFSET}))u.searchParams.set(k,v);if(es())u.searchParams.set('lang','es');$('frontMoonToday').href=u.href}catch(e){$('frontMoonPhase').textContent=L('Lunar engine unavailable','Motor lunar no disponible');$('frontMoonUpdated').textContent=L('The annual calendar is still available.','El calendario anual sigue disponible.')}}
-refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+/* The cover is geocentric. Dates and principal phase times use UTC. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const es = window.HeliosLanguage === 'es';
+  const t = (en,sp) => es ? sp : en;
+  const C = window.HeliosLunar;
+  const name = i => C.phases[i][es ? 1 : 0];
+  const locale = es ? 'es-ES' : 'en-GB';
+  const date = (value,opts) => new Intl.DateTimeFormat(locale,{...opts,timeZone:'UTC'}).format(value);
+  const fixed = (value,n) => value.toFixed(n).replace('.',es ? ',' : '.');
+  function paint(phase,illum) {
+    const sign = phase<=180 ? 1 : -1, points = [];
+    // Draw the bright area from the computed illuminated fraction.
+    for (const factor of [1,1-2*illum]) for (let i=0;i<=48;i++) {
+      const y = (factor===1 ? 1 : -1)*46*(i/24-1);
+      const x = Math.sqrt(Math.max(0,46*46-y*y));
+      points.push([50+sign*factor*x,50+y]);
+    }
+    $('frontMoonDisk').querySelector('polygon').setAttribute('points',points.map(p=>p.join(',')).join(' '));
+  }
+  function refresh() {
+    try {
+      const A = window.Astronomy, now = new Date(), day = now.toISOString().slice(0,10);
+      const phase = A.MoonPhase(now), illum = A.Illumination('Moon',now).phase_fraction;
+      const last = A.SearchMoonPhase(0,now,-40), next = A.SearchMoonQuarter(now);
+      const clock = {hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
+      paint(phase,illum);
+      $('frontMoonDate').textContent = date(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      $('frontMoonPhase').textContent = name(C.phaseIndex(phase));
+      $('frontMoonIllum').textContent = fixed(illum*100,1)+'%';
+      $('frontMoonAge').textContent = last ? fixed((+now-+last.date)/86400000,2)+t(' days',' días') : '—';
+      $('frontMoonNext').textContent = name(next.quarter*2)+' · '+date(next.time.date,{day:'numeric',month:'short',...clock})+' UTC';
+      $('frontMoonUpdated').textContent = t('Calculated at ','Calculado a las ')+date(now,clock)+' UTC · Astronomy Engine 2.1.19';
+      const u = new URL('lunar.html',location.href);
+      u.search = new URLSearchParams({year:day.slice(0,4),month:+day.slice(5,7),day,offset:0});
+      if (es) u.searchParams.set('lang','es');
+      $('frontMoonToday').href = u.href;
+    } catch {
+      $('frontMoonPhase').textContent = t('Lunar calculation unavailable','Cálculo lunar no disponible');
+      $('frontMoonUpdated').textContent = t('See the annual calendar.','Consultá el calendario anual.');
+      for (const id of ['frontMoonIllum','frontMoonAge','frontMoonNext']) $(id).textContent = '—';
+      $('frontMoonDisk').querySelector('polygon').setAttribute('points','');
+    }
+  }
+  refresh();
+  setInterval(()=>{if (!document.hidden) refresh();},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();

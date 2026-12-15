@@ -1,0 +1,241 @@
+/* Reading and comparison layouts. Keep instrument controls in academic.css. */
+.scholar{margin:0;font-size:16px;line-height:1.58}
+.scholar *,.cover-study *{box-sizing:border-box}
+.scholar [hidden]{display:none!important}
+.scholar :focus-visible,.cover-study a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.scholar .helios-mast{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.scholar .helios-brand small{max-width:215px}
+.scholar .helios-nav{flex:1 1 auto;justify-content:center}
+.scholar .helios-languages{margin-left:auto}
+.scholar main{width:min(94%,1180px);margin:auto;padding:clamp(32px,4vw,68px) 0}
+.paper main{max-width:1040px}
+.scholar h1,.scholar h2,.cover-study h2{font:400 clamp(25px,2.35vw,34px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.023em;text-wrap:balance;margin:0 0 .55em}
+.scholar h1{font-size:clamp(36px,4.55vw,65px);line-height:1.055;max-width:30ch;margin:18px 0}
+.scholar h3{font:570 18px/1.25 system-ui;margin:0 0 .65rem}
+.scholar :is(p,ul,ol){margin:.7em 0 1.1em;max-width:79ch}
+.scholar li+li{margin-top:8px}
+.scholar a,.cover-study a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#92c5e577}
+.scholar a:hover,.cover-study a:hover{color:var(--gold);text-decoration-color:currentColor}
+.scholar .folio,.cover-study .folio{display:flex;gap:9px 20px;align-items:baseline;flex-wrap:wrap;font:600 11px/1.45 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.folio a{color:inherit;text-decoration:none}
+.folio :not(:first-child){color:var(--muted);font-weight:450}
+.scholar .minor,.scholar .byline,.scholar small{color:var(--muted);font-size:14px}
+.scholar .lead p{font:400 clamp(18px,1.67vw,23px)/1.5 Georgia,serif;max-width:78ch;color:#d8e2ec;margin-block:1.1em}
+.scholar :is(.toc,.actions,.metrics){display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px}
+.scholar .toc{border-block:1px solid var(--line);padding:14px 0;margin:24px 0 32px}
+.scholar .toc a{text-decoration:none;white-space:pre-wrap}
+.scholar .toc a:hover{text-decoration:underline}
+.scholar :is(section,[id]){scroll-margin-top:22px}
+.scholar section{background:transparent!important;box-shadow:none;padding:0;border:none;border-top:1px solid var(--line);border-radius:0;margin:32px 0 0;padding-top:28px}
+.scholar button,.scholar select,.scholar input,.scholar textarea{padding:9px 13px;font:500 14px/1.4 system-ui;min-width:0;max-width:100%;border:1px solid #4c6074;border-radius:6px}
+.scholar button,.scholar summary{cursor:pointer}
+.scholar button:hover,.scholar button:focus-visible{border-color:var(--gold)!important}
+.scholar button:disabled{opacity:.55;cursor:wait}
+.scholar button[aria-pressed=true],.scholar #verify{background:var(--gold)!important;border-color:var(--gold)!important;color:#101821!important}
+.scholar details{margin:18px 0}
+.scholar summary{color:var(--accent);font-size:15px}
+.scholar :is(pre,blockquote,.math){padding:14px 18px;background:#111a25;color:#d2e2f5;margin:16px 0;overflow-wrap:anywhere}
+.scholar pre{font:14px/1.75 ui-monospace,monospace;white-space:pre-wrap}
+.scholar .math{display:flex;gap:8px 28px;flex-wrap:wrap;font:18px/1.4 Georgia,serif}
+.scholar .limit,.scholar blockquote{border-left:2px solid var(--gold);padding:6px 0 6px 20px;background:none;max-width:90ch;color:#ccd5df}
+.scholar blockquote{font:19px/1.55 Georgia,serif}
+.scholar blockquote a{display:block;font:14px/1.5 system-ui;margin-top:7px}
+.scholar .sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.scholar .paired{margin:0;border:1px solid var(--line);padding:clamp(16px,3vw,34px);border-radius:8px;background:#101925!important;--a-ink:#9bd6f3;--b-ink:#efc788}
+.paired h2{margin:9px 0 18px}
+.paired .legend{display:flex;flex-wrap:wrap;gap:5px 24px;font-size:14px;margin:18px 0 14px}
+.paired .legend span{display:flex;align-items:center;gap:9px}
+.paired .metrics{gap:6px}
+.paired .daily,.paired .daily a{color:var(--a-ink)}
+.paired .decades,.paired .decades a{color:var(--b-ink)}
+.paired :is(.daily,.decades) a:hover{color:white;text-decoration-color:currentColor}
+.paired table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;line-height:1.25;font-size:15px}
+.paired tr{border-bottom:1px solid #8194b12e}
+.paired th,.paired td{font:inherit;letter-spacing:0;text-transform:none;text-align:right;background:transparent!important;padding:0;white-space:nowrap}
+.paired th:first-child{text-align:left}
+.paired thead th{font:500 13px/1.3 system-ui;color:var(--muted);padding:0 0 7px}
+.paired tbody tr:is(:hover,:focus-within){background:#96cfff0a}
+.paired td a{display:block;padding:9px 0 9px 10px}
+.paired .plot{width:65%;padding:0}
+.paired #ruler,.plot>div{position:relative;margin:0 21px}
+.paired #ruler{display:flex;justify-content:space-between;font-size:12px}
+.paired #ruler span{width:0;display:flex;justify-content:center}
+.paired .plot>div{height:37px;background:linear-gradient(to right,#7892ab40 1px,transparent 1px) 0/25% 100%;border-right:1px solid #7892ab40}
+.plot i{position:absolute;left:min(var(--a),var(--b));right:calc(100% - max(var(--a),var(--b)));height:2px;background:#8395a7;top:calc(50% - 1px)}
+.plot>div:before,.plot>div:after,.legend span:before{content:"";display:block;width:9px;height:9px}
+.plot>div:before,.plot>div:after{position:absolute;top:50%;z-index:1}
+.plot>div:before,.legend .daily:before{border-radius:50%;background:var(--a-ink)}
+.plot>div:after,.legend .decades:before{background:var(--b-ink)}
+.plot>div:before{left:var(--a);transform:translate(-50%,-50%)}
+.plot>div:after{left:var(--b);transform:translate(-50%,-50%) rotate(45deg)}
+.legend .decades:before{transform:rotate(45deg)}
+.paired .reading{margin-top:18px;color:var(--gold);font-weight:500}
+.paired .minor{margin-bottom:0}
+.scholar .reading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,60px);margin:36px 0 18px}
+.scholar #verification,.scholar #rStatus{font-size:14px;color:var(--gold);overflow-wrap:anywhere}
+.scholar #cite ol{padding:0 0 0 20px;font-size:15px}
+.scholar .helios-foot{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.research-centre .programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,35px);margin:24px 0}
+.programs a{display:flex;flex-direction:column;align-items:start;gap:10px;color:inherit;text-decoration:none;border-top:1px solid #697888;padding-top:16px}
+.programs a:hover{border-color:var(--gold)}
+.programs strong{font:400 clamp(22px,1.95vw,29px)/1.19 Georgia,serif;letter-spacing:-.015em;text-wrap:balance}
+.programs a span{font-size:15px;color:#bccbd8}
+.programs a:hover strong,.programs .folio{color:var(--gold)}
+.scholar .scroll{overflow:auto;max-width:100%}
+.research-centre table{border-collapse:collapse;width:100%;font-size:15px}
+.research-centre :is(td,th){border-bottom:1px solid var(--line);padding:12px 15px 12px 0;text-align:left;vertical-align:top;line-height:1.45}
+.research-centre th{font-size:13px;color:var(--muted)}
+.research-centre :is(th,td):first-child{min-width:9rem}
+.research-centre td:first-child{color:#d4eafa}
+.scholar .archive-list,.scholar .queries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px;margin-block:20px}
+.scholar .archive-list a{display:flex;flex-direction:column;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}
+.scholar .queries article{background:#141e2b;padding:20px;display:flex;flex-direction:column;gap:10px;border-radius:6px;min-width:0}
+.queries label{display:grid;gap:4px;font-size:14px;color:#ccdae9}
+.queries article :is(p,small){font-size:14px;line-height:1.4;color:var(--muted);margin:2px 0 6px}
+.queries button{margin-top:auto;align-self:start}
+.scholar #rQuery{width:100%;font:13px/1.6 ui-monospace,monospace}
+@media(max-width:1040px){
+ .scholar .helios-nav{order:3;flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;white-space:normal}
+ .scholar .helios-nav a{padding:5px 8px}
+}
+@media(max-width:780px){
+ .scholar main{width:92%}
+ .scholar .reading-grid,.research-centre .programs{grid-template-columns:1fr}
+ .scholar .paired{padding:15px 12px}
+ .scholar .helios-brand small{display:none}
+ .paired .plot{width:50%}
+ .paired table{font-size:14px}
+ .scholar .toc{gap:10px 18px}
+ .research-centre table{font-size:14px;min-width:590px}
+}
+@media(max-width:520px){
+ .scholar .helios-brand b{font-size:20px;letter-spacing:.15em}
+ .scholar .helios-brand{gap:5px}
+ .scholar .helios-mast{gap:9px}
+ .scholar .helios-nav{gap:2px}
+ .scholar .helios-nav a{font-size:12px;padding:6px}
+ .paired .metrics button{font-size:13px;padding:9px 8px}
+ .paired .plot{width:auto;min-width:76px}
+ .paired table,.paired .legend{font-size:13px}
+ .paired #ruler,.paired .plot>div{margin-inline:12px}
+ .paired #ruler span:nth-child(even){display:none}
+ .paired td a{padding:12px 0 12px 4px}
+ .scholar .paired .folio{letter-spacing:.08em;gap:4px}
+ .scholar .paired .folio span{display:block;width:100%}
+ .paired .plot>div:before,.paired .plot>div:after{width:6px;height:6px}
+ .scholar .paired{margin-inline:-4px}
+}
+@media print{
+ .scholar,.scholar *{background:white!important;color:#111!important;border-color:#bbb!important;box-shadow:none!important}
+ .scholar .helios-mast,.scholar :is(.toc,.actions,.metrics,.helios-foot,.plot,#ruler,button,details:not([open])){display:none!important}
+ .scholar main{padding:0;width:100%;font-size:10.5pt}
+ .scholar h1{font-size:27pt}
+ .scholar h2{font-size:17pt}
+ .scholar .lead p{font-size:13pt}
+ .scholar a{text-decoration:none}
+ .scholar .paired{padding:10pt;break-inside:avoid;background:white!important}
+ .paired td a{padding:3px}
+ .scholar .reading-grid{display:block}
+ .scholar .reading-grid>div,.scholar section,.scholar aside{break-inside:avoid}
+}
+
+/* Observatory cover. Keep the figure and the planetarium as separate entry points. */
+@media screen{
+ .helios-home:not(.helios-immersive) .hero-observatory{
+   margin-block:16px!important;padding:clamp(20px,2.1vw,37px) 3vw!important;border-radius:12px;
+   background:radial-gradient(ellipse at 74% 46%,#25344a 0%,#111b2a 34%,#0a101a 66%,#080c13 100%)!important
+ }
+ .helios-home:not(.helios-immersive) .hero-observatory h1{font:400 clamp(38px,4.4vw,72px)/1.01 Georgia,serif;letter-spacing:-.033em;text-wrap:balance;max-width:17ch;margin:12px 0 15px}
+ .helios-home .hero-observatory p{font-size:clamp(15px,1.13vw,18px);line-height:1.53;max-width:51ch}
+ .helios-home .hero-observatory .eyebrow{line-height:1.5;font-size:11px;letter-spacing:.14em}
+ .helios-home:not(.helios-immersive) .hero-observatory .editorial-portrait{height:clamp(260px,24vw,380px)}
+ .helios-home .hero-observatory .hero-actions a{border-radius:6px;padding:10px 15px;font-size:14px}
+ .helios-home .hero-observatory .hero-actions a.hero-primary.hero-sky{background:#121c2b!important;border-color:#93856d!important;color:#f2d2a5!important}
+ .helios-home .hero-observatory .hero-actions a.hero-primary.hero-sky:hover{background:#25334a!important}
+ .helios-home .hero-observatory aside#status{font-size:12px;color:#afbdd1!important;line-height:1.4}
+ .helios-home #heroJupiterPortrait .hero-art-credit{font-size:11px}
+ .helios-home #heroJupiterPortrait .hero-moon .moon-name{font-size:11px}
+ .helios-home .hero-dashboard a{border-radius:8px;padding:14px 16px;min-height:105px;background:linear-gradient(124deg,#172130,#0e1723)}
+ .helios-home .hero-dashboard svg{right:14px;top:21px;opacity:.95}
+ .helios-home .hero-dashboard .hd-arrow{display:none}
+ .helios-home .hero-dashboard .hd-label{font-size:10px}
+ .helios-home .hero-dashboard .hd-bottom{max-width:calc(100% - 54px);margin-top:16px}
+ .helios-home .hero-dashboard small{font-size:12px}
+ .helios-home .cover-study{display:grid;grid-template-columns:1.36fr 1fr .86fr;gap:clamp(20px,3vw,60px);padding:clamp(20px,2vw,34px) 1.15vw;align-items:center;border-block:1px solid #425269;margin:0 3vw 16px}
+ .cover-study .study-text,.cover-study .study-data,.cover-study nav{min-width:0}
+ .cover-study h2{margin:9px 0 6px;max-width:32ch;text-wrap:balance}
+ .cover-study h2 a{color:var(--ink);text-decoration:none}
+ .cover-study h2 a:hover{color:var(--gold)}
+ .cover-study p{font-size:14px;margin:8px 0 12px;color:#bccbdb;max-width:66ch;line-height:1.55}
+ .cover-study .study-link{font-weight:550;color:var(--gold);text-decoration:none}
+ .study-link:after{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:1px 1px 0 0;margin:0 3px 1px 9px}
+ .study-links{display:grid;gap:9px;border-left:1px solid #3a4a5d;padding-left:clamp(16px,2.2vw,40px);font-size:14px}
+ .study-links a{width:fit-content;text-decoration:none}
+ .study-links a:hover,.cover-study .study-link:hover{text-decoration:underline}
+ .study-data table{width:100%;border-collapse:collapse}
+ .study-data caption{font-size:13px;text-align:left;font-weight:550;margin-bottom:7px;color:#ebeff5}
+ .study-data :is(th,td){position:static;background:none!important;text-align:right;white-space:nowrap;font-size:16px;font-weight:400;padding:7px 0 7px 8px;font-variant-numeric:tabular-nums}
+ .study-data th:first-child{padding-left:0;text-align:left}
+ .study-data th a{font-size:15px;text-decoration:none;color:#f5f7fa}
+ .study-data td:nth-child(2){color:#a5d8f4}
+ .study-data td:nth-child(3){color:#f2ca91}
+ .study-data thead th{font-size:12px;color:var(--muted);letter-spacing:0;text-transform:none}
+ .study-data small{display:block;margin-top:9px;font-size:12px;color:var(--muted)}
+ .helios-home :is(#frontLunation,#frontSolar){padding:clamp(16px,1.7vw,28px)!important;gap:18px!important}
+ .helios-home :is(#frontLunation,#frontSolar) h2{font:400 clamp(23px,1.9vw,31px)/1.23 Georgia,serif;letter-spacing:-.018em;margin:6px 0 10px!important}
+ .helios-home :is(#frontLunation,#frontSolar) :is(small,a){font-size:13px}
+ .helios-home #frontSolar p{margin:7px 0;color:#c7d3e3;font-size:14px;line-height:1.47}
+ .helios-home #frontSolar>div:first-child{text-align:center}
+ .helios-home #frontSolar>div:first-child small{display:block;margin-top:8px;font-size:11px}
+ .helios-home #solarAlertFront .sa-grid>div,.helios-home #solarAlertFront #saState{background:#0c1521;border-color:#34455b}
+ .helios-home #solarAlertFront .sa-head>span[aria-hidden]{display:none}
+ .helios-home #solarAlertFront h2{font:400 clamp(23px,1.9vw,31px)/1.2 Georgia,serif}
+}
+@media(max-width:1050px){
+ .helios-home .cover-study{grid-template-columns:1.23fr 1fr}
+ .cover-study .study-links{grid-column:1/-1;display:flex;flex-wrap:wrap;border:0;border-top:1px solid var(--line);gap:9px 18px;padding:15px 0 0}
+ .helios-home .hero-dashboard svg{width:50px;height:50px;right:9px;top:32px}
+ .helios-home .hero-dashboard .hd-bottom{max-width:calc(100% - 34px)}
+}
+@media(max-width:800px){
+ .helios-home .cover-study{margin-inline:12px}
+ .helios-home:not(.helios-immersive) .hero-observatory .editorial-portrait{height:clamp(200px,55vw,295px)}
+ .helios-home:not(.helios-immersive) .hero-observatory{padding:22px 18px 14px!important}
+ .helios-home .hero-dashboard .hd-bottom{max-width:80%}
+ .helios-home .hero-dashboard .hd-label{max-width:100%}
+}
+@media(max-width:680px){
+ .helios-home .cover-study{grid-template-columns:minmax(0,1fr);gap:19px;padding:22px 10px}
+ .helios-home .hero-dashboard a{padding:12px 10px}
+ .helios-home .hero-dashboard svg{right:4px;width:38px;height:38px;top:25px;opacity:.6}
+ .helios-home .hero-dashboard .hd-bottom{max-width:100%;margin-top:34px}
+ .helios-home .hero-dashboard .hd-label{font-size:9px;letter-spacing:.085em}
+ .helios-home .hero-dashboard strong{font-size:15px}
+ .helios-home .hero-observatory .hero-actions a{font-size:13px;padding:10px}
+ .helios-home .hero-observatory .eyebrow{font-size:10px}
+ .helios-home #heroJupiterPortrait .hero-art-credit{font-size:9px}
+ .helios-home #heroJupiterPortrait .hero-moon .moon-name{font-size:10px}
+ .helios-home :is(#frontLunation,#frontSolar){grid-template-columns:minmax(0,1fr)!important;position:relative}
+ .helios-home :is(#frontMoonDisk,#frontSolar>div:first-child){width:65px!important;position:absolute;right:14px;top:14px}
+ .helios-home #frontSolar>div:first-child small{font-size:9px}
+ .helios-home :is(#frontLunation,#frontSolar) :is(.eyebrow,h2){max-width:calc(100% - 73px)}
+ .helios-home :is(#frontSolarTitle,#frontLunarHeading){min-height:54px}
+ .helios-home #frontSolarTitle{min-height:70px}
+}
+@media print{.cover-study{display:none}}
+.helios-home #observationBook:not([open]){display:none}
+.helios-home #observationBook{scroll-margin-top:15px;margin:10px 0 16px;border-block:1px solid var(--line);padding:12px 0}
+#observationBook summary{width:fit-content;cursor:pointer;color:var(--gold);font-weight:550;font-size:15px}
+#observationBook .book-data{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+#observationBook label{display:grid;min-width:0;flex:1 1 135px}
+#observationBook label:has(#bookNote){flex:3 1 220px}
+#observationBook :is(input,select){font:14px system-ui;max-width:100%}
+#observationBook p{max-width:87ch;color:var(--muted)}
+#observationBook #bookStatus{color:var(--gold)}
+#observationBook ul{list-style:none;padding:0;max-height:23rem;overflow:auto}
+#observationBook li{padding:12px 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+#observationBook li div{flex:1 1 255px;min-width:0;overflow-wrap:anywhere}
+#observationBook li span{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
+#observationBook li p{margin:4px 0;color:var(--ink)}
+#observationBook [hidden]{display:none!important}
+@media print{#observationBook{display:none}}
