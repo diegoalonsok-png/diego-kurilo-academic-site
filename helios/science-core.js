@@ -12,9 +12,9 @@ function parse(raw){
  if(!center||center[1]!=='399')throw Error('Earth center (399) required');
  if(!/Center-site name\s*:\s*BODY CENTER/i.test(h))throw Error('Geocentric body center required, not a surface site');
  if(!/Output units\s*:\s*AU-D/i.test(h)||!/Reference frame\s*:\s*ICRF/i.test(h)||!/Output type\s*:\s*GEOMETRIC/i.test(h))throw Error('Required: AU-D, ICRF, GEOMETRIC vectors');
- if(!/JDTDB/i.test(h))throw Error('JDTDB table header required');
- const rows=[];for(const line of m[1].trim().split(/\r?\n/)){if(!line.trim())continue;const a=line.split(',').map(x=>x.trim());if(a.length<5||a.slice(0,1).concat(a.slice(2,5)).some(x=>!x||!Number.isFinite(Number(x))))throw Error('Invalid CSV vector row');const jd=+a[0];if(jd<2305447.5||jd>2634166.5)throw Error('Comparison restricted to modern epochs (1600–2500)');rows.push({jd,label:a[1],v:a.slice(2,5).map(Number)})}
- if(!rows.length||rows.length>10000)throw Error('Invalid number of rows (1–10000)');return {body:targets[target[1]],id:target[1],version,rows};
+ if(!/^\s*JDTDB\s*,\s*Calendar Date\s*\(TDB\)\s*,\s*X\s*,\s*Y\s*,\s*Z\s*(?:,|$)/im.test(h))throw Error('CSV header JDTDB, Calendar Date (TDB), X, Y, Z required');
+ const rows=[];for(const line of m[1].trim().split(/\r?\n/)){if(!line.trim())continue;const a=line.split(',').map(x=>x.trim());if(a.length<5||a.slice(0,1).concat(a.slice(2,5)).some(x=>!x||!Number.isFinite(Number(x))))throw Error('Invalid CSV vector row');const jd=+a[0];if(jd<2305447.5||jd>=2634531.5)throw Error('Comparison restricted to modern epochs (1600–2500)');if(a.slice(2,5).every(x=>Number(x)===0))throw Error('Zero vector');rows.push({jd,label:a[1],v:a.slice(2,5).map(Number)})}
+ if(!rows.length||rows.length>10000)throw Error('Invalid number of rows (1–10000)');return {body:targets[target[1]],id:target[1],version,rows,targetKernel:h.match(/Target body name[^\n]*\{source:\s*([^}]+)\}/i)?.[1],centerKernel:h.match(/Center body name[^\n]*\{source:\s*([^}]+)\}/i)?.[1]};
 }
 function localVector(A,body,jd){const t=A.AstroTime.FromTerrestrialTime(jd-JD0);if(body==='Moon'){const m=A.GeoMoon(t);return [m.x,m.y,m.z]}const e=A.HelioVector('Earth',t),p=A.HelioVector(body,t);return [p.x-e.x,p.y-e.y,p.z-e.z]}
 function compare(A,parsed){return parsed.rows.map(r=>{const v=localVector(A,parsed.body,r.jd),delta=v.map((x,i)=>x-r.v[i]);return {...r,local:v,arcsec:angular(v,r.v),km:norm(delta)*AU,rangeKm:(norm(v)-norm(r.v))*AU}})}

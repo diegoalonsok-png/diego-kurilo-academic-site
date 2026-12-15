@@ -1,0 +1,12 @@
+{
+  "engine": "ERFA v2.0.1 / eraStarpm",
+  "source": "https://github.com/liberfa/erfa/blob/9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3/src/starpm.c",
+  "source_sha256": "3bd14ba0745ad02c056bf485f9f283e50d29ee7a66cd0b7f4207e80fc1a2ba4e",
+  "rows": 7657,
+  "input_rows": 10000,
+  "epoch_jyear": 2050.0,
+  "frame": "ICRS, barycentric directions in degrees",
+  "selection": "both proper motions, radial velocity, positive parallax error, parallax/error >= 5",
+  "assumption": "same numerical Julian years for Gaia TCB and ERFA TDB, no time-scale rescaling",
+  "sha256": "2a5ca319651eb21d6cb69dff99a3839dc61c49748bb3c21d006c67d9012339c1"
+}

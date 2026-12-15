@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify archived sky calculations without network
+        run: |
+          node helios/tests/regression.cjs
+          node --test helios/tests/validation.cjs
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - name: Serve repository

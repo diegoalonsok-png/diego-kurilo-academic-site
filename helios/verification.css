@@ -1,0 +1,146 @@
+/* Shared by the public methods, evidence table, and interactive comparisons. */
+.bench{margin:0;font-size:15px}
+.bench *,.evidence-nav *,.evidence-table *{box-sizing:border-box}
+.bench main{width:min(1280px,94%);margin:auto;padding:0 0 4rem}
+.bench-heading{padding:clamp(24px,4vw,55px) 0 24px}
+.bench-heading h1{font:350 clamp(32px,4.3vw,61px)/1.08 system-ui;letter-spacing:-.045em;margin:10px 0 14px;text-wrap:balance}
+.bench-heading p,.bench section>p,.bench details p{max-width:90ch;color:var(--muted);line-height:1.6}
+.bench .bench-heading p{font-size:clamp(15px,1.25vw,18px);max-width:76ch}
+.bench section{margin:0 0 18px;padding:clamp(14px,2.05vw,29px);scroll-margin-top:18px;min-width:0}
+.bench h2{font:500 clamp(22px,2.3vw,31px)/1.2 system-ui;letter-spacing:-.025em;margin:6px 0}
+.bench h3{font:600 17px/1.4 system-ui;margin:0}
+.bench :is(.row,.bench-tools,.bench-links,.bench-actions){display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.bench .bench-tools{justify-content:space-between}
+.bench .bench-links{gap:6px 20px;font-size:14px}
+.bench .bench-links a,.bench .bench-actions a{text-decoration-thickness:1px;text-decoration-color:#8abfd781}
+.bench .bench-heading nav{margin-top:22px;gap:10px 26px}
+.bench .bench-links a:hover,.evidence-nav a:hover{color:var(--gold)}
+.bench .bench-actions,.bench .row{align-items:end}
+.bench label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+.bench :is(input,select,button){min-width:0;max-width:100%;padding:8px 13px;font:500 14px/1.4 system-ui;border-radius:7px}
+.bench button,.bench select{cursor:pointer}
+.bench button:disabled{opacity:.58;cursor:default}
+.bench .note,.bench #kernel,.bench .key{font-size:13px;color:var(--muted)}
+.bench .bench-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(12px,2vw,30px);margin:16px 0}
+.bench .bench-grid>*{min-width:0}
+.bench .reading{border-left:1px solid var(--line);padding-left:clamp(16px,2vw,30px)}
+.bench .key,.bench .reading .note{margin:8px 0 10px}
+.bench .swatch,.bench .tick{display:inline-block;vertical-align:middle;margin-right:3px;background:#a1ccea;width:21px;height:6px}
+.bench .tick{width:2px;height:13px;background:var(--gold);margin-left:15px}
+.bench table,.evidence-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.bench :is(th,td),.evidence-table :is(th,td){text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;line-height:1.45}
+.bench tr>:first-child,.evidence-table tr>:first-child{text-align:left}
+.bench th,.evidence-table th{font-size:12px;letter-spacing:.015em;text-transform:none}
+.bench :is(.ranking,.numbers) th{background:transparent!important;color:var(--muted)!important}
+.bench .ranking td{padding-block:2px}
+.bench .ranking td:nth-child(2){width:52%}
+.bench .ranking th:nth-child(2){text-align:center}
+.bench .ranking tr:has(button){cursor:pointer}
+.bench .ranking tr:has(button):hover,.bench .ranking tr:has([aria-pressed=true]){background:#96c6fa12}
+.bench .ranking tr:has([aria-pressed=true]){box-shadow:inset 2px 0 var(--gold)}
+.bench .ranking button{padding:5px 2px;min-height:32px;color:var(--accent);background:transparent!important;border:0;font-size:14px}
+.bench .ranking [aria-pressed=true],.bench .peak{color:var(--gold)}
+.bench .range{background:#344150;position:relative;height:6px;border-radius:2px}
+.bench .range:before,.bench .range:after{content:'';position:absolute;background:#a1ccea;top:0;left:0;bottom:0;width:var(--mean)}
+.bench .range:after{width:2px;top:-4px;bottom:-4px;left:var(--peak);background:var(--gold)}
+.bench .scroll,.evidence-table,.bench #cite{max-width:100%;overflow:auto}
+.bench .bench-export{border-block:1px solid var(--line);padding-block:16px}
+.bench .bench-export strong{font-size:14px;font-weight:550}
+.bench .bench-export .bench-actions{align-items:center}
+.bench p[role=status]:not(:empty),.bench #summary{font-size:14px;color:#b9d8ee;overflow-wrap:anywhere}
+.bench details{margin:12px 0}
+.bench summary{color:var(--gold);cursor:pointer;font-weight:550;font-size:14px}
+.bench .formula,.bench textarea,.bench blockquote{background:#0a1018;color:var(--ink);font:14px/1.7 ui-monospace,monospace;padding:14px;overflow-wrap:anywhere;border-radius:6px}
+.bench blockquote{margin:16px 0;font:17px/1.55 Georgia,serif;border-left:2px solid var(--gold)}
+.bench textarea{width:100%;min-height:150px;border:1px solid var(--line);margin:14px 0;resize:vertical}
+.bench #rows:not(:empty){font-variant-numeric:tabular-nums}
+.bench #summary+.scroll{max-height:430px}
+.bench .measurements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));margin:16px 0 24px;gap:12px;color:var(--muted);font-size:12px}
+.bench .measurements strong{display:block;font-size:clamp(17px,1.6vw,24px);font-weight:450;color:var(--gold);font-variant-numeric:tabular-nums}
+.bench #stellarResults .scroll{margin:12px 0 20px}
+.bench :is(#import,.bench-actions,.row) :is(a,button){font-size:14px}
+.bench #cite ul{padding-inline-start:18px;font-size:14px}
+.bench #cite li{margin:8px 0}
+.bench :is(#import,.row,.bench-actions) label{max-width:100%;min-width:0}
+.bench :focus-visible,.evidence-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.helios-home .evidence-nav{display:flex;align-items:center;gap:10px 24px;margin:10px 3vw 14px;padding:12px 16px;border-block:1px solid var(--line);flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.evidence-nav a{display:flex;align-items:baseline;gap:7px;color:var(--ink);text-decoration:none;font-weight:500}
+.evidence-nav a small{font-weight:400;font-size:12px;color:var(--muted)}
+.evidence-nav a:first-child{color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.evidence-nav a:last-child{margin-left:auto}
+.helios-home .hero-moon.photographed.one{width:12%;bottom:8%;left:8%}
+.helios-home .hero-moon.photographed .moon-name{color:#fff;text-shadow:0 1px 4px #000,0 0 6px #000;bottom:-14px}
+.helios-home .hero-moon.photographed{border-radius:50%;mix-blend-mode:normal}
+.helios-home .editorial-portrait .hero-moon.photographed img{border-radius:50%;mix-blend-mode:normal}
+.evidence-table{margin:18px 0}
+.evidence-table th,.evidence-table td{font-variant-numeric:tabular-nums;padding:8px 12px;white-space:nowrap}
+.evidence-table td.compare{background:linear-gradient(to right,#a1ccea24 var(--w),transparent var(--w))}
+.evidence-table th[scope=colgroup]{text-align:center;color:var(--gold)}
+.evidence-table tr:hover{background:#a1ccea0b}
+.evidence-table caption{font-weight:500;color:var(--muted);text-align:left;padding:6px 0 10px}
+.evidence-table a{display:block}
+#scientific-evidence,.helios-document #technical{scroll-margin-top:12px}
+#scientific-evidence p,.helios-document #technical p{max-width:91ch}
+.helios-document #technical{overflow-wrap:anywhere}
+.helios-document #technical :is(h2,h3):first-child{margin-top:0}
+.helios-document #technical table{font-size:14px}
+.helios-document #technical .model th{font-weight:600;text-align:left;text-transform:none;letter-spacing:0}
+.helios-document #technical .model :is(th,td){vertical-align:top}
+.helios-document{min-width:0}
+.bench-summary{margin:22px 0;padding:14px 18px;border-left:2px solid var(--gold);background:#0a1018}
+.bench-summary a{font-weight:500}
+.bench-summary p{margin:6px 0}
+@media(max-width:980px){
+ .bench .bench-grid{grid-template-columns:1fr}
+ .bench .reading{border:0;border-top:1px solid var(--line);padding:18px 0 0}
+ .evidence-nav a:last-child{margin-left:0}
+ .helios-home .evidence-nav{gap:10px 17px;padding-inline:5px}
+}
+@media(max-width:650px){
+ .helios-home .evidence-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:12px}
+ .evidence-nav a{display:block;font-size:13px}
+ .evidence-nav a small{display:block}
+ .evidence-nav a:first-child{grid-column:1/-1}
+ .bench .bench-heading nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px}
+ .bench .bench-heading nav a{align-self:start}
+ .bench .ranking td{padding-inline:4px}
+ .bench .ranking th{padding-inline:4px;font-size:11px}
+ .bench .ranking button{font-size:13px}
+ .bench .ranking td:nth-child(2){width:40%}
+ .bench .numbers :is(th,td){padding:7px 5px;font-size:12px}
+ .bench .bench-actions{gap:8px}
+ .bench-heading h1{font-size:34px}
+ .bench .bench-tools button{padding-inline:10px}
+ .helios-document #technical{padding:14px}
+ .helios-document #technical .model :is(tbody,tr,th,td){display:block;box-sizing:border-box;width:100%}
+ .helios-document #technical .model th{padding:9px 8px}
+ .helios-document #technical .model td{padding:8px 8px 18px}
+ .helios-document #technical .model thead{display:none}
+ .helios-document{padding-inline:12px}
+ .helios-document>table{display:block;overflow:auto}
+}
+@media print{
+ .bench,.bench *{color:#111!important;background:white!important}
+ .bench :is(.helios-mast,.bench-actions,.bench-links,.key,.range,textarea,.row),.bench #import,.bench #import+section{display:none}
+ .bench main{width:100%}
+ .bench .bench-grid{display:block}
+ .bench .reading{border:none;padding:0}
+ .bench section,.bench .scroll{overflow:visible;border:none;padding:0}
+ .bench table,.bench .reading,.bench h2{break-inside:avoid}
+ .bench .ranking td:nth-child(2),.bench .ranking #scale{display:none}
+}
+#thales{margin:32px 0;scroll-margin-top:12px}
+#thales h2{margin:8px 0}
+#thales button{font:500 14px system-ui;cursor:pointer;padding:8px 14px}
+#thalesOutput{display:block;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;color:var(--gold);margin:10px 0}
+.calendar-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px}
+.calendar-pair div{padding:10px 12px;border-left:2px solid var(--gold);background:#0b1018}
+.calendar-pair dt{font-size:13px;color:var(--muted)}
+.calendar-pair dd{font-weight:500;margin:0}
+#scientific-evidence .model th{white-space:normal;text-align:left;text-transform:none;vertical-align:top}
+#scientific-evidence .model td{min-width:12rem}
+#scientific-evidence details summary{cursor:pointer;color:var(--gold)}
+#technical code{word-break:break-all}
+.helios-document :is(#technical,#thales,#comparisons){margin-top:1rem}
+.helios-document #comparisons h2{margin-top:8px}
+.helios-document #technical .model a{font:12px ui-monospace,monospace}

@@ -42,6 +42,71 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert.equal(canonical[0][1],link,'Canonical does not match sitemap');
     assert(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head),'Unexpected noindex');
   });
+  for(const [lang,width] of [['es',390],['en',1440]]) {
+    const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true,serviceWorkers:'block'});
+    const page=await context.newPage(),errors=[];
+    page.setDefaultTimeout(12000);
+    page.on('pageerror',err=>errors.push(String(err)));
+    const label=lang+' '+width+' ';
+    const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow');
+    await test(label+'Horizons archive, selected body and exports',async()=>{
+      await page.goto(root+'science.html?lang='+lang+'&target=699',{waitUntil:'domcontentloaded'});
+      await page.locator('#archiveResults').waitFor();
+      assert.equal(await page.locator('#referenceRows tr').count(),10);
+      assert.equal(await page.locator('#epochRows tr').count(),10);
+      assert.match(await page.locator('#chosen').innerText(),/699/);
+      assert.match(await page.locator('#worst').innerText(),/1950-01-01/);
+      await fits();
+      await page.locator('#referenceRows button[value="499"]').click();
+      assert.match(await page.locator('#chosen').innerText(),/499/);
+      await page.locator('#sample').selectOption('daily');
+      await page.waitForFunction(()=>document.querySelectorAll('#epochRows tr').length===8);
+      for(const [id,check] of [['vectorsCSV',s=>assert.equal(s.trim().split(/\r?\n/).length,81)],
+        ['archiveJSON',s=>assert.equal(JSON.parse(s).bodies.length,10)]]){
+        const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#'+id).click()]);
+        check(fs.readFileSync(await dl.path(),'utf8'));
+      }
+    });
+    await test(label+'manual comparison and invalidation',async()=>{
+      const sample=JSON.parse(fs.readFileSync('helios/data/jpl-epochs/499.json','utf8'));
+      await page.locator('#raw').fill(sample.raw);
+      await page.locator('#run').click();
+      assert.equal(await page.locator('#rows tr').count(),10);
+      assert(await page.locator('#export').isEnabled());
+      await page.locator('#raw').fill('invalid');
+      assert(await page.locator('#export').isDisabled());
+      await page.locator('#run').click();
+      assert.equal(await page.locator('#rows tr').count(),0);
+    });
+    await test(label+'ERFA, Gaia ID and epoch',async()=>{
+      await page.locator('#stellarRun').click();
+      await page.locator('#stellarResults').waitFor();
+      assert.equal(await page.locator('#starRows tr').count(),5);
+      await fits();
+      const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#starsCSV').click()]);
+      assert.equal(fs.readFileSync(await dl.path(),'utf8').trim().split(/\r?\n/).length,7658);
+      await page.locator('#starRows a').first().click();
+      await page.locator('#rows tr').first().waitFor();
+      assert.equal(await page.locator('#epoch').inputValue(),'2050');
+      assert.equal(await page.locator('#search').inputValue(),'4034171629042489088');
+      assert.equal(await page.locator('#rows tr').count(),1);
+      await fits();
+    });
+    await test(label+'Herodotus, dynamical time and calendars',async()=>{
+      await page.goto(root+'methodology.html?lang='+lang+'#thales',{waitUntil:'domcontentloaded'});
+      await page.locator('#thalesRun').click();
+      assert.match(await page.locator('#thalesOutput').innerText(),/18:43:55 TT.*-2695 s/);
+      await fits();
+      await page.locator('#thales a[href*="roman-calendar"]').click();
+      await page.locator('#year').waitFor();
+      assert.equal(await page.locator('#year').inputValue(),'585');
+      assert.equal(await page.locator('#era').inputValue(),'bce');
+      assert.equal(await page.locator('#day').inputValue(),'22');
+      assert.match(await page.locator('#simpleComparison').innerText(),/28/);
+    });
+    await test(label+'no lab exceptions',async()=>assert.deepEqual(errors,[]));
+    await context.close();
+  }
   const extra=await browser.newPage();
   await test('radio calculator hydrogen line',async()=>{
     await extra.goto(new URL('radio.html',root).href);
