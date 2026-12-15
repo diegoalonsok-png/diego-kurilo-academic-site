@@ -456,3 +456,30 @@ Object.assign(window.HELIOS_EN,{"EDICIÓN 1.9":"EDITION 1.9","45 observatorios":
 Object.assign(window.HELIOS_EN,{"EDICIÓN 2.0":"EDITION 2.0","LABORATORIOS / 01–07":"LABORATORIES / 01–07","Satélites y sondas":"Satellites & probes","07 / EXPLORACIÓN":"07 / EXPLORATION","Voyager, órbitas y misiones.":"Voyager, orbits and missions."});
 
 Object.assign(window.HELIOS_EN,{"EDICIÓN 2.1":"EDITION 2.1","Edición 2.1":"Edition 2.1","Validación JPL":"JPL validation","Laboratorio de residuos JPL ↗":"JPL residuals laboratory ↗","Tiempo y observador · controles desplegables":"Time and observer · collapsible controls","Visión nocturna":"Night vision","Motor local · preparando visor…":"Local engine · preparing view…","Calendario regional · cálculo local al iniciar.":"Regional calendar · local calculation at startup."});
+
+Object.assign(window.HELIOS_EN,{
+  "06 / Efemérides del sistema solar": "06 / Solar system ephemerides",
+  "07 / Comprobación independiente · NASA/JPL Horizons": "07 / Independent verification · NASA/JPL Horizons",
+  "Abrir bóveda histórica 180° / 360° ↗": "Open historical sky dome 180° / 360° ↗",
+  "Exportar estado JSON": "Export calculation state JSON",
+  "Compartir cielo / Share sky": "Share sky",
+  "Compartir cielo": "Share sky",
+  "Guía del planetario": "Planetarium guide",
+  "Bajo horizonte": "Below horizon",
+  "Sobre horizonte": "Above horizon",
+  "Orión": "Orion",
+  "Toro": "Taurus",
+  "Tauro": "Taurus",
+  "Carnero": "Aries",
+  "Ballena": "Cetus",
+  "Ganímedes": "Ganymede",
+  "Ío": "Io",
+  "Calisto": "Callisto",
+  "Altura z del astro": "Object z height",
+  "Plano eclíptico": "Ecliptic plane",
+  "Radios en UA": "AU radii",
+  "Elegí primero un personaje del selector para activar el cielo natal y el escenario de vida.": "Choose a figure first to enable birth sky and life scenario.",
+  "Sin coincidencias. Probá otro nombre.": "No matches. Try another name.",
+  "URL reproducible": "Reproducible URL",
+  "UA": "AU"
+});
