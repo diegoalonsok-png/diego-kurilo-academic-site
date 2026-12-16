@@ -1,14 +1,18 @@
-/* HELIOS · edición en castellano.
-   El sitio se publica en una sola lengua por página. Algunos módulos heredados conservan
-   textos alternativos en inglés y eligen la lengua leyendo el parámetro «lang» de la URL;
-   este archivo fija ese parámetro en «es» antes de que se ejecute cualquier otro script,
-   de modo que ninguna pantalla mezcle lenguas. No altera datos ni cálculos. */
+/* HELIOS · edition language (English default, Spanish edition under /helios/es/).
+   Legacy modules choose their language from the URL parameter «lang». This file runs before any
+   other script and answers that parameter from the edition being served, so no page mixes languages.
+   Old ?lang=es links are forwarded to the Spanish edition. No data or calculations are changed. */
 (function(){'use strict';
   try{
-    var get=URLSearchParams.prototype.get,has=URLSearchParams.prototype.has;
-    URLSearchParams.prototype.get=function(k){return k==='lang'?'es':get.call(this,k)};
+    var path=location.pathname, es=/\/helios\/es(\/|$)/.test(path);
+    var q=new URLSearchParams(location.search), asked=q.get('lang');
+    if(!es&&asked==='es'){
+      q.delete('lang');var rest=path.replace(/^(.*\/helios\/)/,'');var qs=q.toString();
+      location.replace(path.replace(/\/helios\/.*$/,'/helios/es/')+rest+(qs?'?'+qs:'')+location.hash);return;
+    }
+    var lang=es?'es':'en',get=URLSearchParams.prototype.get,has=URLSearchParams.prototype.has;
+    URLSearchParams.prototype.get=function(k){return k==='lang'?lang:get.call(this,k)};
     URLSearchParams.prototype.has=function(k){return k==='lang'?true:has.call(this,k)};
-    window.HeliosLanguage='es';
-    document.documentElement.lang='es';
+    window.HeliosLanguage=lang;document.documentElement.lang=lang;
   }catch(e){}
 })();

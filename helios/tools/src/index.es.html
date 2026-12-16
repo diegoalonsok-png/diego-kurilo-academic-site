@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0b111b;color:#e9eef5;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#8fcbe2}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.hero{max-width:1320px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,3vw,40px) 10px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(20px,3vw,44px);align-items:start}
+.eyebrow{font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#cfb27a;margin:0 0 12px}
+h1{font:400 clamp(32px,4.4vw,56px)/1.08 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.lede{font-size:clamp(16px,1.4vw,18px);color:#cbd6e2;max-width:62ch;margin:0 0 20px}
+.sky{position:relative;background:#060a12;border:1px solid #2a3a4f;border-radius:10px;padding:10px}
+#epochCanvas{display:block;width:100%;aspect-ratio:1/1;max-height:76vh;border-radius:6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.presets button{font:500 14px system-ui,sans-serif;color:#e9eef5;background:#111b29;border:1px solid #2f4258;border-radius:6px;padding:9px 13px;cursor:pointer}
+.presets button[aria-pressed="true"]{border-color:#cfb27a;color:#f1dfb8;background:#1d1a12}
+.presets button:focus-visible{outline:2px solid #cfb27a;outline-offset:2px}
+.card{background:#101927;border:1px solid #2a3a4f;border-radius:10px;padding:20px 22px}
+.card h2{font:400 26px/1.2 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 4px}
+.date{color:#cfb27a;font-size:14px;margin:0 0 12px}
+#epochText{color:#cbd6e2;margin:0 0 14px}
+dl.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+dl.facts div{background:#0b131f;border:1px solid #1f2d3f;border-radius:6px;padding:9px 11px}
+dt{font:600 10.5px/1.3 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#9fb0c3}
+dd{margin:3px 0 0;font:500 15px/1.35 system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;padding:10px 15px;border-radius:6px;background:#cfb27a;color:#14110a!important;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:#e9eef5!important;border:1px solid #3a4d64}
+.opts{display:flex;gap:16px;align-items:center;margin:10px 2px 0;color:#9fb0c3;font-size:13px}
+.method{color:#9fb0c3;font-size:13px;margin:12px 2px 0}
+.sections{max-width:1320px;margin:34px auto 0;padding:0 clamp(16px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.sections section{border-top:2px solid #cfb27a;padding:18px 2px 4px;scroll-margin-top:80px}
+.sections h2{font:400 28px/1.2 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 6px}
+.sections p{color:#b9c6d4;margin:0 0 12px}
+.sections ul{list-style:none;margin:0;padding:0}
+.sections li{border-bottom:1px solid #1d2a3b}
+.sections li a{display:block;padding:9px 0;color:#e9eef5;text-decoration:none}
+.sections li a:hover,.sections li a:focus-visible{color:#cfb27a}
+.sections li small{display:block;color:#93a4b7;font-size:13px}
+.principles{max-width:1320px;margin:40px auto 0;padding:24px clamp(16px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;border-top:1px solid #2a3a4f}
+.principles h3{font:600 12px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#cfb27a;margin:0 0 6px}
+.principles p{margin:0;color:#b9c6d4;font-size:15px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}dl.facts{grid-template-columns:1fr}}
+</style>
+<script src="vendor/astronomy.browser.min.js"></script><script src="helios-astrometry.js?v=1.0"></script>
+</head><body>
+<main id="hx-main">
+<div class="hero">
+ <div>
+  <p class="eyebrow">Cielo histórico · demostración</p>
+  <h1>El cielo de otra época, calculado estrella por estrella</h1>
+  <p class="lede">Elegí una fecha. HELIOS mueve cada estrella desde su posición medida por Hipparcos o Gaia DR3, aplica la precesión de largo plazo y la nutación de la IAU, y fija la rotación de la Tierra con el IERS o con ΔT histórico, cuya incertidumbre se informa.</p>
+  <div class="presets" role="group" aria-label="Fechas de ejemplo">
+   <button type="button" data-epoch="giza" aria-pressed="true">Giza, −2560</button>
+   <button type="button" data-epoch="meton" aria-pressed="false">Atenas, 432 a. C.</button>
+   <button type="button" data-epoch="tycho" aria-pressed="false">Herrevad, 1572</button>
+   <button type="button" data-epoch="hoy" aria-pressed="false">Buenos Aires, hoy</button>
+  </div>
+  <div class="sky"><canvas id="epochCanvas" role="img" aria-label="Carta del cielo visible para la fecha y el lugar elegidos; el centro es el cenit y el borde el horizonte"></canvas>
+   <div class="opts"><label><input type="checkbox" id="epochLines" checked> Figuras de constelaciones (IAU, convención moderna)</label></div></div>
+  <p class="method" id="epochCatalog">Cargando catálogos…</p>
+ </div>
+ <aside class="card" aria-live="polite">
+  <h2 id="epochTitle">Giza (Egipto)</h2>
+  <p class="date" id="epochDate">—</p>
+  <p id="epochText"></p>
+  <dl class="facts" id="epochFacts"></dl>
+  <div class="actions"><a class="btn" id="epochOpen" href="historical.html">Abrir en el simulador histórico</a><a class="btn ghost" href="methodology.html">Cómo se calcula</a></div>
+  <p class="method">Proyección azimutal equidistante: centro en el cenit, borde en el horizonte. El círculo dorado señala la estrella brillante (m ≤ 4) más cercana al polo celeste de la época.</p>
+ </aside>
+</div>
+
+<div class="sections">
+ <section id="planetario"><h2>Planetario</h2><p>El cielo de hoy desde cualquier lugar, con efemérides comprobables.</p><ul>
+  <li><a href="planetario.html">Planetario y efemérides<small>Posiciones, tabla de efemérides, fase lunar y próximo eclipse</small></a></li>
+  <li><a href="sky.html">Cielo 360°<small>Visor inmersivo a pantalla completa</small></a></li>
+  <li><a href="events.html">Eclipses y fenómenos<small>Conjunciones, elongaciones, equinoccios</small></a></li>
+  <li><a href="lunar.html">Fase lunar de hoy<small>Iluminación, edad y próximas fases</small></a></li>
+  <li><a href="stellar.html">Astrometría Gaia DR3<small>10 000 estrellas, propagación entre épocas</small></a></li></ul></section>
+ <section id="sistema-solar"><h2>Sistema solar</h2><p>Planetas, el Sol y laboratorios de dinámica.</p><ul>
+  <li><a href="planets.html">Atlas planetario<small>Parámetros físicos y mapas de misiones</small></a></li>
+  <li><a href="solar.html">Sol y clima espacial<small>Ciclo 25, escalas NOAA, imágenes SDO</small></a></li>
+  <li><a href="labs.html">Laboratorios de dinámica<small>Órbitas, tres cuerpos, tránsitos, relatividad</small></a></li></ul></section>
+ <section id="historico"><h2>Cielo histórico</h2><p>Fechas antiguas, calendarios, ciclos e instrumentos.</p><ul>
+  <li><a href="historical.html">Simulador del cielo histórico<small>−3000 a 3000, con incertidumbre de ΔT</small></a></li>
+  <li><a href="cycles.html">Ciclos astronómicos<small>Saros, metónico, calípico, exeligmos</small></a></li>
+  <li><a href="roman-calendar.html">Calendario romano<small>Calendas, nonas, idus y años consulares</small></a></li>
+  <li><a href="antikythera.html">Mecanismo de Anticitera<small>Modelo según Freeth et al. (2006, 2021)</small></a></li>
+  <li><a href="chronos.html">CHRONOS · cronología<small>Olimpiadas, juliano, gnomónica</small></a></li></ul></section>
+</div>
+
+<div class="principles">
+ <div><h3>Fuentes primarias</h3><p>Hipparcos 2007 y Gaia DR3 (ESA), efemérides de NASA/JPL, parámetros de la Tierra del IERS y modelos de la IAU, citados en cada módulo.</p></div>
+ <div><h3>Validación publicada</h3><p>Precesión y nutación idénticas a ERFA/SOFA; lugar aparente a ~0,02″; planetas y Luna contrastados con 180 vectores de JPL Horizons (diciembre de 2026 y diez fechas entre 1950 y 2040). <a href="science.html">Ver resultados</a>.</p></div>
+ <div><h3>Límites explícitos</h3><p>Lo calculado no se presenta como documentado; cada resultado indica escala de tiempo, calendario e incertidumbre.</p></div>
+ <div><h3>Citable y versionado</h3><p>Versión 3.0.0, registro de cambios y cita recomendada. <a href="autor.html">Autor y cita</a>.</p></div>
+</div>
+</main>
+<script src="epoch-sky.js?v=1.0"></script>
+</body></html>
