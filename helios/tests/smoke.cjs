@@ -196,7 +196,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert(await extra.locator('#cosmoExport').isDisabled());
     assert.equal(await extra.locator('#cosmoRows tr').count(),0);
     await extra.goto(new URL('teaching.html?lang=es',root).href);
-    assert.equal(await extra.locator('.lessons article').count(),8);
+    assert.equal(await extra.locator('.lessons article').count(),10);
     assert.match(await extra.locator('#lab-08').innerText(),/Cosmología/);
   });
   await test('scientific data integrity: missing CAD distance and imported filters',async()=>{
@@ -268,7 +268,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
       assert.match(await extra.locator('.academic-hero h1').innerText(),/Scientific laboratories/);
       assert.match(await extra.locator('#labCount').innerText(),/15 \/ 15/);
       await extra.goto(new URL('teaching.html?lang=es',root).href);
-      assert.equal(await extra.locator('.lessons article').count(),8);
+      assert.equal(await extra.locator('.lessons article').count(),10);
       assert.ok(await extra.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'teaching page overflow');
     }
   });
