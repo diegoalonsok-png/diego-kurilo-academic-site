@@ -28,6 +28,8 @@ jobs:
         run: python helios/tests/test_chronos_physics.py
       - name: Vector and stellar astrometry analytic checks
         run: node helios/tests/science-numerics.test.cjs
+      - name: CHRONOS runtime failure recovery
+        run: node --test helios/tests/chronos-runtime.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check helios/orbit-core.js
