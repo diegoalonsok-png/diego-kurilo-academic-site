@@ -30,8 +30,11 @@ jobs:
         run: node helios/tests/science-numerics.test.cjs
       - name: CHRONOS runtime failure recovery
         run: node --test helios/tests/chronos-runtime.test.cjs
+      - name: Blackbody physics and numerical integration
+        run: node --test helios/tests/thermal-core.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check helios/orbit-core.js
           node --check helios/labs.js
+          node --check helios/thermal-ui.js
           node --check helios/chronos-tools.js
