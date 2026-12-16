@@ -46,6 +46,10 @@ jobs:
         run: node --test helios/tests/transit-core.test.cjs
       - name: Advanced celestial and galactic dynamics
         run: node --test helios/tests/advanced-dynamics.test.cjs
+      - name: Statistical inference and uncertainty checks
+        run: node --test helios/tests/statistics-core.test.cjs
+      - name: General relativity analytic checks
+        run: node --test helios/tests/relativity-core.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check helios/orbit-core.js
@@ -55,6 +59,8 @@ jobs:
           node --check helios/spectroscopy-ui.js
           node --check helios/timeseries-ui.js
           node --check helios/transit-ui.js
+          node --check helios/statistics-ui.js
+          node --check helios/relativity-ui.js
           node --check helios/advanced-dynamics-ui.js
           node --check helios/cosmology-ui.js
           node --check helios/chronos-tools.js
