@@ -1,0 +1,348 @@
+"""HELIOS · registro editorial de páginas, secciones y fuentes.
+
+Fuente única para la cabecera común, los metadatos para compartir, el mapa del
+sitio y el apartado «Fuentes, método y límites» de cada módulo.  Editar aquí y
+ejecutar  python3 helios/tools/site_shell.py
+"""
+
+BASE = 'https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/'
+VERSION = '3.0.0'
+RELEASE_DATE = '2026-12-16'
+AUTHOR = 'Diego Kurilo'
+ORCID = 'https://orcid.org/0009-0004-3527-1588'
+OG_IMAGE = BASE + 'assets/og/helios-og.png'
+
+# ---------------------------------------------------------------------------
+# Bibliografía (Chicago, autor-fecha abreviado).  Solo obras verificables.
+# ---------------------------------------------------------------------------
+REFS = {
+ 'de440': 'Park, R. S., W. M. Folkner, J. G. Williams y D. H. Boggs. 2021. «The JPL Planetary and Lunar Ephemerides DE440 and DE441». <i>The Astronomical Journal</i> 161: 105. <a href="https://doi.org/10.3847/1538-3881/abd414">doi:10.3847/1538-3881/abd414</a>.',
+ 'horizons': 'NASA/JPL Solar System Dynamics. <i>Horizons On-Line Ephemeris System</i>. Jet Propulsion Laboratory, California Institute of Technology. <a href="https://ssd.jpl.nasa.gov/horizons/">ssd.jpl.nasa.gov/horizons</a>.',
+ 'vsop87': 'Bretagnon, P. y G. Francou. 1988. «Planetary Theories in Rectangular and Spherical Variables: VSOP87 Solutions». <i>Astronomy and Astrophysics</i> 202: 309–315.',
+ 'astronomy-engine': 'Cross, D. 2019–2025. <i>Astronomy Engine</i>, v2.1.19. Biblioteca de cálculo astronómico, licencia MIT. <a href="https://github.com/cosinekitty/astronomy">github.com/cosinekitty/astronomy</a>.',
+ 'expl-suppl': 'Urban, S. E. y P. K. Seidelmann, eds. 2013. <i>Explanatory Supplement to the Astronomical Almanac</i>. 3.ª ed. Mill Valley: University Science Books.',
+ 'meeus': 'Meeus, J. 1998. <i>Astronomical Algorithms</i>. 2.ª ed. Richmond: Willmann-Bell.',
+ 'iers2010': 'Petit, G. y B. Luzum, eds. 2010. <i>IERS Conventions (2010)</i>. IERS Technical Note 36. Fráncfort del Meno: Bundesamt für Kartographie und Geodäsie. <a href="https://www.iers.org/IERS/EN/Publications/TechnicalNotes/tn36.html">iers.org</a>.',
+ 'iers-finals': 'IERS Rapid Service/Prediction Center (U.S. Naval Observatory). <i>finals2000A.all</i>: parámetros de orientación de la Tierra, UT1−UTC (Boletín A). <a href="https://www.iers.org/IERS/EN/DataProducts/EarthOrientationData/eop.html">iers.org</a>.',
+ 'kaplan2005': 'Kaplan, G. H. 2005. <i>The IAU Resolutions on Astronomical Reference Systems, Time Scales, and Earth Rotation Models</i>. USNO Circular 179. Washington: U.S. Naval Observatory. <a href="https://arxiv.org/abs/astro-ph/0602086">arXiv:astro-ph/0602086</a>.',
+ 'vondrak2011': 'Vondrák, J., N. Capitaine y P. Wallace. 2011. «New Precession Expressions, Valid for Long Time Intervals». <i>Astronomy and Astrophysics</i> 534: A22. <a href="https://doi.org/10.1051/0004-6361/201117274">doi:10.1051/0004-6361/201117274</a>. Corrigendum: 2012, <i>A&amp;A</i> 541: C1.',
+ 'capitaine2003': 'Capitaine, N., P. T. Wallace y J. Chapront. 2003. «Expressions for IAU 2000 Precession Quantities». <i>Astronomy and Astrophysics</i> 412: 567–586. <a href="https://doi.org/10.1051/0004-6361:20031539">doi:10.1051/0004-6361:20031539</a>.',
+ 'mccarthy2003': 'McCarthy, D. D. y B. J. Luzum. 2003. «An Abridged Model of the Precession-Nutation of the Celestial Pole». <i>Celestial Mechanics and Dynamical Astronomy</i> 85: 37–49. <a href="https://doi.org/10.1023/A:1021762727016">doi:10.1023/A:1021762727016</a>.',
+ 'sofa': 'IAU SOFA Board. <i>IAU SOFA Software Collection</i>. International Astronomical Union. <a href="https://www.iausofa.org/">iausofa.org</a>; implementación libre ERFA: <a href="https://github.com/liberfa/erfa">github.com/liberfa/erfa</a>.',
+ 'gaia-dr3': 'Gaia Collaboration, A. Vallenari et al. 2023. «Gaia Data Release 3: Summary of the Content and Survey Properties». <i>Astronomy and Astrophysics</i> 674: A1. <a href="https://doi.org/10.1051/0004-6361/202243940">doi:10.1051/0004-6361/202243940</a>.',
+ 'gaia-mission': 'Gaia Collaboration, T. Prusti et al. 2016. «The Gaia Mission». <i>Astronomy and Astrophysics</i> 595: A1. <a href="https://doi.org/10.1051/0004-6361/201629272">doi:10.1051/0004-6361/201629272</a>.',
+ 'lindegren2021': 'Lindegren, L. et al. 2021. «Gaia Early Data Release 3: The Astrometric Solution». <i>Astronomy and Astrophysics</i> 649: A2. <a href="https://doi.org/10.1051/0004-6361/202039709">doi:10.1051/0004-6361/202039709</a>.',
+ 'hip2007': 'van Leeuwen, F. 2007. «Validation of the New Hipparcos Reduction». <i>Astronomy and Astrophysics</i> 474: 653–664. <a href="https://doi.org/10.1051/0004-6361:20078357">doi:10.1051/0004-6361:20078357</a>. Catálogo VizieR I/311.',
+ 'hip1997': 'ESA. 1997. <i>The Hipparcos and Tycho Catalogues</i>. ESA SP-1200. Noordwijk: ESA Publications Division.',
+ 'xhip': 'Anderson, E. y C. Francis. 2012. «XHIP: An Extended Hipparcos Compilation». <i>Astronomy Letters</i> 38: 331–346. <a href="https://doi.org/10.1134/S1063773712050015">doi:10.1134/S1063773712050015</a>.',
+ 'iau-wgsn': 'IAU Working Group on Star Names (WGSN). <i>IAU Catalog of Star Names</i>. International Astronomical Union. <a href="https://www.iau.org/public/themes/naming_stars/">iau.org</a>.',
+ 'iau-const': 'International Astronomical Union. <i>The Constellations</i>: 88 constelaciones y límites de Delporte (1930). <a href="https://www.iau.org/public/themes/constellations/">iau.org</a>.',
+ 'd3celestial': 'Frischauf, O. <i>d3-celestial</i>: datos de estrellas (Hipparcos, V ≤ 6) y figuras de constelaciones, licencia BSD-3. <a href="https://github.com/ofrohn/d3-celestial">github.com/ofrohn/d3-celestial</a>.',
+ 'morrison2004': 'Morrison, L. V. y F. R. Stephenson. 2004. «Historical Values of the Earth’s Clock Error ΔT and the Calculation of Eclipses». <i>Journal for the History of Astronomy</i> 35: 327–336. <a href="https://doi.org/10.1177/002182860403500305">doi:10.1177/002182860403500305</a>.',
+ 'stephenson2016': 'Stephenson, F. R., L. V. Morrison y C. Y. Hohenkerk. 2016. «Measurement of the Earth’s Rotation: 720 BC to AD 2015». <i>Proceedings of the Royal Society A</i> 472: 20160404. <a href="https://doi.org/10.1098/rspa.2016.0404">doi:10.1098/rspa.2016.0404</a>.',
+ 'espenak2006': 'Espenak, F. y J. Meeus. 2006. <i>Five Millennium Canon of Solar Eclipses: −1999 to +3000</i>. NASA/TP-2006-214141. Greenbelt: NASA Goddard Space Flight Center. <a href="https://eclipse.gsfc.nasa.gov/SEpubs/5MCSE.html">eclipse.gsfc.nasa.gov</a>.',
+ 'saemundsson': 'Sæmundsson, Þ. 1986. «Astronomical Refraction». <i>Sky and Telescope</i> 72: 70.',
+ 'nasa-eclipse': 'Espenak, F. <i>NASA Eclipse Web Site</i>. NASA Goddard Space Flight Center. <a href="https://eclipse.gsfc.nasa.gov/">eclipse.gsfc.nasa.gov</a>.',
+ 'usno-moon': 'U.S. Naval Observatory, Astronomical Applications Department. <i>Phases of the Moon</i>. <a href="https://aa.usno.navy.mil/data/MoonPhases">aa.usno.navy.mil</a>.',
+ 'nasa-svs-moon': 'NASA Scientific Visualization Studio. <i>Moon Phase and Libration</i>. NASA Goddard Space Flight Center. <a href="https://svs.gsfc.nasa.gov/">svs.gsfc.nasa.gov</a>.',
+ 'hathaway2015': 'Hathaway, D. H. 2015. «The Solar Cycle». <i>Living Reviews in Solar Physics</i> 12: 4. <a href="https://doi.org/10.1007/lrsp-2015-4">doi:10.1007/lrsp-2015-4</a>.',
+ 'silso': 'SILSO World Data Center. <i>The International Sunspot Number</i>. Royal Observatory of Belgium, Bruselas. <a href="https://www.sidc.be/SILSO/">sidc.be/SILSO</a>.',
+ 'swpc-cycle': 'NOAA Space Weather Prediction Center. <i>Solar Cycle Progression</i> y escalas de clima espacial R, S y G. <a href="https://www.swpc.noaa.gov/products/solar-cycle-progression">swpc.noaa.gov</a>.',
+ 'sdo': 'Pesnell, W. D., B. J. Thompson y P. C. Chamberlin. 2012. «The Solar Dynamics Observatory (SDO)». <i>Solar Physics</i> 275: 3–15. <a href="https://doi.org/10.1007/s11207-011-9841-3">doi:10.1007/s11207-011-9841-3</a>.',
+ 'wmm2025': 'NOAA National Centers for Environmental Information y British Geological Survey. 2024. <i>The World Magnetic Model 2025</i>. <a href="https://www.ncei.noaa.gov/products/world-magnetic-model">ncei.noaa.gov</a>.',
+ 'igrf13': 'Alken, P. et al. 2021. «International Geomagnetic Reference Field: The Thirteenth Generation». <i>Earth, Planets and Space</i> 73: 49. <a href="https://doi.org/10.1186/s40623-020-01288-x">doi:10.1186/s40623-020-01288-x</a>.',
+ 'nssdc': 'NASA Space Science Data Coordinated Archive. <i>Planetary Fact Sheets</i>. NASA Goddard Space Flight Center. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">nssdc.gsfc.nasa.gov</a>.',
+ 'iau-wgccre': 'Archinal, B. A. et al. 2018. «Report of the IAU Working Group on Cartographic Coordinates and Rotational Elements: 2015». <i>Celestial Mechanics and Dynamical Astronomy</i> 130: 22. <a href="https://doi.org/10.1007/s10569-017-9805-5">doi:10.1007/s10569-017-9805-5</a>.',
+ 'jpl-ssd-phys': 'NASA/JPL Solar System Dynamics. <i>Planetary Physical Parameters</i> y <i>Planetary Satellite Physical Parameters</i>. <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">ssd.jpl.nasa.gov</a>.',
+ 'freeth2006': 'Freeth, T. et al. 2006. «Decoding the Ancient Greek Astronomical Calculator Known as the Antikythera Mechanism». <i>Nature</i> 444: 587–591. <a href="https://doi.org/10.1038/nature05357">doi:10.1038/nature05357</a>.',
+ 'freeth2021': 'Freeth, T. et al. 2021. «A Model of the Cosmos in the Ancient Greek Antikythera Mechanism». <i>Scientific Reports</i> 11: 5821. <a href="https://doi.org/10.1038/s41598-021-84310-w">doi:10.1038/s41598-021-84310-w</a>.',
+ 'samuel1972': 'Samuel, A. E. 1972. <i>Greek and Roman Chronology: Calendars and Years in Classical Antiquity</i>. Handbuch der Altertumswissenschaft I.7. Múnich: C. H. Beck.',
+ 'bickerman1980': 'Bickerman, E. J. 1980. <i>Chronology of the Ancient World</i>. 2.ª ed. Londres: Thames and Hudson.',
+ 'hannah2005': 'Hannah, R. 2005. <i>Greek and Roman Calendars: Constructions of Time in the Classical World</i>. Londres: Duckworth.',
+ 'feeney2007': 'Feeney, D. 2007. <i>Caesar’s Calendar: Ancient Time and the Beginnings of History</i>. Berkeley: University of California Press.',
+ 'gibbs1976': 'Gibbs, S. L. 1976. <i>Greek and Roman Sundials</i>. New Haven: Yale University Press.',
+ 'vitruvius': 'Vitruvio. <i>De architectura</i>, libro IX (gnomónica, astronomía y relojes). Edición digital: <a href="https://vitruvius-digital-library.org/">Vitruvius Digital Library</a>.',
+ 'evans1998': 'Evans, J. 1998. <i>The History and Practice of Ancient Astronomy</i>. Nueva York: Oxford University Press.',
+ 'stellarium-web': 'Stellarium Web Engine. Noctua Software, licencia AGPL-3.0. <a href="https://github.com/Stellarium/stellarium-web-engine">github.com/Stellarium/stellarium-web-engine</a>.',
+ 'celestrak': 'Kelso, T. S. <i>CelesTrak</i>: elementos orbitales GP/TLE públicos. <a href="https://celestrak.org/">celestrak.org</a>.',
+ 'sgp4': 'Vallado, D. A., P. Crawford, R. Hujsak y T. S. Kelso. 2006. «Revisiting Spacetrack Report #3». AIAA 2006-6753. <a href="https://doi.org/10.2514/6.2006-6753">doi:10.2514/6.2006-6753</a>.',
+ 'vallado2013': 'Vallado, D. A. 2013. <i>Fundamentals of Astrodynamics and Applications</i>. 4.ª ed. Hawthorne: Microcosm Press.',
+ 'gvp': 'Global Volcanism Program. 2024. <i>Volcanoes of the World</i> (v. 5.x). Smithsonian Institution. <a href="https://volcano.si.edu/">volcano.si.edu</a>.',
+ 'usgs-eq': 'U.S. Geological Survey. <i>Earthquake Hazards Program: ComCat real-time feeds</i>. <a href="https://earthquake.usgs.gov/earthquakes/feed/">earthquake.usgs.gov</a>.',
+ 'unscear': 'UNSCEAR. 2008. <i>Sources and Effects of Ionizing Radiation</i>. Informe a la Asamblea General, vol. I, anexo B. Nueva York: Naciones Unidas.',
+ 'metno': 'Norwegian Meteorological Institute. <i>Locationforecast 2.0 API</i>. <a href="https://api.met.no/">api.met.no</a>.',
+ 'epic': 'NASA. <i>DSCOVR: EPIC — Earth Polychromatic Imaging Camera</i>. NASA Goddard Space Flight Center. <a href="https://epic.gsfc.nasa.gov/">epic.gsfc.nasa.gov</a>.',
+ 'dsn': 'NASA/JPL. <i>Deep Space Network Now</i>. Jet Propulsion Laboratory. <a href="https://eyes.jpl.nasa.gov/dsn/dsn.html">eyes.jpl.nasa.gov</a>.',
+ 'thompson2017': 'Thompson, A. R., J. M. Moran y G. W. Swenson Jr. 2017. <i>Interferometry and Synthesis in Radio Astronomy</i>. 3.ª ed. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-44431-4">doi:10.1007/978-3-319-44431-4</a>.',
+ 'bowditch': 'National Geospatial-Intelligence Agency. 2019. <i>The American Practical Navigator (Bowditch)</i>. Pub. No. 9. Springfield: NGA.',
+ 'simbad': 'Wenger, M. et al. 2000. «The SIMBAD Astronomical Database». <i>Astronomy and Astrophysics Supplement Series</i> 143: 9–22. <a href="https://doi.org/10.1051/aas:2000332">doi:10.1051/aas:2000332</a>.',
+ 'astropy2022': 'Astropy Collaboration, A. M. Price-Whelan et al. 2022. «The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Core Package». <i>The Astrophysical Journal</i> 935: 167. <a href="https://doi.org/10.3847/1538-4357/ac7c74">doi:10.3847/1538-4357/ac7c74</a>.',
+ 'nist-codata': 'Tiesinga, E., P. J. Mohr, D. B. Newell y B. N. Taylor. 2021. «CODATA Recommended Values of the Fundamental Physical Constants: 2018». <i>Reviews of Modern Physics</i> 93: 025010. <a href="https://doi.org/10.1103/RevModPhys.93.025010">doi:10.1103/RevModPhys.93.025010</a>.',
+ 'exoplanet-archive': 'NASA Exoplanet Science Institute. <i>NASA Exoplanet Archive</i>. IPAC/Caltech. <a href="https://exoplanetarchive.ipac.caltech.edu/">exoplanetarchive.ipac.caltech.edu</a>.',
+ 'starman-horizons': 'NASA/JPL Horizons, objeto −143205 (Tesla Roadster / Falcon Heavy, 2018-017A). <a href="https://ssd.jpl.nasa.gov/horizons/">ssd.jpl.nasa.gov/horizons</a>.',
+ 'wilkinson2019': 'Wilkinson, M. D. et al. 2016. «The FAIR Guiding Principles for Scientific Data Management and Stewardship». <i>Scientific Data</i> 3: 160018. <a href="https://doi.org/10.1038/sdata.2016.18">doi:10.1038/sdata.2016.18</a>.',
+}
+
+ASTRO_CORE = ['astronomy-engine', 'vsop87', 'de440', 'horizons', 'expl-suppl', 'iers2010']
+STARS = ['hip2007', 'gaia-dr3', 'lindegren2021', 'vondrak2011', 'mccarthy2003', 'sofa']
+TIME = ['iers-finals', 'kaplan2005', 'morrison2004', 'stephenson2016', 'espenak2006']
+
+# ---------------------------------------------------------------------------
+# Secciones
+# ---------------------------------------------------------------------------
+SECTIONS = [
+ ('planetario', 'Planetario', 'El cielo de hoy desde cualquier lugar: estrellas, planetas, Luna y fenómenos.'),
+ ('sistema-solar', 'Sistema solar', 'Planetas, el Sol y su ciclo de actividad, y laboratorios de dinámica.'),
+ ('historico', 'Cielo histórico', 'El cielo de fechas antiguas, calendarios, ciclos e instrumentos.'),
+]
+MINOR = [('metodo', 'Método'), ('autor', 'Autor y cita')]
+ANNEX = ('anexo', 'Anexo · Tierra y vuelos espaciales')
+
+# slug: (sección, título de menú, título de página, descripción, opciones)
+# opciones: menu (bool), index (bool), immersive (bool), dev (texto de aviso)
+P = {}
+def page(slug, sec, menu_title, title, desc, refs, method, **opt):
+    P[slug] = dict(slug=slug, sec=sec, menu=menu_title, title=title, desc=desc, refs=refs, method=method,
+                   in_menu=opt.get('in_menu', True), index=opt.get('index', True),
+                   immersive=opt.get('immersive', False), dev=opt.get('dev'), note=opt.get('note', ''),
+                   sources=opt.get('sources', True))
+
+# --- Portada y páginas de marco -------------------------------------------
+page('index.html', 'home', 'Inicio', 'HELIOS · Laboratorio de astronomía computacional y cielo histórico',
+     'El cielo de cualquier fecha histórica calculado con movimiento propio estelar (Hipparcos y Gaia DR3), precesión de largo plazo e IERS. Planetario, sistema solar y cronología antigua.',
+     ASTRO_CORE[:1] + STARS + TIME[:3],
+     'La demostración de portada calcula el cielo visible para un lugar y una fecha: posición de cada estrella propagada desde su época de catálogo con movimiento propio, paralaje y velocidad radial; precesión de Vondrák et al. (2011) y nutación IAU 2000B; planetas y Luna con Astronomy Engine. La rotación terrestre usa UT1 del IERS desde 1973 y, para fechas anteriores, ΔT de Espenak y Meeus (2006), cuya incertidumbre se informa en pantalla.',
+     in_menu=False)
+page('autor.html', 'autor', 'Autor y cita', 'Autor, versión, registro de cambios y cita de HELIOS',
+     'Autoría, versión 3.0.0, registro de cambios, licencia y forma recomendada de citar HELIOS, laboratorio independiente de astronomía computacional de Diego Kurilo.',
+     ['sofa', 'wilkinson2019'], '', in_menu=False, sources=False)
+page('anexo.html', 'anexo', 'Anexo · Tierra y vuelos espaciales', 'Anexo: Tierra y vuelos espaciales | HELIOS',
+     'Herramientas complementarias fuera del núcleo astronómico de HELIOS: satélites, sondas, cámaras espaciales, geofísica y meteorología, con sus fuentes institucionales.',
+     [], '', in_menu=False, sources=False)
+
+# --- Planetario -------------------------------------------------------------
+page('planetario.html', 'planetario', 'Planetario y efemérides', 'Planetario y efemérides | HELIOS',
+     'Planetario en el navegador: posiciones de planetas, Luna y estrellas para un lugar y una hora, tabla de efemérides, fase lunar, próximo eclipse y verificación con NASA/JPL Horizons.',
+     ASTRO_CORE + ['saemundsson', 'd3celestial', 'iau-const', 'iau-wgsn'] + STARS[:2] + TIME[:1],
+     'Las posiciones de los planetas proceden de las series VSOP87 de Astronomy Engine y la Luna de una teoría derivada de Brown; los vectores geocéntricos se reducen al equinoccio de fecha y se transforman a coordenadas horizontales del observador con refracción de Sæmundsson (opcional). La comparación con 80 vectores de JPL Horizons (DE440/DE441) del 14 al 21 de diciembre de 2026 da un RMS angular de 0,56″ a 15,1″ según el astro; otros 100 vectores en diez fechas entre 1950 y 2040 muestran que el error crece fuera del presente (Marte: hasta 11,9″). Las estrellas del atlas usan movimiento propio y paralaje (Hipparcos 2007 / Gaia DR3).',
+     note='Límites: precisión de minuto de arco en 1700–2200, que se degrada fuera de ese intervalo; la refracción no usa meteorología local; la visibilidad real depende del horizonte y del cielo local.')
+page('sky.html', 'planetario', 'Cielo 360°', 'Cielo 360° interactivo | HELIOS',
+     'Visor inmersivo del cielo en 360°: estrellas, constelaciones, planetas y Luna para cualquier lugar y hora, con búsqueda de astros.',
+     ASTRO_CORE[:2] + ['d3celestial', 'iau-const', 'iau-wgsn'],
+     'Visor de proyección esférica a pantalla completa con el mismo motor de efemérides que el planetario.', immersive=True)
+page('stellarium.html', 'planetario', 'Motor Stellarium', 'Stellarium Web Engine en HELIOS',
+     'Simulación del cielo con Stellarium Web Engine (licencia AGPL): Vía Láctea, catálogos estelares y objetos de cielo profundo desde observatorios y ciudades.',
+     ['stellarium-web', 'astronomy-engine'], 'Integra el motor de código abierto Stellarium Web Engine; sus catálogos y su modelo de cielo son los del proyecto Stellarium.', immersive=True)
+page('lunar.html', 'planetario', 'Fase lunar de hoy', 'Fase lunar de hoy y calendario lunar | HELIOS',
+     'Fase, iluminación y edad de la Luna para hoy, con las próximas fases principales calculadas para la zona horaria del observador.',
+     ['astronomy-engine', 'meeus', 'usno-moon', 'nasa-svs-moon', 'de440'],
+     'La fase se define por la diferencia de longitud eclíptica geocéntrica entre la Luna y el Sol (0°, 90°, 180°, 270°); la iluminación es la fracción del disco iluminado vista desde el centro de la Tierra. Los instantes de fase se obtienen por búsqueda numérica sobre esa diferencia.',
+     note='Límites: valores geocéntricos; la hora mostrada depende de la zona horaria elegida; la precisión típica de los instantes es de un minuto frente a USNO.')
+page('lunar-2027.html', 'planetario', 'Calendario lunar 2027', 'Calendario lunar 2027: fases de la Luna mes a mes | HELIOS',
+     'Las fases de la Luna de todo 2027, día por día, con descarga ICS y CSV para Buenos Aires y comparación con fuentes oficiales.',
+     ['astronomy-engine', 'usno-moon', 'nasa-svs-moon', 'meeus'],
+     'Calendario anual precalculado con el mismo método de búsqueda de fases; se publica el archivo de datos para su verificación independiente.')
+page('events.html', 'planetario', 'Eclipses y fenómenos', 'Eclipses, conjunciones y fenómenos astronómicos | HELIOS',
+     'Próximos eclipses de Sol y de Luna, conjunciones, elongaciones, tránsitos, equinoccios y solsticios calculados para el observador, con enlaces al canon de NASA.',
+     ['astronomy-engine', 'espenak2006', 'nasa-eclipse', 'meeus', 'de440'],
+     'Los fenómenos se calculan por búsqueda numérica de mínimos de separación angular y de cruces de longitud; los eclipses locales se evalúan con la geometría Sol–Luna–observador.',
+     note='Límites: las franjas y horarios oficiales deben consultarse en el canon de NASA; los eclipses locales no incluyen el perfil del limbo lunar.')
+page('stellar.html', 'planetario', 'Astrometría Gaia DR3', 'Laboratorio de astrometría estelar Gaia DR3 | HELIOS',
+     'Diez mil estrellas de Gaia DR3 con movimiento propio, paralaje e incertidumbres; propagación de coordenadas entre épocas y comparación con ERFA.',
+     ['gaia-dr3', 'gaia-mission', 'lindegren2021', 'sofa'],
+     'Las posiciones ICRS de Gaia DR3 (época J2016.0) se propagan con movimiento espacial lineal; la muestra de 7657 fuentes con solución completa se contrasta con ERFA (RMS 0,0003 mas a J2050).',
+     note='Límites: muestra limitada por brillo (G ≤ 8), no es un censo completo; las estrellas más brillantes que G ≈ 4 tienen astrometría Gaia degradada.')
+page('observatories.html', 'planetario', 'Observatorios', 'Observatorios astronómicos y lugares de observación | HELIOS',
+     'Observatorios profesionales del mundo con coordenadas, altitud y acceso directo al cielo calculado desde cada sitio.',
+     ['astronomy-engine', 'expl-suppl'], 'Directorio de observatorios con coordenadas geodésicas publicadas por cada institución; el cielo se calcula para esas coordenadas.')
+page('guia.html', 'planetario', 'Cómo observar', 'Cómo observar el cielo con HELIOS',
+     'Guía práctica para usar el planetario: elegir lugar y hora, buscar astros, interpretar altura y azimut y comprobar resultados.',
+     ['meeus', 'expl-suppl'], 'Guía de uso; no introduce cálculos propios.')
+
+# --- Sistema solar ----------------------------------------------------------
+page('planets.html', 'sistema-solar', 'Atlas planetario', 'Atlas planetario y lunar | HELIOS',
+     'Atlas de planetas y satélites con parámetros físicos y orbitales de referencia, rotación, inclinación axial y mapas derivados de observaciones de misiones de NASA y ESA.',
+     ['jpl-ssd-phys', 'nssdc', 'iau-wgccre', 'de440'],
+     'Los parámetros físicos proceden de las tablas de NASA/JPL y NSSDCA; los ejes de rotación siguen las recomendaciones del grupo de trabajo IAU WGCCRE. Los mapas son mosaicos de misiones identificadas en cada ficha.',
+     note='Límites: los mapas pueden ser composiciones o colores realzados (se indica en cada caso); las escalas visuales no son proporcionales salvo indicación.')
+page('solar.html', 'sistema-solar', 'Sol y clima espacial', 'Ciclo solar y clima espacial | HELIOS',
+     'El ciclo solar 25, las escalas de NOAA para tormentas de radio, radiación y geomagnéticas, y las imágenes del Solar Dynamics Observatory.',
+     ['hathaway2015', 'silso', 'swpc-cycle', 'sdo'],
+     'Los datos en tiempo real proceden de los servicios públicos de NOAA SWPC; las imágenes, de NASA SDO. HELIOS no produce pronósticos propios: muestra los publicados y su hora de emisión.',
+     note='Límites: el máximo del ciclo 25 se fija a posteriori con el número de manchas suavizado (SILSO); las fechas del ciclo 26 son estimaciones con incertidumbre de años.')
+page('labs.html', 'sistema-solar', 'Laboratorios de dinámica', 'Laboratorios científicos de dinámica y astrofísica | HELIOS',
+     'Laboratorios reproducibles de mecánica orbital, problema de tres cuerpos, tránsitos, estadística, relatividad, espectroscopía y cosmología, con su modelo y sus límites.',
+     ['vallado2013', 'nist-codata', 'exoplanet-archive', 'astropy2022', 'de440'],
+     'Cada laboratorio identifica su modelo (analítico, numérico o estadístico), sus constantes (CODATA 2018, IAU) y una prueba de regresión publicada en el repositorio.',
+     note='Límites: modelos didácticos y de investigación exploratoria; no sustituyen software de misión ni análisis revisados por pares.')
+
+# --- Cielo histórico --------------------------------------------------------
+page('historical.html', 'historico', 'Simulador del cielo histórico', 'Simulador del cielo histórico | HELIOS',
+     'El cielo de cualquier fecha entre −3000 y 3000 para un lugar dado, con movimiento propio y paralaje estelar, precesión de largo plazo, nutación IAU 2000B e incertidumbre de ΔT.',
+     ['astronomy-engine', 'vsop87'] + STARS + ['xhip'] + TIME + ['iau-const', 'd3celestial'],
+     'Las estrellas se propagan desde su época de catálogo (Gaia DR3 J2016.0 o Hipparcos J1991.25) con movimiento espacial rectilíneo, incluidos paralaje y velocidad radial; se aplican paralaje anual y aberración, precesión de Vondrák, Capitaine y Wallace (2011) con sesgo de marco IERS 2010 y nutación IAU 2000B. Los planetas se reducen con la misma matriz. Entre 1973 y 2027 la hora UTC se convierte a UT1 con el IERS; antes, la hora indicada es UT y TT − UT sigue a Espenak y Meeus (2006).',
+     note='Límites: σ(ΔT) ≈ 0,8·t² s con t = (año − 1820)/100 (Morrison y Stephenson 2004), es decir unos 31 min en −3000 (7,7° de rotación terrestre); las teorías planetarias truncadas pierden precisión fuera de 1700–2200; las figuras de constelaciones son convenciones modernas de la IAU.')
+page('cycles.html', 'historico', 'Ciclos astronómicos', 'Ciclos astronómicos y cronología antigua | HELIOS',
+     'Saros, metónico, calípico, octaeteris y exeligmos: períodos, residuos y su uso en la cronología antigua, con comparación numérica de eventos.',
+     ['espenak2006', 'freeth2006', 'evans1998', 'meeus', 'astronomy-engine'],
+     'Los períodos se expresan en meses sinódicos, dracónicos y anomalísticos medios; los residuos se calculan frente a las duraciones medias modernas.')
+page('chronos.html', 'historico', 'CHRONOS · cronología', 'CHRONOS: cronología astronómica y calendarios antiguos | HELIOS',
+     'Conversión entre años olímpicos, calendario romano y juliano, días julianos y geometría solar antigua, con un motor en Python ejecutado en el navegador.',
+     ['samuel1972', 'bickerman1980', 'hannah2005', 'meeus'],
+     'El cálculo se ejecuta en Pyodide con el módulo chronos.py publicado; las conversiones usan el calendario juliano proléptico y la cuenta astronómica de años (0 = 1 a. C.).')
+page('roman-calendar.html', 'historico', 'Calendario romano', 'Calendarium Romanum: calendario romano y juliano | HELIOS',
+     'Calendas, nonas e idus, años consulares y ab urbe condita, y un catálogo de acontecimientos con su grado de certeza documental.',
+     ['feeney2007', 'samuel1972', 'bickerman1980', 'hannah2005'],
+     'Las fechas se expresan en calendario juliano proléptico; las anteriores a la reforma de 46 a. C. se señalan como aproximadas, porque la intercalación republicana no es reconstruible con exactitud.')
+page('greek-calendar.html', 'historico', 'Calendarios griegos', 'Calendarios griegos locales | HELIOS',
+     'Comparación de meses de Atenas, Delos, Delfos y del mecanismo de Anticitera, sin convertir días ni suponer comienzos de año idénticos.',
+     ['samuel1972', 'hannah2005', 'freeth2006'], 'Alineación relativa de meses según la bibliografía especializada; no es una conversión día a día.')
+page('olympia.html', 'historico', 'Olimpiadas', 'Olimpiadas griegas: cronología desde 776 a. C. | HELIOS',
+     'Conversión de años históricos a la era olímpica convencional, que comienza en 776 a. C., con sus límites documentales.',
+     ['samuel1972', 'bickerman1980'], 'La era olímpica es una convención cronográfica posterior; la herramienta sitúa un año en el ciclo, no fecha un festival concreto.')
+page('antikythera.html', 'historico', 'Mecanismo de Anticitera', 'Mecanismo de Anticitera y ciclos astronómicos | HELIOS',
+     'Modelo didáctico del mecanismo de Anticitera: diales metónico, de saros y olímpico, con las relaciones de engranajes publicadas.',
+     ['freeth2006', 'freeth2021', 'evans1998'],
+     'Las relaciones de engranajes siguen las reconstrucciones publicadas por Freeth et al. (2006, 2021); la animación es un modelo, no una réplica mecánica.')
+page('gnomonica.html', 'historico', 'Gnomónica', 'Gnomónica: relojes de sol y sombras | HELIOS',
+     'Geometría del gnomon y de los relojes de sol antiguos: sombras, horas temporales y declinación solar, con referencia al libro IX de Vitruvio.',
+     ['gibbs1976', 'vitruvius', 'evans1998', 'meeus'], 'Geometría ideal del gnomon sobre plano horizontal; la declinación solar se introduce o se calcula para la fecha.')
+page('sextant.html', 'historico', 'Sextante y navegación', 'Sextante histórico y astronomía de posición | HELIOS',
+     'Reducción de alturas observadas con sextante: corrección de índice, depresión del horizonte, refracción y recta de altura.',
+     ['bowditch', 'meeus', 'simbad'], 'Sigue el procedimiento de reducción de alturas de la navegación astronómica (Bowditch); los datos estelares se consultan en SIMBAD.')
+for s, t in [('ancient-calendars.html', 'Calendarios antiguos'), ('sundials.html', 'Horologia Antiqua'), ('analemma.html', 'Analemma'),
+             ('solar-arcs.html', 'Arcus Solis'), ('ancient-clocks.html', 'Horae Romanae'), ('vitruvius.html', 'VITRVVIVS · Liber IX')]:
+    page(s, 'historico', t, t + ' | HELIOS', t + ': módulo en preparación de CHRONOS.', ['gibbs1976', 'vitruvius'], '',
+         in_menu=False, index=False, dev='Módulo en preparación: la interfaz está publicada para pruebas y no forma parte de la edición académica. Sus resultados no deben citarse.')
+
+# --- Método ------------------------------------------------------------------
+page('methodology.html', 'metodo', 'Metodología y límites', 'Métodos, fuentes y límites | HELIOS',
+     'Cómo calcula HELIOS: marcos de referencia, escalas de tiempo, precesión y nutación, catálogos estelares, validación con JPL y ERFA, y límites conocidos.',
+     ASTRO_CORE + STARS + TIME, '', sources=True)
+page('science.html', 'metodo', 'Validación con JPL y ERFA', 'Validación con NASA/JPL Horizons y ERFA | HELIOS',
+     'Comparación de HELIOS con 180 vectores de referencia de JPL Horizons y de la propagación Gaia con ERFA, con datos y sumas SHA-256 publicados.',
+     ['horizons', 'de440', 'sofa', 'gaia-dr3'], 'Las referencias se adquieren con flujos de trabajo reproducibles y se conservan con su suma SHA-256; los residuos valen solo para el intervalo y los astros indicados.')
+page('academic-standards.html', 'metodo', 'Normas académicas', 'Normas académicas, citación y reproducibilidad | HELIOS',
+     'Niveles de evidencia, reproducibilidad, política de fuentes y forma de citar HELIOS.', ['wilkinson2019'], '')
+page('research.html', 'metodo', 'Centro de investigación', 'Investigación, datos y fuentes astronómicas | HELIOS',
+     'Preguntas de investigación reproducibles con datos de JPL Horizons, Gaia DR3 y ERFA, y constructor de consultas ADQL.', ['horizons', 'gaia-dr3', 'sofa'], '')
+page('teaching.html', 'metodo', 'Docencia', 'Docencia y prácticas de laboratorio | HELIOS',
+     'Diez prácticas universitarias sugeridas sobre marcos de referencia, efemérides, astrometría y cronología, con criterios de evaluación.', ['meeus', 'expl-suppl', 'gaia-dr3'], '')
+page('academic-ai.html', 'metodo', 'Búsqueda académica asistida', 'Búsqueda académica asistida en archivos astronómicos | HELIOS',
+     'Búsqueda semántica local y consultas reproducibles a Crossref, SIMBAD, MAST, NASA Exoplanet Archive y GWOSC, con procedencia de cada resultado.',
+     ['simbad', 'exoplanet-archive'], 'La similitud semántica ordena resultados recuperados de archivos identificados; no genera ni interpreta observaciones.')
+
+# --- Anexo: Tierra y vuelos espaciales -------------------------------------
+ANNEX_PAGES = [
+ ('spaceflight.html', 'Satélites y sondas', 'Satélites, sondas y vuelos espaciales | HELIOS', 'Seguimiento de satélites con elementos GP de CelesTrak y posiciones de sondas interplanetarias consultadas en JPL Horizons.', ['celestrak', 'sgp4', 'horizons'], 'Las órbitas de satélites se propagan con SGP4 a partir de elementos GP públicos; su precisión disminuye con la antigüedad del conjunto de elementos.'),
+ ('satellites.html', 'Tierra orbital 3D', 'Satélites en órbita alrededor de la Tierra en 3D | HELIOS', 'Globo terrestre en 3D con satélites propagados con SGP4 a partir de los elementos orbitales de CelesTrak.', ['celestrak', 'sgp4', 'vallado2013'], 'Propagación SGP4; altitudes visualmente comprimidas.'),
+ ('starman.html', 'Tesla Roadster · Starman', 'Tesla Roadster y Starman en órbita solar | HELIOS', 'Posición heliocéntrica del Tesla Roadster lanzado en 2018, según JPL Horizons, con material audiovisual original de SpaceX.', ['starman-horizons'], 'Efemérides de JPL Horizons para el objeto −143205.'),
+ ('cameras.html', 'Cámaras de la Luna y Marte', 'Cámaras de la Luna, Marte y observatorios | HELIOS', 'Accesos a imágenes oficiales de LRO, Perseverance, Curiosity, Mars Express y cámaras públicas de observatorios.', ['sdo'], 'Directorio de fuentes oficiales; HELIOS no procesa las imágenes.'),
+ ('deep-space.html', 'Cámaras del sistema solar', 'Cámaras del sistema solar | HELIOS', 'Imágenes recientes publicadas por misiones de NASA y ESA en Marte, Júpiter, el Sol y la Tierra.', ['sdo', 'epic'], 'Directorio de imágenes oficiales con su fecha de publicación.'),
+ ('radio.html', 'Radioastronomía y DSN', 'Radioastronomía y Deep Space Network | HELIOS', 'Conversión de frecuencia y longitud de onda, resolución angular de una antena y acceso al seguimiento de la Deep Space Network.', ['thompson2017', 'dsn', 'nist-codata'], 'Resolución por el criterio de difracción θ ≈ 1,22 λ/D.'),
+ ('earth-live.html', 'La Tierra desde satélites', 'La Tierra y la Luna desde satélites | HELIOS', 'Imágenes recientes de la Tierra desde DSCOVR/EPIC, satélites geoestacionarios y mapas lunares.', ['epic'], 'Directorio de imágenes oficiales.'),
+ ('earth-dual.html', 'Tierra dual 3D', 'Tierra dual en 3D | HELIOS', 'Globo terrestre con capas de relieve y datos geográficos.', ['wmm2025'], 'Visualización geográfica.'),
+ ('magnetic.html', 'Campo magnético terrestre', 'Campo magnético terrestre en 3D (WMM2025) | HELIOS', 'Declinación, inclinación e intensidad del campo magnético terrestre calculadas con el Modelo Magnético Mundial 2025.', ['wmm2025', 'igrf13'], 'Evaluación del desarrollo en armónicos esféricos del WMM2025 (grado 12).'),
+ ('weather.html', 'Tiempo y océano', 'Tiempo y océano | HELIOS', 'Pronóstico meteorológico puntual del Instituto Meteorológico de Noruega y accesos a servicios oficiales.', ['metno'], 'Muestra el pronóstico publicado; no es un modelo propio.'),
+ ('volcanoes.html', 'Atlas volcánico', 'Atlas volcánico mundial | HELIOS', 'Volcanes holocenos del Global Volcanism Program de la Smithsonian Institution.', ['gvp'], 'Catálogo del Global Volcanism Program.'),
+ ('seismic.html', 'Sismos y tsunamis', 'Mapa de sismos y tsunamis | HELIOS', 'Sismos recientes del USGS y avisos oficiales de tsunami.', ['usgs-eq'], 'Datos del catálogo en tiempo real del USGS.'),
+ ('radiation.html', 'Radiación ambiental', 'Radiación ambiental | HELIOS', 'Referencias sobre radiación ionizante natural y accesos a redes oficiales de medición.', ['unscear'], 'Directorio de redes de medición y valores de referencia de UNSCEAR.'),
+]
+for s, m, t, d, r, me in ANNEX_PAGES:
+    page(s, 'anexo', m, t, d, r, me)
+
+REDIRECTS = {'planetario-virtual.html': 'planetario.html', 'stellarium-web.html': 'sky.html', 'traffic.html': 'anexo.html'}
+
+# ---------------------------------------------------------------------------
+# English edition (default).  slug: (menu, title, description, method, limits)
+# ---------------------------------------------------------------------------
+SECTIONS_EN = {'planetario': ('Planetarium', 'Today’s sky from anywhere: stars, planets, the Moon and events.'),
+               'sistema-solar': ('Solar System', 'Planets, the Sun and its activity cycle, and dynamics laboratories.'),
+               'historico': ('Historical Sky', 'The sky of ancient dates, calendars, cycles and instruments.')}
+LABELS_EN = {'metodo': 'Method', 'autor': 'Author & citation', 'anexo': 'Annex', 'anexo_long': 'Annex · Earth and spaceflight',
+             'skip': 'Skip to content', 'menu': 'Menu', 'home': 'HELIOS, home', 'sub': 'Computational astronomy laboratory',
+             'method_blurb': 'How results are computed, validated and cited.', 'path': 'Breadcrumb',
+             'sources': 'Sources, method and limits', 'm': 'Method', 'l': 'Limits', 'b': 'Bibliography and data', 'c': 'How to cite this module',
+             'accessed': 'accessed …', 'see': 'See <a href="autor.html#cita">Author &amp; citation</a> for the version DOI.',
+             'in': 'In', 'version': 'version', 'author_cite': 'Author, version and citation', 'code': 'Source code',
+             'noads': 'No advertising or trackers.', 'legal_role': 'architect specialising in urban planning',
+             'license': 'Texts under CC BY 4.0; code as stated in the repository', 'lang_switch': 'Español', 'lang_switch_label': 'Leer en español'}
+LABELS_ES = {'metodo': 'Método', 'autor': 'Autor y cita', 'anexo': 'Anexo', 'anexo_long': 'Anexo · Tierra y vuelos espaciales',
+             'skip': 'Ir al contenido', 'menu': 'Menú', 'home': 'HELIOS, inicio', 'sub': 'Laboratorio de astronomía computacional',
+             'method_blurb': 'Cómo se calcula, se valida y se cita.', 'path': 'Ruta',
+             'sources': 'Fuentes, método y límites', 'm': 'Método', 'l': 'Límites', 'b': 'Bibliografía y datos', 'c': 'Cómo citar este módulo',
+             'accessed': 'consultado el …', 'see': 'Véase <a href="autor.html#cita">Autor y cita</a> para el DOI de la versión.',
+             'in': 'En', 'version': 'versión', 'author_cite': 'Autor, versión y cita', 'code': 'Código fuente',
+             'noads': 'Sin publicidad ni rastreadores.', 'legal_role': 'arquitecto con orientación en urbanismo',
+             'license': 'Textos bajo CC BY 4.0; código según el repositorio', 'lang_switch': 'English', 'lang_switch_label': 'Read in English'}
+
+EN = {
+ 'index.html': ('Home', 'HELIOS · Computational astronomy laboratory and historical sky',
+   'The sky of any historical date, computed with stellar proper motion (Hipparcos and Gaia DR3), long-term precession and IERS Earth orientation. Planetarium, Solar System and ancient chronology.',
+   'The home demonstration computes the visible sky for a place and date: each star is propagated from its catalogue epoch with proper motion, parallax and radial velocity; Vondrák et al. (2011) precession and IAU 2000B nutation are applied; planets and the Moon come from Astronomy Engine. Earth rotation uses IERS UT1 from 1973 onwards and, for earlier dates, the Espenak and Meeus (2006) ΔT, whose uncertainty is shown on screen.', ''),
+ 'autor.html': ('Author & citation', 'Author, version, change log and citation of HELIOS',
+   'Authorship, version 3.0.0, change log, licence and recommended citation of HELIOS, an independent computational astronomy laboratory by Diego Kurilo.', '', ''),
+ 'anexo.html': ('Annex · Earth and spaceflight', 'Annex: Earth and spaceflight | HELIOS',
+   'Complementary tools outside the astronomical core of HELIOS: satellites, probes, space cameras, geophysics and weather, with their institutional sources.', '', ''),
+ 'planetario.html': ('Planetarium & ephemerides', 'Planetarium and ephemerides | HELIOS',
+   'Browser planetarium: positions of planets, the Moon and stars for any place and time, ephemeris table, lunar phase, next eclipse and verification against NASA/JPL Horizons.',
+   'Planetary positions come from Astronomy Engine’s VSOP87 series and the Moon from a theory derived from Brown; geocentric vectors are reduced to the equinox of date and converted to the observer’s horizontal coordinates with optional Sæmundsson refraction. Against 80 JPL Horizons vectors (DE440/DE441) for 14–21 December 2026 the angular RMS is 0.56″ to 15.1″ depending on the body; another 100 vectors on ten dates between 1950 and 2040 show the error growing away from the present (Mars: up to 11.9″). Atlas stars use proper motion and parallax (Hipparcos 2007 / Gaia DR3).',
+   'Arc-minute precision within 1700–2200, degrading outside that interval; refraction does not use local weather; actual visibility depends on the local horizon and sky.'),
+ 'sky.html': ('360° sky', 'Interactive 360° sky | HELIOS', 'Immersive 360° sky viewer: stars, constellations, planets and the Moon for any place and time, with object search.', 'Full-screen spherical-projection viewer using the same ephemeris engine as the planetarium.', ''),
+ 'stellarium.html': ('Stellarium engine', 'Stellarium Web Engine in HELIOS', 'Sky simulation with Stellarium Web Engine (AGPL licence): Milky Way, star catalogues and deep-sky objects from observatories and cities.', 'Integrates the open-source Stellarium Web Engine; its catalogues and sky model are those of the Stellarium project.', ''),
+ 'lunar.html': ('Today’s Moon phase', 'Today’s Moon phase and lunar calendar | HELIOS', 'Phase, illumination and age of the Moon today, with the next principal phases computed for the observer’s time zone.',
+   'Phase is defined by the difference in geocentric ecliptic longitude between the Moon and the Sun (0°, 90°, 180°, 270°); illumination is the illuminated fraction of the disc seen from Earth’s centre. Phase instants are found by numerical search on that difference.',
+   'Geocentric values; displayed times depend on the selected time zone; typical agreement with USNO is about one minute.'),
+ 'lunar-2027.html': ('2027 lunar calendar', '2027 Moon phases: full-year lunar calendar | HELIOS', 'Every Moon phase of 2027, day by day, with ICS and CSV downloads for Buenos Aires and comparison with official sources.', 'Pre-computed annual calendar using the same phase search; the data file is published for independent verification.', ''),
+ 'events.html': ('Eclipses & events', 'Eclipses, conjunctions and astronomical events | HELIOS', 'Upcoming solar and lunar eclipses, conjunctions, elongations, transits, equinoxes and solstices computed for the observer, linked to NASA’s canon.',
+   'Events are found by numerical search for minima of angular separation and longitude crossings; local eclipses are evaluated from Sun–Moon–observer geometry.',
+   'Official paths and times should be checked in NASA’s canon; local eclipses ignore the lunar limb profile.'),
+ 'stellar.html': ('Gaia DR3 astrometry', 'Gaia DR3 stellar astrometry laboratory | HELIOS', 'Ten thousand Gaia DR3 stars with proper motion, parallax and uncertainties; coordinate propagation between epochs compared with ERFA.',
+   'Gaia DR3 ICRS positions (epoch J2016.0) are propagated with linear space motion; the 7,657 sources with full solutions are compared with ERFA (RMS 0.0003 mas at J2050).',
+   'Brightness-limited sample (G ≤ 8), not a complete census; stars brighter than G ≈ 4 have degraded Gaia astrometry.'),
+ 'observatories.html': ('Observatories', 'Astronomical observatories and observing sites | HELIOS', 'Professional observatories worldwide with coordinates, altitude and direct access to the sky computed from each site.', 'Directory of observatories with geodetic coordinates published by each institution; the sky is computed for those coordinates.', ''),
+ 'guia.html': ('How to observe', 'How to observe the sky with HELIOS', 'Practical guide to the planetarium: choosing place and time, finding objects, reading altitude and azimuth, and checking results.', 'User guide; it introduces no calculations of its own.', ''),
+ 'planets.html': ('Planetary atlas', 'Planetary and lunar atlas | HELIOS', 'Atlas of planets and satellites with reference physical and orbital parameters, rotation, axial tilt and observation-derived maps from NASA and ESA missions.',
+   'Physical parameters come from NASA/JPL and NSSDCA tables; rotation axes follow the IAU WGCCRE recommendations. Maps are mission mosaics identified on each card.',
+   'Maps may be composites or enhanced colour (stated in each case); visual scales are not proportional unless stated.'),
+ 'solar.html': ('Sun & space weather', 'Solar cycle and space weather | HELIOS', 'Solar Cycle 25, NOAA scales for radio blackouts, radiation and geomagnetic storms, and Solar Dynamics Observatory imagery.',
+   'Real-time data come from NOAA SWPC public services and images from NASA SDO. HELIOS issues no forecasts of its own: it shows those published, with their issue time.',
+   'The Cycle 25 maximum is fixed retrospectively from the smoothed sunspot number (SILSO); Cycle 26 dates are estimates uncertain by years.'),
+ 'labs.html': ('Dynamics laboratories', 'Scientific laboratories in dynamics and astrophysics | HELIOS', 'Reproducible laboratories in orbital mechanics, the three-body problem, transits, statistics, relativity, spectroscopy and cosmology, each with its model and limits.',
+   'Each laboratory states its model (analytical, numerical or statistical), its constants (CODATA 2018, IAU) and a regression test published in the repository.',
+   'Teaching and exploratory research models; they do not replace mission software or peer-reviewed analyses.'),
+ 'historical.html': ('Historical sky simulator', 'Historical sky simulator | HELIOS', 'The sky of any date between −3000 and 3000 from a given place, with stellar proper motion and parallax, long-term precession, IAU 2000B nutation and ΔT uncertainty.',
+   'Stars are propagated from their catalogue epoch (Gaia DR3 J2016.0 or Hipparcos J1991.25) with rectilinear space motion including parallax and radial velocity; annual parallax and aberration are applied, then Vondrák, Capitaine and Wallace (2011) precession with the IERS 2010 frame bias and IAU 2000B nutation. Planets are reduced with the same matrix. Between 1973 and 2027 UTC is converted to UT1 with IERS data; before, the input time is UT and TT − UT follows Espenak and Meeus (2006).',
+   'σ(ΔT) ≈ 0.8·t² s with t = (year − 1820)/100 (Morrison and Stephenson 2004), about 31 min at −3000 (7.7° of Earth rotation); truncated planetary theories lose precision outside 1700–2200; constellation figures are modern IAU conventions.'),
+ 'cycles.html': ('Astronomical cycles', 'Astronomical cycles and ancient chronology | HELIOS', 'Saros, Metonic, Callippic, octaeteris and exeligmos: periods, residuals and their use in ancient chronology, with numerical comparison of events.', 'Periods are expressed in mean synodic, draconic and anomalistic months; residuals are computed against modern mean durations.', ''),
+ 'chronos.html': ('CHRONOS · chronology', 'CHRONOS: astronomical chronology and ancient calendars | HELIOS', 'Conversion between Olympiad years, the Roman and Julian calendars, Julian days and ancient solar geometry, with a Python engine running in the browser.', 'Computation runs in Pyodide with the published chronos.py module; conversions use the proleptic Julian calendar and astronomical year numbering (0 = 1 BCE).', ''),
+ 'roman-calendar.html': ('Roman calendar', 'Calendarium Romanum: Roman and Julian calendar | HELIOS', 'Kalends, Nones and Ides, consular and ab urbe condita years, and a catalogue of events with their degree of documentary certainty.', 'Dates are given in the proleptic Julian calendar; those before the reform of 46 BCE are marked approximate, because Republican intercalation cannot be reconstructed exactly.', ''),
+ 'greek-calendar.html': ('Greek calendars', 'Local Greek calendars | HELIOS', 'Comparison of the months of Athens, Delos, Delphi and the Antikythera mechanism, without day conversion or assuming identical year beginnings.', 'Relative month alignment from the specialist literature; not a day-by-day conversion.', ''),
+ 'olympia.html': ('Olympiads', 'Greek Olympiads: chronology from 776 BCE | HELIOS', 'Conversion of historical years to the conventional Olympic era beginning in 776 BCE, with its documentary limits.', 'The Olympic era is a later chronographic convention; the tool places a year in the cycle, it does not date a particular festival.', ''),
+ 'antikythera.html': ('Antikythera mechanism', 'The Antikythera mechanism and astronomical cycles | HELIOS', 'Teaching model of the Antikythera mechanism: Metonic, Saros and Olympiad dials with the published gear ratios.', 'Gear ratios follow the reconstructions published by Freeth et al. (2006, 2021); the animation is a model, not a mechanical replica.', ''),
+ 'gnomonica.html': ('Gnomonics', 'Gnomonics: sundials and shadows | HELIOS', 'Geometry of the gnomon and ancient sundials: shadows, temporal hours and solar declination, with reference to Book IX of Vitruvius.', 'Ideal gnomon geometry on a horizontal plane; solar declination is entered or computed for the date.', ''),
+ 'sextant.html': ('Sextant & navigation', 'Historical sextant and position astronomy | HELIOS', 'Reduction of sextant altitudes: index correction, dip, refraction and the line of position.', 'Follows the sight-reduction procedure of celestial navigation (Bowditch); stellar data are queried from SIMBAD.', ''),
+ 'methodology.html': ('Methods & limits', 'Methods, sources and limits | HELIOS', 'How HELIOS computes: reference frames, time scales, precession and nutation, star catalogues, validation against JPL and ERFA, and known limits.', '', ''),
+ 'science.html': ('Validation: JPL & ERFA', 'Validation against NASA/JPL Horizons and ERFA | HELIOS', 'Comparison of HELIOS with 180 JPL Horizons reference vectors and of the Gaia propagation with ERFA, with published data and SHA-256 hashes.', 'References are acquired with reproducible workflows and kept with their SHA-256 hash; residuals apply only to the stated interval and bodies.', ''),
+ 'academic-standards.html': ('Academic standards', 'Academic standards, citation and reproducibility | HELIOS', 'Evidence levels, reproducibility, source policy and how to cite HELIOS.', '', ''),
+ 'research.html': ('Research centre', 'Research, data and astronomical sources | HELIOS', 'Reproducible research questions with JPL Horizons, Gaia DR3 and ERFA data, and an ADQL query builder.', '', ''),
+ 'teaching.html': ('Teaching', 'Teaching and laboratory exercises | HELIOS', 'Ten suggested university exercises on reference frames, ephemerides, astrometry and chronology, with assessment criteria.', '', ''),
+ 'academic-ai.html': ('Assisted literature search', 'Assisted search in astronomical archives | HELIOS', 'Local semantic search and reproducible queries to Crossref, SIMBAD, MAST, the NASA Exoplanet Archive and GWOSC, with the provenance of each result.', 'Semantic similarity ranks results retrieved from identified archives; it neither generates nor interprets observations.', ''),
+ 'spaceflight.html': ('Satellites & probes', 'Satellites, space probes and spaceflight | HELIOS', 'Satellite tracking with CelesTrak GP elements and interplanetary probe positions queried from JPL Horizons.', 'Satellite orbits are propagated with SGP4 from public GP elements; accuracy decreases with element-set age.', ''),
+ 'satellites.html': ('Orbital Earth 3D', 'Satellites orbiting the Earth in 3D | HELIOS', '3D globe with satellites propagated with SGP4 from CelesTrak orbital elements.', 'SGP4 propagation; altitudes visually compressed.', ''),
+ 'starman.html': ('Tesla Roadster · Starman', 'The Tesla Roadster and Starman in solar orbit | HELIOS', 'Heliocentric position of the Tesla Roadster launched in 2018, from JPL Horizons, with original SpaceX footage.', 'JPL Horizons ephemerides for object −143205.', ''),
+ 'cameras.html': ('Moon & Mars cameras', 'Moon, Mars and observatory cameras | HELIOS', 'Access to official imagery from LRO, Perseverance, Curiosity, Mars Express and public observatory cameras.', 'Directory of official sources; HELIOS does not process the images.', ''),
+ 'deep-space.html': ('Solar System cameras', 'Solar System cameras | HELIOS', 'Recent images published by NASA and ESA missions at Mars, Jupiter, the Sun and the Earth.', 'Directory of official images with their publication date.', ''),
+ 'radio.html': ('Radio astronomy & DSN', 'Radio astronomy and the Deep Space Network | HELIOS', 'Frequency–wavelength conversion, antenna angular resolution and access to Deep Space Network tracking.', 'Resolution from the diffraction criterion θ ≈ 1.22 λ/D.', ''),
+ 'earth-live.html': ('Earth from satellites', 'The Earth and Moon from satellites | HELIOS', 'Recent images of the Earth from DSCOVR/EPIC, geostationary satellites and lunar maps.', 'Directory of official images.', ''),
+ 'earth-dual.html': ('Dual Earth 3D', 'Dual Earth in 3D | HELIOS', 'Earth globe with relief and geographic layers.', 'Geographic visualisation.', ''),
+ 'magnetic.html': ('Earth’s magnetic field', 'Earth’s magnetic field in 3D (WMM2025) | HELIOS', 'Declination, inclination and intensity of the geomagnetic field computed with the World Magnetic Model 2025.', 'Evaluation of the WMM2025 spherical-harmonic expansion (degree 12).', ''),
+ 'weather.html': ('Weather & ocean', 'Weather and ocean | HELIOS', 'Point forecast from the Norwegian Meteorological Institute and links to official services.', 'Shows the published forecast; not a model of its own.', ''),
+ 'volcanoes.html': ('Volcano atlas', 'World volcano atlas | HELIOS', 'Holocene volcanoes from the Smithsonian Institution’s Global Volcanism Program.', 'Global Volcanism Program catalogue.', ''),
+ 'seismic.html': ('Earthquakes & tsunamis', 'Earthquake and tsunami map | HELIOS', 'Recent earthquakes from the USGS and official tsunami warnings.', 'Data from the USGS real-time catalogue.', ''),
+ 'radiation.html': ('Environmental radiation', 'Environmental radiation | HELIOS', 'References on natural ionising radiation and links to official monitoring networks.', 'Directory of monitoring networks and UNSCEAR reference values.', ''),
+}
+for _s, _t in [('ancient-calendars.html', 'Ancient calendars'), ('sundials.html', 'Horologia Antiqua'), ('analemma.html', 'Analemma'),
+               ('solar-arcs.html', 'Arcus Solis'), ('ancient-clocks.html', 'Horae Romanae'), ('vitruvius.html', 'VITRVVIVS · Liber IX')]:
+    EN[_s] = (_t, _t + ' | HELIOS', _t + ': CHRONOS module in preparation.', '', '')
+DEV_EN = 'Module in preparation: the interface is published for testing and is not part of the academic edition. Its results should not be cited.'

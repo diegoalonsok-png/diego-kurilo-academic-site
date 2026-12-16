@@ -1,11 +1,12 @@
 {
-  "name": "HELIOS Computational Astronomy",
+  "name": "HELIOS · Laboratorio de astronomía computacional",
   "short_name": "HELIOS",
   "start_url": "./index.html",
   "scope": "./",
+  "lang": "es",
   "display": "standalone",
-  "background_color": "#131313",
-  "theme_color": "#191919",
+  "background_color": "#0b111b",
+  "theme_color": "#0b111b",
   "icons": [
     {
       "src": "helios-icon.svg",

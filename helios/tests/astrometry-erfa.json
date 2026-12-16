@@ -1,0 +1,8 @@
+{
+  "generated": "2026-12-16",
+  "reference": "pyerfa 2.0.1.5 (ERFA, derived from IAU SOFA)",
+  "precession_ltpb_max_matrix_element_difference_mas": {"epochs": [-3000,-2500,-1000,0,500,1000,1500,1900,2000,2026.96,2500,4000], "max": 6.9e-8},
+  "nutation_nut00b_difference_mas": {"epochs": "same", "max": 0},
+  "space_motion_vs_starpm_arcsec": {"Sirius, Arcturus, Polaris, -3000..2027": "<= 0.005", "Barnard's star (most extreme case, not in atlas)": {"-3000": 1.935, "-1000": 0.826, "0": 0.400, "1000": 0.109}, "note": "residual = light-time terms omitted in HELIOS linear space motion"},
+  "full_apparent_place_vs_atci13_minus_eo_mas": {"Sirius 2026-12-17": 1.3, "Sirius 1500": 14.6, "Arcturus 2026-12-17": 6.6, "Arcturus 1500": 8.1, "Vega 2026-12-17": 6.3, "Vega 1500": 22.1, "note": "ERFA uses IAU 2006/2000A and light deflection; HELIOS uses Vondrák 2011 + IAU 2000B, no deflection"}
+}

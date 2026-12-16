@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#0b111b;color:#e9eef5;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:980px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,40px)}h1{font:400 clamp(32px,4vw,50px)/1.1 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 12px}h2{font:400 26px/1.2 "Iowan Old Style",Palatino,Georgia,serif;margin:34px 0 10px;padding-top:18px;border-top:1px solid #2a3a4f}h3{font:600 12px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#cfb27a;margin:22px 0 6px}p,li{color:#cfd8e3}a{color:#8fcbe2}.eyebrow{font:600 11px/1.3 system-ui;letter-spacing:.2em;text-transform:uppercase;color:#cfb27a}.cite{font:13.5px/1.55 ui-monospace,Menlo,monospace;background:#0d1622;border:1px solid #2a3a4f;border-radius:6px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid #22324a;vertical-align:top}th{color:#9fb0c3;font-weight:600;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.grid a{display:block;border:1px solid #2a3a4f;border-radius:8px;padding:14px 16px;text-decoration:none;color:#e9eef5;background:#101927}.grid a small{display:block;color:#9fb0c3;margin-top:4px;font-size:13.5px;line-height:1.45}.grid a:hover,.grid a:focus-visible{border-color:#cfb27a}</style></head><body><main><p class="eyebrow">Autoría · versión · cita</p>
+<h1>Autor, versión y cita</h1>
+<p>HELIOS es un laboratorio independiente de astronomía computacional dedicado al cielo observable y al cielo histórico. Lo diseña, programa y mantiene <strong>Diego Kurilo</strong>, arquitecto con orientación en urbanismo (Universidad de Flores, 2008), investigador de la teoría arquitectónica de Vitruvio y editor de Sophia Lux Ediciones Académicas. <a href="https://orcid.org/0009-0004-3527-1588">ORCID 0009-0004-3527-1588</a> · <a href="../about.html">Biografía</a>.</p>
+<p>HELIOS no es un producto institucional ni cuenta con aval de las instituciones cuyos datos utiliza; reutiliza datos y modelos públicos de NASA/JPL, ESA, IERS, IAU y NOAA, citados en cada módulo, y publica sus validaciones para que cualquiera pueda repetirlas.</p>
+<h2 id="version">Versión vigente</h2>
+<table><tbody><tr><th scope="row">Versión</th><td>3.0.0 (2026-12-16)</td></tr>
+<tr><th scope="row">Código y datos</th><td><a href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/tree/main/helios">github.com/diegoalonsok-png/diego-kurilo-academic-site/helios</a></td></tr>
+<tr><th scope="row">Identificador persistente</th><td id="doi">DOI de Zenodo: <em>pendiente de asignación</em> al archivar la versión 3.0.0. Los metadatos de depósito (CITATION.cff y .zenodo.json) ya están en el repositorio.</td></tr>
+<tr><th scope="row">Licencias</th><td>Textos y figuras propias: CC BY 4.0. Bibliotecas y catálogos de terceros: sus licencias respectivas (Astronomy Engine, MIT; d3-celestial, BSD-3; Stellarium Web Engine, AGPL-3.0; datos Gaia, condiciones de ESA).</td></tr>
+<tr><th scope="row">Publicidad</th><td>Ninguna. HELIOS no muestra anuncios ni usa rastreadores.</td></tr></tbody></table>
+<h2 id="cita">Cómo citar</h2>
+<h3>Chicago (autor-fecha)</h3>
+<p class="cite">Kurilo, Diego. 2026. <i>HELIOS: laboratorio de astronomía computacional y cielo histórico</i>. Versión 3.0.0. https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/</p>
+<h3>BibTeX</h3>
+<p class="cite">@software{kurilo_helios_2026,
+  author  = {Kurilo, Diego},
+  title   = {HELIOS: laboratorio de astronomía computacional y cielo histórico},
+  version = {3.0.0},
+  year    = {2026},
+  url     = {https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/},
+  note    = {ORCID 0009-0004-3527-1588}
+}</p>
+<p>Al citar un resultado, indicá además el lugar, la fecha, la escala de tiempo y el calendario usados, que cada módulo muestra junto al cálculo. Más detalle en <a href="academic-standards.html">Normas académicas</a>.</p>
+<h2 id="cambios">Registro de cambios</h2>
+<h3>3.0.0 · 16 de diciembre de 2026</h3>
+<ul>
+<li><strong>Cielo histórico:</strong> las estrellas del atlas se propagan con movimiento propio, paralaje y velocidad radial (Gaia DR3 o Hipparcos 2007) en lugar de posiciones fijas J2000; paralaje anual y aberración.</li>
+<li><strong>Precesión de largo plazo</strong> de Vondrák, Capitaine y Wallace (2011) con sesgo de marco IERS 2010, válida para todo el intervalo −3000 a 3000; <strong>nutación IAU 2000B completa</strong> (77 términos) en lugar de la serie abreviada de cinco términos.</li>
+<li><strong>Escalas de tiempo:</strong> conversión UTC → UT1 con los parámetros del IERS (finals2000A) desde 1973; ΔT histórico de Espenak y Meeus con su incertidumbre (Morrison y Stephenson 2004) informada en pantalla.</li>
+<li>Validación de las nuevas rutinas contra ERFA 2.0.1.5: precesión y nutación sin diferencias apreciables (&lt; 10⁻⁷ mas); lugar aparente a ≈ 0,02″ (<a href="tests/astrometry-erfa.json">informe</a>).</li>
+<li>Portada nueva con una sola demostración (el cielo de una fecha histórica); el planetario pasa a <a href="planetario.html">planetario.html</a>.</li>
+<li>Una sola lengua (castellano) en todas las pantallas; menú común de tres entradas (Planetario, Sistema solar, Cielo histórico) sin duplicados; anexo separado para Tierra y vuelos espaciales.</li>
+<li>Metadatos para compartir corregidos (Open Graph, Twitter), imagen de vista previa, dirección, título y descripción propios por módulo; mapa del sitio regenerado.</li>
+<li>Apartado «Fuentes, método y límites» con bibliografía en cada módulo; módulos incompletos marcados «en preparación» y excluidos del índice.</li>
+<li>Se retiró la publicidad.</li></ul>
+<h3>Versiones anteriores</h3>
+<p>Instantáneas de desarrollo de diciembre de 2026 (validación con JPL Horizons, laboratorio Gaia DR3, laboratorios de dinámica): <a href="CHANGELOG.md">CHANGELOG.md</a> y <a href="QUALITY-REVIEW.md">QUALITY-REVIEW.md</a> en el repositorio.</p>
+<h2 id="erratas">Erratas y correcciones</h2>
+<p>Las correcciones se registran aquí con su fecha. Para comunicar un error, abrí un aviso en el <a href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/issues">repositorio</a> indicando la página, los datos de entrada y la fuente con la que comparaste.</p>
+</main></body></html>

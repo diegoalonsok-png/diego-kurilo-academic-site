@@ -1,0 +1,12 @@
+{
+  "title": "HELIOS: laboratorio de astronomía computacional y cielo histórico",
+  "upload_type": "software",
+  "version": "3.0.0",
+  "publication_date": "2026-12-16",
+  "creators": [{"name": "Kurilo, Diego", "orcid": "0009-0004-3527-1588"}],
+  "description": "Laboratorio web de astronomía de posición y cielo histórico: propagación estelar con Hipparcos 2007 y Gaia DR3, precesión de largo plazo (Vondrák et al. 2011), nutación IAU 2000B, UT1 del IERS y ΔT histórico con incertidumbre; validado contra ERFA y NASA/JPL Horizons.",
+  "language": "spa",
+  "license": "cc-by-4.0",
+  "keywords": ["astronomy", "historical astronomy", "astrometry", "Gaia DR3", "Hipparcos", "precession", "planetarium"],
+  "related_identifiers": [{"identifier": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/", "relation": "isSupplementTo", "scheme": "url"}]
+}

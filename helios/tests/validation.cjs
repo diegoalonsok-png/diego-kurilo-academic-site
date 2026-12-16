@@ -64,7 +64,7 @@ test('Historical eclipse uses dynamical time and proleptic Gregorian date',()=>{
 });
 test('Published comparison tables agree with both manifests',async()=>{
   const series=await Promise.all(['jpl-epochs','jpl-reference'].map(async f=>JSON.parse(await read('data/'+f+'/manifest.json')).entries));
-  for(const file of ['index.html','methodology.html']) {
+  for(const file of ['planetario.html','methodology.html']) {
     const table=(await read(file)).split('class="evidence-table"')[1].split('</table>')[0];
     for(let i=0;i<10;i++) {
       const tr=table.split('target='+series[0][i].id+'#reference')[1].split('</tr>')[0];

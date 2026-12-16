@@ -3,20 +3,20 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
 (async () => {
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}:{})});
   const report = [];
   async function test(name, fn) {
     try { await fn(); report.push({name,status:'PASS'}); }
     catch(e) { report.push({name,status:'FAIL',error:String(e)}); }
   }
-  for(const width of [1440,390]) for(const lang of ['es','en']) {
+  for(const width of [1440,390]) for(const lang of ['es']) {
     const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true,serviceWorkers:'block'});
     const page=await context.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(String(e)));
     const tag=lang+' '+width;
     const check=async(name,fn)=>test(tag+' '+name,fn);
     try {
-      await page.goto(root+'?lang='+lang,{waitUntil:'domcontentloaded',timeout:30000});
+      await page.goto(root+'planetario.html',{waitUntil:'domcontentloaded',timeout:30000});
       await check('engine and ephemerides',async()=>{await page.waitForFunction(()=>document.querySelectorAll('#rows tr').length>0,{timeout:20000});assert.equal(await page.locator('html').getAttribute('lang'),lang)});
       await check('Jupiter figure, labels and responsive controls',async()=>{
         const layout=await page.evaluate(()=>{
@@ -175,7 +175,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert(await extra.locator('#thermalExport').isDisabled());
     assert.equal(await extra.locator('#thermalRows tr').count(),0);
     await extra.goto(new URL('labs.html#thermal',root).href);
-    assert.match(await extra.locator('#thermalHeading').innerText(),/Thermal radiation/);
+    assert.match(await extra.locator('#thermalHeading').innerText(),/Radiación térmica/);
   });
   await test('cosmology laboratory, distance duality and CSV',async()=>{
     await extra.goto(new URL('labs.html?lang=es#cosmology',root).href);
@@ -225,7 +225,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     await extra.locator('#range').selectOption('1996');
     await extra.waitForFunction(()=>document.getElementById('extrema').textContent.includes('100.0'));
     await extra.locator('#range').selectOption('2019');
-    assert.match(await extra.locator('#extrema').innerText(),/Observed extrema unavailable/);
+    assert.match(await extra.locator('#extrema').innerText(),/Extremos observados no disponibles/);
     await extra.unroute('**/observed-solar-cycle-indices.json');
     await extra.unroute('**/predicted-solar-cycle.json');
   });
@@ -265,7 +265,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
       await extra.locator('#labFilter').selectOption('all');
       assert.ok(await extra.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'lab page overflow');
       await extra.goto(new URL('labs.html',root).href);
-      assert.match(await extra.locator('.academic-hero h1').innerText(),/Scientific laboratories/);
+      assert.match(await extra.locator('.academic-hero h1').innerText(),/Laboratorios científicos/);
       assert.match(await extra.locator('#labCount').innerText(),/21 \/ 21/);
       await extra.goto(new URL('teaching.html?lang=es',root).href);
       assert.equal(await extra.locator('.lessons article').count(),10);
@@ -293,7 +293,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     await extra.goto(new URL('historical.html?lang=en&person=3&event=scenario',root).href);
     await extra.waitForFunction(()=>document.querySelectorAll('#rows tr').length>0);
     assert.match(await extra.locator('#cultureSource').getAttribute('href'),/cdli\.earth\/artifacts\/479385/);
-    assert.match(await extra.locator('#epoch').innerText(),/UT \(model\)/);
+    assert.match(await extra.locator('#epoch').innerText(),/ΔT .* s ± \d+ s/);
     await extra.locator('#day').fill('2026-02-30');
     await extra.locator('#apply').click();
     assert.equal(await extra.locator('#rows tr').count(),0);
@@ -305,7 +305,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
   });
   await test('international coordinates, hemispheres and transfer to Sky 360',async()=>{
     const stamp='2026-03-20T12:00:00.000Z';
-    await extra.goto(new URL('index.html?lang=en&date='+encodeURIComponent(stamp),root).href);
+    await extra.goto(new URL('planetario.html?date='+encodeURIComponent(stamp),root).href);
     await extra.waitForFunction(()=>document.querySelectorAll('#rows tr').length>0);
     const links=async()=>new URL(await extra.locator('a.hero-sky').getAttribute('href'));
     for(const [entry,lat,lon] of [['51.5074, -0.1278',51.5074,-.1278],['33° 52′ 8″ S, 151° 12′ 33″ E',-(33+52/60+8/3600),151+12/60+33/3600],['0, 0',0,0]]){
@@ -315,9 +315,9 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
       const u=await links();assert.equal(u.searchParams.get('date'),stamp);
     }
     await extra.locator('#coordinateQuery').fill('91, 200');await extra.locator('#coordinateGo').click();
-    assert.match(await extra.locator('#coordinateStatus').innerText(),/Invalid coordinates/);
+    assert.match(await extra.locator('#coordinateStatus').innerText(),/Coordenadas inválidas/);
     assert.equal((await links()).searchParams.get('lat'),'0');
-    await extra.goto(new URL('index.html?obs=paranal&date='+encodeURIComponent(stamp),root).href);
+    await extra.goto(new URL('planetario.html?obs=paranal&date='+encodeURIComponent(stamp),root).href);
     await extra.waitForFunction(()=>new URL(document.querySelector('a.hero-sky').href).searchParams.get('height')==='2637');
     const u=await links();assert.ok(Math.abs(+u.searchParams.get('lat')+24.63)<.1);
     await extra.goto(u.href);
@@ -343,7 +343,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
   await test('irregular light curves and candidate period reproducibility',async()=>{
     await extra.goto(new URL('labs.html?lang=en#timeseries',root).href);
     await extra.locator('#tsDemo').click();await extra.locator('#tsRun').click();
-    assert.match(await extra.locator('#tsResult').innerText(),/Candidate period = 2\.000000 d/);
+    assert.match(await extra.locator('#tsResult').innerText(),/Período candidato = 2\.000000 d/);
     assert.match(await extra.locator('#tsStatus').innerText(),/Synthetic/);
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#tsPhaseExport').click()]);
     const csv=fs.readFileSync(await dl.path(),'utf8');assert.match(csv,/residual,provenance/);assert.match(csv,/synthetic/);assert.equal(csv.trim().split(/\r?\n/).length,91);
@@ -377,7 +377,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert.match(await extra.locator('#gaiaAnalysisStatus').innerText(),/BP\/RP: 1/);
     assert.equal(await extra.locator('#gaiaStats tr').count(),3);
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#gaiaCSV').click()]);
-    const data=fs.readFileSync(await dl.path(),'utf8');assert.match(data,/1,10,0\.1,2,5,4\.740470463/);assert.match(data,/2,10,0\.1,,5/);assert.match(data,/User-imported CSV/);
+    const data=fs.readFileSync(await dl.path(),'utf8');assert.match(data,/1,10,0\.1,2,5,4\.740470463/);assert.match(data,/2,10,0\.1,,5/);assert.match(data,/CSV importado por el usuario/);
     await extra.locator('#gaiaSNR').fill('4');assert(await extra.locator('#gaiaCSV').isDisabled());await extra.locator('#gaiaAnalyze').click();assert.equal(await extra.locator('#gaiaStats tr').count(),0);
     await extra.locator('#gaiaSNR').fill('10');await extra.locator('#gaiaAnalyze').click();
     await extra.locator('#gaiaPlotMode').selectOption('velocity');assert(await extra.locator('#gaiaCSV').isEnabled());
@@ -385,7 +385,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
   await test('transit candidate photometry and invalidation',async()=>{
     await extra.goto(new URL('labs.html?lang=en#transit',root).href);
     await extra.locator('#trDemo').click();await extra.locator('#trRun').click();
-    assert.match(await extra.locator('#trResult').innerText(),/Candidate period = 2\.000000 d/);
+    assert.match(await extra.locator('#trResult').innerText(),/Período candidato = 2\.000000 d/);
     assert.match(await extra.locator('#trResult').innerText(),/Relative depth = 1\.0000%/);
     assert.match(await extra.locator('#trStatus').innerText(),/Synthetic/);
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#trExport').click()]);
@@ -395,11 +395,11 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
   await test('advanced celestial and galactic dynamics instruments',async()=>{
     await extra.goto(new URL('labs.html?lang=en#cr3bp',root).href);
     await extra.locator('#crRows tr').first().waitFor();assert.equal(await extra.locator('#crRows tr').count(),5);
-    assert.match(await extra.locator('#crStatus').innerText(),/Completed.*linearly stable/);
+    assert.match(await extra.locator('#crStatus').innerText(),/Completado.*linealmente estables/);
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#crCSV').click()]);
     assert.match(fs.readFileSync(await dl.path(),'utf8'),/jacobi,mu,dt/);
     await extra.locator('#crMu').fill('0.1');await extra.locator('#crL4').click();
-    assert.match(await extra.locator('#crStatus').innerText(),/not linearly stable/);
+    assert.match(await extra.locator('#crStatus').innerText(),/no linealmente estables/);
     await extra.locator('#crDt').fill('0');await extra.locator('#crRun').click();assert(await extra.locator('#crCSV').isDisabled());
     assert.match(await extra.locator('#gdStatus').innerText(),/Model only/);
     await extra.locator('#gdHalo').fill('0');assert(await extra.locator('#gdCSV').isDisabled());await extra.locator('#gdRun').click();
@@ -416,7 +416,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#stExport').click()]);
     const data=fs.readFileSync(await dl.path(),'utf8');assert.match(data,/covariance,chi2,dof/);assert.equal(data.trim().split(/\r?\n/).length,4);
     await extra.locator('#mcRE').fill('0');await extra.locator('#mcTE').fill('0');await extra.locator('#mcN').fill('1000');await extra.locator('#mcRun').click();
-    assert.match(await extra.locator('#mcStatus').innerText(),/Median = 1\.000000.*Rejected = 0\/1000/);
+    assert.match(await extra.locator('#mcStatus').innerText(),/Mediana = 1\.000000.*Rechazadas = 0\/1000/);
     const [m]=await Promise.all([extra.waitForEvent('download'),extra.locator('#mcExport').click()]);assert.equal(fs.readFileSync(await m.path(),'utf8').trim().split(/\r?\n/).length,1001);
     await extra.locator('#mcT').fill('0');assert(await extra.locator('#mcExport').isDisabled());await extra.locator('#mcRun').click();assert(await extra.locator('#mcExport').isDisabled());
   });
@@ -424,7 +424,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     await extra.goto(new URL('labs.html?lang=en#relativity',root).href);
     assert.match(await extra.locator('#grStatus').innerText(),/rₛ = 29\.53/);
     assert.match(await extra.locator('#grOrbitStatus').innerText(),/42\.9.*arcsec\/century/);
-    await extra.locator('#grBeta').fill('0');await extra.locator('#grLens').click();assert.match(await extra.locator('#grLensStatus').innerText(),/formally infinite/);
+    await extra.locator('#grBeta').fill('0');await extra.locator('#grLens').click();assert.match(await extra.locator('#grLensStatus').innerText(),/formalmente infinita/);
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#grCSV').click()]);
     const csv=fs.readFileSync(await dl.path(),'utf8');assert.match(csv,/weak_field_precession/);assert.match(csv,/exact_alignment,true/);
     await extra.locator('#grDS').fill('50');await extra.locator('#grLens').click();assert.match(await extra.locator('#grLensStatus').innerText(),/Source must be behind lens/);
