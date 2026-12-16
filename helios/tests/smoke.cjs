@@ -225,6 +225,24 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     await extra.unroute('**/observed-solar-cycle-indices.json');
     await extra.unroute('**/predicted-solar-cycle.json');
   });
+  await test('ICS 2026 geological boundaries and nominal age labels',async()=>{
+    await extra.goto(new URL('labs.html',root).href);
+    const age=async(n,label)=>{await extra.locator('#deepTime').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},String(n));assert.match(await extra.locator('#deepAge').innerText(),label);};
+    await age(4020,/Arcaico/);await age(4040,/Hádico/);await age(4031,/Arcaico/);
+    assert.match(await extra.locator('#deepText').innerText(),/4031 ± 3 Ma/);
+    await age(539,/Proterozoico/);await age(538,/Paleozoico/);await age(252,/Paleozoico/);await age(251,/Mesozoico/);await age(66,/Cenozoico/);await age(0,/Cenozoico/);
+  });
+  await test('radiation rejects blank values and clears obsolete query',async()=>{
+    await extra.goto(new URL('radiation.html',root).href);
+    const base={latitude:-34.6,longitude:-58.38,captured_at:new Date(Date.now()-3600000).toISOString(),unit:'usv/h',device_id:'synthetic-test'};
+    const readings=[{...base,value:0.15},{...base,value:''},{...base,value:' '},{...base,value:false},{...base,value:null},{...base,value:0}];
+    await extra.locator('#file').setInputFiles({name:'synthetic-radiation.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(readings))});
+    await extra.waitForFunction(()=>document.querySelectorAll('#rows tr').length===2);
+    assert(await extra.locator('#export').isEnabled());
+    await extra.locator('#radius').selectOption('10');
+    assert.equal(await extra.locator('#rows tr').count(),0);
+    assert(await extra.locator('#export').isDisabled());
+  });
   await extra.close();
   await browser.close();
   fs.writeFileSync('helios-smoke-results.json',JSON.stringify(report,null,2));
