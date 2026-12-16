@@ -3,7 +3,7 @@
 (function(root){'use strict';
 function muCheck(mu){if(!Number.isFinite(mu)||mu<1e-6||mu>.5)throw RangeError('Mass fraction must be 0.000001–0.5');}
 function field(mu,x,y){const a=x+mu,b=x-1+mu,r1=Math.hypot(a,y),r2=Math.hypot(b,y);if(Math.min(r1,r2)<1e-4)throw RangeError('Near-primary singularity');return {gx:x-(1-mu)*a/r1**3-mu*b/r2**3,gy:y-(1-mu)*y/r1**3-mu*y/r2**3,omega:(x*x+y*y)/2+(1-mu)/r1+mu/r2};}
-function points(mu){muCheck(mu);const f=x=>field(mu,x,0).gx,eps=1e-4,root=(lo,hi)=>{let a=f(lo),b=f(hi);if(a*b>=0)throw Error('Root not bracketed');for(let i=0;i<80;i++){const m=(lo+hi)/2,c=f(m);if(a*c<=0){hi=m;b=c}else{lo=m;a=c}}return (lo+hi)/2;};return [{name:'L1',x:root(-mu+eps,1-mu-eps),y:0},{name:'L2',x:root(1-mu+eps,3),y:0},{name:'L3',x:root(-3,-mu-eps),y:0},{name:'L4',x:.5-mu,y:Math.sqrt(3)/2},{name:'L5',x:.5-mu,y:-Math.sqrt(3)/2}].map(p=>({...p,C:2*field(mu,p.x,p.y).omega}));}
+function points(mu){muCheck(mu);const f=x=>field(mu,x,0).gx,eps=2e-4,root=(lo,hi)=>{let a=f(lo),b=f(hi);if(a*b>=0)throw Error('Root not bracketed');for(let i=0;i<80;i++){const m=(lo+hi)/2,c=f(m);if(a*c<=0){hi=m;b=c}else{lo=m;a=c}}return (lo+hi)/2;};return [{name:'L1',x:root(-mu+eps,1-mu-eps),y:0},{name:'L2',x:root(1-mu+eps,3),y:0},{name:'L3',x:root(-3,-mu-eps),y:0},{name:'L4',x:.5-mu,y:Math.sqrt(3)/2},{name:'L5',x:.5-mu,y:-Math.sqrt(3)/2}].map(p=>({...p,C:2*field(mu,p.x,p.y).omega}));}
 function jacobi(mu,s){return 2*field(mu,s[0],s[1]).omega-s[2]**2-s[3]**2;}
 function deriv(mu,s){const [x,y,vx,vy]=s,q=field(mu,x,y);return [vx,vy,q.gx+2*vy,q.gy-2*vx];}
 function step(mu,s,h){const a=deriv(mu,s),b=deriv(mu,s.map((v,i)=>v+h*a[i]/2)),c=deriv(mu,s.map((v,i)=>v+h*b[i]/2)),d=deriv(mu,s.map((v,i)=>v+h*c[i]));return s.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);}
