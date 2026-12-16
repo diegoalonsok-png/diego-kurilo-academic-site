@@ -143,6 +143,7 @@ def main():
                     srv[h] = num(r['rvz_radvel'])
             break
     print('SIMBAD radial velocities:', len(srv))
+    MANUAL_RV = {71683: -21.4, 71681: -18.6, 32349: -5.5, 37279: -3.2, 69673: -5.2, 97649: -26.1, 16537: 16.4, 19849: -42.3}  # SIMBAD, transcribed
 
     out, counts = {}, {'gaia': 0, 'hip': 0, 'none': 0, 'rv_gaia': 0, 'rv_xhip': 0, 'rv_none': 0}
     for h in sorted(hips):
@@ -173,6 +174,9 @@ def main():
         elif h in xrv:
             rv, rvs = xrv[h], 'X'
             counts['rv_xhip'] += 1
+        elif h in MANUAL_RV and h not in srv:
+            rv, rvs = MANUAL_RV[h], 'L'
+            counts['rv_literature'] = counts.get('rv_literature', 0) + 1
         elif srv.get(h) is not None:
             rv, rvs = srv[h], 'S'
             counts['rv_simbad'] = counts.get('rv_simbad', 0) + 1

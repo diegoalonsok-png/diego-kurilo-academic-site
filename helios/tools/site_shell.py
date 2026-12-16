@@ -367,7 +367,20 @@ def footer_html(lang):
             f'<a style="display:inline" href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/tree/main/helios">{L["code"]}</a> · {L["noads"]}</p></footer><!--/hx-foot-->')
 
 
+def only(s, lang):
+    """data-only="es" blocks stay (hidden) in the English source; data-only="en" blocks are removed from the Spanish copy."""
+    if lang == 'en':
+        return re.sub(r'(<\w+)([^>]*\sdata-only="es")(?![^>]*\shidden)', r'\1 hidden\2', s)
+    while True:
+        m = re.search(r'<(\w+)[^>]*\sdata-only="en"', s)
+        if not m:
+            break
+        s = s[:m.start()] + s[match_close(s, m.start(), m.group(1)):]
+    return re.sub(r'(<\w+) hidden([^>]*\sdata-only="es")', r'\1\2', s)
+
+
 def shell(s, p, lang):
+    s = only(s, lang)
     s = fix_head(s, p, lang)
     for a, b in [('<!--hx-bar-->', '<!--/hx-bar-->'), ('<!--hx-sources-->', '<!--/hx-sources-->'), ('<!--hx-foot-->', '<!--/hx-foot-->')]:
         s = strip_block(s, a, b)
