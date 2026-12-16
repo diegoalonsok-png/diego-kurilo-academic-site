@@ -1,0 +1,49 @@
+/* HELIOS academic workspace. Scoped to scientific labs and teaching. */
+@media screen {
+body.helios-lab-workspace,body.helios-teaching-workspace{margin:0;color:var(--ink)}
+.helios-lab-workspace main,.helios-teaching-workspace main{width:100%;box-sizing:border-box;min-width:0;max-width:1450px;margin:auto;padding:clamp(14px,3vw,42px)}
+.helios-lab-workspace main *, .helios-teaching-workspace main *{box-sizing:border-box}
+.academic-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(22px,4vw,52px);border:1px solid var(--line);border-radius:17px;background:radial-gradient(ellipse at 85% 20%,#2b405550,transparent 66%),#101721;margin-bottom:24px}
+.academic-hero h1,.helios-teaching-workspace main h1{font:350 clamp(32px,4vw,58px)/1.08 system-ui,sans-serif;letter-spacing:-.045em;margin:10px 0 18px}
+.academic-hero p{max-width:66ch;color:var(--muted);margin:0 0 12px}
+.academic-hero-art{width:100%;max-height:210px;display:block}
+.academic-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.academic-hero-actions a,.lab-toolbar a{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:#182332;font-size:13px}
+.academic-hero-actions a:first-child{background:var(--gold);color:#16191e;border-color:var(--gold);font-weight:650}
+.lab-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 12px}
+.lab-toolbar label{min-width:min(100%,240px);flex:1;display:grid;gap:5px;color:var(--muted);font-size:12px}
+.lab-toolbar input,.lab-toolbar select{width:100%;padding:11px;min-width:0}
+.lab-catalogue{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important;gap:12px!important}
+.lab-catalogue .tile{display:flex;flex-direction:column;gap:7px;padding:18px;min-width:0;border-radius:11px!important;border:1px solid var(--line)!important}
+.lab-catalogue .tile:hover{outline:1px solid var(--gold);outline-offset:-1px}
+.lab-catalogue .tile strong{font-size:16px;line-height:1.35;color:var(--ink)}
+.lab-catalogue .tile p{color:var(--muted);line-height:1.5;margin:0}
+.lab-catalogue .tile small{color:var(--muted)}
+.lab-classification{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:650}
+.lab-index{display:inline-block;min-width:25px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lab-catalogue .tile[hidden]{display:none!important}
+.lab-catalogue .tile:focus-visible,.lab-toolbar input:focus-visible{outline:2px solid var(--gold)}
+.helios-lab-workspace main>section{margin:22px 0;padding:clamp(15px,2.2vw,28px);border-top:1px solid #526070!important;scroll-margin-top:18px;min-width:0}
+.helios-lab-workspace main>section h2{font:450 clamp(21px,2.1vw,30px)/1.2 system-ui,sans-serif;letter-spacing:-.025em;margin:8px 0 18px}
+.helios-lab-workspace main>section h3{font-size:17px;margin-top:22px}
+.helios-lab-workspace .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));align-items:end;gap:12px}
+.helios-lab-workspace .tools>*{min-width:0;max-width:100%}
+.helios-lab-workspace .tools label{min-width:0}
+.helios-lab-workspace .tools input,.helios-lab-workspace .tools select{width:100%;max-width:100%}
+.helios-lab-workspace canvas{width:100%;max-width:100%;height:clamp(265px,34vw,420px);border:1px solid #364354;border-radius:9px!important;touch-action:pan-y}
+.helios-lab-workspace #galaxyPlot{touch-action:none}
+.helios-lab-workspace .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.helios-lab-workspace .split>*{min-width:0}
+.helios-lab-workspace .scroll{max-width:100%;overflow:auto}
+.helios-lab-workspace .note{font-size:13px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+.helios-lab-workspace details{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0;background:#0b131d}
+.helios-lab-workspace details summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.helios-lab-workspace main>section p{overflow-wrap:anywhere}
+.helios-teaching-workspace .lessons article{min-width:0;border-top:2px solid var(--gold)!important;padding:22px;border-radius:12px}
+.helios-teaching-workspace .lessons h2{font:450 23px/1.25 system-ui,sans-serif;letter-spacing:-.02em}
+.helios-teaching-workspace .lessons h3{font-size:13px;color:var(--gold);letter-spacing:.04em}
+.helios-teaching-workspace .lessons p{overflow-wrap:anywhere}
+.helios-teaching-workspace #rubric{overflow-x:auto}
+@media(max-width:760px){.academic-hero{grid-template-columns:1fr;gap:14px}.academic-hero-art{max-height:135px}.helios-lab-workspace .split{grid-template-columns:minmax(0,1fr)}.helios-lab-workspace .tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}.helios-teaching-workspace .lessons{grid-template-columns:minmax(0,1fr)}}
+}
+@media print{.lab-toolbar,.academic-hero-art,.academic-hero-actions{display:none!important}.helios-teaching-workspace article{break-inside:avoid;box-shadow:none}}
