@@ -34,6 +34,8 @@ jobs:
         run: node --test helios/tests/thermal-core.test.cjs
       - name: FLRW cosmology analytic and convergence checks
         run: node --test helios/tests/cosmology-core.test.cjs
+      - name: International observer coordinate parsing
+        run: node --test helios/tests/coordinates.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check helios/orbit-core.js
