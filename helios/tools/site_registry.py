@@ -210,11 +210,11 @@ page('gnomonica.html', 'historico', 'Gnomónica', 'Gnomónica: relojes de sol y 
 page('sextant.html', 'historico', 'Sextante y navegación', 'Sextante histórico y astronomía de posición | HELIOS',
      'Reducción de alturas observadas con sextante: corrección de índice, depresión del horizonte, refracción y recta de altura.',
      ['bowditch', 'meeus', 'simbad'], 'Sigue el procedimiento de reducción de alturas de la navegación astronómica (Bowditch); los datos estelares se consultan en SIMBAD.')
-for s, t in [('ancient-calendars.html', 'Calendarios antiguos'), ('sundials.html', 'Horologia Antiqua'), ('analemma.html', 'Analemma'),
-             ('solar-arcs.html', 'Arcus Solis'), ('ancient-clocks.html', 'Horae Romanae'), ('vitruvius.html', 'VITRVVIVS · Liber IX')]:
-    page(s, 'historico', t, t + ' | HELIOS', t + ': módulo en preparación de CHRONOS.', ['gibbs1976', 'vitruvius'], '',
-         in_menu=False, index=False, dev='Módulo en preparación: la interfaz está publicada para pruebas y no forma parte de la edición académica. Sus resultados no deben citarse.')
-
+page('horologia.html', 'historico', 'Relojes de sol y horas romanas', 'Horologia: relojes de sol, analema y horas romanas | HELIOS',
+     'Reloj de sol horizontal para cualquier lugar y época con las líneas de las horas temporales romanas, analema anual, ecuación del tiempo y duración de las horas del día y de la noche, con referencia a Vitruvio IX.',
+     ['vitruvius', 'gibbs1976', 'evans1998', 'hannah2005', 'meeus', 'astronomy-engine', 'espenak2006'],
+     'La posición aparente del Sol (Astronomy Engine, con refracción estándar) se calcula para el lugar y la fecha, en calendario juliano o gregoriano. El extremo de la sombra de un gnomon vertical sobre un plano horizontal se proyecta cada 5 minutos en los solsticios y el equinoccio del año; las horas temporales dividen en doce partes iguales el intervalo entre la salida y la puesta del Sol (borde superior, −0,833°). La ecuación del tiempo es la diferencia entre el tiempo solar verdadero y el medio.',
+     note='Plano horizontal ideal y gnomon puntual; no modela relojes esféricos (escafa) ni verticales declinantes. Antes de 1600 la hora en tiempo medio depende de ΔT; la geometría solar (declinación) no.')
 # --- Método ------------------------------------------------------------------
 page('methodology.html', 'metodo', 'Metodología y límites', 'Métodos, fuentes y límites | HELIOS',
      'Cómo calcula HELIOS: marcos de referencia, escalas de tiempo, precesión y nutación, catálogos estelares, validación con JPL y ERFA, y límites conocidos.',
@@ -251,7 +251,9 @@ ANNEX_PAGES = [
 for s, m, t, d, r, me in ANNEX_PAGES:
     page(s, 'anexo', m, t, d, r, me)
 
-REDIRECTS = {'planetario-virtual.html': 'planetario.html', 'stellarium-web.html': 'sky.html', 'traffic.html': 'anexo.html'}
+REDIRECTS = {'planetario-virtual.html': 'planetario.html', 'stellarium-web.html': 'sky.html', 'traffic.html': 'anexo.html',
+             'sundials.html': 'horologia.html', 'analemma.html': 'horologia.html', 'solar-arcs.html': 'horologia.html',
+             'ancient-clocks.html': 'horologia.html', 'vitruvius.html': 'horologia.html', 'ancient-calendars.html': 'roman-calendar.html'}
 
 # ---------------------------------------------------------------------------
 # English edition (default).  slug: (menu, title, description, method, limits)
@@ -342,7 +344,8 @@ EN = {
  'seismic.html': ('Earthquakes & tsunamis', 'Earthquake and tsunami map | HELIOS', 'Recent earthquakes from the USGS and official tsunami warnings.', 'Data from the USGS real-time catalogue.', ''),
  'radiation.html': ('Environmental radiation', 'Environmental radiation | HELIOS', 'References on natural ionising radiation and links to official monitoring networks.', 'Directory of monitoring networks and UNSCEAR reference values.', ''),
 }
-for _s, _t in [('ancient-calendars.html', 'Ancient calendars'), ('sundials.html', 'Horologia Antiqua'), ('analemma.html', 'Analemma'),
-               ('solar-arcs.html', 'Arcus Solis'), ('ancient-clocks.html', 'Horae Romanae'), ('vitruvius.html', 'VITRVVIVS · Liber IX')]:
-    EN[_s] = (_t, _t + ' | HELIOS', _t + ': CHRONOS module in preparation.', '', '')
+EN['horologia.html'] = ('Sundials & Roman hours', 'Horologia: sundials, the analemma and Roman hours | HELIOS',
+   'Horizontal sundial for any place and epoch with the lines of the Roman temporal hours, the annual analemma, the equation of time and the length of day and night hours, with reference to Vitruvius IX.',
+   'The apparent position of the Sun (Astronomy Engine, standard refraction) is computed for the place and date, in the Julian or Gregorian calendar. The shadow tip of a vertical gnomon on a horizontal plane is projected every 5 minutes on the solstices and the equinox of the year; temporal hours divide the interval from sunrise to sunset (upper limb, −0.833°) into twelve equal parts. The equation of time is apparent minus mean solar time.',
+   'Ideal horizontal plane and point gnomon; spherical (scaphe) and declining vertical dials are not modelled. Before 1600 mean-time clock readings depend on ΔT; the solar geometry (declination) does not.')
 DEV_EN = 'Module in preparation: the interface is published for testing and is not part of the academic edition. Its results should not be cited.'

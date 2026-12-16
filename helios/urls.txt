@@ -46,6 +46,8 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/gnomonica.h
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/gnomonica.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/sextant.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/sextant.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/horologia.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/horologia.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/methodology.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/methodology.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/science.html
