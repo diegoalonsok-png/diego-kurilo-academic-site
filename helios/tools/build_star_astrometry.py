@@ -25,13 +25,13 @@ VIZ = 'https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync'
 raw_hashes = {}
 
 
-def tap(endpoint, query, label, tries=3):
+def tap(endpoint, query, label, tries=2):
     body = urllib.parse.urlencode({'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'csv',
                                    'MAXREC': '200000', 'QUERY': query}).encode()
     for k in range(tries):
         try:
             req = urllib.request.Request(endpoint, data=body, headers={'User-Agent': 'HELIOS-astrometry/1.0'})
-            with urllib.request.urlopen(req, timeout=300) as r:
+            with urllib.request.urlopen(req, timeout=240) as r:
                 raw = r.read()
             raw_hashes[label] = {'endpoint': endpoint, 'query': query, 'bytes': len(raw),
                                  'sha256': hashlib.sha256(raw).hexdigest()}
@@ -40,6 +40,45 @@ def tap(endpoint, query, label, tries=3):
             print(f'{label}: attempt {k + 1} failed: {e}', file=sys.stderr)
             time.sleep(10 * (k + 1))
     raise RuntimeError(label + ' unavailable')
+
+
+def fetch(url, label, tries=3):
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'HELIOS-astrometry/1.0'})
+            with urllib.request.urlopen(req, timeout=300) as r:
+                raw = r.read()
+            raw_hashes[label] = {'url': url, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+            return raw
+        except Exception as e:  # noqa: BLE001
+            print(f'{label}: attempt {k + 1} failed: {e}', file=sys.stderr)
+            time.sleep(10 * (k + 1))
+    raise RuntimeError(label + ' unavailable')
+
+
+def hipparcos2007(hips):
+    """Hipparcos new reduction, CDS file I/311/hip2.dat.gz (RArad, DErad in radians, epoch J1991.25)."""
+    import gzip, math
+    last = None
+    for url in ('https://cdsarc.cds.unistra.fr/ftp/I/311/hip2.dat.gz', 'https://cdsarc.u-strasbg.fr/ftp/I/311/hip2.dat.gz'):
+        try:
+            raw = gzip.decompress(fetch(url, 'hipparcos2007', tries=2)).decode('ascii')
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+    else:
+        raise RuntimeError('Hipparcos 2007 unavailable: %s' % last)
+    out = {}
+    for line in raw.splitlines():
+        f = line.split()
+        if len(f) < 14:
+            continue
+        h = int(f[0])
+        if h not in hips:
+            continue
+        ra, de = float(f[4]), float(f[5])
+        out[h] = {'RArad': math.degrees(ra), 'DErad': math.degrees(de), 'Plx': f[6], 'pmRA': f[7], 'pmDE': f[8]}
+    return out
 
 
 def num(x):
@@ -55,8 +94,7 @@ def main():
     hips = {int(f['id']) for f in atlas['features'] if isinstance(f.get('id'), int) and f['id'] > 0}
     print('atlas HIP ids', len(hips))
 
-    hip = tap(VIZ, 'SELECT HIP, RArad, DErad, Plx, e_Plx, pmRA, pmDE, e_pmRA, e_pmDE FROM "I/311/hip2"', 'hipparcos2007')
-    hipd = {int(r['HIP']): r for r in hip if r.get('HIP') and int(r['HIP']) in hips}
+    hipd = hipparcos2007(hips)
     sirius = hipd.get(32349)
     if not sirius or abs(num(sirius['RArad']) - 101.2885) > 0.01 or abs(num(sirius['pmRA']) + 546.0) > 5:
         raise RuntimeError('Hipparcos sanity check (Sirius) failed: %r' % sirius)
@@ -74,7 +112,7 @@ def main():
 
     xrv = {}
     try:
-        for r in tap(VIZ, 'SELECT HIP, RV FROM "V/137D/XHIP" WHERE RV IS NOT NULL', 'xhip_rv'):
+        for r in tap(VIZ, 'SELECT HIP, RV FROM "V/137D/XHIP" WHERE RV IS NOT NULL', 'xhip_rv', tries=1):
             if r.get('HIP') and num(r.get('RV')) is not None:
                 xrv[int(r['HIP'])] = num(r['RV'])
     except RuntimeError as e:
