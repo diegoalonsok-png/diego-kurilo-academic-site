@@ -32,9 +32,12 @@ jobs:
         run: node --test helios/tests/chronos-runtime.test.cjs
       - name: Blackbody physics and numerical integration
         run: node --test helios/tests/thermal-core.test.cjs
+      - name: FLRW cosmology analytic and convergence checks
+        run: node --test helios/tests/cosmology-core.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check helios/orbit-core.js
           node --check helios/labs.js
           node --check helios/thermal-ui.js
+          node --check helios/cosmology-ui.js
           node --check helios/chronos-tools.js
