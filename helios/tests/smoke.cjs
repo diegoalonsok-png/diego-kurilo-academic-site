@@ -289,6 +289,57 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#citeDownload').click()]);
     assert.match(fs.readFileSync(await dl.path(),'utf8'),new RegExp(rev));
   });
+  await test('historical sky clears invalid dates and retains source provenance',async()=>{
+    await extra.goto(new URL('historical.html?lang=en&person=3&event=scenario',root).href);
+    await extra.waitForFunction(()=>document.querySelectorAll('#rows tr').length>0);
+    assert.match(await extra.locator('#cultureSource').getAttribute('href'),/cdli\.earth\/artifacts\/479385/);
+    assert.match(await extra.locator('#epoch').innerText(),/UT \(model\)/);
+    await extra.locator('#day').fill('2026-02-30');
+    await extra.locator('#apply').click();
+    assert.equal(await extra.locator('#rows tr').count(),0);
+    assert.equal(await extra.locator('#comparisonRows tr').count(),0);
+    assert.match(await extra.locator('#scene').innerText(),/No valid calculation/);
+    await extra.locator('#day').fill('2026-02-28');
+    await extra.locator('#apply').click();
+    assert.ok(await extra.locator('#rows tr').count()>0);
+  });
+  await test('international coordinates, hemispheres and transfer to Sky 360',async()=>{
+    const stamp='2026-03-20T12:00:00.000Z';
+    await extra.goto(new URL('index.html?lang=en&date='+encodeURIComponent(stamp),root).href);
+    await extra.waitForFunction(()=>document.querySelectorAll('#rows tr').length>0);
+    const links=async()=>new URL(await extra.locator('a.hero-sky').getAttribute('href'));
+    for(const [entry,lat,lon] of [['51.5074, -0.1278',51.5074,-.1278],['33° 52′ 8″ S, 151° 12′ 33″ E',-(33+52/60+8/3600),151+12/60+33/3600],['0, 0',0,0]]){
+      await extra.locator('#coordinateQuery').evaluate((e,v)=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;e.value=v;},entry);
+      await extra.locator('#coordinateGo').click();
+      await extra.waitForFunction(([lat,lon])=>{const u=new URL(document.querySelector('a.hero-sky').href);return Math.abs(+u.searchParams.get('lat')-lat)<1e-8&&Math.abs(+u.searchParams.get('lon')-lon)<1e-8;},[lat,lon]);
+      const u=await links();assert.equal(u.searchParams.get('date'),stamp);
+    }
+    await extra.locator('#coordinateQuery').fill('91, 200');await extra.locator('#coordinateGo').click();
+    assert.match(await extra.locator('#coordinateStatus').innerText(),/Invalid coordinates/);
+    assert.equal((await links()).searchParams.get('lat'),'0');
+    await extra.goto(new URL('index.html?obs=paranal&date='+encodeURIComponent(stamp),root).href);
+    await extra.waitForFunction(()=>new URL(document.querySelector('a.hero-sky').href).searchParams.get('height')==='2637');
+    const u=await links();assert.ok(Math.abs(+u.searchParams.get('lat')+24.63)<.1);
+    await extra.goto(u.href);
+    await extra.waitForFunction(()=>document.getElementById('place').dataset.sunAltitude);
+    const d=await extra.locator('#place').evaluate(e=>({...e.dataset}));
+    assert.equal(d.epoch,stamp);assert.equal(+d.latitude,+u.searchParams.get('lat'));assert.equal(+d.longitude,+u.searchParams.get('lon'));
+    const expected=await extra.evaluate(({stamp,lat,lon,height})=>{const A=window.Astronomy,o=new A.Observer(lat,lon,height),t=new Date(stamp),e=A.Equator('Sun',t,o,true,true);return A.Horizon(t,o,e.ra,e.dec).altitude;},{stamp,lat:+u.searchParams.get('lat'),lon:+u.searchParams.get('lon'),height:2637});
+    assert.ok(Math.abs(+d.sunAltitude-expected)<1e-8);
+    assert.equal(await extra.locator('#speed').inputValue(),'0');
+  });
+  await test('historical observer epoch is preserved in Sky 360',async()=>{
+    await extra.goto(new URL('historical.html?lang=en&person=6&event=scenario&hour=20:00',root).href);
+    await extra.waitForFunction(()=>document.querySelectorAll('#rows tr').length>0);
+    const u=new URL(await extra.locator('#historicalSky360').getAttribute('href'));
+    assert.equal(+u.searchParams.get('lat'),27.647);assert.equal(+u.searchParams.get('lon'),30.897);
+    const local=new Date(Date.parse(u.searchParams.get('date'))+30.897*240000);
+    assert.equal(local.getUTCFullYear(),-1349);assert.equal(local.getUTCHours(),20);
+    await extra.goto(u.href);
+    await extra.waitForFunction(()=>document.getElementById('place').dataset.sunAltitude);
+    assert.equal(await extra.locator('#place').getAttribute('data-epoch'),u.searchParams.get('date'));
+    assert.equal(await extra.locator('#speed').inputValue(),'0');
+  });
   await extra.close();
   await browser.close();
   fs.writeFileSync('helios-smoke-results.json',JSON.stringify(report,null,2));
