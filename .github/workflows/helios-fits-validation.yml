@@ -1,0 +1,24 @@
+name: HELIOS FITS image validation
+on:
+  pull_request:
+    paths:
+      - 'helios/fits*'
+      - 'helios/tests/fits-core.test.cjs'
+      - '.github/workflows/helios-fits-validation.yml'
+  push:
+    paths:
+      - 'helios/fits*'
+      - 'helios/tests/fits-core.test.cjs'
+      - '.github/workflows/helios-fits-validation.yml'
+permissions:
+  contents: read
+jobs:
+  fits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test helios/tests/fits-core.test.cjs
+      - run: node --check helios/fits-ui.js
