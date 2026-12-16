@@ -20,3 +20,11 @@ p=stellar.propagate({...r,pmra:null,pmdec:null},2050);assert.equal(p.method,'fix
 assert.throws(()=>stellar.propagate({...r,dec:91},2050));
 assert.throws(()=>stellar.propagate(r,NaN));
 console.log('Vector angles, residual statistics and stellar propagation analytic checks passed');
+
+const header='source_id,ra,dec,ref_epoch,pmra,pmdec,parallax,phot_g_mean_mag';
+const row='4034171629042489088,10,20,2016,0,0,-0.5,5';
+assert.equal(stellar.parse(header+'\n'+row)[0].parallax,-0.5);
+assert.equal(stellar.parse(header+'\n'+row.replace(',0,0,',',,NaN,'))[0].pmra,null);
+assert.throws(()=>stellar.parse(header+',ra\n'+row+',12'),/Duplicate/);
+assert.throws(()=>stellar.parse(header+'\n'+row+',99'),/row width/);
+assert.throws(()=>stellar.parse(header+'\n'+row.replace(',0,0,',',0x10,0,')),/Invalid numeric/);
