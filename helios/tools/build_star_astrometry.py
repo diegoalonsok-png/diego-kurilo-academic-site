@@ -123,18 +123,25 @@ def main():
 
     srv = {}
     need = [h for h in sorted(hips) if not (gd.get(h) and num(gd[h]['radial_velocity']) is not None) and h not in xrv]
-    for i in range(0, len(need), 400):
-        chunk = need[i:i + 400]
-        ids = ','.join("'HIP %d'" % h for h in chunk)
-        try:
-            for r in tap('https://simbad.cds.unistra.fr/simbad/sim-tap/sync',
-                         'SELECT i.id, b.rvz_radvel, b.rvz_type FROM ident AS i JOIN basic AS b ON i.oidref = b.oid '
-                         'WHERE i.id IN (%s) AND b.rvz_radvel IS NOT NULL' % ids, 'simbad_rv_%d' % i, tries=2):
-                h = int(r['id'].replace('HIP', '').strip())
+    for i in range(0, len(need), 300):
+        chunk = need[i:i + 300]
+        q = ('SELECT i.id, b.rvz_radvel, b.rvz_type FROM ident AS i JOIN basic AS b ON i.oidref = b.oid '
+             'WHERE i.id IN (%s) AND b.rvz_radvel IS NOT NULL' % ','.join("'HIP %d'" % h for h in chunk))
+        for host in ('https://simbad.cds.unistra.fr', 'https://simbad.u-strasbg.fr'):
+            url = host + '/simbad/sim-tap/sync?' + urllib.parse.urlencode({'request': 'doQuery', 'lang': 'adql', 'format': 'csv', 'query': q})
+            try:
+                raw = fetch(url, 'simbad_rv_%d' % i, tries=1).decode('utf-8')
+            except RuntimeError as e:
+                print('SIMBAD', host, e, file=sys.stderr)
+                continue
+            for r in csv.DictReader(io.StringIO(raw)):
+                try:
+                    h = int(r['id'].replace('HIP', '').strip())
+                except (KeyError, ValueError):
+                    continue
                 if (r.get('rvz_type') or 'v').strip().lower() in ('v', ''):
                     srv[h] = num(r['rvz_radvel'])
-        except RuntimeError as e:
-            print('SIMBAD chunk failed:', e, file=sys.stderr)
+            break
     print('SIMBAD radial velocities:', len(srv))
 
     out, counts = {}, {'gaia': 0, 'hip': 0, 'none': 0, 'rv_gaia': 0, 'rv_xhip': 0, 'rv_none': 0}
