@@ -45,6 +45,14 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
   }
   const sitemap=fs.readFileSync('helios/sitemap.xml','utf8');
   const links=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  await test('discovery inventory matches canonical sitemap',async()=>{
+    const urls=fs.readFileSync('helios/urls.txt','utf8').trim().split(/\s+/);
+    assert.equal(new Set(urls).size,urls.length,'Duplicate discovery URL');
+    assert.deepEqual([...urls].sort(),[...links].sort());
+    const mainSitemap=fs.readFileSync('sitemap.xml','utf8');
+    const siteLinks=[...mainSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.includes('/helios/'));
+    assert.deepEqual([...siteLinks].sort(),[...links].sort());
+  });
   for(const link of links) await test('sitemap '+new URL(link).pathname,async()=>{
     const target=new URL(link.split('/helios/')[1]||'',root);
     const res=await fetch(target);assert.equal(res.status,200);
