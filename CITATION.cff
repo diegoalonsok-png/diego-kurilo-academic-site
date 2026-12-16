@@ -3,6 +3,7 @@ message: "Si usás HELIOS, citá esta versión."
 title: "HELIOS: laboratorio de astronomía computacional y cielo histórico"
 type: software
 version: 3.0.0
+doi: 10.5281/zenodo.25309150
 date-released: 2026-12-16
 authors:
   - family-names: Kurilo

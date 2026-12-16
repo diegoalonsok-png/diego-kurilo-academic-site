@@ -263,7 +263,7 @@ LABELS_EN = {'metodo': 'Method', 'autor': 'Author & citation', 'anexo': 'Annex',
              'skip': 'Skip to content', 'menu': 'Menu', 'home': 'HELIOS, home', 'sub': 'Computational astronomy laboratory',
              'method_blurb': 'How results are computed, validated and cited.', 'path': 'Breadcrumb',
              'sources': 'Sources, method and limits', 'm': 'Method', 'l': 'Limits', 'b': 'Bibliography and data', 'c': 'How to cite this module',
-             'accessed': 'accessed …', 'see': 'See <a href="autor.html#cita">Author &amp; citation</a> for the version DOI.',
+             'accessed': 'accessed …', 'see': 'DOI: <a href="https://doi.org/10.5281/zenodo.25309150">10.5281/zenodo.25309150</a>.',
              'in': 'In', 'version': 'version', 'author_cite': 'Author, version and citation', 'code': 'Source code',
              'noads': 'No advertising or trackers.', 'legal_role': 'architect specialising in urban planning',
              'license': 'Texts under CC BY 4.0; code as stated in the repository', 'lang_switch': 'Español', 'lang_switch_label': 'Leer en español'}
@@ -271,7 +271,7 @@ LABELS_ES = {'metodo': 'Método', 'autor': 'Autor y cita', 'anexo': 'Anexo', 'an
              'skip': 'Ir al contenido', 'menu': 'Menú', 'home': 'HELIOS, inicio', 'sub': 'Laboratorio de astronomía computacional',
              'method_blurb': 'Cómo se calcula, se valida y se cita.', 'path': 'Ruta',
              'sources': 'Fuentes, método y límites', 'm': 'Método', 'l': 'Límites', 'b': 'Bibliografía y datos', 'c': 'Cómo citar este módulo',
-             'accessed': 'consultado el …', 'see': 'Véase <a href="autor.html#cita">Autor y cita</a> para el DOI de la versión.',
+             'accessed': 'consultado el …', 'see': 'DOI: <a href="https://doi.org/10.5281/zenodo.25309150">10.5281/zenodo.25309150</a>.',
              'in': 'En', 'version': 'versión', 'author_cite': 'Autor, versión y cita', 'code': 'Código fuente',
              'noads': 'Sin publicidad ni rastreadores.', 'legal_role': 'arquitecto con orientación en urbanismo',
              'license': 'Textos bajo CC BY 4.0; código según el repositorio', 'lang_switch': 'English', 'lang_switch_label': 'Read in English'}
