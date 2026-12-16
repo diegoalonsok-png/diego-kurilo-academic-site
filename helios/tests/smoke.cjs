@@ -268,6 +268,23 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
       assert.ok(await extra.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'teaching page overflow');
     }
   });
+  await test('academic citation revisions and validation register',async()=>{
+    await extra.goto(new URL('academic-standards.html?lang=es',root).href);
+    assert.equal(await extra.locator('#validation-register tbody tr').count(),6);
+    await extra.locator('#resource').selectOption('labs.html#thermal');
+    await extra.locator('#format').selectOption('BibTeX');
+    assert.match(await extra.locator('#citation').inputValue(),/labs\.html#thermal/);
+    await extra.locator('#citationCommit').fill('bad');
+    assert(await extra.locator('#citeDownload').isDisabled());
+    assert.equal(await extra.locator('#citation').inputValue(),'');
+    const rev='1f3c7ad84fc463bf0d4a910d51a8c0b95953915b';
+    await extra.locator('#citationCommit').fill(rev);
+    assert(await extra.locator('#citeDownload').isEnabled());
+    assert.match(await extra.locator('#citation').inputValue(),new RegExp(rev));
+    assert.match(await extra.locator('#citationSource').getAttribute('href'),/blob\/[a-f0-9]{40}\/helios\/labs\.html$/);
+    const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#citeDownload').click()]);
+    assert.match(fs.readFileSync(await dl.path(),'utf8'),new RegExp(rev));
+  });
   await extra.close();
   await browser.close();
   fs.writeFileSync('helios-smoke-results.json',JSON.stringify(report,null,2));
