@@ -1,0 +1,6 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),A=require('../gaia-analysis.js'),S=require('../stellar-core.js');
+const base={id:'1',parallax:100,parallax_error:1,ruwe:1,phot_g_mean_mag:5,phot_bp_mean_mag:6,phot_rp_mean_mag:4,pmra:100,pmdec:0};
+test('distance modulus, colour and tangential velocity',()=>{const r=A.analyze([base]).points[0];assert.equal(r.distance,10);assert.equal(r.mg,5);assert.equal(r.colour,2);assert.ok(Math.abs(r.vt-4.740470463)<1e-10);assert.equal(r.approxDistanceError,.1);});
+test('missing photometry and negative parallax are never fabricated',()=>{const r=A.analyze([base,{...base,id:'2',phot_bp_mean_mag:null},{...base,id:'3',parallax:-1},{...base,id:'4',ruwe:null},{...base,id:'5',parallax_error:30}]);assert.equal(r.counts.accepted,2);assert.equal(r.counts.colour,1);assert.equal(r.counts.parallax,2);assert.equal(r.counts.ruwe,1);assert.equal(r.points[1].colour,null);});
+test('optional photometry CSV and bounded quality cuts',()=>{const rows=S.parse('source_id,ra,dec,ref_epoch,pmra,pmdec,parallax,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag\n1,0,0,2016,1,2,10,5,6,4');assert.equal(rows[0].phot_bp_mean_mag,6);assert.equal(rows[0].phot_rp_mean_mag,4);assert.throws(()=>A.analyze([base],{snr:1}));assert.equal(A.summarize([1,2,3,4,null]).median,2.5);});
