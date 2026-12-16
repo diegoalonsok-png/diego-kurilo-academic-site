@@ -1,0 +1,33 @@
+name: HELIOS physical and mathematical regression
+on:
+  push:
+    paths:
+      - 'helios/**'
+      - '.github/workflows/helios-physics-regression.yml'
+  pull_request:
+    paths:
+      - 'helios/**'
+      - '.github/workflows/helios-physics-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Newtonian orbital conservation and convergence
+        run: node helios/tests/orbit-core.test.cjs
+      - name: CHRONOS calendar and solar geometry
+        run: python helios/tests/test_chronos_physics.py
+      - name: JavaScript syntax checks
+        run: |
+          node --check helios/orbit-core.js
+          node --check helios/labs.js
+          node --check helios/chronos-tools.js
