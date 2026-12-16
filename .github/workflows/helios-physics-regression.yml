@@ -26,6 +26,8 @@ jobs:
         run: node helios/tests/orbit-core.test.cjs
       - name: CHRONOS calendar and solar geometry
         run: python helios/tests/test_chronos_physics.py
+      - name: Vector and stellar astrometry analytic checks
+        run: node helios/tests/science-numerics.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check helios/orbit-core.js
