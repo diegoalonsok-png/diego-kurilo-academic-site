@@ -243,6 +243,31 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert.equal(await extra.locator('#rows tr').count(),0);
     assert(await extra.locator('#export').isDisabled());
   });
+  await test('academic laboratory directory, filtering and responsive layout',async()=>{
+    for(const width of [1440,390]){
+      await extra.setViewportSize({width,height:900});
+      await extra.goto(new URL('labs.html?lang=es',root).href);
+      await extra.locator('#labCount').waitFor();
+      assert.match(await extra.locator('#labCount').innerText(),/15 \/ 15/);
+      await extra.locator('#labFilter').selectOption('model');
+      assert.equal(await extra.locator('#labCatalogue a:visible').count(),6);
+      await extra.locator('#labSearch').fill('Planck');
+      assert.equal(await extra.locator('#labCatalogue a:visible').count(),1);
+      assert.match(await extra.locator('#labCatalogue a:visible').innerText(),/Radiación térmica/);
+      await extra.locator('#labSearch').fill('no_such_instrument');
+      assert.equal(await extra.locator('#labCatalogue a:visible').count(),0);
+      assert.match(await extra.locator('#labCount').innerText(),/Sin coincidencias/);
+      await extra.locator('#labSearch').fill('');
+      await extra.locator('#labFilter').selectOption('all');
+      assert.ok(await extra.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'lab page overflow');
+      await extra.goto(new URL('labs.html',root).href);
+      assert.match(await extra.locator('.academic-hero h1').innerText(),/Scientific laboratories/);
+      assert.match(await extra.locator('#labCount').innerText(),/15 \/ 15/);
+      await extra.goto(new URL('teaching.html?lang=es',root).href);
+      assert.equal(await extra.locator('.lessons article').count(),8);
+      assert.ok(await extra.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'teaching page overflow');
+    }
+  });
   await extra.close();
   await browser.close();
   fs.writeFileSync('helios-smoke-results.json',JSON.stringify(report,null,2));
