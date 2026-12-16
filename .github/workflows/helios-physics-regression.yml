@@ -38,11 +38,14 @@ jobs:
         run: node --test helios/tests/coordinates.test.cjs
       - name: Spectral line and diffraction physics checks
         run: node --test helios/tests/spectroscopy-core.test.cjs
+      - name: Gaia population research calculations
+        run: node --test helios/tests/gaia-analysis.test.cjs
       - name: JavaScript syntax checks
         run: |
           node --check helios/orbit-core.js
           node --check helios/labs.js
           node --check helios/thermal-ui.js
+          node --check helios/gaia-analysis-ui.js
           node --check helios/spectroscopy-ui.js
           node --check helios/cosmology-ui.js
           node --check helios/chronos-tools.js
