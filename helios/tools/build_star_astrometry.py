@@ -115,11 +115,27 @@ def main():
 
     xrv = {}
     try:
-        for r in tap(VIZ, 'SELECT HIP, RV FROM "V/137D/XHIP" WHERE RV IS NOT NULL', 'xhip_rv', tries=1):
+        for r in tap(VIZ, 'SELECT HIP, RV FROM "V/137D/XHIP" WHERE RV IS NOT NULL', 'xhip_rv', tries=1):  # may time out from runners
             if r.get('HIP') and num(r.get('RV')) is not None:
                 xrv[int(r['HIP'])] = num(r['RV'])
     except RuntimeError as e:
         print('XHIP not available:', e, file=sys.stderr)
+
+    srv = {}
+    need = [h for h in sorted(hips) if not (gd.get(h) and num(gd[h]['radial_velocity']) is not None) and h not in xrv]
+    for i in range(0, len(need), 400):
+        chunk = need[i:i + 400]
+        ids = ','.join("'HIP %d'" % h for h in chunk)
+        try:
+            for r in tap('https://simbad.cds.unistra.fr/simbad/sim-tap/sync',
+                         'SELECT i.id, b.rvz_radvel, b.rvz_type FROM ident AS i JOIN basic AS b ON i.oidref = b.oid '
+                         'WHERE i.id IN (%s) AND b.rvz_radvel IS NOT NULL' % ids, 'simbad_rv_%d' % i, tries=2):
+                h = int(r['id'].replace('HIP', '').strip())
+                if (r.get('rvz_type') or 'v').strip().lower() in ('v', ''):
+                    srv[h] = num(r['rvz_radvel'])
+        except RuntimeError as e:
+            print('SIMBAD chunk failed:', e, file=sys.stderr)
+    print('SIMBAD radial velocities:', len(srv))
 
     out, counts = {}, {'gaia': 0, 'hip': 0, 'none': 0, 'rv_gaia': 0, 'rv_xhip': 0, 'rv_none': 0}
     for h in sorted(hips):
@@ -150,6 +166,9 @@ def main():
         elif h in xrv:
             rv, rvs = xrv[h], 'X'
             counts['rv_xhip'] += 1
+        elif srv.get(h) is not None:
+            rv, rvs = srv[h], 'S'
+            counts['rv_simbad'] = counts.get('rv_simbad', 0) + 1
         else:
             rv, rvs = None, '-'
             counts['rv_none'] += 1
@@ -160,7 +179,7 @@ def main():
         'frame': 'ICRS (Gaia-CRF3 / Hipparcos ICRS), barycentric, at the stated catalogue epoch',
         'selection': 'Gaia DR3 if 5/6-parameter, RUWE<1.4, G>=4, parallax/error>=5; else Hipparcos 2007 (I/311)',
         'sources': {'G': 'Gaia DR3 (ESA/Gaia/DPAC)', 'H': 'Hipparcos new reduction, van Leeuwen 2007 (VizieR I/311)',
-                    'X': 'XHIP radial velocity, Anderson & Francis 2012 (VizieR V/137D)', '-': 'no radial velocity'},
+                    'X': 'XHIP radial velocity, Anderson & Francis 2012 (VizieR V/137D)', 'S': 'SIMBAD compiled radial velocity (CDS, Wenger et al. 2000)', '-': 'no radial velocity'},
         'acquired': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'counts': counts, 'raw': raw_hashes, 'stars': out}
     text = json.dumps(data, separators=(',', ':'), ensure_ascii=False)
