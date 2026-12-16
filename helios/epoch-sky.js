@@ -84,7 +84,7 @@ function panel(){
   [L('Rotation uncertainty','Incertidumbre de rotación'),s.sig>=1?'± '+f(rot,rot<1?2:1)+L('° of Earth rotation','° de rotación terrestre'):L('negligible','despreciable')],
   ['UT1 − UTC',s.dut1==null?L('not applicable (time in UT)','no aplica (hora en UT)'):f(s.dut1,4)+' s (IERS)'],
   [L('Bright star closest to the pole','Estrella brillante más próxima al polo'),s.best?(s.best.x.s.name||'HIP '+s.best.x.s.id)+' · '+f(s.best.sep,2)+'°':'—'],
-  [L('Epoch of positions','Época de las posiciones'),'J'+f(s.epj,2).replace(',','').replace('-','−')]
+  [L('Epoch of positions','Época de las posiciones'),'J'+s.epj.toLocaleString(ES?'es-ES':'en-GB',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2}).replace('-','−')]
  ].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  const p=s.p,q=new URLSearchParams(p.now?{}:{date:String(p.y).padStart(p.y<0?5:4,'0').replace(/^0-/,'-')+'-'+String(p.m).padStart(2,'0')+'-'+String(p.d).padStart(2,'0'),hour:String(p.h).padStart(2,'0')+':00',lat:p.lat,lon:p.lon});
  $('epochOpen').href='historical.html'+(p.now?'':'?'+q.toString());
