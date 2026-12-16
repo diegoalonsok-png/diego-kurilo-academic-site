@@ -57,40 +57,30 @@ def fetch(url, label, tries=3):
 
 
 def hipparcos2007(hips):
-    """Hipparcos new reduction, CDS file I/311/hip2.dat.gz (RArad, DErad in radians, epoch J1991.25)."""
-    import gzip, math
-    last = None
-    raw = None
-    for url in ('https://cdsarc.cds.unistra.fr/ftp/cats/I/311/hip2.dat.gz', 'https://cdsarc.u-strasbg.fr/ftp/cats/I/311/hip2.dat.gz'):
-        try:
-            raw = gzip.decompress(fetch(url, 'hipparcos2007', tries=2)).decode('ascii')
-            break
-        except Exception as e:  # noqa: BLE001
-            last = e
+    """Hipparcos new reduction (van Leeuwen 2007) as served by the ESA Gaia Archive
+    (table public.hipparcos_newreduction; positions in degrees at J1991.25)."""
+    rows = tap(GAIA, 'SELECT * FROM public.hipparcos_newreduction', 'hipparcos2007_esa')
+    if not rows:
+        raise RuntimeError('Hipparcos 2007: empty response')
+    cols = {k.lower(): k for k in rows[0].keys()}
+    print('hipparcos_newreduction columns:', sorted(cols))
+    pick = lambda *names: next(cols[n] for n in names if n in cols)
+    kh, kra, kde = pick('hip'), pick('ra', 'radeg', 'rarad'), pick('dec', 'dedeg', 'derad', 'de')
+    kpl, kpa, kpd = pick('plx', 'parallax'), pick('pm_ra', 'pmra'), pick('pm_de', 'pmde', 'pmdec')
+    rad = kra.lower() == 'rarad' and max(abs(float(r[kra])) for r in rows[:50]) < 7
     out = {}
-    if raw is None:
-        # VizieR ASU (degrees) as fallback
-        url = 'https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=I/311/hip2&-out=HIP,RArad,DErad,Plx,pmRA,pmDE&-out.max=unlimited'
-        txt = fetch(url, 'hipparcos2007', tries=2).decode('ascii', 'replace')
-        for line in txt.splitlines():
-            f = line.split('\t')
-            if len(f) < 6 or not f[0].strip().isdigit():
-                continue
-            h = int(f[0])
-            if h in hips:
-                out[h] = {'RArad': float(f[1]), 'DErad': float(f[2]), 'Plx': f[3], 'pmRA': f[4], 'pmDE': f[5]}
-        if not out:
-            raise RuntimeError('Hipparcos 2007 unavailable: %s' % last)
-        return out
-    for line in raw.splitlines():
-        f = line.split()
-        if len(f) < 14:
+    for r in rows:
+        try:
+            h = int(float(r[kh]))
+        except (TypeError, ValueError):
             continue
-        h = int(f[0])
         if h not in hips:
             continue
-        ra, de = float(f[4]), float(f[5])
-        out[h] = {'RArad': math.degrees(ra), 'DErad': math.degrees(de), 'Plx': f[6], 'pmRA': f[7], 'pmDE': f[8]}
+        ra, de = float(r[kra]), float(r[kde])
+        if rad:
+            import math
+            ra, de = math.degrees(ra), math.degrees(de)
+        out[h] = {'RArad': ra, 'DErad': de, 'Plx': r[kpl], 'pmRA': r[kpa], 'pmDE': r[kpd]}
     return out
 
 
