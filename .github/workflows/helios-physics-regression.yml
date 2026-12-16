@@ -36,6 +36,8 @@ jobs:
         run: node --test helios/tests/cosmology-core.test.cjs
       - name: International observer coordinate parsing
         run: node --test helios/tests/coordinates.test.cjs
+      - name: Irregular time-series and weighted periodogram checks
+        run: node --test helios/tests/timeseries-core.test.cjs
       - name: Spectral line and diffraction physics checks
         run: node --test helios/tests/spectroscopy-core.test.cjs
       - name: Gaia population research calculations
@@ -47,5 +49,6 @@ jobs:
           node --check helios/thermal-ui.js
           node --check helios/gaia-analysis-ui.js
           node --check helios/spectroscopy-ui.js
+          node --check helios/timeseries-ui.js
           node --check helios/cosmology-ui.js
           node --check helios/chronos-tools.js
