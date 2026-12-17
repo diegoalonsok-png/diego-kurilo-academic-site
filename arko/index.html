@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARKO · Read the first chapters</title>
+<meta name="claude:search" content="A book reader for the novel ARKO: Exegesis, Origin and Structure of Time. The reader turns pages like a real book, by swiping, tapping or using the arrow keys, with a two-page spread in landscape and a single page in portrait. It opens on the cover and includes the front matter and the first three chapters, with footnotes, a contents panel and text size and night settings.">
+<meta name="description" content="Read the first chapters of ARKO, a philosophical novel by Diego Kurilo about time, architecture and the way institutions decide what is real. Free preview with real page turns.">
+<link rel="canonical" href="https://diegoalonsok-png.github.io/diego-kurilo-academic-site/arko/"><meta property="og:title" content="ARKO · Read the first chapters"><meta property="og:type" content="book"><meta property="og:image" content="https://diegoalonsok-png.github.io/diego-kurilo-academic-site/assets/covers/arko-original.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "ARKO", "alternateName": "ARKO: Exegesis, Origin and Structure of Time", "author": {"@type": "Person", "name": "Diego Kurilo", "@id": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/#diego-kurilo"}, "publisher": {"@type": "Organization", "name": "Sophia Lux Academic Editions"}, "isbn": "978-631-01-7103-6", "genre": "Philosophical fiction", "inLanguage": "en", "image": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/assets/covers/arko-original.jpg", "url": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/arko/", "sameAs": "https://play.google.com/store/books/details?id=MMz8EQAAQBAJ", "description": "A philosophical novel about time, architecture and the way institutions decide what is real. Read the first three chapters free."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;500;600&display=swap">
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--stage:#08111f;--stage2:#13233d;--gold:#d2ad5b;--gold2:#f0d48c;--ui:#e9edf3;--uim:#9aa7b8;
+--paper:#fdfcf9;--ink:#1d2228;--soft:#5d6570;--rule:#e4e0d6;--pshade:rgba(30,25,15,.0);
+--serif:'Literata',Georgia,'Times New Roman',serif;--disp:'Cinzel','Trajan Pro',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
+.night{--paper:#171a20;--ink:#dcd8cf;--soft:#9a968d;--rule:#2c3038}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 90% at 50% 10%,var(--stage2),var(--stage) 70%);color:var(--ui);font:15px/1.5 var(--sans);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.nojs body{overflow:auto}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* ---------- no-JS / search-engine text ---------- */
+#text{max-width:680px;margin:0 auto;padding:40px 22px;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif)}
+#text img{max-width:320px;width:100%}
+.js #text,.js #notes{display:none}
+#notes{max-width:680px;margin:0 auto;padding:0 22px 40px;background:var(--paper);color:var(--ink);font:15px/1.5 var(--serif)}
+
+/* ---------- app chrome ---------- */
+#app{display:none;position:fixed;inset:0;flex-direction:column}
+.js #app{display:flex}
+.bar{display:flex;align-items:center;gap:8px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));height:56px;flex:none}
+.top{padding-top:env(safe-area-inset-top);height:calc(56px + env(safe-area-inset-top))}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand b{font:600 22px/1 var(--disp);letter-spacing:.14em;color:var(--gold)}
+.brand span{font-size:12px;color:var(--uim)}
+.ib{height:44px;min-width:44px;padding:0 12px;border:0;border-radius:22px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.ib:hover{background:rgba(255,255,255,.14)}
+.ib svg{width:20px;height:20px;flex:none}
+.ib.buy{background:var(--gold);color:#1b1407}
+.ib.buy:hover{background:var(--gold2)}
+.bottom{padding-bottom:env(safe-area-inset-bottom);height:calc(56px + env(safe-area-inset-bottom));gap:12px}
+#range{flex:1;accent-color:var(--gold);height:44px;margin:0}
+#where{font-size:13px;color:var(--uim);min-width:7.5em;text-align:center;font-variant-numeric:tabular-nums}
+#stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+#book{position:relative;perspective:2600px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#book.drag{transition:none}
+.slot,.leaf{position:absolute;top:0;height:100%}
+.slot{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.slot:empty{box-shadow:none}
+.leaf{transform-style:preserve-3d;-webkit-transform-style:preserve-3d;z-index:5;display:none;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.b{transform:rotateY(180deg)}
+.sh{position:absolute;inset:0;pointer-events:none;opacity:0}
+.under{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3}
+
+/* ---------- the page ---------- */
+.page{position:absolute;inset:0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;padding:var(--pt) var(--px) var(--pbm);overflow:hidden}
+.page.l{background-image:linear-gradient(to left,rgba(0,0,0,.07),rgba(0,0,0,0) 7%)}
+.page.r{background-image:linear-gradient(to right,rgba(0,0,0,.08),rgba(0,0,0,0) 7%)}
+.page .hd{height:var(--hh);flex:none;font:500 calc(var(--fs)*.58)/1 var(--sans);letter-spacing:.04em;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page .pb{flex:1;overflow:hidden;font:400 var(--fs)/var(--lh) var(--serif);hyphens:auto;-webkit-hyphens:auto}
+.page .fo{height:var(--hh);flex:none;display:flex;align-items:flex-end;justify-content:center;font:500 calc(var(--fs)*.6)/1 var(--sans);color:var(--soft);font-variant-numeric:tabular-nums}
+.pb p{margin:0;text-align:justify;text-indent:1.4em}
+.pb p.noi,.pb p.cont,.pb p.first,.pb [data-t=epi]+p{text-indent:0}
+.pb p.split{text-align-last:justify}
+.pb p.first::first-letter{font:600 3.3em/.82 var(--disp);float:left;margin:.08em .1em 0 0;color:var(--gold)}
+.night .pb p.first::first-letter{color:var(--gold2)}
+.pb em{font-style:italic}
+.fn{all:unset;cursor:pointer;font:600 .62em/1 var(--sans);color:#9a7424;vertical-align:super;padding:.35em .25em;margin:-.35em -.05em}
+.night .fn{color:var(--gold2)}
+.pb [data-t=label]{font:600 calc(var(--fs)*.72)/1.2 var(--disp);letter-spacing:.32em;color:var(--gold);text-align:center;text-indent:0;margin-top:calc(var(--fs)*3.2)}
+.pb [data-t=ctitle]{font:400 calc(var(--fs)*1.75)/1.12 var(--serif);text-align:center;margin:.45em 0 .5em;letter-spacing:-.01em}
+.pb [data-t=sub]{font-style:italic;text-align:center;text-indent:0;color:var(--soft);margin:0 1em}
+.pb [data-t=music]{font:500 calc(var(--fs)*.62)/1.4 var(--sans);text-align:center;text-indent:0;color:var(--soft);margin:1.1em 0 0;letter-spacing:.02em}
+.pb [data-t=music]::before{content:'♪ ';color:var(--gold)}
+.pb [data-t=epi]{font-style:italic;text-align:center;text-indent:0;margin:2.2em 1.2em 2em;color:var(--soft);hyphens:manual}
+.pb [data-t=h]{font:600 calc(var(--fs)*.72)/1.2 var(--disp);letter-spacing:.3em;color:var(--gold);text-align:center;margin:calc(var(--fs)*1.6) 0 1.6em;text-transform:uppercase}
+.pb [data-t=name],.pb [data-t=h3]{font:600 calc(var(--fs)*.86)/1.3 var(--sans);margin:1em 0 .2em}
+.pb [data-t=name]:first-of-type{margin-top:0}
+.pb [data-t=tocitem]{text-indent:0;text-align:left;font-size:calc(var(--fs)*.74);line-height:1.5;color:var(--soft);padding-left:.2em}
+.pb [data-t=tocitem].avail{color:var(--ink)}
+.goto{all:unset;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--gold);font-weight:600}
+.pb [data-t=tocnote]{text-indent:0;text-align:left;font-size:calc(var(--fs)*.7);font-style:italic;color:var(--soft);margin-top:1.2em}
+.pb .credits{height:100%;display:flex;flex-direction:column;justify-content:flex-end;font-size:calc(var(--fs)*.66);line-height:1.5;color:var(--soft)}
+.pb .credits p{text-align:left;text-indent:0;margin:0 0 .5em}
+.pb .epigraphs{display:flex;flex-direction:column;justify-content:center;height:100%;gap:2.6em;text-align:center}
+.pb .epigraphs blockquote{margin:0 .6em}
+.pb .epigraphs p{text-align:center;text-indent:0;font-style:italic}
+.pb .epigraphs .gr{font-size:1.06em;margin-bottom:.5em}
+.pb .epigraphs .src{font:400 calc(var(--fs)*.62)/1.4 var(--sans);font-style:normal;color:var(--soft);margin-top:.7em}
+.page.full{padding:0}
+.page.full .pb{display:flex;flex-direction:column}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover{margin:0;height:100%}
+.titlepage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--px)}
+.titlepage p{margin:0}
+.tp-greek{font:italic 400 calc(var(--fs)*1.1)/1 var(--serif);color:var(--gold)}
+.tp-title{font:500 calc(var(--fs)*4.2)/1 var(--disp);letter-spacing:.12em;margin:.25em 0 .2em;color:var(--ink)}
+.tp-sub{font:italic 400 calc(var(--fs)*1.05)/1.35 var(--serif);color:var(--soft);max-width:16em}
+.tp-author{font:600 calc(var(--fs)*.8)/1 var(--disp);letter-spacing:.3em;margin-top:3.2em!important}
+.tp-pub{font:500 calc(var(--fs)*.55)/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:auto!important;padding-bottom:var(--pt)}
+.titlepage .tp-greek{margin-top:auto}
+.movement,.end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 calc(var(--px)*1.2);background:linear-gradient(160deg,#0c1a30,#1d3150 55%,#3a3020);color:#efe6d0}
+.movement p,.end p{margin:0;text-indent:0;text-align:center}
+.mv-lab,.end-lab{font:600 calc(var(--fs)*.62)/1.2 var(--disp);letter-spacing:.34em;color:var(--gold2)}
+.mv-title,.end-title{font:400 calc(var(--fs)*1.6)/1.15 var(--serif);margin:.7em 0 1.2em}
+.mv-epi{font:italic 400 var(--fs)/1.5 var(--serif);max-width:15em;opacity:.85}
+.end-text{font:400 calc(var(--fs)*.92)/1.55 var(--serif);max-width:20em;opacity:.9}
+.end-btn{margin-top:2em;display:inline-block;background:var(--gold);color:#1b1407;text-decoration:none;font:600 calc(var(--fs)*.72)/1 var(--sans);padding:1em 1.4em;border-radius:999px}
+.end-back{margin-top:1.4em;font:500 calc(var(--fs)*.62)/1 var(--sans);color:#d8cdb4;text-decoration:none;border-bottom:1px solid rgba(240,212,140,.5);padding-bottom:3px}
+
+/* ---------- panels ---------- */
+.panel{position:fixed;z-index:40;background:#0f1b2e;color:var(--ui);border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 60px rgba(0,0,0,.5);border-radius:16px}
+.panel[hidden]{display:none}
+#tocp{top:calc(64px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 150px);overflow:auto;padding:8px}
+#tocp h2{font:600 12px/1 var(--sans);letter-spacing:.06em;color:var(--uim);margin:12px 12px 8px}
+#tocp button{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.35}
+#tocp button:hover,#tocp button:focus-visible{background:rgba(255,255,255,.07)}
+#tocp button[aria-current=true]{background:rgba(210,173,91,.16)}
+#tocp button span:first-child{flex:1}
+#tocp button span:last-child{color:var(--uim);font-size:13px;font-variant-numeric:tabular-nums}
+#setp{top:calc(64px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:280px;padding:16px;display:grid;gap:14px}
+#setp label{font-size:12px;color:var(--uim);display:block;margin-bottom:6px}
+.seg{display:flex;background:rgba(255,255,255,.06);border-radius:12px;padding:3px}
+.seg button{flex:1;height:40px;border:0;border-radius:9px;background:none;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1407;font-weight:600}
+#sheet{left:50%;bottom:calc(68px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:45dvh;overflow:auto;padding:18px 20px 20px;background:#fdfcf9;color:#1d2228;font:16px/1.55 var(--serif)}
+.night #sheet{background:#1d2128;color:#dcd8cf}
+#sheet .nn{font:600 12px/1 var(--sans);letter-spacing:.08em;color:#9a7424;margin:0 0 10px;text-transform:uppercase}
+#sheet p{margin:0 0 .6em}
+#sheet .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:none;font-size:22px;color:inherit;border-radius:20px}
+#hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--uim);background:rgba(0,0,0,.35);padding:8px 14px;border-radius:20px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px}
+#loading b{font:600 40px/1 var(--disp);letter-spacing:.2em;color:var(--gold)}
+#loading span{color:var(--uim);font-size:14px}
+#measure{position:absolute;left:-9999px;top:0;visibility:hidden}
+@media(max-width:620px){.brand span,.ib .lbl{display:none}.ib.buy .lbl2{display:inline}}
+.lbl2{display:none}
+@media(prefers-reduced-motion:reduce){#book{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar top">
+    <a class="brand" href="../fiction.html" aria-label="ARKO, back to Diego Kurilo’s fiction"><b>ARKO</b><span>Diego Kurilo · Preview</span></a>
+    <button class="ib" id="tocb" aria-expanded="false" aria-controls="tocp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">Contents</span></button>
+    <button class="ib" id="setb" aria-expanded="false" aria-controls="setp" aria-label="Reading settings"><span style="font:600 17px/1 var(--serif)">Aa</span></button>
+    <a class="ib buy" href="https://play.google.com/store/books/details?id=MMz8EQAAQBAJ" target="_blank" rel="noopener noreferrer"><span class="lbl">Full book on Google Play</span><span class="lbl2">Buy</span></a>
+  </div>
+  <div id="stage">
+    <div id="loading"><b>ARKO</b><span>Preparing the pages…</span></div>
+    <div id="book"></div>
+    <div id="hint">Swipe or tap the edge to turn the page</div>
+  </div>
+  <div class="bar bottom">
+    <button class="ib" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <input type="range" id="range" min="1" max="1" value="1" aria-label="Go to page">
+    <span id="where" aria-live="polite"></span>
+    <button class="ib" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+<div class="panel" id="tocp" hidden role="dialog" aria-label="Contents"><h2>CONTENTS</h2><div id="tocl"></div></div>
+<div class="panel" id="setp" hidden role="dialog" aria-label="Reading settings">
+  <div><label>Text size</label><div class="seg" id="sizes"><button data-s="0.88" aria-label="Small text" style="font-size:13px">A</button><button data-s="1" aria-label="Medium text">A</button><button data-s="1.12" aria-label="Large text" style="font-size:18px">A</button><button data-s="1.26" aria-label="Extra large text" style="font-size:21px">A</button></div></div>
+  <div><label>Page</label><div class="seg" id="themes"><button data-n="0">Paper</button><button data-n="1">Night</button></div></div>
+</div>
+<div class="panel" id="sheet" hidden role="dialog" aria-label="Footnote"><button class="x" id="sheetx" aria-label="Close note">×</button><div id="sheetc"></div></div>
+<div id="measure"></div>
+
+<article id="text">
+<figure data-t="cover" data-id="1" data-toc="Cover"><img src="../assets/covers/arko-original.jpg" alt="Cover of ARKO: Exegesis, Origin and Structure of Time, by Diego Kurilo"></figure>
+<header data-t="titlepage" data-id="2" data-toc="Title page"><p class="tp-greek">ἀρχή</p><h1 class="tp-title">ARKO</h1><p class="tp-sub">Exegesis, origin and structure of time</p><p class="tp-author">Diego Kurilo</p><p class="tp-pub">Sophia Lux · Academic Editions</p></header>
+<div data-t="credits" data-id="3"><p>Kurilo, Diego</p><p>ARKO: exegesis, origin and structure of time / Diego Kurilo. – 1st corrected and expanded ed. – Autonomous City of Buenos Aires: Sophia Lux · Academic Editions, 2026.</p><p>Printed and digital book</p><p>Print edition and digital archive</p><p>ISBN 978-631-01-7103-6</p><p>1. Science Fiction. 2. Fantastic Literature. 3. Argentine Literary Essay. I. Title.</p><p>CDD A860</p></div>
+<hr data-t="break">
+<div data-t="epigraphs" data-id="4"><blockquote><p class="gr"><em>“τὸ ἄνω εὐεργετεῖ τὸ κάτω, τὸ κάτω ἐπανέρχεται πρὸς τὸ ἄνω.”</em></p><p><em>What is above benefits what is below; what is below returns to what is above.</em></p><p class="src">— Arkian paraphrase drawing on motifs from Zosimos of Panopolis and the Hermetic tradition</p></blockquote><blockquote><p class="gr"><em>“ὁδὸς ἄνω κάτω μία καὶ ὡυτή.”</em></p><p><em>The way up and the way down is one and the same.</em></p><p class="src">— Heraclitus, fr. B60 DK (transmitted by Hippolytus)</p></blockquote></div>
+<hr data-t="break">
+<h2 data-t="h" data-id="5" data-toc="Contents">Contents</h2>
+<p data-t="tocitem" data-id="6" class="avail"><button class="goto" data-goto="ch1">Chapter I. The Office</button></p>
+<p data-t="tocitem" data-id="7" class="avail"><button class="goto" data-goto="ch2">Chapter II. The Previous Life</button></p>
+<p data-t="tocitem" data-id="8" class="avail"><button class="goto" data-goto="ch3">Chapter III. The Audit of Good and Evil</button></p>
+<p data-t="tocitem" data-id="9">Chapter IV. The Toroid Game</p>
+<p data-t="tocitem" data-id="10">Chapter V. The Universe as a Mathematical Game</p>
+<p data-t="tocitem" data-id="11">Chapter VI. The Cosmic Clock</p>
+<p data-t="tocitem" data-id="12">Chapter VII. The Implications of Eternity</p>
+<p data-t="tocitem" data-id="13">Chapter VIII. Dialogue on the Dignity of Man</p>
+<p data-t="tocitem" data-id="14">Chapter IX. The Golden Verses and the Alchemy of the Righteous Life</p>
+<p data-t="tocitem" data-id="15">Chapter X. Francesco Petrarca: The Inventor of Interiority</p>
+<p data-t="tocitem" data-id="16">Chapter XI. Ode to Francesco Petrarca</p>
+<p data-t="tocitem" data-id="17">Chapter XII. The Sacred Cubit, φ and the Celestial Man</p>
+<p data-t="tocitem" data-id="18">Chapter XIII. The Scarab, the Spheres, and the Lawgiver</p>
+<p data-t="tocitem" data-id="19">Chapter XIV. Root Access and Entropy as Nostalgia</p>
+<p data-t="tocitem" data-id="20">Chapter XV. Time as Only Now</p>
+<p data-t="tocitem" data-id="21">Chapter XVI. Dr Voss at the Central Observatory</p>
+<p data-t="tocitem" data-id="22">Chapter XVII. The Three Geometric Enigmas of Time</p>
+<p data-t="tocitem" data-id="23">Chapter XVIII. The Mystical Marriage</p>
+<p data-t="tocitem" data-id="24">Chapter XIX. Arko Was Not Dead</p>
+<p data-t="tocitem" data-id="25">Chapter XX. Procedure 47-B: Verification of Existence</p>
+<p data-t="tocitem" data-id="26">Chapter XXI. Arko: The Principle That Explains You</p>
+<p data-t="tocitem" data-id="27">Chapter XXII. Exegesis and Hermeneutics</p>
+<p data-t="tocitem" data-id="28">Chapter XXIII. The King’s Chamber</p>
+<p data-t="tocitem" data-id="29">Chapter XXIV. Apollonius, the Pantheon and the Leviathan</p>
+<p data-t="tocitem" data-id="30">Chapter XXV. The Infinite Library and the Paper Leviathan</p>
+<p data-t="tocitem" data-id="31">Chapter XXVI. The Department of Classical Poetry</p>
+<p data-t="tocitem" data-id="32">Chapter XXVII. The Circular, Periodic, and Retrograde Library</p>
+<p data-t="tocitem" data-id="33">Chapter XXVIII. The Commentator and the Monad</p>
+<p data-t="tocitem" data-id="34">Chapter XXIX. The Broken Audit</p>
+<p data-t="tocitem" data-id="35">Chapter XXX. Broadacre, the Dome, and the Walking City</p>
+<p data-t="tocitem" data-id="36">Chapter XXXI. The Lower Floors</p>
+<p data-t="tocitem" data-id="37">Chapter XXXII. Parallel Lives</p>
+<p data-t="tocitem" data-id="38">Chapter XXXIII. The Upper Floors</p>
+<p data-t="tocitem" data-id="39">Epilogue. The Golden Body</p>
+<p data-t="tocnote" data-id="40">Chapters I–III are included in this preview. The complete book continues on Google Play.</p>
+<hr data-t="break">
+<h2 data-t="h" data-id="41" data-toc="Dramatis personae">Dramatis personae</h2>
+<h3 data-t="name" data-id="42">Gregor Mateo S.</h3>
+<p data-t="p" data-id="43" class="noi">The model employee awakens metamorphosed into his own metric. Through the crack, he begins to remember a past life – and a future – that the System filed away as “residual affect.” He doesn’t want to become a religious figure; all he would like is to smell of apples again.</p>
+<h3 data-t="name" data-id="44">Susana</h3>
+<p data-t="p" data-id="45" class="noi">The sister. She sang to her doll and chased paper aeroplanes in the air – the first mobile architecture. The Apparatus found no record of her. Gregor did.</p>
+<h3 data-t="name" data-id="46">Sophia / The Lady in Green</h3>
+<p data-t="p" data-id="47" class="noi">Wisdom with a changing face. Interlocutor in the Mystical Marriage, both guide and trial – and, when it suits her, capable of walking down the stairs without being a symbol at all.</p>
+<h3 data-t="name" data-id="48">Sofía (with an F)</h3>
+<p data-t="p" data-id="49" class="noi">The same woman, made flesh: a weary, concrete former auditor at the Institute of Confirmed Reality, who learned to widen the crack one blank field at a time. She folds paper aeroplanes without realizing it. She keeps a cancelled credential and a duplicate of an audit she refused to destroy; she has not yet decided whether to give it to Gregor or use it to open another door.</p>
+<h3 data-t="name" data-id="50">Dr Voss</h3>
+<p data-t="p" data-id="51" class="noi">A scientist at the Central Observatory. She explains gravity, information, time, and megentropy with precision, but keeps a list in a red notebook of what her model still cannot explain.</p>
+<h3 data-t="name" data-id="52">The Crack</h3>
+<p data-t="p" data-id="53" class="noi">Not a character, and yet the most active presence: the point where official reality yields and an older sky shows beneath. It widens by one turn of the spiral each time Gregor remembers too much. In the architecture of the building it works as an impossible threshold – an opening that is ascent and descent at once.</p>
+<h3 data-t="name" data-id="54">The Commentator</h3>
+<p data-t="p" data-id="55" class="noi">The consciousness that records the world until it becomes a monad; the one who reads the book from within the book.</p>
+<h3 data-t="name" data-id="56">Arko</h3>
+<p data-t="p" data-id="57" class="noi">The name of the building, of the treatise, and of time itself: the architecture that remembers itself. A vast toroidal labyrinth of staircases that rise into floors identical to the ones below, of landings that do not exist, and of walls that refuse to decide whether they are floor or ceiling. It has no outside. It only has the next turn.</p>
+<hr data-t="break">
+<h2 data-t="h" data-id="58" data-toc="How to inhabit this building">How to inhabit this building</h2>
+<p data-t="p" data-id="59" class="noi">This book may be walked through in three ways.</p>
+<p data-t="p" data-id="60">As a novel: the story of an employee who wakes one morning perfect and spends the rest of his life working out what he lost.</p>
+<p data-t="p" data-id="61">As a treatise: an enquiry into time, form, and the way institutions decide what is real.</p>
+<p data-t="p" data-id="62">As a building: coming in by any door, climbing as far as one can, retracing one’s own steps.</p>
+<p data-t="p" data-id="63">All three are correct and none is complete. There is no need to understand everything on a first reading; the book is built so that the second will be different. The footnotes may be read or skipped: they are the building talking about itself, and the building, like all buildings, exaggerates.</p>
+<p data-t="p" data-id="64">The crack widened. Human Resources classified it as a “spontaneous layout improvement”.</p>
+<h3 data-t="h3" data-id="65">Note on the present edition</h3>
+<p data-t="p" data-id="66" class="noi">This volume is published simultaneously in Spanish and in English, and the two versions are not the same. They cannot be: Gregor’s Spanish has the rhythm of a port office and the English has the rhythm of an institution that takes itself seriously; the bureaucratic joke changes language as it changes floor. Where a choice had to be made between literal fidelity and register, register was chosen. Nor does the pagination coincide, and it should not: the English takes up less paper, so that each edition carries its own index, calculated on its own pages. Whoever compares the two volumes will find the same passage living on different folios. This is not a printing defect. It is what happens to a building when it is built twice.</p>
+<p data-t="p" data-id="67">The same holds for the apparatus. The five hundred and eighty-nine notes in this book are not all of one kind. Some are documentary and verifiable, and refer to editions that exist and authors who existed; others belong to the Commentator, which is to say to the Building, and their rigour is that of an institution which needs something to be true. The reader can tell them apart unaided: the first sort quote; the second certify. They have deliberately not been marked typographically, because the confusion between a document and a certificate is precisely the subject of the book. Anyone who wishes to read only the verifiable may do so, and will be left with a shorter and a sadder work.</p>
+<p data-t="p" data-id="68">The figures this volume declares about itself do not agree with one another, and that too is deliberate. Chapter I records twenty-nine chapters and four hundred and eighty-two references; the Archive of the previous cycle declares five hundred and eighty-eight notes; the colophon counts five hundred and eighty-nine. None of the three will be corrected. A building that measures itself gets a different number every time, and the fault is not in the tape.</p>
+<hr data-t="break">
+<section data-t="movement" data-id="69" data-toc="First movement · Ground floor · The crack"><p class="mv-lab">FIRST MOVEMENT</p><h2 class="mv-title">Ground floor · The crack</h2><p class="mv-epi"><em>Every building begins where somebody sets down a foot and decides to stay.</em></p></section>
+<hr data-t="break">
+<p data-t="label" data-anchor="ch1" data-id="70">CHAPTER I</p>
+<h2 data-t="ctitle" data-id="71" data-toc="Chapter I · The Office">The Office</h2>
+<p data-t="sub" data-id="72">The metamorphosis of the model employee</p>
+<p data-t="music" data-id="73">Philip Glass · Metamorphosis Two</p>
+<p data-t="epi" data-id="74">“Choose those you fight with care, for the face you hate is eventually engraved upon your own like a mask you can no longer remove.”</p>
+<p data-t="p" data-id="75" class="first">Gregor Mateo S. woke up one morning transformed into a model employee.<button class="fn" data-n="1" aria-label="Note 1">1</button></p>
+<p data-t="p" data-id="76">Not an insect. Worse. “I woke perfect,” Gregor thought. The System, more modestly, recorded “performance improvement – no prior request”. He was no longer a man but an indicator glowing green. And indicators, like enriched freedmen, never have enough. No one remarked upon the teeth: white, even and alien, installed overnight with the care reserved for a replacement part.</p>
+<p data-t="p" data-id="77">The transformation was not announced. Human Resources had updated his ontological profile while he slept: he was now compatible. The self that doubted, arrived late or stared through the window appeared as an earlier version without technical support.<button class="fn" data-n="2" aria-label="Note 2">2</button>,<button class="fn" data-n="3" aria-label="Note 3">3</button></p>
+<p data-t="p" data-id="78">He rose. Before he opened his eyes a smell of apple reached him, three seconds, with no cause and no memory attached; then it left and he did not record it, because in module 4-C there was no field for that. The floor was cold – hospital marble, submarine corridor – and it was the only true thing that morning. The perfect teeth and metric smile seemed to have been installed overnight by technicians smelling of ozone.</p>
+<p data-t="p" data-id="79">In the mirror was a face he recognized, but too sharp, like a photograph with the contrast pushed to the point of pain. The face looked back at him a second before he did.<button class="fn" data-n="4" aria-label="Note 4">4</button></p>
+<p data-t="p" data-id="80">“Good morning, Gregor,” said the mirror, in the friendly voice of machines. “Your projected productivity today is 114%. Congratulations. Remember to smile.”</p>
+<p data-t="p" data-id="81">A second line appeared in the lower corner of the mirror: EXTRAORDINARY AUDIT · MONDAY 08:00 · IDENTITY REVIEW IN 71:59:59.</p>
+<p data-t="p" data-id="82">One hundred and fourteen per cent no longer looked like a reward. The technical profile explained that each improvement eliminated non-productive processes; among them were nostalgia, memories without operational use and a name the System had failed to classify: SUSANA.</p>
+<p data-t="p" data-id="83">Gregor tried to remember the colour of his sister’s eyes. He remembered the light upon them, the gesture with which she caught a paper aeroplane, one wet eyelash; not the colour. Perfection had already begun to collect its fee.</p>
+<p data-t="p" data-id="84">The System, suspicious of any tragedy not entered in a table, recorded the loss as “optimization of affective storage”. Gregor took his hand from the glass. He had seventy-two hours to discover which part of him they intended to archive.</p>
+<p data-t="p" data-id="85">He didn’t answer. You don’t answer a mirror. What he did was place his hand on the glass, just barely, and check that it was warm.</p>
+<p data-t="p" data-id="86">Outside, the office was no longer an office but a node of bone-coloured formica, terrazzo with bronze inlays and pale-green neon. The lift doors returned each passer-by slightly narrower. Nobody remarked that Gregor’s hands typed at one hundred and eighty strokes a minute, or that beneath the server’s hum a radio answered from another building.</p>
+<p data-t="p" data-id="87">The floor manager – a man made of organizational charts and cold coffee – left a folder on the desk, without sitting down, like someone leaving an offering.</p>
+<p data-t="p" data-id="88">“Your reality audit is at eleven. You have to prove that you’re still you and not a malicious simulation. Answer honestly.” He paused at the door of the module. “Or with the honesty the system expects.”<button class="fn" data-n="5" aria-label="Note 5">5</button></p>
+<p data-t="p" data-id="89">The folder was grey. Inside there was a single sheet of paper, and the sheet was blank. Gregor stared at it for a long time, without touching it, with the uneasy certainty that the sheet was also staring at him.</p>
+<p data-t="p" data-id="90">The blank sheet darkened from its edges. Gregor did not fall asleep: it was the desk that ceased dreaming him. The office withdrew in silence, like scenery hauled away by invisible stagehands, and in its place appeared a brightness older than the sun.</p>
+<p data-t="p" data-id="91">He was walking through the beginning of the world. Beneath his shoes stretched a dark-grey waste of pumice; there were no trees, animals or ruins, because nothing capable of becoming a ruin yet existed. Far away, a volcano poured lava with the patience of a god rehearsing the colour red. An aged beggar walked beside Gregor. He wore a patched cloak and a white beard, yet hood, smoke or some decision of the landscape prevented Gregor from seeing his whole face.</p>
+<p data-t="p" data-id="92">Gregor knew him to be Zeus in the way one recognizes a staircase in complete darkness: not by seeing it, but because the body has already begun to climb. “If every architecture orders matter that did not obey before,” he asked, “does the cause of architecture possess a first mover? Was there an original room that secretly contained every future room?”</p>
+<p data-t="p" data-id="93">The old man continued walking. His staff left circles in the stone that took a long time to close. “You confuse the origin with the door through which you entered,” he replied. “The first temple may have been the desire for a roof; the first roof, fear of a sky that had not yet learnt to fall. But do not speak so much. Every question adds a joint to the world, and some joints support the heavens.”</p>
+<p data-t="p" data-id="94">“And oblivion?” Gregor asked. “Is it a failure of memory, or the material from which the world is built?”</p>
+<p data-t="p" data-id="95">The beggar stopped without fully turning his face. “Men call it oblivion; the gods, Lethe; administrators, normalization. None understands that it is an order. Not a wall: three columns. The Doric, which bears without explaining itself; the Ionic, which bears and also remembers where it came from; the Corinthian, which bears, remembers and moreover flowers. Oblivion apportions your weight among the three so that none of them bursts. If you remembered all your lives at once, the heavens could not bear the weight: they would come down through the most ornamented capital, which is always the first to split.”</p>
+<p data-t="p" data-id="96">“Then remembering also destroys.”</p>
+<p data-t="p" data-id="97">“Remembering changes the load,” Zeus said. “Do not yet ask who was erased. Ask what building needs to erase a little girl in order to remain standing.”</p>
+<p data-t="p" data-id="98">Gregor was about to ask whether the Building preceded the gods. The beggar raised one hand. “Silence. You disturb the cycle of the heavens and the number of Meton. Nineteen years keep an obedient moon; one misplaced word may force it to remember another orbit.” For an instant Gregor thought that beneath the hood there was not one face but twelve, taking turns not to be seen.</p>
+<p data-t="p" data-id="99">A metallic blow then sounded beneath the waste, so deep that it seemed to have been struck inside matter. The lava stopped halfway down its fall. A slight tremor passed through the ground; the old man vanished between two steps, and the pumice became dust upon the desk. Gregor returned to the office with his hand resting on the still-blank sheet. The neon tube swayed. Nobody had noticed his absence except the clock: its minute hand moved one division backwards and pretended it had not.</p>
+<p data-t="p" data-id="100">Nel mezzo del cammin di nostra vita / mi ritrovai per una selva oscura.</p>
+<p data-t="p" data-id="101">In the middle of our life’s journey, I found myself in a dark forest.</p>
+<p data-t="p" data-id="102">— Dante, Inferno, I</p>
+<p data-t="p" data-id="103">Gregor opened the folder. Inside was a single question printed in Arial 12 font:</p>
+<p data-t="p" data-id="104">Do you remember being something else before you became an employee?<button class="fn" data-n="6" aria-label="Note 6">6</button></p>
+<p data-t="p" data-id="105">He clicked No with a sharp click. The system emitted an approving beep. But at the exact second he pressed Enter, he felt a tug at the back of his neck, as if someone had disconnected a wire he never knew he had inside him.</p>
+<p data-t="p" data-id="106">Then he saw it. On the back wall, behind the motivational poster – Be the change you want to see in the KPI – the plaster had opened along a vertical line as fine as a razor cut. It was not a crack. It was an old mirror somebody had forgotten to turn to the wall. Through it showed no sky belonging to any city: an older night, smelling of ink, of cold marble, of an empty theatre. The surface trembled faintly, as though on the far side someone had drawn a fingertip across it. On the far side, perhaps, someone was still going down.<button class="fn" data-n="7" aria-label="Note 7">7</button></p>
+<p data-t="p" data-id="107">“Anomaly detected,” his own voice whispered from the computer speaker. “Proceeding with existential quarantine.”<button class="fn" data-n="8" aria-label="Note 8">8</button></p>
+<p data-t="p" data-id="108">Gregor didn’t move. He kept typing. He kept smiling at the camera. But inside, deep inside, where his old self still breathed, he knew that the crack wasn’t a system error.</p>
+<p data-t="p" data-id="109">It was a door.<button class="fn" data-n="9" aria-label="Note 9">9</button></p>
+<p data-t="p" data-id="110">And someone – or something – on the other side had already started pushing.</p>
+<p data-t="p" data-id="111">Would he enter? The System had already decided that every employee eventually enters his own audit, and that almost none leaves remembering who he was before the first login.</p>
+<p data-t="p" data-id="112">End of shift. Reset in 3… 2… 1…<button class="fn" data-n="10" aria-label="Note 10">10</button></p>
+<hr data-t="break">
+<p data-t="label" data-anchor="ch2" data-id="113">CHAPTER II</p>
+<h2 data-t="ctitle" data-id="114" data-toc="Chapter II · The Previous Life">The Previous Life</h2>
+<p data-t="sub" data-id="115">Gregor Mateo S. before the crack, or the memory that came from the future</p>
+<p data-t="music" data-id="116">Aphex Twin · Avril 14th</p>
+<p data-t="epi" data-id="117">“Let each raise his own temple from the stones of his own blood. Why inhabit the glorious ruins others built centuries ago?”</p>
+<p data-t="p" data-id="118" class="first">Between one audit and the next, the System always leaves an interval: a fold of dead time in which no form demands anything. It was in one of those folds – Gregor would understand much later – that he stopped remembering the past and began, instead, to remember the future by remembering it. It was not memory. It was an aerial view of time, and from that height his previous life lay below, sharp and alien, like a town seen from an aeroplane that never lands.</p>
+<p data-t="p" data-id="119">He lived nine blocks from the Building, on a sixth floor in the nine-hundred block of Calle Maipú, in the Retiro district. The lift had a folding grille that closed with the sound of scissors. In that same flat, many years earlier, there had lived a man who went blind from reading and went on raising libraries out of memory; the older neighbours mentioned him now and then, without making much of it, the way one mentions a pipe that had to be replaced. Gregor had not read his books. But the flat kept a habit acquired in those years and never lost: it gave back footsteps half a second late.</p>
+<p data-t="p" data-id="120">He saw a house that smelled of apples. It was a decade of tubes: the television – a wooden box with a convex eye – took its time warming up, and when it did, a jingle sang about a doll. “Every little girl wants one,” the voice promised, while on the grey screen some girls combed the hair of a little plastic woman. The doll was a tiny lady with a biography of her own; to the child sitting on the floor she was not a toy but a person, and that faith – the childhood certainty that the doll was alive – seemed to Gregor, from his future height, the first and most honest theology.</p>
+<p data-t="p" data-id="121">And there was Susana. His sister sang songs to the doll, songs she made up on the spot, endless tunes that adapted to whatever was needed. He – the boy he had been, or would be, he no longer knew – folded paper aeroplanes and released them from the top of the staircase; Susana caught them in the air with one hand, and to each one she assigned a plastic passenger. Thus the doll flew to cities that did not yet exist. Gregor remembered, with painful precision, the exact weight of that hand intercepting the paper, and the smell of his sister’s hair, of soap and late afternoon.</p>
+<p data-t="p" data-id="122">He also remembered the harvest. The whole of autumn fit into a patio: the fallen apples, the wooden press his father turned until the veins in his neck bulged, the cloudy juice running into buckets, the rotten sweetness that attracted wasps. From that fruit came cider, and from the cider a brief, noisy joy that the boy did not understand but caught all the same. It was a day so full that remembering it was like a wound: not because it was sad, but because it was complete.</p>
+<p data-t="p" data-id="123">At night there were kites that no one collected, hanging in the sky like forgotten punctuation marks, and a shortwave radio that the boy tuned in religiously. Voices rose from the static in languages no one spoke, a long hiss like a sea trapped in a can. He pressed his ear to the warm speaker, convinced that if he waited long enough, one of those voices would call his name.</p>
+<p data-t="p" data-id="124">One afternoon, above the apple orchard, the saucer appeared. A huge, silent black disc hung in the violet air of dusk; beneath it was a crown of light bulbs turning slowly, like an upside-down carousel. No one else looked up: neither his father at the press nor his mother at the window. Only Susana pointed to it, without fear, with the naturalness with which children accept the impossible. The bulbs completed a full turn. Then – or perhaps it was the reset – the sky was empty again, and the boy knew he had seen the machinery beneath the stage.</p>
+<p data-t="p" data-id="125">As a man, he couldn’t tolerate open spaces. Squares made him dizzy; the bright midday light seemed like a screen about to show him something. The sky had become suspicious to him since that afternoon, as if at any moment it might blink and reveal its low refresh rate. That’s why he chose the Office: the Office had no sky. Inside, under fluorescent tubes that cast no shadow, he felt safe from the world looking back at him.</p>
+<p data-t="p" data-id="126">And there was, always, the weight of Susana. Because Susana had disappeared – that’s how he phrased it, “disappeared,” never the other word – and from then on, Gregor carried her like one carries a coat without a body inside: the exact shape of an absence with its empty sleeves. There were three messages she left him one Tuesday in March, three messages he postponed, believing the future was a room always available, with the door open and the light on. It wasn’t. The System, later, filed the grief under the label “residual, non-critical affect.” But grief has mass: Gregor felt it pulling at him with each restart, like a coin sewn into a lining one has forgotten, which weighs all the same.</p>
+<p data-t="p" data-id="127">What Gregor refused to consider – and what the Apparatus, on the other hand, had meticulously documented – was that in the photographs of that house, only one boy always appeared. That there was never a fourth place setting at the table. That no one, in forty years, had ever asked him about his sister. The file is explicit: there was no sister; there was, at the age of eight, an invented sister, someone with whom to name the world, and “disappeared” would be the word an adult man used to cover up the exact afternoon he could no longer invent her. Gregor read that paragraph twice. Then he left the folder open on the formica and sat still. The air conditioning dropped a tone. Somebody three modules away worked a pencil sharpener. The sound seemed to him to take too long to arrive, as though it came from another floor, and he checked with his tongue that his mouth was dry. He thought nothing. He laid his open palm on the paper, over the paragraph, the way one covers something that has fallen on the floor before deciding whether it is worth picking up. The palm stayed cold. He remained like that until the floor polisher came into the corridor and he had to take his hand away to wave.<button class="fn" data-n="11" aria-label="Note 11">11</button></p>
+<p data-t="p" data-id="128">The memory folded into itself and became a labyrinth of mirrors. They did not reflect: they made openings. On the far side Sophia – a future Sophia, dressed in the patient green of one who has waited centuries – understood that time might not be the remedy for the wound but the disease that had learnt to present itself as a cure. Each glass thought the thought of another glass; the self divided until it no longer knew which copy had begun the question. Homer, old upon a landing, no longer asked the Muse to sing the wrath of heroes. He wanted the impossible epic of those who carry peace: men and women without a battle, whose stillness has no chroniclers because the world archives only what makes a noise.</p>
+<p data-t="p" data-id="129">In the wardrobe mirror Gregor and Susana were children again. She raised her left hand; he raised his right; between the two hands the glass seemed as thin as a promise. They sang questions with no answers: why am I myself and not you, why here and not there, when did time begin, where does space end, whether life beneath the sun is another life’s dream. They wanted the brook to become a river, the river a torrent, the puddle a sea. Everything possessed a soul: the doll, the stones, the paper aeroplane, their mother’s shadow in the kitchen. Susana never pulled faces for the camera because, she said, the camera was the eye of someone not yet born.</p>
+<p data-t="p" data-id="130">Gregor wearied of the bodiless eternity offered by the mirror. He wanted weight: a bath, the shave of a Turkish barber, newspaper ink on his fingers, fever, bread, wine, a cat waiting to be fed and the modesty of knowing no language at all. He wanted to say “ah” instead of “amen”, to take off his shoes beneath a table and feel his bones move as he walked. In a Berlin bar, Peter Falk – or a man to whom the dream had lent his tired face – told him that grace lies not in possessing truth but in having to discover it. Gregor asked where Susana was. The man pointed towards a photo booth: a strip emerged bearing four different faces and, in the final frame, an empty room. Then the mirror closed its door. Gregor had not guessed his sister’s song; from that day every surface would wait half a second before returning his face.</p>
+<p data-t="p" data-id="131">He woke up at his desk. The module showed projected productivity of 114 per cent; the coffee was brewing with its server’s hum; everything was in order. But when he brought his hand to his face, Gregor noticed that his fingers smelled, faintly, of apples. The System couldn’t explain the smell: it wasn’t listed in any inventory, it didn’t correspond to any supported version. And on the back wall, behind the poster that asked one to be the change one wishes to see in the KPI, the crack widened by one more hair’s breadth.</p>
+<hr data-t="break">
+<p data-t="label" data-anchor="ch3" data-id="132">CHAPTER III</p>
+<h2 data-t="ctitle" data-id="133" data-toc="Chapter III · The Audit of Good and Evil">The Audit of Good and Evil</h2>
+<p data-t="sub" data-id="134">Epicurus, Hegel and the cosmic organizational chart</p>
+<p data-t="music" data-id="135">Arvo Pärt · Spiegel im Spiegel</p>
+<p data-t="epi" data-id="136">“The whole of human history fits inside the beat of a single heart.”</p>
+<p data-t="p" data-id="137" class="first">Gregor Mateo S. opened his eyes inside the white room. He didn’t remember entering. The desk was the same, but now it had a plaque: Ontological Module – Level 9 (Access Restricted to Employees Who Still Believe They Are People).</p>
+<p data-t="p" data-id="138">The voice of the Apparatus sounded exactly like his boss’s, only without a body and without the possibility of appeal:</p>
+<p data-t="p" data-id="139">“Employee Gregor Mateo S., version 2.1. A residual anomaly of free will has been detected. Initiating ethical-ontological verification protocol. Mandatory question: Why does evil exist if the Apparatus is omnibenevolent, omnipotent, and omniproductive?”</p>
+<p data-t="p" data-id="140">A form of 4,872 fields appeared on the screen. The first one glowed red:</p>
+<p data-t="p" data-id="141">Field 1.1 Explain, in fewer than 400 characters and without using the word injustice, Epicurus’ trilemma adapted to Human Resources policy.</p>
+<p data-t="p" data-id="142">Gregor typed with fingers that no longer felt like his own:</p>
+<p data-t="p" data-id="143">“If the Institution wants to eliminate evil (low performance, complaints, dismissals) but cannot, then it is not omnipotent.<button class="fn" data-n="12" aria-label="Note 12">12</button></p>
+<p data-t="p" data-id="144">If it can but does not want to, then it is not good. If it neither wants to nor can, why did we sign the contract of life?”</p>
+<p data-t="p" data-id="145">The System emitted a disapproving beep that sounded like a rubber stamp on meat.</p>
+<p data-t="p" data-id="146">“Response archived as ‘echo of Epicurus (341–270 BC), discharged for alleged unproductive atheism’. Rejected. Epicurus was reassigned to the Unnecessary Pain section, where he is still trying to prove that evil is the absence of good atoms. He has not reached his quarterly goal in 2,347 years.”</p>
+<p data-t="p" data-id="147">The screen advanced to the next field on its own.</p>
+<p data-t="p" data-id="148">Field 1.2 Compare with Hegel. Is evil merely a necessary negation for the Absolute Spirit (that is: the Institution) to achieve the synthesis of Total Productivity? Justify with at least three examples of dialectics applied to your own mistakes of the last month.</p>
+<p data-t="p" data-id="149">Before he touched the keyboard a smell of apple reached him. Two seconds. When he pressed the first key it withdrew, as though someone had closed a window on another floor. The formica under his forearm was warm: somebody had set a cup down there not long before, and there was nobody. Gregor felt the back of his neck open like a ZIP file. He suddenly remembered – or had injected into him – the passage: “Evil is nothing but the negative moment that Good needs to become conscious of itself.” Hegel had written it in an internal memo of the World Spirit, dated Jena, 1806.<button class="fn" data-n="13" aria-label="Note 13">13</button></p>
+<p data-t="p" data-id="150">He typed, almost against his will:</p>
+<p data-t="p" data-id="151">“Yes. My lateness on Tuesday was the antithesis. My self-punishment on Wednesday was the negation of the negation. My smile on Thursday is the Aufhebung:<button class="fn" data-n="14" aria-label="Note 14">14</button> the evil preserved and overcome in the form of a punctuality bonus.”</p>
+<p data-t="p" data-id="152">Full fathom five thy father lies; / of his bones are coral made.</p>
+<p data-t="p" data-id="153">— Shakespeare, The Tempest, I, 2</p>
+<p data-t="p" data-id="154">The System paused. The fluorescent lights flickered as if Hegel himself were sweating inside the lamps.</p>
+<p data-t="p" data-id="155">“Provisionally approved. However, we detect that you still have doubts. That is the residual evil.</p>
+<p data-t="p" data-id="156"><button class="fn" data-n="15" aria-label="Note 15">15</button>“Without the possibility of rebellion, loyalty is mere programming. That is why we allow evil: so that you may choose good and thus rise to the level of ‘All-Conscious Employee’.”</p>
+<p data-t="p" data-id="157">“Behold the Crack!” cried the mystics. “Threshold between worlds, sacred wound in the real!” Through it appeared a piece of ancient Greek sky, with clouds like Epicurus’s atoms fleeing in panic. The Maintenance Department, being more practical, classified it as “non-priority structural fissure – schedule repair for the next aeon”. Gregor also saw an infinite organizational chart: every cell was a dialectical contradiction and every arrow ended in Promotion or Eternal Dismissal.<button class="fn" data-n="16" aria-label="Note 16">16</button></p>
+<p data-t="p" data-id="158">Then the Institution asked the question that was not on the form, the one that is never printed:</p>
+<p data-t="p" data-id="159">“What if evil were not a bug, Gregor Mateo S.? What if good and evil were simply two names the Apparatus uses for itself, depending on the audit shift?” The crack in the back wall widened by the width of a finger. Through it came a thread of cold air that smelled of cider. Gregor did not answer. He looked at the mandatory field and, instead of writing, left it blank, which was the only way of saying no without leaving a record of having said anything.</p>
+<p data-t="p" data-id="160"><button class="fn" data-n="17" aria-label="Note 17">17</button></p>
+<p data-t="p" data-id="161">At that moment Gregor understood the final trap, the one that neither Epicurus nor Hegel had reached because both were archived before reaching Level 9.</p>
+<p data-t="p" data-id="162">Evil existed because the Institution needed victims to justify it.</p>
+<p data-t="p" data-id="163">Good existed because it needed heroes to defend it.</p>
+<p data-t="p" data-id="164">Both were system requirements to ensure the audit never ended.</p>
+<p data-t="p" data-id="165">The crack closed with a soft click, like a folder being filed away.</p>
+<p data-t="p" data-id="166">Gregor smiled at the camera. The teeth, perfect. Projected productivity, one hundred and fourteen. Ontological doubt, nought point nought nought nought three. Within range. Everything within range. The range was where the Building kept what it did not intend to look at.</p>
+<p data-t="p" data-id="167">The System whispered, almost affectionately:</p>
+<p data-t="p" data-id="168">“Welcome to Good, employee. Or to Evil. It makes no difference. Both report to the same superior.”</p>
+<p data-t="p" data-id="169">Complete restart.</p>
+<p data-t="p" data-id="170">New shift.</p>
+<p data-t="p" data-id="171">Same question, version 2.2.</p>
+<p data-t="p" data-id="172">Gregor began typing again. This time he no longer knew if he was responding or if it was the System itself responding through his fingers.</p>
+<p data-t="p" data-id="173">And somewhere, way down below, in the Legacy Archives section, Epicurus and Hegel were still silently arguing within the same file, sealed forever.<button class="fn" data-n="18" aria-label="Note 18">18</button></p>
+<p data-t="p" data-id="174">“Why the employee always loses the moral audit”</p>
+<p data-t="p" data-id="175">Looking for something else in his file, he found a resignation.</p>
+<p data-t="p" data-id="176">It was signed by him, in his own hand, and accepted by the Institution with a stamp and a reference number. The document was dated four years before he joined the Institution.</p>
+<p data-t="p" data-id="177">At the foot, handwritten in the margin, was a single line: “I resign because I have already been here too long.”</p>
+<p data-t="p" data-id="178">Gregor photocopied it, put the copy in the inside pocket of his jacket and returned the original to the folder, in the same order. Then he worked all afternoon. It was not that he decided not to think about it: he could not find anywhere to put it.</p>
+<p data-t="p" data-id="179">Status: Approved.</p>
+<hr data-t="break">
+<section data-t="end" data-id="180" data-toc="End of the preview"><p class="end-lab">End of the preview</p><h2 class="end-title">The Building goes on</h2><p class="end-text">Gregor has only reached the third floor. Thirty more chapters, the Epilogue and the appendices continue in the complete edition.</p><a class="end-btn" href="https://play.google.com/store/books/details?id=MMz8EQAAQBAJ" target="_blank" rel="noopener noreferrer">Read the full book on Google Play</a><a class="end-back" href="../fiction.html">Other books by Diego Kurilo</a></section>
+</article>
+<section id="notes" aria-label="Notes">
+<aside data-note="1" id="note-1"><p class="nn">Note 1</p><p>The opening adopts the procedure of modern bureaucratic fiction: the anomaly is accepted first and only then managed.</p></aside>
+<aside data-note="2" id="note-2"><p class="nn">Note 2</p><p>Martin Heidegger, Being and Time (1927). Dasein is not defined as a closed substance, but by possibilities of being and by its relation to the world. From this perspective, turning identity into a fixed datum amounts to confusing existence with classification.</p></aside>
+<aside data-note="3" id="note-3"><p class="nn">Note 3</p><p>Legacy system: an old system that is no longer technically supported; applied here to identity, it turns the former self into a discontinued version.</p></aside>
+<aside data-note="4" id="note-4"><p class="nn">Note 4</p><p>The superior resolution of the mirror refers to the problem of personal identity formulated by John Locke (An Essay Concerning Human Understanding, 1689, Book II, Chapter XXVII) and taken up again by Derek Parfit (Reasons and Persons, 1984): if the continuity of consciousness is interrupted by system update, is the being that awakens the same as the one that slept?</p></aside>
+<aside data-note="5" id="note-5"><p class="nn">Note 5</p><p>The “reality audit” reverses the Cartesian cogito (René Descartes, Meditationes de Prima Philosophia, 1641): it is the external system, not the subject, that certifies existence.</p></aside>
+<aside data-note="6" id="note-6"><p class="nn">Note 6</p><p>Plato, Meno, 81a-86b: anamnesis is the recollection of prior knowledge. Arko reverses the motif: the employee tries to remember something more personal, not something higher.</p></aside>
+<aside data-note="7" id="note-7"><p class="nn">Note 7</p><p>Cf. Philip K. Dick, VALIS (1981), for the fissure in an apparent reality. In Arko, the crack is the place where official reality reveals another layer.</p></aside>
+<aside data-note="8" id="note-8"><p class="nn">Note 8</p><p>Cf. Michel Foucault, Surveiller et punir (1975): modern control normalizes and contains. The “existential quarantine” transfers that logic to memory.</p></aside>
+<aside data-note="9" id="note-9"><p class="nn">Note 9</p><p>The door echoes the Kafkaesque threshold of The Trial and The Castle. Here, however, something is pushing from the other side.</p></aside>
+<aside data-note="10" id="note-10"><p class="nn">Note 10</p><p>Resetting doesn’t eliminate: it reconfigures. Its violence lies in preserving almost everything except the decisive memory.</p></aside>
+<aside data-note="11" id="note-11"><p class="nn">Note 11</p><p>Correction attached to the document, without date of entry: “The preceding paragraph is inaccurate. I was in that kitchen. Signed: G. S., previous cycle.” This volume declares five hundred and eighty-eight notes.</p></aside>
+<aside data-note="12" id="note-12"><p class="nn">Note 12</p><p>Lactantius, in De ira Dei 13, preserves a dilemma traditionally associated with Epicurus concerning the compatibility of evil, divine power, and goodness. It is more accurate to speak of a formulation transmitted by a late Christian author, not a preserved direct quotation from Epicurus.</p></aside>
+<aside data-note="13" id="note-13"><p class="nn">Note 13</p><p>Hegel does not formulate his dialectic using the academic triad “thesis-antithesis-synthesis.” A more accurate term is Aufhebung: a process that simultaneously negates, preserves, and elevates one determination within another, more complex one. Contradiction, therefore, is not a mere error to be eliminated, but rather the driving force of conceptual transformation.</p></aside>
+<aside data-note="14" id="note-14"><p class="nn">Note 14</p><p>Aufhebung: a Hegelian term encompassing the meanings of suppression, preservation, and elevation. The scene renders it literal in a bureaucratic sense: the error does not disappear; it is absorbed as compliance.</p></aside>
+<aside data-note="15" id="note-15"><p class="nn">Note 15</p><p>Hegel, Grundlinien der Philosophie des Rechts (Philosophy of Right, 1820), §139: “Das Böse ist der in sich gegangene Wille.” – “Evil is the will turned back on itself.” Without real freedom – even the freedom to rebel – obedience is automatic and lacks moral value. On this matter, and without further comment, the reader may consult the uncatalogued piece preserved at the end of this volume, in the lateral archive, immediately before the colophon: it is written in a constructed language and in reverse, and its author signs with the same name as the operator of this file. The Archive authorizes no translation. A mirror will do.</p></aside>
+<aside data-note="16" id="note-16"><p class="nn">Note 16</p><p>The “ancient Greek heaven” is the heaven of physis – nature prior to moral categories – where only order (kosmos) and disorder (kháos) existed. Epicurus inherited atomistic physics from Democritus (460-370 BC): in it, evil cannot have its own substance because everything is atoms and void.</p></aside>
+<aside data-note="17" id="note-17"><p class="nn">Note 17</p><p>Gödel’s incompleteness theorems (1931) show, under precise formal conditions, internal limits of certain sufficiently expressive axiomatic systems. Their philosophical interest lies in the fact that a system may not have all the necessary resources to close from within all the true questions that can be formulated in its own language.</p></aside>
+<aside data-note="18" id="note-18"><p class="nn">Note 18</p><p>The closed file prolongs the Kafkaesque bureaucracy: the system does not decide if a statement is true; it records that it has been processed.</p></aside>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const book=$('book'),stage=$('stage'),measure=$('measure');
+const FULL=new Set(['cover','titlepage','movement','end','epigraphs']);
+const KWN=new Set(['label','ctitle','sub','music','h','h3','name','epi']);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let store={};try{store=JSON.parse(localStorage.getItem('arko-reader')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('arko-reader',JSON.stringify(store))}catch(e){}};
+let scale=store.scale||1, night=!!store.night;
+
+/* blocks from the article */
+const blocks=[...$('text').children].map(el=>({t:el.dataset.t,id:el.dataset.id,el}));
+const notes={};document.querySelectorAll('#notes [data-note]').forEach(a=>{notes[a.dataset.note]=a.innerHTML});
+
+let pages=[],spread=false,pos=0,pw=0,ph=0,busy=false,F=null,geo='';
+
+/* ---------- geometry ---------- */
+function layout(){
+  const r=stage.getBoundingClientRect(),m=r.width<700?8:20;
+  const AW=r.width-2*m,AH=r.height-2*m;
+  spread=r.width>r.height&&r.width>=760;
+  if(spread){pw=Math.min(AW/2,AH/1.42);ph=Math.min(AH,pw*1.5)}
+  else{pw=Math.min(AW,AH/1.3,760);ph=Math.min(AH,pw*1.75)}
+  pw=Math.floor(pw);ph=Math.floor(ph);
+  const fs=Math.max(16,Math.min(21,pw/29))*scale;
+  const px=Math.max(22,pw*.095),pt=Math.max(20,ph*.05);
+  const vars={'--fs':fs.toFixed(2)+'px','--lh':'1.56','--px':px.toFixed(1)+'px','--pt':pt.toFixed(1)+'px','--pbm':(pt*.8).toFixed(1)+'px','--hh':(fs*1.9).toFixed(1)+'px'};
+  for(const k in vars){book.style.setProperty(k,vars[k]);measure.style.setProperty(k,vars[k])}
+  book.style.width=(spread?2*pw:pw)+'px';book.style.height=ph+'px';
+  measure.style.width=pw+'px';measure.style.height=ph+'px';
+  return [pw,ph,scale,spread].join();
+}
+
+/* ---------- pagination ---------- */
+const TOK=/<button\b[^>]*>.*?<\/button>|<[^>]+>|\s+|[^\s<]+/g;
+const VOID=/^<(br|img|hr|wbr)\b/i;
+function reopen(tokens,k){
+  const st=[];
+  for(let i=0;i<k;i++){const t=tokens[i];if(t[0]!=='<'||t.startsWith('<button')||VOID.test(t))continue;
+    if(t[1]==='/')st.pop();else if(!t.endsWith('/>'))st.push(t)}
+  const rest=tokens.slice(k);while(rest.length&&/^\s+$/.test(rest[0]))rest.shift();
+  return st.concat(rest);
+}
+const words=(tk,a,b)=>{let n=0;for(let i=a;i<b;i++)if(tk[i][0]!=='<'&&!/^\s+$/.test(tk[i]))n++;return n};
+function mkP(src,cls,tokens,k){
+  const p=document.createElement('p');p.dataset.t='p';p.dataset.id=src.id;
+  if(cls)p.className=cls;
+  let tk=tokens.slice(0,k);while(tk.length&&/^\s+$/.test(tk[tk.length-1]))tk.pop();
+  p.innerHTML=tk.join('');return p;
+}
+function paginate(){
+  measure.innerHTML='<div class="page"><div class="hd"></div><div class="pb"></div><div class="fo"></div></div>';
+  const mb=measure.querySelector('.pb');
+  const out=[];let chap='ARKO',pg=null;
+  const fits=()=>mb.scrollHeight<=mb.clientHeight+1;
+  const open=()=>{pg={kind:'text'};mb.innerHTML=''};
+  const close=()=>{if(!pg)return;if(mb.children.length||pg.kind!=='text'){pg.html=mb.innerHTML;pg.ids=[...mb.querySelectorAll('[data-id]')].map(e=>e.dataset.id);
+      pg.anchors=[...mb.querySelectorAll('[data-anchor]')].map(e=>e.dataset.anchor);pg.chap=chap;pg.opener=!!mb.querySelector('[data-t=label],[data-t=h]');out.push(pg)}pg=null};
+  const carry=()=>{const c=[];while(mb.children.length>c.length+1&&KWN.has(mb.lastElementChild.dataset.t)){c.unshift(mb.lastElementChild);mb.lastElementChild.remove()}return c};
+  const turn=()=>{const c=carry();close();open();c.forEach(n=>mb.appendChild(n))};
+  for(const b of blocks){
+    if(b.t==='break'){close();continue}
+    if(FULL.has(b.t)){close();open();pg.kind=b.t;mb.appendChild(b.el.cloneNode(true));close();continue}
+    if(b.t==='ctitle')chap=b.el.textContent.trim();
+    if(b.t==='h')chap=b.el.textContent.trim();
+    if(!pg)open();
+    if(b.t!=='p'){
+      const n=b.el.cloneNode(true);mb.appendChild(n);
+      if(!fits()&&mb.children.length>1){n.remove();turn();mb.appendChild(n)}
+      continue;
+    }
+    let tokens=b.el.innerHTML.match(TOK)||[],cls=b.el.className,guard=0;
+    while(tokens.length&&guard++<60){
+      const whole=mkP(b,cls,tokens,tokens.length);mb.appendChild(whole);
+      if(fits())break;
+      whole.remove();
+      let lo=0,hi=tokens.length;
+      while(lo<hi){const mid=(lo+hi+1)>>1,t=mkP(b,cls,tokens,mid);mb.appendChild(t);const ok=fits();t.remove();if(ok)lo=mid;else hi=mid-1}
+      let k=lo;
+      const before=words(tokens,0,k);
+      const hasBody=[...mb.children].some(c=>!KWN.has(c.dataset.t));
+      if(before<6&&hasBody){turn();continue}
+      if(lo===0){mb.appendChild(mkP(b,cls,tokens,tokens.length));close();open();break}
+      if(words(tokens,k,tokens.length)<3){let w=0;while(k>0&&w<3){k--;if(tokens[k][0]!=='<'&&!/^\s+$/.test(tokens[k]))w++}}
+      if(k<=0)k=tokens.length;
+      const head=mkP(b,(cls?cls+' ':'')+'split',tokens,k);mb.appendChild(head);
+      tokens=reopen(tokens,k);cls=cls.replace('first','')+' cont';
+      close();open();
+    }
+  }
+  close();
+  measure.innerHTML='';
+  return out;
+}
+
+/* ---------- rendering ---------- */
+function pageEl(i,side){
+  const d=document.createElement('div');
+  if(i<0||i>=pages.length){d.className='page blank';if(i===-99)return d;d.style.visibility='hidden';return d}
+  const p=pages[i];
+  const full=['cover','titlepage','movement','end'].includes(p.kind);
+  d.className='page'+(full?' full':'')+(spread?(i%2?' l':' r'):'');
+  const hd=full||p.opener||p.kind!=='text'?'':(spread&&i%2?'ARKO':p.chap);
+  d.innerHTML=(full?'':`<div class="hd">${esc(hd)}</div>`)+`<div class="pb">${p.html}</div>`+(full?'':`<div class="fo">${i+1}</div>`);
+  return d;
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let slots={};
+function build(){
+  book.innerHTML='';slots={};
+  const mk=(cls,left,w)=>{const s=document.createElement('div');s.className='slot '+cls;s.style.left=left+'px';s.style.width=w+'px';book.appendChild(s);return s};
+  if(spread){slots.L=mk('sl',0,pw);slots.R=mk('sr',pw,pw)}else slots.C=mk('sc',0,pw);
+  const leaf=document.createElement('div');leaf.className='leaf';leaf.style.width=pw+'px';
+  leaf.innerHTML='<div class="face f"></div><div class="face b"></div>';book.appendChild(leaf);slots.leaf=leaf;
+  const u=document.createElement('div');u.className='under';book.appendChild(u);slots.under=u;
+}
+function fill(slot,i){slot.replaceChildren();if(i>=0&&i<pages.length)slot.appendChild(pageEl(i))}
+const maxPos=()=>spread?Math.floor(pages.length/2):pages.length-1;
+const shiftFor=s=>!spread?0:(s===0?-pw/2:(2*s>=pages.length?pw/2:0));
+function render(){
+  if(spread){fill(slots.L,2*pos-1);fill(slots.R,2*pos)}else fill(slots.C,pos);
+  slots.leaf.style.display='none';slots.under.style.opacity=0;
+  book.style.transform=`translateX(${shiftFor(pos)}px)`;
+  const cur=spread?Math.max(0,2*pos-1):pos;
+  const shown=spread?(pos===0?'1':(2*pos<pages.length?`${2*pos}–${2*pos+1}`:`${2*pos}`)):`${pos+1}`;
+  $('where').textContent=`${shown} of ${pages.length}`;
+  $('range').max=pages.length;$('range').value=cur+1;
+  $('prev').disabled=pos<=0;$('next').disabled=pos>=maxPos();
+  const pi=spread?(pos===0?0:2*pos-1):pos;
+  store.id=pages[pi]?.ids[0];save();
+  markToc();
+}
+
+/* ---------- the turning leaf ---------- */
+function startFlip(dir){
+  const tgt=pos+dir;if(tgt<0||tgt>maxPos())return null;
+  const leaf=slots.leaf,f=leaf.querySelector('.f'),b=leaf.querySelector('.b');
+  let front,back,orig,left,sign,from=0,under;
+  if(spread){
+    if(dir>0){front=2*pos;back=2*pos+1;fill(slots.R,2*pos+2);left=pw;orig='left';sign=-1;under='R'}
+    else{front=2*pos-1;back=2*pos-2;fill(slots.L,2*pos-3);left=0;orig='right';sign=1;under='L'}
+    f.replaceChildren(pageEl(front));b.replaceChildren(pageEl(back));
+  }else{
+    left=0;orig='left';sign=-1;under='C';
+    if(dir>0){f.replaceChildren(pageEl(pos));b.replaceChildren(pageEl(-99));fill(slots.C,pos+1)}
+    else{f.replaceChildren(pageEl(pos-1));b.replaceChildren(pageEl(-99));fill(slots.C,pos);from=1}
+  }
+  [f,b].forEach(x=>{const s=document.createElement('div');s.className='sh';x.appendChild(s)});
+  leaf.style.left=left+'px';leaf.style.transformOrigin=orig+' center';leaf.style.display='block';
+  const u=slots.under;u.style.left=(spread?(under==='R'?pw:0):0)+'px';u.style.width=pw+'px';
+  u.style.background=`linear-gradient(to ${orig==='left'?'right':'left'},rgba(0,0,0,.38),rgba(0,0,0,0) 45%)`;
+  f.querySelector('.sh').style.background=`linear-gradient(to ${orig==='left'?'left':'right'},rgba(0,0,0,.28),rgba(255,255,255,.08) 40%,rgba(0,0,0,0) 70%)`;
+  b.querySelector('.sh').style.background=`linear-gradient(to ${orig==='left'?'left':'right'},rgba(0,0,0,.30),rgba(0,0,0,0) 35%)`;
+  book.classList.add('drag');
+  const s0=shiftFor(pos),s1=shiftFor(tgt);
+  const single=!spread,back1=single&&dir<0;
+  const apply=p=>{ // p: 0 = untouched, 1 = turned
+    const t=back1?1-p:p;
+    const a=sign*180*t;
+    leaf.style.transform=`rotateY(${a}deg)`;
+    const k=Math.sin(Math.PI*t);
+    f.querySelector('.sh').style.opacity=Math.min(1,t*1.6);
+    b.querySelector('.sh').style.opacity=1-t;
+    u.style.opacity=single?(1-t)*.9:(1-t);
+    if(single)leaf.style.opacity=t>.85?Math.max(0,(1-t)/.15):1;
+    book.style.transform=`translateX(${s0+(s1-s0)*p}px)`;
+  };
+  apply(0);
+  return {dir,tgt,p:0,apply};
+}
+function animate(F,to,dur,done){
+  const p0=F.p,t0=performance.now();busy=true;
+  if(reduce){F.p=to;F.apply(to);done();return}
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);F.p=p0+(to-p0)*e;F.apply(F.p);
+    if(k<1)requestAnimationFrame(step);else done()};
+  requestAnimationFrame(step);
+}
+function finish(F,commit){
+  const rem=commit?1-F.p:F.p;
+  animate(F,commit?1:0,Math.max(160,560*rem),()=>{
+    if(commit)pos=F.tgt;
+    slots.leaf.style.opacity=1;book.classList.remove('drag');busy=false;render();
+  });
+}
+function turn(dir){if(busy)return;const F=startFlip(dir);if(F)finish(F,true);hideHint()}
+
+/* ---------- input ---------- */
+let down=null;
+book.addEventListener('pointerdown',e=>{
+  if(busy||e.button>0||e.target.closest('button,a'))return;
+  down={x:e.clientX,y:e.clientY,t:performance.now(),lx:e.clientX,lt:performance.now(),v:0};
+  book.setPointerCapture(e.pointerId);
+});
+book.addEventListener('pointermove',e=>{
+  if(!down)return;
+  const dx=e.clientX-down.x,now=performance.now();
+  down.v=(e.clientX-down.lx)/Math.max(1,now-down.lt);down.lx=e.clientX;down.lt=now;
+  if(!F){if(Math.abs(dx)<8)return;F=startFlip(dx<0?1:-1);if(!F){down=null;return}}
+  const span=spread?pw*1.5:pw*.95;
+  F.p=Math.max(0,Math.min(1,(F.dir>0?-dx:dx)/span));F.apply(F.p);
+});
+const up=e=>{
+  if(!down)return;const d=down;down=null;
+  if(F){const fast=(F.dir>0?-d.v:d.v)>.45,c=F.p>.3||fast;const f=F;F=null;finish(f,c);hideHint();return}
+  if(e.type==='pointercancel')return;
+  if(Math.abs(e.clientY-d.y)>12||performance.now()-d.t>600)return;
+  const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+  turn(spread?(x>=.5?1:-1):(x>=.33?1:-1));
+};
+book.addEventListener('pointerup',up);book.addEventListener('pointercancel',up);
+let wheelAcc=0,wheelT=0;
+stage.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-wheelT<650)return;
+  wheelAcc+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  if(Math.abs(wheelAcc)>40){turn(wheelAcc>0?1:-1);wheelAcc=0;wheelT=now}},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='Escape'){closePanels();return}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();turn(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();turn(-1)}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(pages.length-1)}
+});
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+const rg=$('range');
+rg.addEventListener('input',()=>{$('where').textContent=`${rg.value} of ${pages.length}`});
+rg.addEventListener('change',()=>go(rg.value-1));
+function go(i){if(busy)return;i=Math.max(0,Math.min(pages.length-1,i));pos=spread?Math.floor((i+1)/2):i;render()}
+function goId(id){const i=pages.findIndex(p=>p.ids.includes(id));if(i>=0)go(i)}
+function goAnchor(a){const i=pages.findIndex(p=>p.anchors.includes(a));if(i>=0)go(i)}
+
+/* notes and in-book links */
+document.addEventListener('click',e=>{
+  const fnb=e.target.closest('.fn');
+  if(fnb){const n=fnb.dataset.n;$('sheetc').innerHTML=notes[n]||'';$('sheet').hidden=false;$('sheetx').focus();return}
+  const g=e.target.closest('.goto');if(g){goAnchor(g.dataset.goto);return}
+});
+$('sheetx').onclick=()=>{$('sheet').hidden=true};
+
+/* panels */
+function closePanels(){for(const id of['tocp','setp','sheet'])$(id).hidden=true;$('tocb').setAttribute('aria-expanded','false');$('setb').setAttribute('aria-expanded','false')}
+function toggle(btn,id){const was=!$(id).hidden;closePanels();if(!was){$(id).hidden=false;btn.setAttribute('aria-expanded','true')}}
+$('tocb').onclick=e=>{e.stopPropagation();toggle($('tocb'),'tocp')};
+$('setb').onclick=e=>{e.stopPropagation();toggle($('setb'),'setp')};
+stage.addEventListener('pointerdown',e=>{if(!e.target.closest('.fn'))for(const id of['tocp','setp'])if(!$(id).hidden)closePanels()});
+let tocEntries=[];
+function buildToc(){
+  tocEntries=blocks.filter(b=>b.el.dataset.toc).map(b=>({label:b.el.dataset.toc,id:b.id,page:pages.findIndex(p=>p.ids.includes(b.id))}));
+  $('tocl').innerHTML=tocEntries.map((t,k)=>`<button data-k="${k}"><span>${esc(t.label)}</span><span>${t.page+1}</span></button>`).join('');
+  $('tocl').querySelectorAll('button').forEach(b=>b.onclick=()=>{go(tocEntries[b.dataset.k].page);closePanels()});
+}
+function markToc(){
+  const cur=spread?Math.max(0,2*pos-1):pos;let k=-1;
+  tocEntries.forEach((t,i)=>{if(t.page<=cur+(spread?1:0))k=i});
+  $('tocl').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===k?'true':'false'));
+}
+const sizes=$('sizes').querySelectorAll('button'),themes=$('themes').querySelectorAll('button');
+function markSet(){sizes.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===scale));themes.forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.n===1)===!!night));document.documentElement.classList.toggle('night',!!night)}
+sizes.forEach(b=>b.onclick=()=>{scale=+b.dataset.s;store.scale=scale;save();markSet();relayout(true)});
+themes.forEach(b=>b.onclick=()=>{night=b.dataset.n==='1';store.night=night;save();markSet()});
+
+/* hint */
+let hintT;function hideHint(){$('hint').style.opacity=0}
+if(!matchMedia('(pointer: coarse)').matches)$('hint').textContent='Drag a page corner, click its edge or use the arrow keys';
+/* ---------- boot / resize ---------- */
+function relayout(force){
+  const g=layout();if(g===geo&&!force)return;geo=g;
+  const anchor=pages.length?(pages[spread?Math.max(0,2*pos-1):pos]||pages[0]).ids[0]:store.id;
+  pages=paginate();build();buildToc();
+  pos=0;const i=anchor?pages.findIndex(p=>p.ids.includes(anchor)):-1;
+  if(i>0)pos=spread?Math.floor((i+1)/2):i;
+  render();
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>relayout(false),220)});
+markSet();
+const fontsReady=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,2500))]);
+fontsReady.then(()=>{
+  $('loading').remove();relayout(true);
+  hintT=setTimeout(hideHint,5000);
+  if(document.fonts)document.fonts.ready.then(()=>relayout(true));
+});
+}
+</script>
+</body>
+</html>
