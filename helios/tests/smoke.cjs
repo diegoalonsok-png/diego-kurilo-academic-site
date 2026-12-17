@@ -458,6 +458,18 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert.equal(rows.length,2049);const peak=rows.reduce((a,b)=>Number(b[1])>Number(a[1])?b:a);assert.equal(Number(peak[0]),64);assert.equal(peak[6],'synthetic');
     await extra.locator('#gwRate').fill('2048');assert(await extra.locator('#gwExport').isDisabled());
   });
+  await test('Gaia photometric CMD import and retained provenance',async()=>{
+    await extra.goto(new URL('stellar.html',root).href);
+    const csv='source_id,ra,dec,ref_epoch,pmra,pmdec,parallax,phot_g_mean_mag,parallax_error,ruwe,phot_bp_mean_mag,phot_rp_mean_mag\n123,10,20,2016,10,20,20,10,0.1,1,11,9\n456,20,30,2016,10,20,25,9,0.2,1,9.5,8.5\n';
+    await extra.locator('#file').setInputFiles({name:'synthetic-photometry.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+    await extra.waitForFunction(()=>document.getElementById('gaiaAnalysisStatus').textContent.includes('BP/RP: 2'));
+    const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#gaiaCSV').click()]);
+    const rows=fs.readFileSync(await dl.path(),'utf8').trim().split(/\r?\n/);
+    assert.equal(rows.length,3);assert.equal(Number(rows[1].split(',')[3]),2);
+    await extra.locator('#file').setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from('invalid')});
+    await extra.waitForFunction(()=>document.getElementById('status').textContent.includes('Previous catalogue retained'));
+    assert.match(await extra.locator('#gaiaAnalysisStatus').innerText(),/BP\/RP: 2/);
+  });
   await extra.close();
   await browser.close();
   fs.writeFileSync('helios-smoke-results.json',JSON.stringify(report,null,2));
