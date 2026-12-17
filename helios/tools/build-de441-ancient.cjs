@@ -11,7 +11,9 @@ const A = require('../vendor/astronomy.browser.min.js');
 const hash = t => crypto.createHash('sha256').update(t).digest('hex');
 const agent = 'HELIOS/3.1 (DE441 long-term validation; https://github.com/diegoalonsok-png/diego-kurilo-academic-site/issues)';
 const OUT = path.join(__dirname, '../data/de441-ancient');
-const BODIES = {10: 'Sun', 301: 'Moon', 199: 'Mercury', 299: 'Venus', 499: 'Mars', 599: 'Jupiter', 699: 'Saturn'};
+// Mars, Jupiter and Saturn: system barycentres (4, 5, 6). Horizons' planet-centre solutions depend on satellite
+// ephemerides limited to recent centuries; the barycentre–centre offset is < 0.1″ as seen from the Earth.
+const BODIES = {10: 'Sun', 301: 'Moon', 199: 'Mercury', 299: 'Venus', 4: 'Mars', 5: 'Jupiter', 6: 'Saturn'};
 const years = []; for (let y = -3000; y <= 3000; y += 250) years.push(y);
 const jds = years.flatMap(y => { const j = 2451545 + 365.25 * (y - 2000); return [j, j + 7.4]; });
 function query(id) {
