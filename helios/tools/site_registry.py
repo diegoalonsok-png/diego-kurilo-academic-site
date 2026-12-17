@@ -5,7 +5,7 @@ sitio y el apartado «Fuentes, método y límites» de cada módulo.  Editar aqu
 ejecutar  python3 helios/tools/site_shell.py
 """
 
-BASE = 'https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/'
+BASE = 'https://helios-sky.org/'
 VERSION = '3.0.0'
 RELEASE_DATE = '2026-12-16'
 AUTHOR = 'Diego Kurilo'

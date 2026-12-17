@@ -38,4 +38,4 @@ El archivo generado identifica cada fuente por su entero decimal completo. Al im
 
 [El cálculo](../historical-check.js) busca el primer eclipse solar global posterior al 1 de mayo del año astronómico −584 en el gregoriano proléptico. El máximo del 22 de mayo equivale al 28 de mayo juliano. La comparación con la [entrada 03379 de NASA](https://eclipse.gsfc.nasa.gov/SEcat5/SE-0599--0500.html) usa tiempo dinámico y evita interpretar la fecha del motor como UTC histórico. Una coincidencia de día no demuestra la identidad del episodio descrito en Heródoto I.74.
 
-[Referencias en BibTeX](../helios-references.bib) · [Laboratorio](https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/science.html?lang=es)
+[Referencias en BibTeX](../helios-references.bib) · [Laboratorio](https://helios-sky.org/science.html?lang=es)

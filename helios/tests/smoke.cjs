@@ -50,11 +50,11 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert.equal(new Set(urls).size,urls.length,'Duplicate discovery URL');
     assert.deepEqual([...urls].sort(),[...links].sort());
     const mainSitemap=fs.readFileSync('sitemap.xml','utf8');
-    const siteLinks=[...mainSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.includes('/helios/'));
+    const siteLinks=[...mainSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.includes('/helios/')).map(u=>'https://helios-sky.org/'+u.split('/helios/')[1]);
     assert.deepEqual([...siteLinks].sort(),[...links].sort());
   });
   for(const link of links) await test('sitemap '+new URL(link).pathname,async()=>{
-    const target=new URL(link.split('/helios/')[1]||'',root);
+    const target=new URL(new URL(link).pathname.slice(1),root);
     const res=await fetch(target);assert.equal(res.status,200);
     const html=await res.text(),head=html.split(/<\/head>/i)[0];
     assert.match(head,/<title>[^<]+<\/title>/i,'Missing title');
