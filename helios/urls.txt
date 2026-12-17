@@ -88,3 +88,5 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/radiation.h
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/radiation.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/fits.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/fits.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/gravitational-waves.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/gravitational-waves.html

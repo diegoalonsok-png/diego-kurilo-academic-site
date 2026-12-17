@@ -1,0 +1,24 @@
+name: HELIOS strain spectrum validation
+on:
+  pull_request:
+    paths:
+      - 'helios/gw-signal-*'
+      - 'helios/tests/gw-signal-core.test.cjs'
+      - '.github/workflows/helios-gw-validation.yml'
+  push:
+    paths:
+      - 'helios/gw-signal-*'
+      - 'helios/tests/gw-signal-core.test.cjs'
+      - '.github/workflows/helios-gw-validation.yml'
+permissions:
+  contents: read
+jobs:
+  spectrum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test helios/tests/gw-signal-core.test.cjs
+      - run: node --check helios/gw-signal-ui.js
