@@ -9,3 +9,16 @@ const result=(function runTests(core){
  return {circularPeriodYears:c.period,circularClosureAU:Math.hypot(circular.s.x-1,circular.s.y),ellipticalEnergyNormalizedMax:ell.maxE,ellipticalAngularMomentumRelativeMax:ell.maxH,convergenceRatio:coarse.maxE/fine.maxE,hyperbolicEccentricity:hyper.e}
 })(core);
 console.log(JSON.stringify(result,null,2));
+
+const assert=require('node:assert/strict');
+const start=core.initial();
+const rejected=core.adaptive(start,{dt:.02,rtol:1e-9});
+assert.equal(rejected.status,'accepted');assert.ok(rejected.rejections>0);assert.ok(rejected.errorRatio<=1);assert.ok(rejected.dt<.02);
+assert.equal(core.adaptive(start,{dt:.02,minDt:.02,rtol:1e-13,atol:1e-15}).status,'tolerance_limit');
+assert.equal(core.adaptive({...start,x:.01},{dt:.001,minDt:.001}).status,'domain_limit');
+assert.throws(()=>core.adaptive(start,{dt:0}));
+let state=start,h=.001,steps=0;const period=core.invariants(start).period;
+while(state.t<period-1e-12){const left=period-state.t;if(left<1e-7){state=core.advance(state,left);break;}const q=core.adaptive(state,{dt:Math.min(h,left),rtol:1e-8});assert.equal(q.status,'accepted');state=q.state;h=q.nextDt;assert.ok(++steps<100000);}
+assert.ok(Math.hypot(state.x-1,state.y)<1e-4);
+assert.ok(core.drift(state,core.invariants(start)).momentum<1e-10);
+console.log('Adaptive Verlet local error and circular closure checks passed',steps);
