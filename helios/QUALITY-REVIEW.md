@@ -32,3 +32,8 @@ Date: 2026-12-14. Status: **NOT CLEARED FOR FINAL RELEASE**.
 - Check deployed site in a real browser (desktop/mobile), capture screenshots of every interactive state, validate numerical examples against authoritative datasets, and record actual errors.
 - Independently verify Cassini MT3 cartographic crop and map coordinates, all texture licences and origins, planetary rotation conventions, ring viewing geometry and data table values.
 - No final release sign-off until these checks are complete. Existing publishing configuration was not changed.
+
+## 2026-12-16 — Observational integrity and FITS
+- Kepler Q1 TrES-2 b comparison (run 49894124511): 1,410 retained rows; HELIOS 2.469135802 d, Astropy 2.472952087 d, literature 2.470613377 d. Numeric tolerances passed, but FITS LIGHTCURVE and APERTURE checksum warnings were logged. Observational integrity is provisional; the revised report records CHECKSUM and DATASUM results per HDU and separates numerical acceptance from scientific validation. No attempt to rewrite or repair original archive bytes.
+- FITS image viewer: local primary image only; synthetic fixtures establish decoding and scaling, not calibration or observational provenance. WCS, extensions, compression, photometry, and checksum verification are outside current viewer scope.
+- New bilingual FITS URLs require synchronized sitemap and inventory, reciprocal hreflang, correct navigation and browser testing before release.
