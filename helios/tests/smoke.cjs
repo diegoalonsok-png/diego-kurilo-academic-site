@@ -377,7 +377,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert.match(await extra.locator('#gaiaAnalysisStatus').innerText(),/BP\/RP: 1/);
     assert.equal(await extra.locator('#gaiaStats tr').count(),3);
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#gaiaCSV').click()]);
-    const data=fs.readFileSync(await dl.path(),'utf8');assert.match(data,/1,10,0\.1,2,5,4\.740470463/);assert.match(data,/2,10,0\.1,,5/);assert.match(data,/User-imported CSV/);
+    const data=fs.readFileSync(await dl.path(),'utf8');const [columns,first]=data.trim().split(/\r?\n/).map(line=>line.split(','));const record=Object.fromEntries(columns.map((k,i)=>[k,first[i]]));assert.equal(record.source_id,'1');assert.equal(Number(record.absolute_g_uncorrected_mag),5);assert.ok(Math.abs(Number(record.absolute_g_parallax_only_error_mag)-5/Math.LN10*.01)<1e-12);assert.equal(Number(record.vt_km_s),4.740470463);assert.match(data,/2,10,0\.1,,5/);assert.match(data,/User-imported CSV/);
     await extra.locator('#gaiaSNR').fill('4');assert(await extra.locator('#gaiaCSV').isDisabled());await extra.locator('#gaiaAnalyze').click();assert.equal(await extra.locator('#gaiaStats tr').count(),0);
     await extra.locator('#gaiaSNR').fill('10');await extra.locator('#gaiaAnalyze').click();
     await extra.locator('#gaiaPlotMode').selectOption('velocity');assert(await extra.locator('#gaiaCSV').isEnabled());
