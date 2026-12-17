@@ -446,7 +446,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     const [dl]=await Promise.all([extra.waitForEvent('download'),extra.locator('#export').click()]);assert.deepEqual(JSON.parse(fs.readFileSync(await dl.path(),'utf8')),stats);
     await extra.locator('#file').setInputFiles({name:'invalid.fits',mimeType:'application/fits',buffer:Buffer.from('invalid')});
     await extra.waitForFunction(()=>document.getElementById('export').disabled);assert.equal(await extra.locator('#stats').innerText(),'');
-    await extra.locator('a.hx-lang').click();assert.match(extra.url(),/\/helios\/fits\.html$/);assert.match(await extra.locator('h1').innerText(),/FITS image research laboratory/);
+    if(!(await extra.locator('a.hx-lang').isVisible())) await extra.locator('.hx-toggle').click(); await extra.locator('a.hx-lang').click();assert.match(extra.url(),/\/helios\/fits\.html$/);assert.match(await extra.locator('h1').innerText(),/FITS image research laboratory/);
   });
   await extra.close();
   await browser.close();
