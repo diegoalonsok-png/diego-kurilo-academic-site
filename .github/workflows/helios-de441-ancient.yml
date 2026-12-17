@@ -1,0 +1,35 @@
+name: HELIOS long-term validation against JPL DE441
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/helios-de441-ancient.yml'
+      - 'helios/tools/build-de441-ancient.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: helios-de441-ancient
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Acquire Horizons vectors and compare with the engine
+        run: node helios/tools/build-de441-ancient.cjs
+      - name: Publish archived snapshot and residuals
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add helios/data/de441-ancient helios/data/de441-ancient.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'HELIOS: archive DE441 long-term residuals of the planetary engine'
+          git pull --rebase origin main
+          git push origin HEAD:main
