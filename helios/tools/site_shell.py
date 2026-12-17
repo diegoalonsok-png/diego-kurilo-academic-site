@@ -96,7 +96,7 @@ def head_block(p, lang):
     if p['slug'] == 'index.html':
         ld.append({'@context': 'https://schema.org', '@type': 'WebApplication', '@id': BASE + '#app', 'url': BASE, 'name': 'HELIOS',
                    'alternateName': 'HELIOS Computational Astronomy Laboratory', 'applicationCategory': 'EducationalApplication',
-                   'operatingSystem': 'Web browser', 'inLanguage': ['en', 'es'], 'softwareVersion': VERSION, 'isAccessibleForFree': True,
+                   'operatingSystem': 'Web browser', 'inLanguage': ['en', 'es'], 'softwareVersion': VERSION, 'isAccessibleForFree': True, 'identifier': 'https://doi.org/10.5281/zenodo.25309150', 'sameAs': ['https://www.wikidata.org/wiki/Q142716201', 'https://doi.org/10.5281/zenodo.25309150'],
                    'author': {'@type': 'Person', 'name': AUTHOR, 'sameAs': [ORCID]}})
     img = OG_IMAGE_ES if lang == 'es' else OG_IMAGE
     loc, alt_loc = ('es_ES', 'en_GB') if lang == 'es' else ('en_GB', 'es_ES')
