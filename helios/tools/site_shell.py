@@ -167,6 +167,9 @@ def nav_html(p, lang):
         for q in items:
             ac = ' aria-current="page"' if q['slug'] == p['slug'] else ''
             out.append(f'<a href="{pre}{q["slug"]}"{ac}>{T(q, lang)["menu"]}</a>')
+        if key == 'sistema-solar':
+            # Standalone module (static pages in nucleogenesis/, shared with Carbon Quantum Lab).
+            out.append('<a href="nucleogenesis/">%s</a>' % ('Nucleogénesis cósmica' if lang == 'es' else 'Cosmic nucleogenesis'))
         out.append('</div></details>')
 
     for key, _, _ in SECTIONS:
@@ -448,6 +451,10 @@ def sitemap():
         for loc, pr in ((en, pri), (es, pri - 0.1)):
             rows.append(f'  <url><loc>{loc}</loc><lastmod>{RELEASE_DATE}</lastmod><priority>{pr:.1f}</priority>{alt}</url>')
             urls.append(loc)
+    # Standalone static module (not in the registry): Cosmic Nucleogenesis.
+    for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology.html', 0.6)):
+        rows.append(f'  <url><loc>{BASE}{extra}</loc><lastmod>{RELEASE_DATE}</lastmod><priority>{pr:.1f}</priority></url>')
+        urls.append(BASE + extra)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                       'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(rows) + '\n</urlset>\n')
     (ROOT / 'urls.txt').write_text('\n'.join(urls) + '\n')

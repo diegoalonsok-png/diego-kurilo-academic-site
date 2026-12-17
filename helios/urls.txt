@@ -71,6 +71,8 @@ https://helios-sky.org/lunar-2027.html
 https://helios-sky.org/lunar.html
 https://helios-sky.org/magnetic.html
 https://helios-sky.org/methodology.html
+https://helios-sky.org/nucleogenesis/
+https://helios-sky.org/nucleogenesis/stellar-chronology.html
 https://helios-sky.org/observatories.html
 https://helios-sky.org/olympia.html
 https://helios-sky.org/planetario.html

@@ -8,5 +8,5 @@
   "language": "spa",
   "license": "cc-by-4.0",
   "keywords": ["astronomy", "historical astronomy", "astrometry", "Gaia DR3", "Hipparcos", "precession", "planetarium"],
-  "related_identifiers": [{"identifier": "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/", "relation": "isSupplementTo", "scheme": "url"}]
+  "related_identifiers": [{"identifier": "https://helios-sky.org/", "relation": "isSupplementTo", "scheme": "url"}]
 }

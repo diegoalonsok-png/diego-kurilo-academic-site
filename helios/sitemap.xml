@@ -752,4 +752,14 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/radiation.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://helios-sky.org/radiation.html" />
   </url>
+  <url>
+    <loc>https://helios-sky.org/nucleogenesis/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://helios-sky.org/nucleogenesis/stellar-chronology.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
