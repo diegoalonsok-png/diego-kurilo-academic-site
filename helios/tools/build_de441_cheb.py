@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'de441')
 CACHE = os.environ.get('DE441_CACHE', '/tmp/de441')
 URL = 'https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/'
-FILES = ['de441_part-1.bsp', 'de441_part-2.bsp']
+FILES = ['de441.bsp']
 J2000, CENT = 2451545.0, 36525.0
 EMRAT = 81.30056907419062  # Earth/Moon mass ratio of DE440/DE441 (Park et al. 2021)
 # name, (center, target) pairs, segments per century, coefficients per axis
