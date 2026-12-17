@@ -14,5 +14,6 @@
     URLSearchParams.prototype.get=function(k){return k==='lang'?lang:get.call(this,k)};
     URLSearchParams.prototype.has=function(k){return k==='lang'?true:has.call(this,k)};
     window.HeliosLanguage=lang;document.documentElement.lang=lang;
+    if('serviceWorker' in navigator)window.addEventListener('load',function(){try{navigator.serviceWorker.register(new URL('sw.js',document.baseURI),{updateViaCache:'none'})}catch(e){}});
   }catch(e){}
 })();

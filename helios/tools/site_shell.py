@@ -115,7 +115,7 @@ def head_block(p, lang):
             f'<meta name="twitter:title" content="{ti}"><meta name="twitter:description" content="{de}">'
             f'<meta name="twitter:image" content="{img}"><meta name="twitter:image:alt" content="{ti}">'
             f'<link rel="icon" type="image/svg+xml" href="helios-icon.svg?v=3"><link rel="stylesheet" href="helios-shell.css?v={VERSION}">'
-            f'<script src="helios-lang.js?v={VERSION}"></script>'
+            f'<script src="helios-lang.js?v={VERSION}"></script><script defer src="helios-glossary.js?v={VERSION}"></script>'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
             '<!--/hx-head-->')
 
@@ -354,15 +354,12 @@ def sources_html(p, lang):
 def footer_html(lang):
     L = LABELS_ES if lang == 'es' else LABELS_EN
     pre = 'es/' if lang == 'es' else ''
-    cols = []
-    for key, _, _ in SECTIONS:
-        items = [q for q in P.values() if q['sec'] == key and q['in_menu']]
-        cols.append(f'<div><h2>{section_label(key, lang)[0]}</h2>' + ''.join(f'<a href="{pre}{q["slug"]}">{T(q, lang)["menu"]}</a>' for q in items) + '</div>')
-    met = [q for q in P.values() if q['sec'] == 'metodo' and q['in_menu']]
-    cols.append(f'<div><h2>{L["metodo"]}</h2>' + ''.join(f'<a href="{pre}{q["slug"]}">{T(q, lang)["menu"]}</a>' for q in met) +
-                f'<a href="{pre}autor.html">{L["author_cite"]}</a><a href="{pre}anexo.html">{L["anexo_long"]}</a></div>')
-    return ('<!--hx-foot--><footer class="hx-foot"><div class="hx-cols">' + ''.join(cols) + '</div>'
-            f'<p class="hx-legal">HELIOS {VERSION} ({RELEASE_DATE}) · Diego Kurilo, {L["legal_role"]} · '
+    home = 'es/' if lang == 'es' else './'
+    links = [(('./' if lang == 'en' else 'es/') + '#' + k, section_label(k, lang)[0]) for k, _, _ in SECTIONS]
+    links += [(pre + 'methodology.html', L['metodo']), (pre + 'autor.html', L['author_cite']), (pre + 'anexo.html', L['anexo_long'])]
+    row = ''.join(f'<a href="{h}">{t}</a>' for h, t in links)
+    return ('<!--hx-foot--><footer class="hx-foot"><nav class="hx-row" aria-label="' + ('Pie de página' if lang == 'es' else 'Footer') + '">' + row + '</nav>'
+            f'<p class="hx-legal">HELIOS {VERSION} ({RELEASE_DATE}) · DOI <a style="display:inline" href="https://doi.org/10.5281/zenodo.25309150">10.5281/zenodo.25309150</a> · Diego Kurilo, {L["legal_role"]} · '
             f'<a style="display:inline" href="{ORCID}">ORCID 0009-0004-3527-1588</a> · {L["license"]} · '
             f'<a style="display:inline" href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/tree/main/helios">{L["code"]}</a> · {L["noads"]}</p></footer><!--/hx-foot-->')
 
@@ -398,6 +395,9 @@ def shell(s, p, lang):
     return s
 
 
+HAND_ES = {'labs.html', 'fits.html', 'gravitational-waves.html', 'methodology.html', 'stellar.html', 'teaching.html'}
+
+
 def apply(path, p):
     src = path.read_text(encoding='utf-8')
     en = icon_labels(shell(src, p, 'en'), 'en')
@@ -406,7 +406,15 @@ def apply(path, p):
     es = es_src.read_text(encoding='utf-8') if es_src.exists() else spanish_attrs(spanish_static(src))
     es = es_links(icon_labels(shell(es, p, 'es'), 'es'), p['slug'])
     (ROOT / 'es').mkdir(exist_ok=True)
-    (ROOT / 'es' / p['slug']).write_text(es, encoding='utf-8')
+    dest = ROOT / 'es' / p['slug']
+    if p['slug'] in HAND_ES and dest.exists():
+        # Spanish edition maintained by hand: refresh only the generated shell blocks.
+        cur = dest.read_text(encoding='utf-8')
+        for a, b in (('<!--hx-head-->', '<!--/hx-head-->'), ('<!--hx-bar-->', '<!--/hx-bar-->'), ('<!--hx-foot-->', '<!--/hx-foot-->')):
+            if a in cur and a in es:
+                cur = cur[:cur.index(a)] + es[es.index(a):es.index(b) + len(b)] + cur[cur.index(b) + len(b):]
+        es = cur
+    dest.write_text(es, encoding='utf-8')
 
 
 def redirect(src, dst):

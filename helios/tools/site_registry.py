@@ -16,6 +16,14 @@ OG_IMAGE = BASE + 'assets/og/helios-og.png'
 # Bibliografía (Chicago, autor-fecha abreviado).  Solo obras verificables.
 # ---------------------------------------------------------------------------
 REFS = {
+ 'goodman2010': 'Goodman, J. y J. Weare. 2010. «Ensemble Samplers with Affine Invariance». <i>Communications in Applied Mathematics and Computational Science</i> 5 (1): 65–80. <a href="https://doi.org/10.2140/camcos.2010.5.65">doi:10.2140/camcos.2010.5.65</a>.',
+ 'emcee2013': 'Foreman-Mackey, D., D. W. Hogg, D. Lang y J. Goodman. 2013. «emcee: The MCMC Hammer». <i>Publications of the Astronomical Society of the Pacific</i> 125: 306–312. <a href="https://doi.org/10.1086/670067">doi:10.1086/670067</a>.',
+ 'gelman2013': 'Gelman, A., J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari y D. B. Rubin. 2013. <i>Bayesian Data Analysis</i>. 3.ª ed. Boca Raton: CRC Press.',
+ 'vehtari2021': 'Vehtari, A., A. Gelman, D. Simpson, B. Carpenter y P.-C. Bürkner. 2021. «Rank-Normalization, Folding, and Localization: An Improved R̂ for Assessing Convergence of MCMC». <i>Bayesian Analysis</i> 16 (2): 667–718. <a href="https://doi.org/10.1214/20-BA1221">doi:10.1214/20-BA1221</a>.',
+ 'hogg2010': 'Hogg, D. W., J. Bovy y D. Lang. 2010. «Data Analysis Recipes: Fitting a Model to Data». <a href="https://arxiv.org/abs/1008.4686">arXiv:1008.4686</a>.',
+ 'schwarz1978': 'Schwarz, G. 1978. «Estimating the Dimension of a Model». <i>The Annals of Statistics</i> 6 (2): 461–464. <a href="https://doi.org/10.1214/aos/1176344136">doi:10.1214/aos/1176344136</a>.',
+ 'fits2010': 'Pence, W. D., L. Chiappetti, C. G. Page, R. A. Shaw y E. Stobie. 2010. «Definition of the Flexible Image Transport System (FITS), version 3.0». <i>Astronomy &amp; Astrophysics</i> 524: A42. <a href="https://doi.org/10.1051/0004-6361/201015362">doi:10.1051/0004-6361/201015362</a>.',
+ 'gwosc2021': 'Abbott, R. et al. (LIGO Scientific Collaboration y Virgo Collaboration). 2021. «Open Data from the First and Second Observing Runs of Advanced LIGO and Advanced Virgo». <i>SoftwareX</i> 13: 100658. <a href="https://doi.org/10.1016/j.softx.2021.100658">doi:10.1016/j.softx.2021.100658</a>.',
  'de440': 'Park, R. S., W. M. Folkner, J. G. Williams y D. H. Boggs. 2021. «The JPL Planetary and Lunar Ephemerides DE440 and DE441». <i>The Astronomical Journal</i> 161: 105. <a href="https://doi.org/10.3847/1538-3881/abd414">doi:10.3847/1538-3881/abd414</a>.',
  'horizons': 'NASA/JPL Solar System Dynamics. <i>Horizons On-Line Ephemeris System</i>. Jet Propulsion Laboratory, California Institute of Technology. <a href="https://ssd.jpl.nasa.gov/horizons/">ssd.jpl.nasa.gov/horizons</a>.',
  'vsop87': 'Bretagnon, P. y G. Francou. 1988. «Planetary Theories in Rectangular and Spherical Variables: VSOP87 Solutions». <i>Astronomy and Astrophysics</i> 202: 309–315.',
@@ -170,6 +178,19 @@ page('solar.html', 'sistema-solar', 'Sol y clima espacial', 'Ciclo solar y clima
      ['hathaway2015', 'silso', 'swpc-cycle', 'sdo'],
      'Los datos en tiempo real proceden de los servicios públicos de NOAA SWPC; las imágenes, de NASA SDO. HELIOS no produce pronósticos propios: muestra los publicados y su hora de emisión.',
      note='Límites: el máximo del ciclo 25 se fija a posteriori con el número de manchas suavizado (SILSO); las fechas del ciclo 26 son estimaciones con incertidumbre de años.')
+page('bayes.html', 'sistema-solar', 'Inferencia bayesiana', 'Laboratorio de inferencia bayesiana (MCMC) | HELIOS',
+     'Ajuste de modelos a datos con incertidumbre por MCMC de conjunto invariante afín: posteriores, intervalos creíbles, R̂, tiempo de autocorrelación y comprobación con mínimos cuadrados.',
+     ['goodman2010', 'emcee2013', 'gelman2013', 'vehtari2021', 'hogg2010', 'schwarz1978'],
+     'Muestreador de conjunto de Goodman y Weare (2010) con movimiento de estiramiento, verosimilitud gaussiana con dispersión extra opcional y priors uniformes acotados; diagnósticos R̂ dividido, τ integrado y aceptación; validación frente a la solución analítica de mínimos cuadrados ponderados.',
+     note='Límites: errores gaussianos independientes; sin errores en x ni covarianzas; el BIC no es una evidencia bayesiana completa.')
+page('fits.html', 'sistema-solar', 'Imágenes FITS', 'Laboratorio de imágenes astronómicas FITS | HELIOS',
+     'Inspección local de imágenes FITS primarias: cabecera, estadística de píxeles en unidades físicas, histograma y procedencia.',
+     ['fits2010', 'astropy2022'], 'Lectura en el navegador de la HDU primaria según el estándar FITS 3.0 (BITPIX, BSCALE, BZERO); los archivos no se envían a ningún servidor.',
+     note='Límites: solo HDU primaria de imagen; no interpreta WCS completo ni tablas binarias.')
+page('gravitational-waves.html', 'sistema-solar', 'Ondas gravitacionales', 'Laboratorio de señales de ondas gravitacionales | HELIOS',
+     'Análisis local de series de deformación (strain) muestreadas uniformemente: FFT, densidad espectral y procedencia, con enlaces a GWOSC.',
+     ['gwosc2021'], 'Transformada de Fourier y densidad espectral de potencia de una serie temporal uniforme; el ejemplo sintético es una prueba matemática, no una observación.',
+     note='Límites: no realiza filtrado adaptado ni estimación de parámetros de la fuente.')
 page('labs.html', 'sistema-solar', 'Laboratorios de dinámica', 'Laboratorios científicos de dinámica y astrofísica | HELIOS',
      'Laboratorios reproducibles de mecánica orbital, problema de tres cuerpos, tránsitos, estadística, relatividad, espectroscopía y cosmología, con su modelo y sus límites.',
      ['vallado2013', 'nist-codata', 'exoplanet-archive', 'astropy2022', 'de440'],
@@ -279,6 +300,15 @@ LABELS_ES = {'metodo': 'Método', 'autor': 'Autor y cita', 'anexo': 'Anexo', 'an
              'license': 'Textos bajo CC BY 4.0; código según el repositorio', 'lang_switch': 'English', 'lang_switch_label': 'Read in English'}
 
 EN = {
+ 'bayes.html': ('Bayesian inference', 'Bayesian inference laboratory (MCMC) | HELIOS', 'Fitting models to data with uncertainties by affine-invariant ensemble MCMC: posteriors, credible intervals, R̂, autocorrelation time and a check against least squares.',
+   'Goodman & Weare (2010) ensemble sampler with the stretch move, Gaussian likelihood with optional extra scatter and bounded uniform priors; split-R̂, integrated τ and acceptance diagnostics; validation against the analytic weighted-least-squares solution.',
+   'Independent Gaussian errors; no errors in x or covariances; BIC is not a full Bayesian evidence.'),
+ 'fits.html': ('FITS images', 'Astronomical FITS image laboratory | HELIOS', 'Local inspection of FITS primary images: header, pixel statistics in physical units, histogram and provenance.',
+   'In-browser reading of the primary HDU following the FITS 3.0 standard (BITPIX, BSCALE, BZERO); files are not sent to any server.',
+   'Primary image HDU only; no full WCS or binary tables.'),
+ 'gravitational-waves.html': ('Gravitational waves', 'Gravitational-wave strain signal laboratory | HELIOS', 'Local analysis of uniformly sampled strain series: FFT, spectral density and provenance, with links to GWOSC.',
+   'Fourier transform and power spectral density of a uniform time series; the synthetic example is a mathematical test, not an observation.',
+   'No matched filtering or source-parameter estimation.'),
  'index.html': ('Home', 'HELIOS · Computational astronomy laboratory and historical sky',
    'The sky of any historical date, computed with stellar proper motion (Hipparcos and Gaia DR3), long-term precession and IERS Earth orientation. Planetarium, Solar System and ancient chronology.',
    'The home demonstration computes the visible sky for a place and date: each star is propagated from its catalogue epoch with proper motion, parallax and radial velocity; Vondrák et al. (2011) precession and IAU 2000B nutation are applied; planets and the Moon come from Astronomy Engine. Earth rotation uses IERS UT1 from 1973 onwards and, for earlier dates, the Espenak and Meeus (2006) ΔT, whose uncertainty is shown on screen.', ''),

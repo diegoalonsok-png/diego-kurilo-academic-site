@@ -26,6 +26,12 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/planets.htm
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/planets.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/solar.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/solar.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/bayes.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/bayes.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/fits.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/fits.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/gravitational-waves.html
+https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/gravitational-waves.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/labs.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/labs.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/historical.html
@@ -86,7 +92,3 @@ https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/seismic.htm
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/seismic.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/radiation.html
 https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/radiation.html
-https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/fits.html
-https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/fits.html
-https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/gravitational-waves.html
-https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/es/gravitational-waves.html

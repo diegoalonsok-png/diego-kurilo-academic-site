@@ -17,7 +17,8 @@ let stars=[],lines=[],names={},astro=null,timeHelper=null,state=null,ready=false
 const canvas=$('epochCanvas'),ctx=canvas.getContext('2d');
 function yl(y){return y<=0?(1-y)+L(' BCE',' a. C.'):y+L(' CE',' d. C.')}function fmtDate(c,h){const hm=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');if(!ES){const mo=['January','February','March','April','May','June','July','August','September','October','November','December'][c.month-1];return c.day+' '+mo+' '+yl(c.year)+' · '+hm}const mo=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][c.month-1];return c.day+' de '+mo+' de '+yl(c.year)+' · '+hm}
 async function load(){
- const get=p=>fetch('data/'+p).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json()});
+ let done=0;const bar=$('epochProgress'),tick=()=>{done++;if(bar)bar.style.width=(done/5*100)+'%';$('epochCatalog').textContent=L('Loading catalogues… ','Cargando catálogos… ')+done+'/5'};
+ const get=p=>fetch('data/'+p).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json()}).finally(tick);
  const [st,ln,nm,as,iers]=await Promise.allSettled([get('stars.6.json'),get('constellations.lines.json'),get('starnames.json'),get('star-astrometry.json'),get('iers-ut1.json')]);
  if(st.status!=='fulfilled')throw Error(L('Star catalogue unavailable','Catálogo estelar no disponible'));
  if(iers.status==='fulfilled')H.setIERS(iers.value);
@@ -29,7 +30,7 @@ async function load(){
  const key=(ra,dec)=>Math.round(ra*20)+':'+Math.round(dec*20);for(const [ra,dec,i] of atlasPos)idx.set(key(ra,dec),i);
  if(ln.status==='fulfilled')lines=ln.value.features.flatMap(f=>f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates).map(seg=>seg.map(([ra,dec])=>{ra=(ra+360)%360;let i=idx.get(key(ra,dec));if(i==null){let best=1e9;for(const [r2,d2,j] of atlasPos){const dd=Math.abs(d2-dec)+Math.abs(((r2-ra+540)%360)-180)*Math.cos(dec*R);if(dd<best){best=dd;i=j}}if(best>0.2)i=null}return i==null?{rec:[ra,dec,2000,0,0,0,null,'-']}:stars[i]}));
  const nf=n=>n.toLocaleString(ES?'es-ES':'en-GB');$('epochCatalog').textContent=nf(stars.length)+L(' stars · ',' estrellas · ')+(as.status==='fulfilled'?nf(Object.keys(astro).length)+L(' with proper motion and parallax (',' con movimiento propio y paralaje (')+(as.value.counts?nf(as.value.counts.gaia)+' Gaia DR3, '+nf(as.value.counts.hip)+' Hipparcos 2007':'')+')':L('no proper motion (file unavailable)','sin movimiento propio (archivo no disponible)'))+(iers.status==='fulfilled'?L(' · IERS data to ',' · IERS hasta ')+iersEnd(iers.value):'');
- ready=true;
+ ready=true;if(bar)setTimeout(()=>{bar.parentNode.style.visibility='hidden'},600);
 }
 function iersEnd(d){const c=H.calendarFromJd(d.observedUntilMJD+2400000.5);return c.day+'/'+c.month+'/'+c.year}
 function compute(p){
@@ -92,6 +93,27 @@ function panel(){
 function run(key){if(!ready)return;try{state=compute(PRESETS[key]);draw();panel();document.querySelectorAll('[data-epoch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.epoch===key))}catch(e){console.error(e);$('epochText').textContent=L('The sky could not be computed: ','No se pudo calcular el cielo: ')+e.message}}
 document.querySelectorAll('[data-epoch]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.epoch)));
 $('epochLines').addEventListener('change',draw);window.addEventListener('resize',()=>draw());
+/* Exports: PNG (canvas), SVG (vector redraw), CSV and JSON (computed positions with metadata). */
+function rows(){const s=state,out=[];for(const b of s.bodies)out.push({type:'body',id:'',name:b.name,mag:'',az:b.az,alt:b.alt,ra:b.ra,dec:b.dec});for(const x of s.sp){if(x.alt<0||x.s.mag>6)continue;out.push({type:'star',id:'HIP '+x.s.id,name:x.s.name,mag:x.s.mag,az:x.az,alt:x.alt,ra:x.ra,dec:x.dec,src:x.s.rec[7]})}return out}
+function meta(){const s=state,p=s.p;return {generator:'HELIOS 3.x · https://doi.org/10.5281/zenodo.25309150',place:p.place,latitude_deg:p.lat,longitude_deg:p.lon,civil_date:fmtDate(s.civil,s.hourShown),calendar:s.civil.calendar,time_scale:s.scale,jd_tt:s.jdtt,julian_epoch:s.epj,deltaT_s:s.dT,deltaT_sigma_s:s.sig,ut1_minus_utc_s:s.dut1,frame:'apparent place, true equator and equinox of date (IAU 2006/2000B, Vondrák et al. 2011 long-term precession); horizon with standard refraction',columns:{az:'azimuth from north through east, deg',alt:'apparent altitude, deg',ra:'apparent right ascension of date, h',dec:'apparent declination of date, deg'}}}
+function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function base(){const p=state.p,d=p.now?'today':String(p.y)+'-'+String(p.m).padStart(2,'0')+'-'+String(p.d).padStart(2,'0');return 'helios-sky-'+d.replace(/[^0-9a-z-]/gi,'')}
+function csv(){const r=rows(),m=meta(),esc=v=>{v=v==null?'':typeof v==='number'?(+v.toFixed(5)).toString():String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const head=Object.entries(m).filter(([k])=>k!=='columns').map(([k,v])=>'# '+k+': '+v);head.push('# '+Object.entries(m.columns).map(([k,v])=>k+' = '+v).join('; '));return head.join('\n')+'\ntype,id,name,mag,az_deg,alt_deg,ra_h,dec_deg,astrometry_source\n'+r.map(o=>[o.type,o.id,o.name,o.mag,o.az,o.alt,o.ra,o.dec,o.src||''].map(esc).join(',')).join('\n')+'\n'}
+function svg(){const W=800,Hh=800,cx=400,cy=400,r=370,south=state.p.lat<0,f=n=>n.toFixed(1),e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const proj=(az,alt)=>{if(alt<-0.5)return null;const rr=r*(90-alt)/90,a=(south?az+180:az)*R;return [cx-rr*Math.sin(a),cy-rr*Math.cos(a)]};
+ const out=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" font-family="Georgia,serif"><title>${e(state.p.place+' · '+fmtDate(state.civil,state.hourShown))}</title><desc>${e(meta().frame)} · HELIOS · doi:10.5281/zenodo.25309150</desc><rect width="${W}" height="${Hh}" fill="#04070d"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b1426" stroke="#cfb27a" stroke-opacity=".6"/><clipPath id="c"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#c)">`];
+ for(const alt of [30,60])out.push(`<circle cx="${cx}" cy="${cy}" r="${f(r*(90-alt)/90)}" fill="none" stroke="#8fcbe2" stroke-opacity=".12"/>`);
+ if($('epochLines').checked){const d=[];for(const seg of state.lp){let pen=false;for(const q of seg){const xy=proj(q.az,q.alt);if(!xy){pen=false;continue}d.push((pen?'L':'M')+f(xy[0])+' '+f(xy[1]));pen=true}}out.push(`<path d="${d.join('')}" fill="none" stroke="#8fcbe2" stroke-opacity=".3" stroke-width=".9"/>`)}
+ for(const x of state.sp){if(x.s.mag>6)continue;const xy=proj(x.az,x.alt);if(!xy)continue;const m=x.s.mag;out.push(`<circle cx="${f(xy[0])}" cy="${f(xy[1])}" r="${Math.max(.5,3.4-m*.5).toFixed(2)}" fill="#f0f4ff" fill-opacity="${Math.max(.3,Math.min(1,1.15-m*.13)).toFixed(2)}"/>`)}
+ for(const x of state.sp){if(x.s.mag>1.6||!x.s.name)continue;const xy=proj(x.az,x.alt);if(xy)out.push(`<text x="${f(xy[0]+6)}" y="${f(xy[1]-5)}" font-size="12" fill="#e1e8f2" fill-opacity=".8" font-family="system-ui,sans-serif">${e(x.s.name)}</text>`)}
+ for(const b of state.bodies){const xy=proj(b.az,b.alt);if(!xy)continue;out.push(`<circle cx="${f(xy[0])}" cy="${f(xy[1])}" r="5" fill="${b.color}"/><text x="${f(xy[0]+7)}" y="${f(xy[1]+14)}" font-size="13" fill="#f3e6c4" font-family="system-ui,sans-serif">${e(b.name)}</text>`)}
+ out.push('</g>');for(const [az,l] of [[0,'N'],[90,'E'],[180,'S'],[270,L('W','O')]]){const a=(south?az+180:az)*R;out.push(`<text x="${f(cx-(r+16)*Math.sin(a))}" y="${f(cy-(r+16)*Math.cos(a)+5)}" text-anchor="middle" font-size="15" fill="#cfb27a">${l}</text>`)}
+ out.push(`<text x="12" y="${Hh-12}" font-size="11" fill="#8a97a8" font-family="system-ui,sans-serif">${e(state.p.place)} · ${e(fmtDate(state.civil,state.hourShown))} · JD(TT) ${state.jdtt.toFixed(4)} · HELIOS doi:10.5281/zenodo.25309150</text></svg>`);return out.join('')}
+const bind=(id,fn)=>{const b=$(id);if(b)b.addEventListener('click',()=>{if(!state)return;try{fn()}catch(err){console.error(err)}})};
+bind('dlPng',()=>canvas.toBlob(b=>save(base()+'.png',b),'image/png'));
+bind('dlSvg',()=>save(base()+'.svg',new Blob([svg()],{type:'image/svg+xml'})));
+bind('dlCsv',()=>save(base()+'.csv',new Blob([csv()],{type:'text/csv;charset=utf-8'})));
+bind('dlJson',()=>save(base()+'.json',new Blob([JSON.stringify({meta:meta(),objects:rows()},null,1)],{type:'application/json'})));
 load().then(()=>run('giza')).catch(e=>{$('epochCatalog').textContent=L('Catalogues unavailable: ','Catálogos no disponibles: ')+e.message});
 window.HeliosEpochSky={compute:k=>compute(PRESETS[k]),PRESETS};
 })();

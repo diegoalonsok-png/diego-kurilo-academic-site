@@ -52,3 +52,12 @@ footer.hx-foot{margin:40px 0 0;padding:26px clamp(16px,4vw,40px) 34px;border-top
  .hx-nav summary,.hx-nav>a{padding:12px}
 }
 @media print{header.hx-bar,.hx-crumbs,footer.hx-foot,.hx-skip{display:none!important}section.hx-sources{color:#000}}
+abbr.hx-term{text-decoration:underline dotted rgba(207,178,122,.75);text-underline-offset:3px;cursor:help;position:relative;border:0}
+abbr.hx-term:focus-visible{outline:2px solid #cfb27a;outline-offset:2px;border-radius:2px}
+abbr.hx-term:hover::after,abbr.hx-term:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:960;width:max-content;max-width:min(320px,80vw);padding:9px 11px;border:1px solid #2a3a4f;border-radius:6px;background:#111a27;color:#e9eef5;font:13px/1.45 system-ui,sans-serif;font-style:normal;text-transform:none;letter-spacing:0;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:normal}
+.hx-foot .hx-row{display:flex;flex-wrap:wrap;gap:6px 18px;max-width:1300px;margin:0 auto}
+.hx-foot .hx-row a{display:inline}
+table.hx-table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+table.hx-table caption{text-align:left;color:#cfb27a;font:600 13px system-ui;padding:4px 0}
+table.hx-table th,table.hx-table td{border-bottom:1px solid #26364a;padding:7px 9px;text-align:left;vertical-align:top}
+table.hx-table td:first-child{white-space:nowrap;color:#cfb27a}

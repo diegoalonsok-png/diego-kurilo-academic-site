@@ -41,6 +41,18 @@ dd{margin:3px 0 0;font:500 15px/1.35 system-ui;font-variant-numeric:tabular-nums
 .principles{max-width:1320px;margin:40px auto 0;padding:24px clamp(16px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;border-top:1px solid #2a3a4f}
 .principles h3{font:600 12px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#cfb27a;margin:0 0 6px}
 .principles p{margin:0;color:#b9c6d4;font-size:15px}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.quick a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:7px;font-weight:600;text-decoration:none}
+.quick .primary{background:#cfb27a;color:#14110a}
+.quick .secondary{border:1px solid #3a4d64;color:#e9eef5}
+details.guide{margin:0 0 16px;border:1px solid #2a3a4f;border-radius:8px;background:#0d1622}
+details.guide summary{cursor:pointer;padding:10px 14px;color:#cfb27a;font-weight:600}
+details.guide ol{margin:0;padding:0 18px 12px 34px;color:#cbd6e2}
+.progress{height:4px;background:#1a2738;border-radius:2px;overflow:hidden;margin:8px 2px 0}
+.progress span{display:block;height:100%;width:0;background:#cfb27a;transition:width .3s}
+.exports{display:flex;flex-wrap:wrap;gap:8px;margin:12px 2px 0}
+.exports button{font:500 13px system-ui;color:#e9eef5;background:#111b29;border:1px solid #2f4258;border-radius:6px;padding:7px 11px;cursor:pointer}
+.exports button:focus-visible{outline:2px solid #cfb27a}
 @media(max-width:900px){.hero{grid-template-columns:1fr}dl.facts{grid-template-columns:1fr}}
 </style>
 <script src="vendor/astronomy.browser.min.js"></script><script src="helios-astrometry.js?v=1.0"></script>
@@ -51,7 +63,7 @@ dd{margin:3px 0 0;font:500 15px/1.35 system-ui;font-variant-numeric:tabular-nums
   <p class="eyebrow">Cielo histórico · demostración</p>
   <h1>El cielo de otra época, calculado estrella por estrella</h1>
   <p class="lede">Elegí una fecha. HELIOS mueve cada estrella desde su posición medida por Hipparcos o Gaia DR3, aplica la precesión de largo plazo y la nutación de la IAU, y fija la rotación de la Tierra con el IERS o con ΔT histórico, cuya incertidumbre se informa.</p>
-  <div class="presets" role="group" aria-label="Fechas de ejemplo">
+  <div class="quick"><a class="primary" href="planetario.html">Explorar el cielo de hoy</a><a class="secondary" href="historical.html">Abrir el simulador histórico</a><a class="secondary" href="horologia.html">Relojes de sol y horas romanas</a></div><details class="guide"><summary>¿Primera vez? Tres pasos</summary><ol><li><strong>Elegí una fecha abajo</strong>, o abrí el planetario para tu lugar y hora.</li><li><strong>Leé el panel:</strong> cada resultado indica calendario, escala de tiempo e incertidumbre. Los términos subrayados muestran su definición.</li><li><strong>Comprobalo o citalo:</strong> «Cómo se calcula» explica el método; cada página termina con sus fuentes y una cita con DOI.</li></ol></details><div class="presets" role="group" aria-label="Fechas de ejemplo">
    <button type="button" data-epoch="giza" aria-pressed="true">Giza, −2560</button>
    <button type="button" data-epoch="meton" aria-pressed="false">Atenas, 432 a. C.</button>
    <button type="button" data-epoch="tycho" aria-pressed="false">Herrevad, 1572</button>
@@ -59,7 +71,7 @@ dd{margin:3px 0 0;font:500 15px/1.35 system-ui;font-variant-numeric:tabular-nums
   </div>
   <div class="sky"><canvas id="epochCanvas" role="img" aria-label="Carta del cielo visible para la fecha y el lugar elegidos; el centro es el cenit y el borde el horizonte"></canvas>
    <div class="opts"><label><input type="checkbox" id="epochLines" checked> Figuras de constelaciones (IAU, convención moderna)</label></div></div>
-  <p class="method" id="epochCatalog">Cargando catálogos…</p>
+  <div class="progress" aria-hidden="true"><span id="epochProgress"></span></div><p class="method" id="epochCatalog">Cargando catálogos…</p>
  </div>
  <aside class="card" aria-live="polite">
   <h2 id="epochTitle">Giza (Egipto)</h2>
@@ -67,7 +79,7 @@ dd{margin:3px 0 0;font:500 15px/1.35 system-ui;font-variant-numeric:tabular-nums
   <p id="epochText"></p>
   <dl class="facts" id="epochFacts"></dl>
   <div class="actions"><a class="btn" id="epochOpen" href="historical.html">Abrir en el simulador histórico</a><a class="btn ghost" href="methodology.html">Cómo se calcula</a></div>
-  <p class="method">Proyección azimutal equidistante: centro en el cenit, borde en el horizonte. El círculo dorado señala la estrella brillante (m ≤ 4) más cercana al polo celeste de la época.</p>
+  <div class="exports" role="group" aria-label="Descargas"><button type="button" id="dlPng">Descargar PNG</button><button type="button" id="dlSvg">Descargar SVG</button><button type="button" id="dlCsv">Descargar CSV</button><button type="button" id="dlJson">Descargar JSON</button></div><p class="method">Proyección azimutal equidistante: centro en el cenit, borde en el horizonte. El círculo dorado señala la estrella brillante (m ≤ 4) más cercana al polo celeste de la época.</p>
  </aside>
 </div>
 
