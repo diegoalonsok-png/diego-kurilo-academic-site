@@ -21,6 +21,8 @@ jobs:
         run: |
           node helios/tests/regression.cjs
           node --test helios/tests/validation.cjs
+          node --test helios/tests/research-gaia.test.cjs
+          python3 helios/tests/test_public_urls.py
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - name: Serve repository

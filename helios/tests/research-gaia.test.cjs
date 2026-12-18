@@ -1,0 +1,31 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const source=require('../stellar-core.js');
+const gaia=require('../gaia-analysis.js');
+test('Gaia query CSV includes photometry required by the stellar laboratory',()=>{
+  const el={};
+  const $=id=>el[id]??=( {value:'',checkValidity:()=>true,addEventListener:()=>{},removeAttribute:()=>{}} );
+  for(const [id,value] of Object.entries({rRa:'180',rDec:'0',rRadius:'.1'}))$(id).value=value;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../research.js'),'utf8'),{document:{getElementById:$},URLSearchParams,Date});
+  $('rGaiaMake').onclick();
+  const url=new URL($('rOpen').href);
+  const query=url.searchParams.get('QUERY');
+  assert.equal(url.hostname,'gea.esac.esa.int');
+  assert.equal(url.searchParams.get('FORMAT'),'csv');
+  assert.match(query,/SELECT TOP 2000 /);
+  assert.match(query,/FROM gaiadr3\.gaia_source/);
+  const columns=query.match(/SELECT TOP 2000 (.+?) FROM/)[1].split(',');
+  for(const required of ['source_id','ra','dec','ref_epoch','pmra','pmdec','parallax','parallax_error','ruwe','phot_g_mean_mag','phot_bp_mean_mag','phot_rp_mean_mag'])assert.ok(columns.includes(required),required);
+  // Synthetic schema fixture, not an observation or a live TAP response.
+  const values={source_id:'4034171629042489088',ra:'180',dec:'0',ref_epoch:'2016',pmra:'10',pmdec:'20',parallax:'20',parallax_error:'0.2',ruwe:'1.0',phot_g_mean_mag:'8',phot_bp_mean_mag:'8.5',phot_rp_mean_mag:'7.5'};
+  const csv=columns.join(',')+'\n'+columns.map(k=>values[k]??'').join(',');
+  const rows=source.parse(csv),result=gaia.analyze(rows);
+  assert.equal(rows[0].id,values.source_id);
+  assert.equal(result.counts.colour,1);
+  assert.equal(result.points[0].colour,1);
+  assert.equal(result.points[0].distance,50);
+  assert.ok(Math.abs(result.points[0].mg-(8+5-5*Math.log10(50)))<1e-12);
+});

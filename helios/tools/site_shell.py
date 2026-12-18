@@ -57,7 +57,7 @@ def section_label(key, lang):
 
 
 def url_of(slug, lang):
-    tail = '' if slug == 'index.html' else slug
+    tail = '' if slug == 'index.html' else slug.removesuffix('.html')
     return BASE + ('es/' if lang == 'es' else '') + tail
 
 
@@ -453,7 +453,7 @@ def sitemap():
             rows.append(f'  <url><loc>{loc}</loc><lastmod>{RELEASE_DATE}</lastmod><priority>{pr:.1f}</priority>{alt}</url>')
             urls.append(loc)
     # Standalone static module (not in the registry): Cosmic Nucleogenesis.
-    for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology.html', 0.6)):
+    for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology', 0.6)):
         rows.append(f'  <url><loc>{BASE}{extra}</loc><lastmod>{RELEASE_DATE}</lastmod><priority>{pr:.1f}</priority></url>')
         urls.append(BASE + extra)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -469,7 +469,14 @@ def main_sitemap(rows):
     if 'xmlns:xhtml' not in s:
         s = s.replace('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"', 1)
     k = s.rfind('</urlset>')
-    s = s[:k] + '\n'.join(rows) + '\n' + s[k:]
+    # The root catalogue belongs to GitHub Pages; keep its physical file paths.
+    # The dedicated HELIOS sitemap and page metadata use Cloudflare's final URLs.
+    legacy_base = 'https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/'
+    def legacy_url(match):
+        tail = match.group(1)
+        return legacy_base + (tail if not tail or tail.endswith('/') else tail + '.html')
+    legacy_rows = [re.sub(re.escape(BASE) + r'([^<" ]*)', legacy_url, row) for row in rows]
+    s = s[:k] + '\n'.join(legacy_rows) + '\n' + s[k:]
     f.write_text(s)
 
 
