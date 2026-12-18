@@ -399,7 +399,7 @@ def shell(s, p, lang):
 
 
 HAND_ES = {'labs.html', 'fits.html', 'gravitational-waves.html', 'methodology.html', 'stellar.html', 'teaching.html',
-           'roman-calendar.html'}
+           'roman-calendar.html', 'cycles.html'}
 
 
 def apply(path, p):
