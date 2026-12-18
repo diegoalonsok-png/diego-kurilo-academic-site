@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R229JBN31H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R229JBN31H');</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planificador de observación | HELIOS</title>
+<link rel="stylesheet" href="observation.css?v=1">
+</head><body><main id="hx-main"><div id="planner-page">
+<h1>Planificador de observación astronómica</h1>
+<p>Calculá las ventanas geométricas de observación de un objetivo desde un lugar terrestre. Compará altura, crepúsculo, masa de aire y Luna; descargá las muestras y el plan reproducible completo.</p>
+<form id="plannerForm"><div class="op-layout">
+<div class="op-card"><h2>Lugar de observación</h2>
+<label>Observatorio de referencia<select id="observerPreset"><option value="custom">Coordenadas propias</option></select></label>
+<div class="op-fields"><label>Latitud ° (norte +)<input id="latObs" type="number" value="-31.7986" min="-90" max="90" step="any" required></label><label>Longitud ° (este +)<input id="lonObs" type="number" value="-69.2956" min="-180" max="180" step="any" required></label><label>Altitud (m)<input id="heightObs" type="number" value="2552" min="-500" max="9000" step="any" required></label></div><p id="siteInfo" class="op-note"></p></div>
+<div class="op-card"><h2>Objetivo</h2><label>Objeto o dirección<select id="targetPreset"><option value="m42" selected>M42 · Nebulosa de Orión</option><option value="m31">M31 · Andrómeda</option><option value="m45">M45 · Pléyades</option><option value="omega">NGC 5139 · Omega Centauri</option><option value="tuc">NGC 104 · 47 Tucanae</option><option value="custom">Coordenadas propias J2000</option><option value="Moon">Luna</option><option value="Mercury">Mercurio</option><option value="Venus">Venus</option><option value="Mars">Marte</option><option value="Jupiter">Júpiter</option><option value="Saturn">Saturno</option><option value="Uranus">Urano</option><option value="Neptune">Neptuno</option></select></label>
+<div id="fixedFields" class="op-fields"><label>Ascensión recta J2000 (h)<input id="raObs" type="number" value="5.588" min="0" max="23.999999" step="any" required></label><label>Declinación J2000 (°)<input id="decObs" type="number" value="-5.391" min="-90" max="90" step="any" required></label></div>
+<p id="targetInfo" class="op-note"></p><p class="op-note">Para coordenadas precisas de catálogo consultá <a href="https://simbad.cds.unistra.fr/simbad/" target="_blank" rel="noopener">SIMBAD</a> o <a href="stellar.html">Gaia DR3</a>.</p></div>
+<div class="op-card"><h2>Intervalo temporal · UTC</h2>
+<div class="op-fields"><label>Inicio (UTC)<input id="startObs" type="datetime-local" required></label><label>Final (UTC)<input id="endObs" type="datetime-local" required></label></div>
+<div class="op-fields"><label>Cadencia de muestreo<select id="stepObs"><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select></label><label>Intervalo rápido<button type="button" id="setDay">24 horas desde el inicio</button></label></div>
+<p class="op-note">Las horas se introducen y exportan en UTC, no en la zona horaria del dispositivo. Máximo 48 horas (1900–2100).</p></div>
+<div class="op-card"><h2>Criterios de observación</h2>
+<div class="op-fields"><label>Altura mínima (°)<input id="altObs" type="number" value="30" min="0" max="90" step="any" required></label><label>Masa de aire relativa máxima<input id="airObs" type="number" value="2" min="1" max="40" step="any" required></label><label>Altura máxima del Sol<select id="twilightObs"><option value="-18" selected>−18° astronómico</option><option value="-12">−12° náutico</option><option value="-6">−6° civil</option><option value="90">Sin restricción de crepúsculo</option></select></label><label>Separación lunar mínima (°)<input id="moonObs" type="number" value="30" min="0" max="180" step="any" required></label><label>Separación solar mínima (°)<input id="sunObs" type="number" value="25" min="0" max="180" step="any" required></label></div>
+<p class="op-note">La separación lunar se aplica solo cuando la Luna está sobre el horizonte geométrico y no para la Luna como objetivo. La separación solar no garantiza seguridad.</p></div></div>
+<div class="op-actions"><button class="op-primary" type="submit">Calcular plan de observación</button><button type="button" id="downloadCSV" disabled>Descargar CSV</button><button type="button" id="downloadJSON" disabled>Descargar JSON</button></div>
+<p id="plannerStatus" class="op-status" role="status" aria-live="polite"></p></form>
+<div id="plotPanel" hidden><div id="summary" class="op-summary"></div>
+<div class="op-card"><h2>Altura respecto del tiempo</h2>
+<div class="op-legend"><span><i style="background:#82d6ed"></i>Objetivo</span><span><i style="background:#e3b96d"></i>Sol</span><span><i style="background:#c6c7d3"></i>Luna</span><span><i style="background:#4d9b7b"></i>Intervalos aptos</span></div><canvas id="altPlot" aria-label="Gráfico de altura del objetivo, Sol y Luna durante el intervalo UTC seleccionado. La tabla de datos aparece debajo." role="img"></canvas>
+<h2 style="margin-top:18px">Ventanas geométricas de observación · UTC</h2><div id="windows"></div>
+<p class="op-note">Las transiciones detectadas se acotan numéricamente a un segundo; esto no expresa precisión física. Pueden perderse intervalos más breves que la cadencia de muestreo.</p></div>
+<div class="op-card" style="margin-top:12px"><h2>Muestras calculadas</h2><div class="op-table" tabindex="0" aria-label="Tabla desplazable de datos de observación"><table><thead><tr><th scope="col">UTC</th><th scope="col">Alt. °</th><th scope="col">Az. °</th><th scope="col">Masa aire</th><th scope="col">Alt. Sol °</th><th scope="col">Alt. Luna °</th><th scope="col">Sep. Luna °</th><th scope="col">Luna ilum. %</th><th scope="col">Sep. Sol °</th><th scope="col">Estado</th></tr></thead><tbody id="samples"></tbody></table></div></div></div>
+<div class="op-card" style="margin-top:12px"><h2>Validación y alcance</h2><p>Una prueba de referencia conserva 12 pares topocéntricos de azimut/elevación sin refracción de Marte, Sol y Luna de JPL Horizons en el sitio aproximado CASLEO el 19 de diciembre de 2026 UTC. Es una comparación numérica de efemérides, no una observación ni una cota de error para todo lugar y época.</p><p><a href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/blob/main/helios/tests/planner-horizons.json" target="_blank" rel="noopener">Consultas JPL y respuestas originales archivadas</a> · <a href="science.html">Laboratorio de validación HELIOS</a></p>
+<p class="op-note">No se modelan terreno, meteorología, seeing, contaminación lumínica, brillo del cielo, límites del telescopio ni obstrucciones del horizonte. No usar este instrumento como guía de seguridad para observación solar ni para apuntado telescópico de precisión.</p></div>
+</div></main>
+<script src="vendor/astronomy.browser.min.js"></script><script src="observatory-catalog.js?v=1.9"></script><script src="observation-core.js?v=1"></script><script src="observation-ui.js?v=1"></script>
+</body></html>

@@ -16,6 +16,8 @@ OG_IMAGE = BASE + 'assets/og/helios-og.png'
 # Bibliografía (Chicago, autor-fecha abreviado).  Solo obras verificables.
 # ---------------------------------------------------------------------------
 REFS = {
+ 'kasten1989': 'Kasten, F. and A. T. Young. 1989. Revised optical air mass tables and approximation formula. <i>Applied Optics</i> 28 (22): 4735–4738. <a href="https://doi.org/10.1364/AO.28.004735">doi:10.1364/AO.28.004735</a>.',
+ 'astroplan': 'Astroplan documentation. <a href="https://astroplan.readthedocs.io/en/latest/tutorials/constraints.html">Defining Observing Constraints</a>.',
  'goodman2010': 'Goodman, J. y J. Weare. 2010. «Ensemble Samplers with Affine Invariance». <i>Communications in Applied Mathematics and Computational Science</i> 5 (1): 65–80. <a href="https://doi.org/10.2140/camcos.2010.5.65">doi:10.2140/camcos.2010.5.65</a>.',
  'emcee2013': 'Foreman-Mackey, D., D. W. Hogg, D. Lang y J. Goodman. 2013. «emcee: The MCMC Hammer». <i>Publications of the Astronomical Society of the Pacific</i> 125: 306–312. <a href="https://doi.org/10.1086/670067">doi:10.1086/670067</a>.',
  'gelman2013': 'Gelman, A., J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari y D. B. Rubin. 2013. <i>Bayesian Data Analysis</i>. 3.ª ed. Boca Raton: CRC Press.',
@@ -113,7 +115,7 @@ def page(slug, sec, menu_title, title, desc, refs, method, **opt):
     P[slug] = dict(slug=slug, sec=sec, menu=menu_title, title=title, desc=desc, refs=refs, method=method,
                    in_menu=opt.get('in_menu', True), index=opt.get('index', True),
                    immersive=opt.get('immersive', False), dev=opt.get('dev'), note=opt.get('note', ''),
-                   sources=opt.get('sources', True))
+                   sources=opt.get('sources', True), lastmod=opt.get('lastmod', RELEASE_DATE))
 
 # --- Portada y páginas de marco -------------------------------------------
 page('index.html', 'home', 'Inicio', 'HELIOS · Laboratorio de astronomía computacional y cielo histórico',
@@ -163,6 +165,12 @@ page('stellar.html', 'planetario', 'Astrometría Gaia DR3', 'Laboratorio de astr
 page('observatories.html', 'planetario', 'Observatorios', 'Observatorios astronómicos y lugares de observación | HELIOS',
      'Observatorios profesionales del mundo con coordenadas, altitud y acceso directo al cielo calculado desde cada sitio.',
      ['astronomy-engine', 'expl-suppl'], 'Directorio de observatorios con coordenadas geodésicas publicadas por cada institución; el cielo se calcula para esas coordenadas.')
+page('observation-planner.html', 'planetario', 'Planificador de observación', 'Planificador de observación astronómica | HELIOS',
+     'Ventanas geométricas por objetivo, observatorio, altura, masa de aire relativa, crepúsculo y separación lunar; gráficos y exportación CSV y JSON.',
+     ['astronomy-engine', 'horizons', 'kasten1989', 'astroplan'],
+     'Efemérides topocéntricas con Astronomy Engine. Las direcciones fijas J2000 se rotan al equinoccio de fecha sin movimiento propio, paralaje ni aberración anual. La altura del Sol, de la Luna y del objetivo es geométrica; masa de aire relativa de Kasten y Young (1989) usando la altura aparente con refracción estándar.',
+     note='No predice meteorología, seeing, brillo del cielo ni obstrucciones; los intervalos más cortos que la cadencia pueden perderse. La prueba contra JPL se limita a las fechas, cuerpos y sitio archivados.',
+     lastmod='2026-12-18')
 page('guia.html', 'planetario', 'Cómo observar', 'Cómo observar el cielo con HELIOS',
      'Guía práctica para usar el planetario: elegir lugar y hora, buscar astros, interpretar altura y azimut y comprobar resultados.',
      ['meeus', 'expl-suppl'], 'Guía de uso; no introduce cálculos propios.')
@@ -333,6 +341,10 @@ EN = {
    'Gaia DR3 ICRS positions (epoch J2016.0) are propagated with linear space motion; the 7,657 sources with full solutions are compared with ERFA (RMS 0.0003 mas at J2050).',
    'Brightness-limited sample (G ≤ 8), not a complete census; stars brighter than G ≈ 4 have degraded Gaia astrometry.'),
  'observatories.html': ('Observatories', 'Astronomical observatories and observing sites | HELIOS', 'Professional observatories worldwide with coordinates, altitude and direct access to the sky computed from each site.', 'Directory of observatories with geodetic coordinates published by each institution; the sky is computed for those coordinates.', ''),
+ 'observation-planner.html': ('Observation planner', 'Astronomical observation planner | HELIOS',
+   'Geometric observing windows by target and site, altitude, relative air mass, twilight and lunar separation; chart, CSV and JSON export.',
+   'Topocentric ephemerides from Astronomy Engine. Fixed J2000 directions are rotated to date without proper motion, annual aberration or parallax. Target, Sun and Moon altitudes are geometric; relative air mass uses the Kasten and Young (1989) formula with standard apparent altitude.',
+   'Does not predict weather, seeing, sky brightness or horizon obstructions; intervals shorter than the cadence may be missed. The JPL comparison is confined to the archived site, bodies and dates.'),
  'guia.html': ('How to observe', 'How to observe the sky with HELIOS', 'Practical guide to the planetarium: choosing place and time, finding objects, reading altitude and azimuth, and checking results.', 'User guide; it introduces no calculations of its own.', ''),
  'planets.html': ('Planetary atlas', 'Planetary and lunar atlas | HELIOS', 'Atlas of planets and satellites with reference physical and orbital parameters, rotation, axial tilt and observation-derived maps from NASA and ESA missions.',
    'Physical parameters come from NASA/JPL and NSSDCA tables; rotation axes follow the IAU WGCCRE recommendations. Maps are mission mosaics identified on each card.',
