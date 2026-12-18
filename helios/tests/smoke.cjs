@@ -2,6 +2,10 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
+async function checkSpanishLessons(page) {
+  const ids = await page.locator('.lessons article').evaluateAll(items=>items.map(el=>el.id));
+  assert.deepEqual(ids,[1,2,3,4,5,6,7,8,9,10,21,22].map(n=>'lab-'+String(n).padStart(2,'0')));
+}
 (async () => {
   const browser = await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}:{})});
   const report = [];
@@ -196,7 +200,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
     assert(await extra.locator('#cosmoExport').isDisabled());
     assert.equal(await extra.locator('#cosmoRows tr').count(),0);
     await extra.goto(new URL('teaching.html?lang=es',root).href);
-    assert.equal(await extra.locator('.lessons article').count(),10);
+    await checkSpanishLessons(extra);
     assert.match(await extra.locator('#lab-08').innerText(),/Cosmología/);
   });
   await test('scientific data integrity: missing CAD distance and imported filters',async()=>{
@@ -268,7 +272,7 @@ const root = process.env.HELIOS_URL || 'http://127.0.0.1:8765/helios/';
       assert.match(await extra.locator('.academic-hero h1').innerText(),/Scientific laboratories/);
       assert.match(await extra.locator('#labCount').innerText(),/23 \/ 23/);
       await extra.goto(new URL('teaching.html?lang=es',root).href);
-      assert.equal(await extra.locator('.lessons article').count(),10);
+      await checkSpanishLessons(extra);
       assert.ok(await extra.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'teaching page overflow');
     }
   });

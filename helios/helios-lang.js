@@ -1,19 +1,39 @@
-/* HELIOS · edition language (English default, Spanish edition under /helios/es/).
-   Legacy modules choose their language from the URL parameter «lang». This file runs before any
-   other script and answers that parameter from the edition being served, so no page mixes languages.
-   Old ?lang=es links are forwarded to the Spanish edition. No data or calculations are changed. */
-(function(){'use strict';
-  try{
-    var path=location.pathname, es=/\/helios\/es(\/|$)/.test(path);
-    var q=new URLSearchParams(location.search), asked=q.get('lang');
-    if(!es&&asked==='es'){
-      q.delete('lang');var rest=path.replace(/^(.*\/helios\/)/,'');var qs=q.toString();
-      location.replace(path.replace(/\/helios\/.*$/,'/helios/es/')+rest+(qs?'?'+qs:'')+location.hash);return;
-    }
-    var lang=es?'es':'en',get=URLSearchParams.prototype.get,has=URLSearchParams.prototype.has;
-    URLSearchParams.prototype.get=function(k){return k==='lang'?lang:get.call(this,k)};
-    URLSearchParams.prototype.has=function(k){return k==='lang'?true:has.call(this,k)};
-    window.HeliosLanguage=lang;document.documentElement.lang=lang;
-    if('serviceWorker' in navigator)window.addEventListener('load',function(){try{navigator.serviceWorker.register(new URL('sw.js',document.baseURI),{updateViaCache:'none'})}catch(e){}});
-  }catch(e){}
+/* The path selects the edition on Cloudflare Pages and on GitHub Pages.
+   Legacy modules still read the lang parameter even on clean edition URLs. */
+(function () {
+  'use strict';
+  const here = new URL(location.href);
+  const es = /\/es(?:\/|$)/.test(here.pathname);
+  if (!es && here.searchParams.get('lang') === 'es') {
+    const file = here.pathname.split('/').pop();
+    here.pathname = here.pathname.slice(0, here.pathname.lastIndexOf('/') + 1) + 'es/' + file;
+    here.searchParams.delete('lang');
+    location.replace(here.href);
+    return;
+  }
+  const lang = es ? 'es' : 'en';
+  const {get, has} = URLSearchParams.prototype;
+  URLSearchParams.prototype.get = function(k) { return k === 'lang' ? lang : get.call(this,k); };
+  URLSearchParams.prototype.has = function(k) { return k === 'lang' || has.call(this,k); };
+  window.HeliosLanguage = lang;
+  document.documentElement.lang = lang;
+
+  // Keep GitHub Pages file paths intact. On the custom domain use the final URL
+  // directly, including when a visitor has a previous offline worker installed.
+  if (here.hostname === 'helios-sky.org' || here.hostname === 'www.helios-sky.org') {
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const a of document.querySelectorAll('a[href]')) {
+        if (!a.href || typeof a.href !== 'string' || !a.href.startsWith(here.origin + '/')) continue;
+        const url = new URL(a.href, document.baseURI);
+        if (url.origin !== here.origin || !/^\/(es\/)?[\w-]+\.html$/.test(url.pathname)) continue;
+        url.pathname = url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+        a.href = url.href;
+      }
+    });
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(new URL('sw.js', document.baseURI), {updateViaCache:'none'}).catch(() => {});
+    });
+  }
 })();
