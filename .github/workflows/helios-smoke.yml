@@ -24,6 +24,7 @@ jobs:
           node --test helios/tests/research-gaia.test.cjs
           node --test helios/tests/observation-core.test.cjs
           node --test helios/tests/chronology-core.test.cjs
+          node --test helios/tests/delta-t-core.test.cjs
           python3 helios/tests/test_public_urls.py
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium

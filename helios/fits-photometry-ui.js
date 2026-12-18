@@ -1,0 +1,31 @@
+(()=>{'use strict';
+const host=document.getElementById('photometryLab');if(!host)return;
+const es=/\/es\//.test(location.pathname)||new URLSearchParams(location.search).get('lang')==='es',L=(a,b)=>es?b:a,$=id=>document.getElementById('phot-'+id);
+host.innerHTML=`<h2>${L('Aperture photometry','Fotometría de apertura')}</h2>
+<p>${L('Select a star on the image or enter FITS pixel coordinates (1-based). Measure a circular aperture and estimate local sky in an annulus.','Selecciona una estrella en la imagen o introduce coordenadas FITS (base 1). Mide una apertura circular y estima el fondo local en un anillo.')}</p>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:12px">${[['x',L('Center X','Centro X'),''],['y',L('Center Y','Centro Y'),''],['r',L('Aperture radius (px)','Radio apertura (px)'),3],['in',L('Sky inner radius (px)','Radio interior (px)'),5],['out',L('Sky outer radius (px)','Radio exterior (px)'),8]].map(([id,label,v])=>`<label style="flex:1 1 130px;min-width:0">${label}<input id="phot-${id}" type="number" step="any" value="${v}" style="width:100%;box-sizing:border-box"></label>`).join('')}</div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="phot-run" disabled>${L('Measure aperture','Medir apertura')}</button><button type="button" id="phot-ref" disabled>${L('Use as reference','Usar como referencia')}</button><button type="button" id="phot-clear" disabled>${L('Clear reference','Borrar referencia')}</button><button type="button" id="phot-export" disabled>${L('Export measurements','Exportar mediciones')}</button></div>
+<p class="note" id="phot-refStatus" aria-live="polite"></p><pre id="phot-result" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<p class="note">${L('Pixel-center method, physical FITS values after scaling, local mean sky. The summed value is not automatically a physical flux: surface brightness conversion, flat-field, bias/dark, saturation, aperture correction and source noise are not verified. Sky-only noise assumes independent pixels and a uniform sky; it excludes source shot noise. Use non-contaminated sky annuli. Relative instrumental magnitudes are not calibrated.','Método de centro de píxel, valores FITS físicos tras el escalado y fondo local medio. La suma no equivale automáticamente a flujo físico: no se verifican conversión de brillo superficial, flat, bias/dark, saturación, corrección de apertura ni ruido de la fuente. El ruido de fondo supone píxeles independientes y cielo uniforme; excluye el ruido de disparo de la fuente. Usa anillos sin otras fuentes. Las magnitudes instrumentales relativas no están calibradas.')} <a href="https://photutils.readthedocs.io/en/stable/user_guide/aperture.html">Photutils · aperture photometry</a></p>`;
+let image=null,meta=null,current=null,reference=null,relative=null;
+function resetResult(){current=null;relative=null;$('result').textContent='';$('ref').disabled=true;$('export').disabled=true}
+function referenceStatus(){ $('refStatus').textContent=reference?L('Reference center: ','Centro de referencia: ')+reference.x_fits+', '+reference.y_fits:L('No reference selected','Sin referencia');$('clear').disabled=!reference}
+window.HeliosPhotometryUI={
+ reset(){image=null;meta=null;reference=null;resetResult();$('run').disabled=true;$('x').value='';$('y').value='';referenceStatus()},
+ load(m,info){this.reset();image=m;meta=info;$('run').disabled=false},
+ select(x,y){if(!image)return;$('x').value=x;$('y').value=y;resetResult()}
+};
+for(const id of ['x','y','r','in','out'])$(id).addEventListener('input',resetResult);
+function number(id){const s=$(id).value.trim();if(!s)throw Error(L('Complete every numeric field.','Completa todos los campos numéricos.'));return Number(s)}
+function show(){
+ const f=n=>Number(n).toPrecision(8);
+ $('result').textContent=`${L('Source pixels','Píxeles de fuente')}: ${current.source_pixels}\n${L('Sky pixels (masked)','Píxeles de fondo (enmascarados)')}: ${current.sky_pixels} (${current.sky_masked})\n${L('Aperture sum','Suma de apertura')}: ${f(current.aperture_sum)}\n${L('Mean sky/pixel','Fondo medio/píxel')}: ${f(current.sky_mean_per_pixel)}\n${L('Net sum','Suma neta')}: ${f(current.background_subtracted_sum)}\n${L('Sky-only noise','Ruido solo del fondo')}: ${f(current.sky_only_noise_estimate)}`;
+ if(reference){try{relative=HeliosPhotometry.differential(current,reference);$('result').textContent+=`\n${L('Target/reference ratio','Cociente objetivo/referencia')}: ${f(relative.target_over_reference)}\n${L('Instrumental Δmag','Δmag instrumental')}: ${f(relative.instrumental_delta_mag)}`}catch(e){relative=null;$('result').textContent+='\n'+L('No differential magnitude: positive sums, identical radii and non-overlapping annuli required.','Sin magnitud diferencial: se requieren sumas positivas, radios iguales y anillos no superpuestos.')}}
+ $('ref').disabled=current.background_subtracted_sum<=0;$('export').disabled=false
+}
+$('run').onclick=()=>{resetResult();if(!image)return;try{current=HeliosPhotometry.aperture(image,{x:number('x'),y:number('y'),r:number('r'),inner:number('in'),outer:number('out')});if(image.wcs.status==='available')current.world=HeliosFITS.pixelToSky(image.wcs,current.x_fits,current.y_fits);show()}catch(e){resetResult();$('result').textContent=L('Invalid measurement: check radii, finite source pixels, at least 10 sky pixels and image boundaries.','Medición inválida: verifica radios, píxeles válidos de fuente, al menos 10 píxeles de fondo y límites de imagen.')+' '+e.message}};
+$('ref').onclick=()=>{if(!current)return;reference={...current};referenceStatus();resetResult()};
+$('clear').onclick=()=>{reference=null;referenceStatus();resetResult()};
+$('export').onclick=()=>{if(!current||!meta)return;const data={schema:'helios-aperture-photometry-v1',image:{filename:meta.filename,sha256:meta.sha256,hdu:0,provenance:meta.provenance,bunit:meta.bunit??null},target:current,reference,relative};const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.href=u;a.download='helios-aperture-photometry.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+referenceStatus();
+})();

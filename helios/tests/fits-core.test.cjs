@@ -15,3 +15,6 @@ test('No false coordinates when distortion, non-ICRS or singular transform is pr
  }
  assert.equal(F.parse(fixture(16,[1,2,3,4])).wcs.status,'absent');
 });
+test('BUNIT contains slash within quoted FITS string; comment ignored',()=>{
+ const m=F.parse(fixture(16,[1,2,3,4],["BUNIT   = 'erg/s/cm2' / units"]));assert.equal(m.bunit,'erg/s/cm2');
+});

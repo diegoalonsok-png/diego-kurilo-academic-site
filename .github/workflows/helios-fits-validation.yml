@@ -5,12 +5,16 @@ on:
       - 'helios/fits*'
       - 'helios/tests/fits-core.test.cjs'
       - 'helios/tests/fits-wcs-astropy.py'
+      - 'helios/tests/fits-photometry.test.cjs'
+      - 'helios/tests/fits-photutils.py'
       - '.github/workflows/helios-fits-validation.yml'
   push:
     paths:
       - 'helios/fits*'
       - 'helios/tests/fits-core.test.cjs'
       - 'helios/tests/fits-wcs-astropy.py'
+      - 'helios/tests/fits-photometry.test.cjs'
+      - 'helios/tests/fits-photutils.py'
       - '.github/workflows/helios-fits-validation.yml'
 permissions:
   contents: read
@@ -22,10 +26,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test helios/tests/fits-core.test.cjs
+      - run: node --test helios/tests/fits-core.test.cjs helios/tests/fits-photometry.test.cjs
       - run: node --check helios/fits-ui.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install astropy==7.2.0
+      - run: pip install astropy==7.2.0 photutils==2.3.0
       - run: python helios/tests/fits-wcs-astropy.py
+      - run: python helios/tests/fits-photutils.py
