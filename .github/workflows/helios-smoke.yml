@@ -23,6 +23,7 @@ jobs:
           node --test helios/tests/validation.cjs
           node --test helios/tests/research-gaia.test.cjs
           node --test helios/tests/observation-core.test.cjs
+          node --test helios/tests/chronology-core.test.cjs
           python3 helios/tests/test_public_urls.py
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
@@ -33,6 +34,7 @@ jobs:
           exit 1
       - run: node helios/tests/smoke.cjs
       - run: node helios/tests/planner-browser.cjs
+      - run: node helios/tests/research-tools-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,5 +1,10 @@
 # HELIOS — Scientific change log
 
+## 2026-12-18 · Historical intervals and FITS celestial coordinates
+
+- Greek and Roman calendars now accept two documentary date intervals, with independently chosen proleptic Julian/Gregorian conventions, inclusive JDN bounds, possible difference and overlap, source fields and JSON export. This is arithmetic, not historical authentication.
+- FITS primary images support an explicitly scoped undistorted ICRS TAN WCS subset with CD or PC+CDELT, and pixel coordinates in the export. Unsupported WCS does not prevent pixel inspection or invent sky coordinates. Astropy/wcslib comparison uses synthetic headers; it does not certify instrument calibration.
+
 ## 2026-12-18 · Observation planner / planificador de observación
 
 - New bilingual UTC observing planner: topocentric altitude/azimuth, air mass, twilight and lunar constraints, sampled and refined windows, CSV/JSON.
