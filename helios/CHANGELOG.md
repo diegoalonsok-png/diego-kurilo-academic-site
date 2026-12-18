@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-18 · Vitruvius, sundials and calendars
+
+- Replaced the former Vitruvius redirect with Spanish and English readings of De architectura, especially IX.7–8 and X.1–9. Locus links open the Kurilo editions. The existing horizontal dial gains Rhodes and Tarentum.
+- Geometric scaphe, meridian section and equal shadows, 365-mark regulator, seasonal hours and independent lunar illustration. CSV, SVG and 3D DXF exports. The 24° ideal model has no historical date epoch or calibrated hydraulic performance.
+- A separate ground plan compares shadows at the same apparent solar time in two latitudes, including the southern hemisphere. A shareable URL stores the comparison. The 2D DXF uses metres. Daily CSV has an extra sample if the minute selected is off the half-hour grid.
+
 ## 2026-12-18 · Aperture photometry and historical ΔT sensitivity
 
 - FITS: circular pixel-center aperture photometry, local mean sky annulus, background-subtracted sum, sky-only noise estimate, masked/clipped source rejection, same-image non-overlapping reference comparison and JSON provenance. No photometric calibration or shot-noise uncertainty is asserted. Independent synthetic comparison uses Photutils.

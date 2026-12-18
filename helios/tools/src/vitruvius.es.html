@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R229JBN31H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R229JBN31H');</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vitruvius.css?v=1">
+<script defer src="vitruvius-core.js?v=1"></script>
+<script defer src="vitruvius-ui.js?v=1"></script>
+</head><body>
+<main id="hx-main">
+<div class="eyebrow">De architectura &nbsp; / &nbsp; IX · X &nbsp; / &nbsp; Cielo histórico</div>
+<h1>Vitruvio y la medida del tiempo</h1>
+<p class="lead">¿Cuánto dura una hora romana? Mueve la sombra sobre la escafa y observa cuánto debe cambiar el paso del agua para que la clepsidra siga al Sol. El libro IX presenta los relojes y el X explica las máquinas de Ctesibio.</p>
+<nav class="toc" aria-label="En esta página">
+<a href="#plan">Sombras en planta</a>
+<a href="#liber-x">Libro X y clepsidras</a>
+<a href="#ctesibius">Bomba de Ctesibio</a>
+<a href="#annus">Calendarios</a>
+<a href="#urbes">Cinco ciudades</a>
+<a href="#catalogus">Catálogo de relojes</a>
+<a href="#loci">Pasajes de Vitruvio</a>
+<a href="#fuentes">Fuentes</a>
+</nav>
+<noscript><p>Los dibujos y las descargas requieren JavaScript. El catálogo, las fuentes y los pasajes se pueden leer sin activarlo.</p></noscript>
+<section id="experiment" aria-labelledby="place">
+<div class="lab">
+<figure>
+<div class="modes" role="group" aria-label="Dibujo geométrico">
+<button type="button" data-view="bowl" aria-pressed="true">Escafa</button>
+<button type="button" data-view="section" aria-pressed="false">Analema</button>
+<button type="button" data-view="compass" aria-pressed="false">Meridiano</button>
+</div>
+<svg id="dial" viewBox="0 0 590 438" role="img" aria-labelledby="graphic-info" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption>
+<div id="note-bowl">
+<div class="key"><span>Verano</span><span>Equinoccio</span><span>Invierno</span><span>Día elegido</span></div>
+Escafa en planta. La punta del gnomon está en el centro de la boca. El punto verde marca su sombra en la cavidad. Las once líneas interiores indican el final de las horas I a XI. <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.1">IX.8.1</a>
+</div>
+<div id="note-section" hidden>Sección al mediodía. AB es el gnomon y BC su sombra equinoccial. Compara el rayo elegido en verde con los dos solsticios y el equinoccio. El círculo tiene centro en A y radio AB. <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.7.2">IX.7.2–5</a></div>
+<div id="note-compass" hidden>En planta, marca dos sombras de igual longitud antes y después del mediodía. La mediatriz de BC da el eje norte–sur. Los dos instantes son simétricos. Su separación respecto del mediodía varía entre media hora temporal y cinco horas y media. <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.6.6">I.6.6–7</a></div>
+</figcaption>
+<span id="graphic-info" class="sr"></span>
+</figure>
+<div class="controls">
+<div><div class="eyebrow">Sombras del Mediterráneo · IX.7</div>
+<h2 id="place">Roma</h2></div>
+<div class="pair"><label>Ciudad<select id="city"><option value="0">Roma</option><option value="1">Atenas</option><option value="2">Rodas</option><option value="3">Tarento</option><option value="4">Alejandría</option></select></label>
+<label>Latitud<select id="basis"><option value="ratio">Según Vitruvio</option><option value="modern">Actual aproximada</option></select></label></div>
+<div><div class="line"><label for="day">Marca anual <output id="position" for="day"></output></label><span id="station" class="value"></span></div>
+<input type="range" min="1" max="365" id="day" value="62">
+<div class="season" role="group" aria-label="Estaciones exactas del modelo">
+<button type="button" data-season="0">Primavera</button>
+<button type="button" data-season="90">Verano</button>
+<button type="button" data-season="180">Otoño</button>
+<button type="button" data-season="270">Invierno</button>
+</div></div>
+<div><div class="line"><label for="hour">Hora solar aparente</label><output for="hour" id="time"></output></div>
+<input type="range" min="0" max="144" id="hour" value="48">
+<small id="tip-section" hidden>Esta sección siempre muestra el mediodía.</small>
+<p id="deck" class="hint"></p></div>
+<dl class="numbers">
+<div><dt>Luz diurna (h:mm)</dt><dd id="daylight"></dd></div>
+<div><dt>Sombra al mediodía</dt><dd id="noon-shadow"></dd></div>
+<div><dt>Hora diurna</dt><dd id="hour-length"></dd></div><div><dt>Hora nocturna</dt><dd id="night-length"></dd></div>
+</dl>
+<p class="hint">Cada hora diurna ocupa 1/12 del tiempo de luz. La letra <i>h</i> representa la altura del gnomon vertical sobre el suelo.</p>
+</div></div>
+<div class="exports">
+<button id="svg" type="button">Guardar dibujo SVG</button>
+<button id="csv" type="button">Año de 365 marcas · CSV</button>
+<label>Radio de la escafa (m)<input id="radius" type="number" min="0.01" max="100" value="0.30" step="any" required></label>
+<button id="dxf" type="button">Escafa 3D · DXF</button>
+</div>
+<details class="math"><summary>Cómo leer los dibujos y llevar la escafa a CAD</summary>
+<p>El analema de Vitruvio es una construcción geométrica en el plano meridiano. La curva moderna en forma de ocho se obtiene al observar el Sol a la misma hora media durante un año. Puedes compararlas en <a href="horologia.html">Horologia</a>.</p>
+<p>Para la escafa se proyecta desde el centro un rayo en sentido opuesto al Sol hasta tocar la esfera. La planta omite la profundidad. El DXF conserva las tres coordenadas en metros, con el centro en (0, 0, 0), X hacia el este, Y al norte y Z hacia arriba. Incluye el borde, los solsticios, el equinoccio, once divisiones horarias y la curva elegida. Las polilíneas de las capas DIES y SOLSTITIUM, BRUMA o AEQUINOCTIUM se superponen al seleccionar la estación correspondiente. El espesor de la piedra y los soportes quedan fuera del trazado.</p>
+<p>El CSV contiene la declinación, la duración del día y de ambas horas, la sombra meridiana por unidad de altura y el caudal relativo para las 365 posiciones. Las marcas son índices del modelo. Para fechas históricas concretas usa <a href="gnomonica.html">Gnomonica</a>.</p>
+</details>
+</section>
+<section id="plan" aria-labelledby="plan-title">
+<div class="eyebrow">Arquitectura · Aplicación moderna</div>
+<h2 id="plan-title">La sombra en dos latitudes</h2>
+<p>Compara la ciudad elegida en la escafa con otro lugar. Al mediodía del equinoccio, la sombra apunta al norte en Roma y al sur en Buenos Aires. Cambia la hora para ver el giro de ambas sombras.</p>
+<div class="lab">
+<figure>
+<svg id="plan-map" viewBox="0 0 420 320" role="img" aria-labelledby="plan-title" aria-describedby="plan-description" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption id="plan-description">Vista en planta con norte arriba. Ambos gnomones comparten el origen y la escala. La línea discontinua indica el sitio de comparación.</figcaption>
+</figure>
+<div class="controls">
+<div class="pair">
+<label>Latitud (°) <input id="site-lat" type="number" min="-90" max="90" step="any" required value="-34.6037"></label>
+<label>Altura del gnomon (m)<input id="site-height" type="number" min="0.01" max="1000" step="any" required value="1.5"></label>
+</div>
+<div class="inline"><button id="site-ba" type="button">Buenos Aires</button><small>Sur negativo · Norte positivo</small></div>
+<div><div class="line"><label for="site-time">Hora solar aparente</label><output id="site-clock" for="site-time"></output></div>
+<input type="range" id="site-time" min="0" max="1439" step="1" value="720"></div>
+<div class="season"><button type="button" id="site-noon">Mediodía</button><button type="button" data-season="0">Equinoccio</button><button type="button" data-season="90">δ +24°</button><button type="button" data-season="270">δ −24°</button></div>
+<p id="site-state" class="hint"></p>
+<a href="#experiment">Cambiar de ciudad o marca anual ↑</a>
+</div></div>
+<p id="site-error" role="status"></p>
+<div class="tablebox"><table class="cities plan-table">
+<thead><tr><th scope="col">Lugar</th><th scope="col">Altura solar</th><th scope="col">Sombra</th><th scope="col">Azimut de sombra</th><th scope="col">X Este</th><th scope="col">Y Norte</th></tr></thead>
+<tbody id="plan-rows"></tbody></table></div>
+<div class="exports">
+<button id="site-dxf" type="button">Planta 2D · DXF</button>
+<button id="site-csv" type="button">Sombras del día · CSV</button>
+<a id="site-share" href="#plan">Enlace a esta comparación</a>
+</div>
+<details class="math"><summary>Cómo interpretar la comparación y las descargas</summary>
+<p>Aplicación geométrica moderna. Los dos lugares usan la misma declinación del modelo de 24° y la misma hora solar local, que puede corresponder a instantes UTC distintos. Esta hora se controla por separado de la hora temporal romana. La longitud es la altura del gnomon dividida por la tangente de la altura solar. El azimut se mide desde el norte en sentido horario. Con el Sol en el cenit la sombra es nula y carece de dirección.</p>
+<p>El DXF usa metros y separa el norte de referencia de 1 m (NORTH_1M), la ciudad (VITRUVIUS) y la otra latitud (SITE). Solo se dibujan sombras de longitud positiva y finita. El CSV incluye intervalos de media hora y el minuto elegido para ambas latitudes. El sitio 1 corresponde a la ciudad. Los campos sin valor quedan vacíos. Cerca del horizonte la longitud es muy sensible a la refracción y al relieve, que el modelo omite.</p>
+</details>
+</section>
+<section id="liber-x" aria-labelledby="mechanics">
+<div class="eyebrow">Libro X · Máquinas / IX.8.2–15 &nbsp; ↔ &nbsp; X.7.1–5</div>
+<h2 id="mechanics">Cómo hacer que el agua siga al Sol</h2>
+<blockquote class="quote"><p lang="la">«… et in priore volumine de horologiis, in hoc de expressionibus aquae dicendum putavi.»</p>
+<cite><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.7.5">X.7.5</a> · «… y he creído que debía hablar en el volumen anterior de los relojes, y en este de las impulsiones del agua». Traducción de Diego Kurilo, V514.</cite></blockquote>
+<div class="lab">
+<figure><svg id="water" viewBox="0 0 590 352" role="img" aria-label="Regulador de agua y flotador" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption>Izquierda, las 365 divisiones del regulador, con Cáncer arriba y Capricornio abajo. Derecha, un vaso ideal de sección constante. Ambos esquemas separan el ajuste anual de la lectura diaria. <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.12">IX.8.12–15</a></figcaption></figure>
+<div class="controls">
+<div class="tag" id="wheel-place"></div>
+<div><div class="line"><label for="wheel-day">Posición anual</label><output id="wheel-position" for="wheel-day"></output></div><input type="range" min="1" max="365" id="wheel-day" value="62"></div>
+<div><div class="line"><label for="wheel-hour">Desde el amanecer</label><output id="wheel-time" for="wheel-hour"></output></div><input type="range" min="0" max="144" id="wheel-hour" value="48"></div>
+<dl class="numbers"><div><dt>Caudal / equinoccio</dt><dd id="flow"></dd></div><div><dt>Volumen llenado</dt><dd id="charge"></dd></div></dl>
+<p class="hint">Prueba el invierno. Para llenar el mismo vaso entre la salida y la puesta del Sol, el agua debe correr más rápido. El caudal ideal es inversamente proporcional a la duración del día. La bomba de X.7 es un aparato distinto.</p>
+<a href="#experiment">Cambiar la ciudad y ver la sombra ↑</a>
+</div></div>
+<div class="lab pump" id="ctesibius">
+<figure><svg id="pump" viewBox="0 0 590 360" role="img" aria-labelledby="valves" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption>Corte esquemático de dos cilindros y una cámara común. Las flechas verdes indican el recorrido del agua. Cada válvula cerrada se representa con una barra transversal.</figcaption>
+</figure>
+<div class="controls">
+<div><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.7.1">X.7.1–3</a><h3>La bomba de doble pistón</h3></div>
+<p>Mueve la palanca. Al subir el pistón, el cilindro toma agua por su base. Al bajar, cierra la entrada e impulsa el agua hacia la cámara y el tubo de elevación. Las válvulas evitan el retroceso.</p>
+<div><div class="line"><label for="stroke">Fase del ciclo</label><output id="phase" for="stroke"></output></div>
+<input type="range" min="0" max="360" step="1" value="45" id="stroke">
+<div class="line"><button type="button" id="reverse">Avanzar medio ciclo</button></div></div>
+<output id="valves" for="stroke"></output>
+<p class="hint">Interpretación cinemática de acción alternada. En los extremos se idealiza un instante de reposo. El dibujo explica el sentido del flujo sin estimar presión, potencia ni volumen histórico.</p>
+</div>
+</div>
+<div class="readings"><article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.2">IX.8.2–5</a><h3>El espejo del barbero</h3><p>En Alejandría, el contrapeso del espejo de su padre hizo que Ctesibio oyera el aire comprimido. En la clepsidra, el agua atraviesa un orificio de oro o gema, eleva un flotador y mueve una regla dentada. Los engranajes pueden accionar figuras o hacer sonar trompetas.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.6">IX.8.6–7</a><h3>Dos formas de ajustar la hora</h3><p>Una solución regula el paso de agua entre piezas cónicas. Otra mantiene el movimiento y gira una columna con líneas mensuales trazadas a partir del analema. Una figura con una varilla señala la hora en la escala elegida.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.8">IX.8.8–11</a><h3>El reloj anafórico</h3><p>Delante hay varillas de bronce. Detrás, un disco con el cielo y el zodíaco gira gracias a una cadena, un flotador y un contrapeso. Cada día se cambia de orificio la <i>bulla</i> que figura el Sol. Esa clavija y el regulador de agua cumplen funciones distintas.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.1.4">X.1.4</a><h3>El cielo como maestro</h3><p>Vitruvio abre su reflexión sobre el origen de las máquinas con el curso del Sol, la Luna y los cinco planetas visibles. Asocia sus revoluciones con la luz y la maduración de los frutos. La regularidad celeste ofrece un modelo al constructor.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.3.1">X.3.1</a><h3>De la recta al círculo</h3><p>Vitruvio relaciona el movimiento rectilíneo y el de rotación. En la clepsidra de IX.8.5 se entiende esa relación al seguir el ascenso de la regla y el giro de la rueda. Es una comparación entre los dos textos.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.4.1">X.4.1–3</a><h3>El tambor de ocho cámaras</h3><p>El <i>tympanum</i> de elevación recoge agua en ocho compartimentos y la vierte cerca del eje. Para subirla más alto aparecen los cangilones y la cadena. Aquí el término designa un tambor elevador. En IX.8 puede designar un disco o una rueda del reloj.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.5.1">X.5.1–2</a><h3>La corriente y el engranaje</h3><p>El río empuja las paletas de una rueda. En el molino, ruedas dentadas cambian la dirección del giro para mover la piedra. En la clepsidra, dientes semejantes transmiten la subida del flotador a la indicación horaria.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.6.1">X.6.1–4</a><h3>La hélice y el triángulo</h3><p>Para la <i>coclea</i> Vitruvio divide el cilindro en octavos y traza hélices. Fija la pendiente con un triángulo de lados 3, 4 y 5. Aquí la construcción geométrica determina cuánto sube el agua, como la razón de sombras determina el trazado solar.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.7.1">X.7.1–3</a><h3>La bomba de Ctesibio</h3><p>Dos pistones en cilindros de bronce impulsan agua hacia una cámara común. Las válvulas impiden el retorno y una tubería conduce el agua hacia arriba. El objeto es elevar agua. El reloj de IX aprovecha, en cambio, la regularidad del llenado.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.7.4">X.7.4–5</a><h3>Aves y autómatas</h3><p>El agua y el aire comprimido producen el canto de mirlos y animan figuras que beben. Al cerrar el capítulo, Vitruvio distingue expresamente lo que ha seleccionado de Ctesibio para cada libro. Es la clave para leer juntos IX y X.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.8.1">X.8</a><h3>El órgano hidráulico</h3><p>Los émbolos, el depósito de agua y los conductos suministran aire a los tubos sonoros. El órgano permite seguir otra aplicación del control de la presión. En IX.8.5 el reloj también podía producir señales acústicas.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.9.1">X.9.1–7</a><h3>Contar vueltas y millas</h3><p>En el odómetro terrestre, cuatrocientas vueltas de la rueda de recorrido nominal de 12½ pies suman 5.000 pies. Una piedra cae y anuncia la milla. Vitruvio adapta el conteo a la navegación. El instrumento cuenta distancia, y su comparación con el reloj es mecánica.</p></article></div></section>
+<section id="annus" aria-labelledby="cycle-title">
+<div class="eyebrow">Calendarios del mundo antiguo · IX.1–6</div>
+<h2 id="cycle-title">Un año solar y dos formas de contar el mes</h2>
+<div class="double">
+<article><h3>El año de los doce signos</h3>
+<p><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.1.6">IX.1.6</a> · <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.1">IX.3.1–3</a> Vitruvio sigue el Sol por los signos. Coloca los equinoccios y solsticios en la octava parte de Aries, Cáncer, Libra y Capricornio. Elige un signo para llevar la escafa y el regulador a una posición representativa.</p>
+<div class="signs" role="group" aria-label="Doce posiciones del año"><button data-station="0" data-latin="Ari" type="button">Aries</button>
+<button data-station="1" data-latin="Tau" type="button">Tauro</button>
+<button data-station="2" data-latin="Gem" type="button">Géminis</button>
+<button data-station="3" data-latin="Can" type="button">Cáncer</button>
+<button data-station="4" data-latin="Leo" type="button">Leo</button>
+<button data-station="5" data-latin="Vir" type="button">Virgo</button>
+<button data-station="6" data-latin="Lib" type="button">Libra</button>
+<button data-station="7" data-latin="Sco" type="button">Escorpio</button>
+<button data-station="8" data-latin="Sag" type="button">Sagitario</button>
+<button data-station="9" data-latin="Cap" type="button">Capricornio</button>
+<button data-station="10" data-latin="Aqu" type="button">Acuario</button>
+<button data-station="11" data-latin="Pis" type="button">Piscis</button>
+</div><div class="season-note" aria-live="polite"><p id="season-0" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.1">IX.3.1</a> · Equinoccio de primavera. Para el horizonte geométrico hay doce horas modernas de luz y cada hora diurna dura sesenta minutos.</p>
+<p id="season-1" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.1">IX.3.1</a> · El Sol avanza hacia el norte y el día supera a la noche. Vitruvio menciona las Pléyades cerca de Tauro.</p>
+<p id="season-2" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.1">IX.3.1</a> · El día sigue creciendo. El texto asocia este tramo con el orto de las Vergilias, las Pléyades.</p>
+<p id="season-3" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.1">IX.3.1</a> · Solsticio de verano boreal. La sombra meridiana alcanza su mínimo en estas cinco ciudades. Para llenar el vaso durante un día largo se reduce el caudal.</p>
+<p id="season-4" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.2">IX.3.2</a> · Pasado el máximo, la luz comienza a disminuir. Vitruvio compara este recorrido con el de Géminis.</p>
+<p id="season-5" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.2">IX.3.2</a> · El arco diurno vuelve a acortarse. La comparación de Vitruvio es con Tauro.</p>
+<p id="season-6" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.2">IX.3.2</a> · Equinoccio de otoño. La sombra meridiana recupera la proporción local de IX.7.1. El día vuelve a igualar la noche.</p>
+<p id="season-7" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.3">IX.3.3</a> · El Sol se desplaza hacia el sur. El pasaje evoca el ocaso de las Pléyades y la reducción del día.</p>
+<p id="season-8" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.3">IX.3.3</a> · La trayectoria diurna se contrae. Para que la última marca siga coincidiendo con el ocaso, el vaso ha de llenarse más deprisa.</p>
+<p id="season-9" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.3">IX.3.3</a> · Bruma, el día más corto del año boreal. La sombra al mediodía alcanza su máximo y el regulador pide el mayor caudal.</p>
+<p id="season-10" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.3">IX.3.3</a> · El día empieza a crecer de nuevo. Vitruvio compara el arco de luz con el de Sagitario.</p>
+<p id="season-11" hidden><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.3">IX.3.3</a> · En el regreso al equinoccio, el texto menciona el viento Favonio y compara el recorrido con Escorpio.</p>
+</div>
+<p class="hint">Doce referencias a intervalos de 30° desde el equinoccio boreal. Son rótulos de lectura de IX.3. Las posiciones intermedias se agrupan a partir de cada referencia. No son límites de constelaciones actuales ni fechas civiles.</p>
+<div class="inline"><a href="#experiment">Ver escafa ↑</a><a href="#liber-x">Ver clepsidra ↑</a></div>
+</article>
+<article><h3>El mes de la Luna</h3>
+<p><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.1.5">IX.1.5</a> · <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.2.1">IX.2.1–4</a> Beroso propone una esfera con una mitad brillante. Aristarco explica la luz reflejada del Sol. Vitruvio sitúa aproximadamente la media luna en el séptimo día, el plenilunio en el decimocuarto y la fase menguante de media luna hacia el vigesimosegundo.</p>
+<div class="moon">
+<svg id="luna" viewBox="0 0 140 140" aria-hidden="true"></svg>
+<div><label for="age">Días desde la Luna nueva</label><input id="age" type="range" min="0" max="29.5" step="0.1" value="7">
+<div class="tag">Edad e iluminación</div><output for="age" id="age-label"></output></div></div>
+<p>Volver a la misma dirección estelar lleva en promedio 27,32166 días. Repetir la fase lleva 29,53059 días porque durante la órbita lunar cambia también la dirección del Sol. Doce lunaciones duran unos 354,37 días. La diferencia con el año solar explica por qué un calendario lunisolar intercala meses.</p>
+<p class="hint">Modelo independiente del regulador. Iluminación con fase uniforme y orientación convencional, sin predecir la primera visibilidad del creciente. <a href="lunar.html">Fase observacional de hoy</a></p>
+</article>
+</div>
+<div class="readings">
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.6.3">IX.6.3</a><h3>El parapegma</h3>
+<p>Eudoxo, Euctemón, Calipo, Metón, Filipo, Hiparco y Arato figuran en el pasaje que vincula ortos y ocasos estelares con señales del tiempo. En los fragmentos de Mileto se conservan orificios para mover una clavija de día en día. Las señales meteorológicas son testimonios antiguos.</p>
+<a href="https://archive.nyu.edu/jspui/handle/2451/44437">Mileto, fragmento 456C · NYU</a></article>
+<article><span class="tag">Comparación griega</span><h3>Metón y Calipo</h3>
+<p>El ciclo metónico relaciona 235 lunaciones con 19 años, siete meses más que 19 años de doce meses. El ciclo calípico reúne cuatro ciclos metónicos y resta un día a su cómputo tradicional. IX.6.3 menciona a los autores. Las reglas numéricas pertenecen a la comparación histórica.</p>
+<a href="greek-calendar.html">Meses de las ciudades griegas</a> · <a href="cycles.html">Ciclos</a></article>
+<article><span class="tag">Comparación romana</span><h3>¿Qué día es en Roma?</h3>
+<p>Los romanos contaban de forma inclusiva hacia las calendas, nonas e idus. El 14 de marzo es la víspera de los idus de marzo. Es una manera de nombrar días civiles. Las 365 marcas de IX.8.12 regulan el reloj y por sí solas no identifican la fecha de una inscripción.</p>
+<a href="roman-calendar.html">Calendario romano</a> · <a href="chronos.html">CHRONOS</a></article>
+</div>
+</section>
+<section id="urbes" aria-labelledby="cities-title">
+<div class="eyebrow">Cinco ciudades · equinoccio / IX.7.1</div>
+<h2 id="cities-title">La latitud que guarda una sombra</h2>
+<p><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.1.1">IX.1.1</a> · <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.7.1">IX.7.1</a> Para un gnomon vertical de nueve unidades, Roma tiene ocho de sombra al mediodía del equinoccio. Su latitud implícita es arctan(8/9). Elige una ciudad y alterna entre la proporción antigua y una latitud moderna de referencia.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Proporciones de las sombras">
+<table class="cities"><thead><tr><th scope="col">Ciudad</th><th scope="col">Sombra / altura</th><th scope="col">Latitud inferida</th><th scope="col">Referencia actual</th><th scope="col">Diferencia</th></tr></thead><tbody>
+<tr><th scope="row"><button type="button" data-city="0">Roma</button></th><td>8 / 9</td><td>41,63° N</td><td>41,89° N</td><td>−0,26°</td></tr>
+<tr><th scope="row"><button type="button" data-city="1">Atenas</button></th><td>3 / 4</td><td>36,87° N</td><td>37,97° N</td><td>−1,10°</td></tr>
+<tr><th scope="row"><button type="button" data-city="2">Rodas</button></th><td>5 / 7</td><td>35,54° N</td><td>36,44° N</td><td>−0,90°</td></tr>
+<tr><th scope="row"><button type="button" data-city="3">Tarento</button></th><td>9 / 11</td><td>39,29° N</td><td>40,47° N</td><td>−1,18°</td></tr>
+<tr><th scope="row"><button type="button" data-city="4">Alejandría *</button></th><td>3 / 5</td><td>30,96° N</td><td>31,20° N</td><td>−0,24°</td></tr>
+</tbody></table></div>
+<p class="hint">* La lectura ⟨Alexandriae⟩ aparece entre signos de restitución editorial en la edición V514. La diferencia indica latitud inferida menos referencia moderna, calculada antes de redondear. Los puntos modernos representan las ciudades, sin identificar un emplazamiento arqueológico concreto.</p>
+</section>
+<section id="catalogus" aria-labelledby="types-title">
+<div class="eyebrow">Instrumentos solares / IX.8.1</div>
+<h2 id="types-title">Relojes de sol y sus inventores</h2>
+<p><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.1">IX.8.1</a> El catálogo conserva atribuciones antiguas, algunas en disputa. Los nombres se dan como lemas de consulta. Para varios tipos solo disponemos aquí del nombre. El dibujo interactivo desarrolla una posibilidad geométrica de la escafa.</p>
+<div class="line filter"><label>Buscar por nombre, inventor o forma <input type="search" id="filter" placeholder="Beroso, cono, escafa…"></label><output id="found" for="filter">14 / 14</output></div>
+<table class="catalog"><thead><tr><th scope="col">Término</th><th scope="col">Atribución en Vitruvio</th><th scope="col">Qué dice el texto</th></tr></thead><tbody id="types">
+<tr><th scope="row" lang="la">Hemicyclium</th><td>Beroso el Caldeo</td><td>Hemiciclo excavado en un bloque escuadrado y recortado según la inclinación local.</td></tr>
+<tr><th scope="row" lang="la">Scaphe · hemisphaerium</th><td>Aristarco de Samos</td><td>Escafa o hemisferio. En la reconstrucción la punta del gnomon coincide con el centro de la esfera.</td></tr>
+<tr><th scope="row" lang="la">Discus in planitia</th><td>Aristarco de Samos</td><td>Un disco sobre un plano, atribuido al mismo autor que la escafa.</td></tr>
+<tr><th scope="row" lang="la">Arachne</th><td>Eudoxo o Apolonio</td><td>«Araña». Vitruvio conserva dos atribuciones para este trazado.</td></tr>
+<tr><th scope="row" lang="la">Plinthium · lacunar</th><td>Escopinas de Siracusa</td><td>Dos denominaciones. Vitruvio señala un ejemplar en el Circo Flaminio de Roma.</td></tr>
+<tr><th scope="row" lang="grc">πρὸς τὰ ἱστορούμενα</th><td>Parmenión</td><td>Se conserva la expresión griega porque el pasaje no precisa la forma del instrumento.</td></tr>
+<tr><th scope="row" lang="grc">πρὸς πᾶν κλῖμα</th><td>Teodosio y Andrias</td><td>«Para toda latitud». La denominación alude a su alcance geográfico.</td></tr>
+<tr><th scope="row" lang="la">Pelecinum</th><td>Patrocles</td><td>El nombre remite al hacha. El pasaje no da las dimensiones de sus planos.</td></tr>
+<tr><th scope="row" lang="la">Conus</th><td>Dionisodoro</td><td>Reloj de forma cónica. Su superficie requiere un trazado distinto del hemisférico.</td></tr>
+<tr><th scope="row" lang="la">Pharetra</th><td>Apolonio</td><td>«Carcaj». La identificación por su nombre no basta para reconstruir la pieza.</td></tr>
+<tr><th scope="row" lang="la">Conarachne</th><td>—</td><td>Nombre transmitido en la lista final sin inventor individualizado.</td></tr>
+<tr><th scope="row" lang="la">Conicum plinthium</th><td>—</td><td>Plintio cónico. Vitruvio lo menciona además del cono y del plintio.</td></tr>
+<tr><th scope="row" lang="la">Antiboreum</th><td>—</td><td>Otra denominación del grupo final. El texto no proporciona instrucciones de montaje.</td></tr>
+<tr><th scope="row" lang="la">Viatoria pensilia</th><td>Varios autores</td><td>Familia de relojes colgantes de viaje derivados de tipos anteriores. Vitruvio remite a escritos sobre sus trazados.</td></tr>
+</tbody></table>
+<p class="hint">Para comparar formas y objetos conservados consulta <a href="https://repository.edition-topoi.org/collection/BSDP/overview">Ancient Sundials · Edition Topoi</a>.</p>
+</section>
+<section id="loci" aria-labelledby="loci-title">
+<div class="eyebrow">Guía de lectura · De architectura</div>
+<h2 id="loci-title">Del trazado de las calles al reloj</h2>
+<p>Los números de libro, capítulo y párrafo abren la edición de Diego Kurilo en la Vitruvius Digital Library. Allí puedes comparar el latín con las versiones en castellano, francés e inglés. Los enlaces de intervalos abren el primer párrafo.</p>
+<div class="readings"><article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.1.10">I.1.10</a><h3>Formación del arquitecto</h3><p>Para entender los relojes, el arquitecto debe conocer los puntos cardinales, los equinoccios, los solsticios y los cursos de los astros. En <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.1.17">I.1.17</a> se reúnen autores de hallazgos mecánicos y gnomónicos.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.3.1">I.3.1</a><h3>Tres partes de la arquitectura</h3><p><i>Aedificatio</i>, <i>gnomonice</i> y <i>machinatio</i>. Medir el tiempo y construir máquinas pertenecen al programa del tratado desde el primer libro.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.6.4">I.6.4</a><h3>La Torre de los Vientos</h3><p>Vitruvio describe en Atenas el octógono de Andrónico de Cirro, sus vientos y el Tritón que gira. Los cuadrantes de las fachadas y los vestigios hidráulicos se estudian en el <a href="https://penelope.uchicago.edu/~grout/Encyclopaedia_romana/greece/architecture/tower.html">monumento</a>.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.6.6">I.6.6–7</a><h3>Orientar la ciudad</h3><p>Sobre una superficie nivelada se planta un gnomon de bronce. Dos sombras de igual longitud fijan la meridiana. <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.6.9">I.6.9</a> recuerda a Eratóstenes y <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=1.6.12">I.6.12–13</a> retoma la construcción para distribuir los vientos y las calles.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=2.3.2">II.3.2</a><h3>El calendario de obra</h3><p>Para moldear ladrillos, Vitruvio aconseja primavera u otoño. En torno al solsticio estival, la superficie puede secarse antes que el interior y agrietarse después.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=6.4.1">VI.4.1–2</a><h3>Luz y orientación</h3><p>El poniente invernal conviene a baños y comedores de invierno. El este da luz a dormitorios y bibliotecas. El norte ofrece luz más estable a los pintores. Son recomendaciones para el contexto mediterráneo del autor.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=6.7.6">VI.7.6</a><h3>Atlas y las Pléyades</h3><p>Al explicar los atlantes, Vitruvio asocia a Atlas con los cursos del Sol y la Luna. Vincula a sus hijas con las Vergilias que reaparecen como indicadoras de estación en <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.1">IX.3.1</a> y <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.3.3">IX.3.3</a>.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=8.6.15">VIII.6.15</a><h3>El anuncio de la gnomónica</h3><p>Al concluir el libro de las aguas, Vitruvio anuncia que el siguiente tratará la gnomónica y los relojes. En <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.praef.18">IX, pref. 18</a> define su propósito a partir del alargamiento y acortamiento de las sombras.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.4.1">IX.4–5</a><h3>Qué astros se ven</h3><p>Las figuras boreales y australes enmarcan los ortos y ocasos. En <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.5.4">IX.5.4</a> el caso de Canopo muestra cómo cambia el cielo visible con el lugar del observador.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.7.4">IX.7.4–7</a><h3>El compás y los meses</h3><p>La quinceava parte del círculo fija la separación de los rayos solsticiales respecto del equinoccial. El eje, los semicírculos y la línea llamada <i>logotomus</i> conducen al círculo de los meses, el <i>menaeus</i>. La vista «Analema» muestra la primera parte de esta construcción.</p></article>
+<article><a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.15">IX.8.15</a><h3>El paso al libro X</h3><p>Tras describir cómo vuelve a acortarse la hora al llegar el invierno, Vitruvio cierra la exposición de los relojes y anuncia los principios de las máquinas. <a class="loc" href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=10.7.5">X.7.5</a> vuelve sobre esta división.</p></article></div>
+<nav class="directory" aria-label="Más instrumentos">
+<a href="horologia.html">Reloj horizontal y horas romanas</a>
+<a href="historical.html">Simulador histórico</a>
+<a href="antikythera.html">Mecanismo de Anticitera</a>
+<a href="https://vitruvius-digital-library.org/astronomia-calendarios-vitruvio">Estudio sobre Vitruvio IX</a>
+<a href="#experiment">Volver al reloj ↑</a></nav>
+</section>
+</main></body></html>
