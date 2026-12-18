@@ -77,6 +77,50 @@ def ref_en(r):
     return r
 
 
+# Pages that are technical documents in their own right: they receive Highwire/Google Scholar
+# metadata (citation_*) and a TechArticle record. citation_title must match the page's <h1>.
+SCHOLARLY = {
+    'methodology.html': {
+        'title': {'en': 'Methodology and reproducibility', 'es': 'Metodología y reproducibilidad'},
+        'abstract': {
+            'en': 'Technical note on the computational chain of HELIOS: catalogue astrometry (Gaia DR3 and the new Hipparcos '
+                  'reduction), space motion, annual parallax and aberration, long-term precession (Vondr\u00e1k, Capitaine and '
+                  'Wallace 2011) with IAU 2000B nutation, Earth rotation and \u0394T, validation against ERFA and NASA/JPL Horizons, '
+                  'and the known limits of historical sky reconstruction.',
+            'es': 'Nota t\u00e9cnica sobre la cadena de c\u00e1lculo de HELIOS: astrometr\u00eda de cat\u00e1logo (Gaia DR3 y la nueva '
+                  'reducci\u00f3n de Hipparcos), movimiento espacial, paralaje anual y aberraci\u00f3n, precesi\u00f3n de largo plazo '
+                  '(Vondr\u00e1k, Capitaine y Wallace 2011) con nutaci\u00f3n IAU 2000B, rotaci\u00f3n terrestre y \u0394T, '
+                  'validaci\u00f3n frente a ERFA y NASA/JPL Horizons, y l\u00edmites conocidos de la reconstrucci\u00f3n del cielo hist\u00f3rico.'},
+        'keywords': {'en': 'positional astronomy; historical sky; precession; nutation; Delta T; Gaia DR3; Hipparcos; ERFA; JPL Horizons; archaeoastronomy',
+                     'es': 'astronom\u00eda de posici\u00f3n; cielo hist\u00f3rico; precesi\u00f3n; nutaci\u00f3n; Delta T; Gaia DR3; Hipparcos; ERFA; JPL Horizons; arqueoastronom\u00eda'},
+        'date': '2026-12-15',
+    },
+}
+
+
+def scholarly_meta(p, lang, url):
+    d = SCHOLARLY.get(p['slug'])
+    if not d:
+        return '', None
+    ymd = d['date'].replace('-', '/')
+    tags = [('citation_title', d['title'][lang]), ('citation_author', 'Kurilo, Diego'),
+            ('citation_author_orcid', ORCID), ('citation_publication_date', ymd), ('citation_online_date', ymd),
+            ('citation_technical_report_institution', 'HELIOS \u00b7 Computational astronomy laboratory'),
+            ('citation_technical_report_number', 'Technical note, version ' + VERSION),
+            ('citation_language', lang), ('citation_keywords', d['keywords'][lang]),
+            ('citation_abstract_html_url', url), ('citation_fulltext_html_url', url),
+            ('DC.title', d['title'][lang]), ('DC.creator', 'Kurilo, Diego'), ('DC.date', d['date']),
+            ('DC.type', 'Text.TechnicalReport'), ('DC.language', lang),
+            ('DC.relation', 'https://doi.org/10.5281/zenodo.25309150')]
+    html_tags = ''.join(f'<meta name="{k}" content="{esc(v)}">' for k, v in tags)
+    ld = {'@context': 'https://schema.org', '@type': 'TechArticle', '@id': url + '#article', 'headline': d['title'][lang],
+          'abstract': d['abstract'][lang], 'inLanguage': lang, 'datePublished': d['date'], 'dateModified': p.get('lastmod', RELEASE_DATE),
+          'author': {'@type': 'Person', 'name': AUTHOR, 'sameAs': [ORCID]}, 'url': url, 'mainEntityOfPage': url + '#page',
+          'keywords': d['keywords'][lang], 'isPartOf': {'@id': BASE + '#app'},
+          'isBasedOn': 'https://doi.org/10.5281/zenodo.25309150', 'license': 'https://creativecommons.org/licenses/by/4.0/'}
+    return html_tags, ld
+
+
 def head_block(p, lang):
     t = T(p, lang)
     url, url_en, url_es = url_of(p['slug'], lang), url_of(p['slug'], 'en'), url_of(p['slug'], 'es')
@@ -98,6 +142,9 @@ def head_block(p, lang):
                    'alternateName': 'HELIOS Computational Astronomy Laboratory', 'applicationCategory': 'EducationalApplication',
                    'operatingSystem': 'Web browser', 'inLanguage': ['en', 'es'], 'softwareVersion': VERSION, 'isAccessibleForFree': True, 'identifier': 'https://doi.org/10.5281/zenodo.25309150', 'sameAs': ['https://www.wikidata.org/wiki/Q142716201', 'https://doi.org/10.5281/zenodo.25309150'],
                    'author': {'@type': 'Person', 'name': AUTHOR, 'sameAs': [ORCID]}})
+    scholar_tags, scholar_ld = scholarly_meta(p, lang, url)
+    if scholar_ld:
+        ld.append(scholar_ld)
     img = OG_IMAGE_ES if lang == 'es' else OG_IMAGE
     loc, alt_loc = ('es_ES', 'en_GB') if lang == 'es' else ('en_GB', 'es_ES')
     ti, de = esc(t['title']), esc(t['desc'])
@@ -117,6 +164,7 @@ def head_block(p, lang):
             f'<link rel="icon" type="image/svg+xml" href="helios-icon.svg?v=3"><link rel="stylesheet" href="helios-shell.css?v={VERSION}">'
             f'<script src="helios-lang.js?v={VERSION}"></script><script defer src="helios-glossary.js?v={VERSION}"></script>'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+            f'{scholar_tags}'
             '<!--/hx-head-->')
 
 
@@ -399,7 +447,8 @@ def shell(s, p, lang):
 
 
 HAND_ES = {'labs.html', 'fits.html', 'gravitational-waves.html', 'methodology.html', 'stellar.html', 'teaching.html',
-           'roman-calendar.html', 'cycles.html', 'research.html', 'olympia.html', 'gnomonica.html'}
+           'roman-calendar.html', 'cycles.html', 'research.html', 'olympia.html', 'gnomonica.html',
+           'guia.html', 'academic-ai.html'}
 
 
 def apply(path, p):
@@ -453,7 +502,7 @@ def sitemap():
             rows.append(f"  <url><loc>{loc}</loc><lastmod>{q['lastmod']}</lastmod><priority>{pr:.1f}</priority>{alt}</url>")
             urls.append(loc)
     # Standalone static module (not in the registry): Cosmic Nucleogenesis.
-    for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology', 0.6)):
+    for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology', 0.6), ('privacy', 0.3)):
         rows.append(f'  <url><loc>{BASE}{extra}</loc><lastmod>{RELEASE_DATE}</lastmod><priority>{pr:.1f}</priority></url>')
         urls.append(BASE + extra)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -468,15 +517,8 @@ def main_sitemap(rows):
     s = re.sub(r'  <url><loc>[^<]*/helios/[^<]*</loc>.*?</url>\n?', '', s)
     if 'xmlns:xhtml' not in s:
         s = s.replace('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"', 1)
-    k = s.rfind('</urlset>')
-    # The root catalogue belongs to GitHub Pages; keep its physical file paths.
-    # The dedicated HELIOS sitemap and page metadata use Cloudflare's final URLs.
-    legacy_base = 'https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/'
-    def legacy_url(match):
-        tail = match.group(1)
-        return legacy_base + (tail if not tail or tail.endswith('/') else tail + '.html')
-    legacy_rows = [re.sub(re.escape(BASE) + r'([^<" ]*)', legacy_url, row) for row in rows]
-    s = s[:k] + '\n'.join(legacy_rows) + '\n' + s[k:]
+    # HELIOS lives on its own domain (helios-sky.org) with its own sitemap. Listing the
+    # GitHub Pages copies here would submit URLs whose canonical points elsewhere.
     f.write_text(s)
 
 

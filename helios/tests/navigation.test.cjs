@@ -57,3 +57,22 @@ test('Spanish URLs preserve parameters and fragments on both hosts without loops
     }
   }
 });
+test('The GitHub Pages copy sends every page to the same final URL on helios-sky.org',()=>{
+  const cases=[['/diego-kurilo-academic-site/helios/','',''],['/diego-kurilo-academic-site/helios/index.html','',''],
+    ['/diego-kurilo-academic-site/helios/roman-calendar.html','roman-calendar','?date=-0584-05-22#simpleComparison'],
+    ['/diego-kurilo-academic-site/helios/es/','es/',''],['/diego-kurilo-academic-site/helios/es/cycles.html','es/cycles','?lang=es'],
+    ['/diego-kurilo-academic-site/helios/nucleogenesis/','nucleogenesis/','']];
+  for (const [path,tail,extra] of cases) {
+    const search=extra.split('#')[0], hash=extra.includes('#')?'#'+extra.split('#')[1]:'';
+    let to=null;
+    const context={location:{href:'https://diegoalonsok-png.github.io'+path+extra,hostname:'diegoalonsok-png.github.io',pathname:path,search,hash,replace:u=>to=u},
+      window:{},document:{documentElement:{},addEventListener(){}},navigator:{},URL,URLSearchParams:class extends URLSearchParams{}};
+    vm.runInNewContext(read('helios-lang.js'),context);
+    assert.equal(to,'https://helios-sky.org/'+tail+search+hash,path);
+  }
+  let to=null;
+  const live={location:{href:'https://helios-sky.org/cycles',hostname:'helios-sky.org',pathname:'/cycles',search:'',hash:'',replace:u=>to=u},
+    window:{},document:{documentElement:{},addEventListener(){}},navigator:{},URL,URLSearchParams:class extends URLSearchParams{}};
+  vm.runInNewContext(read('helios-lang.js'),live);
+  assert.equal(to,null);
+});

@@ -80,6 +80,7 @@ https://helios-sky.org/observatories
 https://helios-sky.org/olympia
 https://helios-sky.org/planetario
 https://helios-sky.org/planets
+https://helios-sky.org/privacy
 https://helios-sky.org/radiation
 https://helios-sky.org/radio
 https://helios-sky.org/research

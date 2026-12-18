@@ -2,6 +2,16 @@
    Legacy modules still read the lang parameter even on clean edition URLs. */
 (function () {
   'use strict';
+  // HELIOS is published at https://helios-sky.org/. The GitHub Pages copy keeps working
+  // as a mirror, but visitors and crawlers are sent to the same page on the canonical domain.
+  if (/\.github\.io$/.test(location.hostname)) {
+    const m = location.pathname.match(/^\/diego-kurilo-academic-site\/helios\/(.*)$/);
+    if (m) {
+      const tail = m[1].replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+      location.replace('https://helios-sky.org/' + tail + location.search + location.hash);
+      return;
+    }
+  }
   const here = new URL(location.href);
   const es = /\/es(?:\/|$)/.test(here.pathname);
   if (!es && here.searchParams.get('lang') === 'es') {
