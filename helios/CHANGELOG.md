@@ -1,5 +1,10 @@
 # HELIOS — Scientific change log
 
+## 2026-12-18 · Aperture photometry and historical ΔT sensitivity
+
+- FITS: circular pixel-center aperture photometry, local mean sky annulus, background-subtracted sum, sky-only noise estimate, masked/clipped source rejection, same-image non-overlapping reference comparison and JSON provenance. No photometric calibration or shot-noise uncertainty is asserted. Independent synthetic comparison uses Photutils.
+- Historical sky, cycles and methods: fixed TT event with selectable ΔT uncertainty and UT1 day-number interval, rotation-angle longitude sensitivity, NASA 585 BCE example, and bounded Morrison–Stephenson (2004) approximation. No local eclipse path or historical identification is inferred.
+
 ## 2026-12-18 · Historical intervals and FITS celestial coordinates
 
 - Greek and Roman calendars now accept two documentary date intervals, with independently chosen proleptic Julian/Gregorian conventions, inclusive JDN bounds, possible difference and overlap, source fields and JSON export. This is arithmetic, not historical authentication.
