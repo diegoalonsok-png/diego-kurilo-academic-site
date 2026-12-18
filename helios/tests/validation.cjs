@@ -1,6 +1,8 @@
 /* Offline regression suite. Run with Node 22+ in a checkout, without network. */
 'use strict';
 require('./navigation.test.cjs');
+require('./vitruvius-core.test.cjs');
+require('./sextant-core.test.cjs');
 const {test}=require('node:test'), assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),path=require('node:path');
 const read=f=>fs.readFile(path.join(__dirname,'..',f),'utf8');

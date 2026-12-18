@@ -129,6 +129,37 @@ async function checkSpanishLessons(page) {
       }
       await fits();
     });
+    await test(label+'Sextant practice, correction, solver and clean manual entry', async()=>{
+      const pre=lang==='es'?'es/':'';
+      await page.goto(root+pre+'sextant.html',{waitUntil:'domcontentloaded'});
+      assert.match(await page.locator('h1').innerText(),lang==='es'?/Sextante histórico/:/Historical sextant/);
+      await page.locator('#utc').fill('2026-12-19T02:00:00');
+      await page.locator('#apply').click();
+      for(let n=1;n<=2;n++){
+        await page.locator('#prepare').click();
+        assert.match(await page.locator('#align').textContent(),lang==='es'?/Reflejo en el horizonte/:/Reflection on the horizon/);
+        await page.locator('#observe').click();
+        assert.equal(await page.locator('#log tr').count(),n);
+      }
+      await page.locator('#fixSolve').click();
+      const fix=await page.locator('#fixData b').allTextContents();
+      assert.equal(fix.length,4);
+      assert.ok(Math.abs(parseFloat(fix[0])+35)<.001);
+      assert.ok(Math.abs(parseFloat(fix[1])+50)<.001);
+      const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
+      const data=fs.readFileSync(await dl.path(),'utf8');
+      assert.ok(data.includes('eye_m') && data.includes('index_arcmin'));
+      assert.equal(data.trim().split('\n').length,3);
+      await page.locator('#obsMode').selectOption('manual');
+      assert.equal(await page.locator('#fixData b').count(),0);
+      assert.equal(await page.locator('#arcNum').inputValue(),'');
+      assert(await page.locator('#observe').isDisabled());
+      await page.locator('#arcNum').fill('0');
+      assert(await page.locator('#observe').isDisabled());
+      await page.locator('#clear').click();
+      assert(await page.locator('#export').isDisabled());
+      await fits();
+    });
     await test(label+'Horizons archive, selected body and exports',async()=>{
       await page.goto(root+'science.html?lang='+lang+'&target=699',{waitUntil:'domcontentloaded'});
       await page.locator('#archiveResults').waitFor();
@@ -205,7 +236,7 @@ async function checkSpanishLessons(page) {
     await extra.goto(new URL('sextant.html',root).href);
     assert.equal(await extra.locator('#gpsStart,#route,#marineMap,#passage').count(),0);
     assert.ok(await extra.locator('#body option').count()>5);
-    assert.match(await extra.locator('#astroData').innerText(),/Altura calculada/);
+    assert.match(await extra.locator('#astroData').innerText(),/Computed altitude Hc/);
     await extra.locator('#center').click();
     await extra.goto(new URL('labs.html',root).href);
     assert.equal(await extra.locator('#climate,#labCatalogue a[href="#deep"]').count(),0);

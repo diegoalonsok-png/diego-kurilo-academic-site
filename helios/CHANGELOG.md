@@ -1,5 +1,10 @@
 # HELIOS — Scientific change log
 
+## 2026-12-18 · Historical sextant
+
+- Both editions include a guided pair of simulated centre sights and an explicit distinction between simulated and manual log entries. The sight log also exports eye height, index correction and the body identifier.
+- Replaced the inconsistent use of the forward refraction formula on apparent altitude with a bounded inverse. Added round-trip tests, stale result clearing and an exercise that checks position recovery from two simulated angles. These are numerical consistency checks, without independent nautical validation.
+
 ## 2026-12-18 · Vitruvius, sundials and calendars
 
 - Replaced the former Vitruvius redirect with Spanish and English readings of De architectura, especially IX.7–8 and X.1–9. Locus links open the Kurilo editions. The existing horizontal dial gains Rhodes and Tarentum.
