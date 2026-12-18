@@ -165,7 +165,7 @@
       range.selectNodeContents($('citation'));
       window.getSelection().removeAllRanges();
       window.getSelection().addRange(range);
-      $('copyStatus').textContent=t('Use ⌘C or Ctrl+C.','Usá ⌘C o Ctrl+C.');
+      $('copyStatus').textContent=t('Use ⌘C or Ctrl+C.','Usa ⌘C o Ctrl+C.');
     }
   };
   for(const [id,body] of Object.entries(S.targets)) $('body').append(new Option(name(body),id));

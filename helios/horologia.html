@@ -100,7 +100,7 @@ function tip(s,g){if(s.alt<=0.5)return null;const L=g/Math.tan(s.alt*R);return [
 function seasons(y){const z=A.Seasons(y);return [z.jun_solstice,z.mar_equinox,z.dec_solstice].map(x=>Math.floor(x.ut+2451545-0.5)+0.5)}
 function compute(){
  const lat=+$('hLat').value,lon=+$('hLon').value,y=Math.round(+$('hYear').value),m=Math.round(+$('hMonth').value),d=Math.round(+$('hDay').value),g=+$('hGnomon').value,mode=$('hCal').value;
- if(!(Math.abs(lat)<=66&&Math.abs(lon)<=180&&g>0&&m>=1&&m<=12&&d>=1&&d<=31&&y>=-2000&&y<=2500))throw Error(L('Check the inputs (latitude between −66° and 66°).','Revisá los datos (latitud entre −66° y 66°).'));
+ if(!(Math.abs(lat)<=66&&Math.abs(lon)<=180&&g>0&&m>=1&&m<=12&&d>=1&&d<=31&&y>=-2000&&y<=2500))throw Error(L('Check the inputs (latitude between −66° and 66°).','Revisa los datos (latitud entre −66° y 66°).'));
  const obs=new A.Observer(lat,lon,0),jd=jdOf(y,m,d,mode),c=H.calendarFromJd(jd);
  if(c.day!==d||c.month!==m)throw Error(L('That date does not exist in the chosen calendar.','Esa fecha no existe en el calendario elegido.'));
  return {lat,lon,y,m,d,g,obs,jd,cal:c.calendar};
