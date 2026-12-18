@@ -76,6 +76,51 @@ async function checkSpanishLessons(page) {
     page.on('pageerror',err=>errors.push(String(err)));
     const label=lang+' '+width+' ';
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow');
+    await test(label+'Search, accent folding, local favourites and edition links',async()=>{
+      const pre=lang==='es'?'es/':'';
+      await page.goto(root+pre+'vitruvius.html?city=0&basis=ratio&lambda=0&lat=-34.6037&h=2&time=720#plan',
+        {waitUntil:'domcontentloaded'});
+      await page.locator('#hx-find').waitFor();
+      const other=new URL(await page.locator('.hx-lang').getAttribute('href'),page.url());
+      assert.equal(other.hash,'#plan');
+      assert.equal(other.searchParams.get('h'),'2');
+      assert.ok(other.pathname.endsWith(lang==='es'?'/helios/vitruvius.html':'/helios/es/vitruvius.html'));
+      await page.locator('#hx-find').click();
+      await page.waitForFunction(()=>document.getElementById('hx-hits').children.length===51);
+      await page.locator('#hx-q').fill('FOTOMETRIA FITS');
+      assert.equal(await page.locator('#hx-hits a').count(),1);
+      await page.locator('#hx-hits button').click();
+      await page.locator('#hx-q').fill('');
+      await page.locator('#hx-stars').click();
+      assert.equal(await page.locator('#hx-hits a').count(),1);
+      await page.locator('#hx-q').press('Escape');
+      assert.equal(await page.locator('#hx-finder').isVisible(),false);
+      await page.reload({waitUntil:'domcontentloaded'});
+      await page.locator('#hx-find').waitFor();
+      await page.keyboard.press('Control+k');
+      await page.waitForFunction(()=>document.getElementById('hx-hits').children.length===51);
+      await page.locator('#hx-stars').click();
+      assert.equal(await page.locator('#hx-hits a').count(),1);
+      assert.match(await page.locator('#hx-hits a').innerText(),/FITS/);
+      await page.locator('#hx-stars').click();
+      await page.locator('#hx-area').selectOption('historico');
+      await page.locator('#hx-q').fill('clepsidra');
+      assert.equal(await page.locator('#hx-hits a').count(),1);
+      assert.match(await page.locator('#hx-hits a').getAttribute('href'),/vitruvius\.html$/);
+      await page.locator('#hx-q').press('ArrowDown');
+      assert.equal(await page.locator('#hx-hits a:focus').count(),1);
+      await page.keyboard.press('Escape');
+      if(width<=1040){
+        await page.locator('.hx-toggle').click();
+        await page.locator('.hx-nav summary').nth(2).click();
+        assert(await page.locator('.hx-nav details[open]').isVisible());
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.hx-nav details[open]').count(),0);
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.hx-toggle').getAttribute('aria-expanded'),'false');
+      }
+      await fits();
+    });
     await test(label+'Vitruvius IX–X, linked instruments and drawing exports',async()=>{
       const pre=lang==='es'?'es/':'';
       await page.goto(root+pre+'vitruvius.html',{waitUntil:'domcontentloaded'});
