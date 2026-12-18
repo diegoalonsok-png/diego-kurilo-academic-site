@@ -17,7 +17,7 @@ function navigate(url, network, cached, quota = false) {
 }
 test('Cloudflare redirects bypass an existing, redirected precache entry on every HELIOS page', async()=>{
   const redirect = {type:'opaqueredirect',status:0,ok:false};
-  const urls = read('urls.txt').trim().split(/\s+/).map(u=>new URL(u).pathname.slice(1)).filter(p=>p.endsWith('.html'));
+  const urls = read('urls.txt').trim().split(/\s+/).map(u=>new URL(u).pathname.slice(1)).filter(p=>p && !p.endsWith('/')).map(p=>p+'.html');
   assert.ok(urls.length > 60);
   for (const url of urls) {
     let cacheReads=0;
