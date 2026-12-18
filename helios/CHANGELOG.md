@@ -1,5 +1,10 @@
 # HELIOS — Scientific change log
 
+## 2026-12-18 · Module navigation
+
+- Added bilingual search and on-device favourites to the shared navigation. Ctrl/Cmd+K opens the finder. The directory is built from the publication registry and two standalone pages. A cached copy and local menu provide fallbacks.
+- Preserved link parameters and section anchors during edition switches. Fixed the author biography destination on the custom domain, bounded mobile menus and added keyboard dismissal.
+
 ## 2026-12-18 · Historical sextant
 
 - Both editions include a guided pair of simulated centre sights and an explicit distinction between simulated and manual log entries. The sight log also exports eye height, index correction and the body identifier.

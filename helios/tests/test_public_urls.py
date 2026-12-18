@@ -1,5 +1,7 @@
 """Static contract between canonical Cloudflare URLs and GitHub Pages files."""
 from pathlib import Path
+import json
+import sys
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -29,6 +31,22 @@ class Metadata(HTMLParser):
             self.robots.append(a.get("content", ""))
 
 class PublishedURLs(unittest.TestCase):
+    def test_finder_matches_published_pages(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        from build_directory import build
+        rows = json.loads((ROOT / "module-index.json").read_text(encoding="utf-8"))
+        self.assertEqual(rows, build())
+        self.assertEqual(len(rows),len({row[0] for row in rows}))
+        found = set()
+        for slug, area, es, en, keywords in rows:
+            self.assertTrue(area and es and en and keywords)
+            if slug.startswith("nucleogenesis/"):
+                found.add(BASE + slug)
+            else:
+                rel = "" if slug == "index" else slug
+                found.update((BASE + rel, BASE + "es/" + rel))
+        self.assertEqual(found, set((ROOT / "urls.txt").read_text().splitlines()))
+
     def test_canonical_inventory_and_language_pairs(self):
         rows = ET.parse(ROOT / "sitemap.xml").getroot().findall(S + "url")
         urls = [row.findtext(S + "loc") for row in rows]
