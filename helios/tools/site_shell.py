@@ -88,7 +88,7 @@ def head_block(p, lang):
     if p['slug'] != 'index.html':
         crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': t['menu'], 'item': url})
     ld = [{'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': t['title'],
-           'description': t['desc'], 'inLanguage': lang, 'dateModified': RELEASE_DATE,
+           'description': t['desc'], 'inLanguage': lang, 'dateModified': p.get('lastmod', RELEASE_DATE),
            'isPartOf': {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'HELIOS', 'url': BASE},
            'author': {'@type': 'Person', 'name': AUTHOR, 'sameAs': [ORCID]}, 'version': VERSION,
            'license': 'https://creativecommons.org/licenses/by/4.0/'},
@@ -450,7 +450,7 @@ def sitemap():
         alt = (f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="es" href="{es}"/>'
                f'<xhtml:link rel="alternate" hreflang="x-default" href="{en}"/>')
         for loc, pr in ((en, pri), (es, pri - 0.1)):
-            rows.append(f'  <url><loc>{loc}</loc><lastmod>{RELEASE_DATE}</lastmod><priority>{pr:.1f}</priority>{alt}</url>')
+            rows.append(f"  <url><loc>{loc}</loc><lastmod>{q['lastmod']}</lastmod><priority>{pr:.1f}</priority>{alt}</url>")
             urls.append(loc)
     # Standalone static module (not in the registry): Cosmic Nucleogenesis.
     for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology', 0.6)):

@@ -279,7 +279,8 @@ async function checkSpanishLessons(page) {
   });
   await test('academic citation revisions and validation register',async()=>{
     await extra.goto(new URL('academic-standards.html?lang=es',root).href);
-    assert.equal(await extra.locator('#validation-register tbody tr').count(),6);
+    assert.equal(await extra.locator('#validation-register tbody tr').count(),7);
+    assert.match(await extra.locator('#validation-register').innerText(),/Horizons/i);
     await extra.locator('#resource').selectOption('labs.html#thermal');
     await extra.locator('#format').selectOption('BibTeX');
     assert.match(await extra.locator('#citation').inputValue(),/labs\.html#thermal/);

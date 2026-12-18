@@ -22,6 +22,7 @@ jobs:
           node helios/tests/regression.cjs
           node --test helios/tests/validation.cjs
           node --test helios/tests/research-gaia.test.cjs
+          node --test helios/tests/observation-core.test.cjs
           python3 helios/tests/test_public_urls.py
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
@@ -31,6 +32,7 @@ jobs:
           for n in {1..20}; do curl -fsS http://127.0.0.1:8765/helios/ > /dev/null && exit 0; sleep 1; done
           exit 1
       - run: node helios/tests/smoke.cjs
+      - run: node helios/tests/planner-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

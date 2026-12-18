@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-18 · Observation planner / planificador de observación
+
+- New bilingual UTC observing planner: topocentric altitude/azimuth, air mass, twilight and lunar constraints, sampled and refined windows, CSV/JSON.
+- Archived 12 JPL Horizons airless topocentric reference pairs (Mars, Sun, Moon; CASLEO, 2026-12-19 UTC). Maximum deviations in this sample: 1.935″ elevation and 2.342″ azimuth; no universal accuracy claim.
+- Added to canonical discovery and validation register; no weather/seeing or pointing guarantee.
+
 ## 2026-12-14 — development snapshot (not a certified release)
 - Planetary atlas: 36 catalogued objects; reference physical and orbital parameters, sidereal-time rotation controls, axial tilt, observation-derived maps where available, ring geometry and spectral mode. No invented texture fallback. Source and rendering limitations remain documented.
 - Starman: original SpaceX audiovisual archive replaces schematic vehicle geometry.
