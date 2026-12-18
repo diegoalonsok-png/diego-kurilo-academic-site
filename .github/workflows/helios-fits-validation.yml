@@ -4,11 +4,13 @@ on:
     paths:
       - 'helios/fits*'
       - 'helios/tests/fits-core.test.cjs'
+      - 'helios/tests/fits-wcs-astropy.py'
       - '.github/workflows/helios-fits-validation.yml'
   push:
     paths:
       - 'helios/fits*'
       - 'helios/tests/fits-core.test.cjs'
+      - 'helios/tests/fits-wcs-astropy.py'
       - '.github/workflows/helios-fits-validation.yml'
 permissions:
   contents: read
@@ -22,3 +24,8 @@ jobs:
           node-version: '22'
       - run: node --test helios/tests/fits-core.test.cjs
       - run: node --check helios/fits-ui.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install astropy==7.2.0
+      - run: python helios/tests/fits-wcs-astropy.py
