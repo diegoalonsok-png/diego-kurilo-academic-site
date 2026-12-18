@@ -57,6 +57,7 @@ https://helios-sky.org/es/starman
 https://helios-sky.org/es/stellar
 https://helios-sky.org/es/stellarium
 https://helios-sky.org/es/teaching
+https://helios-sky.org/es/vitruvius
 https://helios-sky.org/es/volcanoes
 https://helios-sky.org/es/weather
 https://helios-sky.org/events
@@ -94,5 +95,6 @@ https://helios-sky.org/starman
 https://helios-sky.org/stellar
 https://helios-sky.org/stellarium
 https://helios-sky.org/teaching
+https://helios-sky.org/vitruvius
 https://helios-sky.org/volcanoes
 https://helios-sky.org/weather

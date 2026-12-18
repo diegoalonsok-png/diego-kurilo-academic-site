@@ -76,6 +76,59 @@ async function checkSpanishLessons(page) {
     page.on('pageerror',err=>errors.push(String(err)));
     const label=lang+' '+width+' ';
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow');
+    await test(label+'Vitruvius IX–X, linked instruments and drawing exports',async()=>{
+      const pre=lang==='es'?'es/':'';
+      await page.goto(root+pre+'vitruvius.html',{waitUntil:'domcontentloaded'});
+      await page.locator('#dial path').first().waitFor({state:'attached'});
+      assert.equal(await page.locator('#types tr').count(),14);
+      assert.equal(await page.locator('#annus [data-station]').count(),12);
+      await page.locator('#experiment [data-season="0"]').click();
+      assert.equal(await page.locator('#daylight').textContent(),'12:00');
+      assert.match(await page.locator('#hour-length').innerText(),/^60[.,]0 min$/);
+      assert.equal(await page.locator('#plan-rows tr').count(),2);
+      assert.match(await page.locator('#plan-rows tr').nth(0).innerText(),/1[,.]333 m/);
+      assert.match(await page.locator('#plan-rows tr').nth(1).innerText(),/180[,.]00°/);
+      await page.locator('#site-lat').fill('91');
+      assert(await page.locator('#site-dxf').isDisabled());
+      assert.equal(await page.locator('#plan-rows tr').count(),0);
+      await page.locator('#site-ba').click();
+      for(const ext of ['csv','dxf']){
+        const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#site-'+ext).click()]);
+        const data=fs.readFileSync(await dl.path(),'utf8');
+        assert.ok(!/NaN|Infinity|null/.test(data));
+        if(ext==='csv')assert.equal(data.trim().split(/\r?\n/).length,97);
+        else assert.equal((data.match(/\bLINE\b/g)||[]).length,3);
+      }
+      await page.locator('#site-height').fill('3.2');
+      const compare=await page.locator('#site-share').getAttribute('href');
+      await page.goto(compare,{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('#site-height').inputValue(),'3.2');
+      assert.equal(await page.locator('#site-lat').inputValue(),'-34.6037');
+      assert.equal(await page.locator('#daylight').innerText(),'12:00');
+      await page.locator('#city').selectOption('4');
+      for(const mode of ['section','compass','bowl']){
+        await page.locator('[data-view="'+mode+'"]').click();
+        assert(await page.locator('#note-'+mode).isVisible());
+        await fits();
+      }
+      await page.locator('[data-station="9"]').click();
+      assert.equal(await page.locator('#wheel-day').inputValue(),'275');
+      const before=await page.locator('#valves').textContent();
+      await page.locator('#reverse').click();
+      assert.notEqual(before,await page.locator('#valves').textContent());
+      await page.locator('#filter').fill('conarachne');
+      assert.equal(await page.locator('#types tr:visible').count(),1);
+      for(const ext of ['svg','csv','dxf']){
+        const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#'+ext).click()]);
+        const data=fs.readFileSync(await dl.path(),'utf8');
+        assert.ok(dl.suggestedFilename().endsWith('.'+ext));
+        assert.ok(!/NaN|Infinity/.test(data));
+        if(ext==='csv')assert.equal(data.trim().split(/\r?\n/).length,366);
+        if(ext==='dxf')assert.equal((data.match(/\bPOLYLINE\b/g)||[]).length,16);
+        if(ext==='svg')assert.match(data,/<svg/);
+      }
+      await fits();
+    });
     await test(label+'Horizons archive, selected body and exports',async()=>{
       await page.goto(root+'science.html?lang='+lang+'&target=699',{waitUntil:'domcontentloaded'});
       await page.locator('#archiveResults').waitFor();

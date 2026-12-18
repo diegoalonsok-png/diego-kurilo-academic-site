@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://helios-sky.org/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/" />
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/es/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/" />
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/planetario</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/planetario" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/planetario" />
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/es/planetario</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/planetario" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/planetario" />
@@ -338,7 +338,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/roman-calendar</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/roman-calendar" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/roman-calendar" />
@@ -346,7 +346,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/es/roman-calendar</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/roman-calendar" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/roman-calendar" />
@@ -354,7 +354,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/greek-calendar</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/greek-calendar" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/greek-calendar" />
@@ -362,7 +362,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/es/greek-calendar</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/greek-calendar" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/greek-calendar" />
@@ -402,7 +402,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/gnomonica</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/gnomonica" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/gnomonica" />
@@ -410,7 +410,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/es/gnomonica</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/gnomonica" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/gnomonica" />
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://helios-sky.org/horologia</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/horologia" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/horologia" />
@@ -442,11 +442,27 @@
   </url>
   <url>
     <loc>https://helios-sky.org/es/horologia</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/horologia" />
     <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/horologia" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://helios-sky.org/horologia" />
+  </url>
+  <url>
+    <loc>https://helios-sky.org/vitruvius</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/vitruvius" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/vitruvius" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://helios-sky.org/vitruvius" />
+  </url>
+  <url>
+    <loc>https://helios-sky.org/es/vitruvius</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://helios-sky.org/vitruvius" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://helios-sky.org/es/vitruvius" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://helios-sky.org/vitruvius" />
   </url>
   <url>
     <loc>https://helios-sky.org/methodology</loc>

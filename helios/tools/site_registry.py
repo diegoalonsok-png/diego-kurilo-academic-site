@@ -71,6 +71,10 @@ REFS = {
  'hannah2005': 'Hannah, R. 2005. <i>Greek and Roman Calendars: Constructions of Time in the Classical World</i>. Londres: Duckworth.',
  'feeney2007': 'Feeney, D. 2007. <i>Caesar’s Calendar: Ancient Time and the Beginnings of History</i>. Berkeley: University of California Press.',
  'gibbs1976': 'Gibbs, S. L. 1976. <i>Greek and Roman Sundials</i>. New Haven: Yale University Press.',
+ 'vit-books': 'Vitruvius. <i>De architectura</i>. D. Kurilo, <a href="https://vitruvius-digital-library.org/astronomia-calendarios-vitruvio">Vitruvius Digital Library</a> · V514, V554, V297. LacusCurtius, University of Chicago · <a href="https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Vitruvius/1*.html">I</a>, <a href="https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Vitruvius/9*.html">IX</a>, <a href="https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Vitruvius/10*.html">X</a>.',
+ 'vit-bude': 'Vitruve. <i>De l’architecture</i>. Collection des Universités de France, Les Belles Lettres (Budé). <a href="https://www.lesbelleslettres.com/livre/9782251013084/de-l-architecture-livre-ix">IX</a> (J. Soubiran, 1969) · <a href="https://www.lesbelleslettres.com/livre/9782251013091/de-l-architecture-livre-x">X</a> (L. Callebat, Ph. Fleury, 1986).',
+ 'vit-bowl': 'Jones, A. <a href="https://assets.press.princeton.edu/chapters/i10918.pdf"><i>Time and Cosmos in Greco-Roman Antiquity</i></a>, introduction. <a href="https://repository.edition-topoi.org/collection/BSDP/overview"><i>Ancient Sundials</i></a>, Edition Topoi.',
+ 'vit-months': 'NASA/GSFC. <a href="https://eclipse.gsfc.nasa.gov/5MCLE/5MCLE-Text10.pdf#page=53"><i>Five Millennium Canon of Lunar Eclipses</i></a>, NASA/TP–2009–214172, §4. <a href="https://mathshistory.st-andrews.ac.uk/BEA/callippus_bea.pdf">Callippus</a>, University of St Andrews. <a href="https://penelope.uchicago.edu/encyclopaedia_romana/calendar/romancalendar.html">Roman Calendar</a>, University of Chicago.',
  'vitruvius': 'Vitruvio. <i>De architectura</i>, libro IX (gnomónica, astronomía y relojes). Edición digital: <a href="https://vitruvius-digital-library.org/">Vitruvius Digital Library</a>.',
  'evans1998': 'Evans, J. 1998. <i>The History and Practice of Ancient Astronomy</i>. Nueva York: Oxford University Press.',
  'stellarium-web': 'Stellarium Web Engine. Noctua Software, licencia AGPL-3.0. <a href="https://github.com/Stellarium/stellarium-web-engine">github.com/Stellarium/stellarium-web-engine</a>.',
@@ -244,6 +248,11 @@ page('horologia.html', 'historico', 'Relojes de sol y horas romanas', 'Horologia
      ['vitruvius', 'gibbs1976', 'evans1998', 'hannah2005', 'meeus', 'astronomy-engine', 'espenak2006'],
      'La posición aparente del Sol (Astronomy Engine, con refracción estándar) se calcula para el lugar y la fecha, en calendario juliano o gregoriano. El extremo de la sombra de un gnomon vertical sobre un plano horizontal se proyecta cada 5 minutos en los solsticios y el equinoccio del año; las horas temporales dividen en doce partes iguales el intervalo entre la salida y la puesta del Sol (borde superior, −0,833°). La ecuación del tiempo es la diferencia entre el tiempo solar verdadero y el medio.',
      note='Plano horizontal ideal y gnomon puntual; no modela relojes esféricos (escafa) ni verticales declinantes. Antes de 1600 la hora en tiempo medio depende de ΔT; la geometría solar (declinación) no.')
+page('vitruvius.html', 'historico', 'Vitruvio · relojes y calendarios', 'Vitruvio, relojes de sol y calendarios antiguos | HELIOS',
+     'Explora los libros IX y X de Vitruvio con una escafa 3D, un analema geométrico, cinco ciudades antiguas, un regulador de agua y los calendarios solar y lunar.',
+     ['vit-books', 'vit-bude', 'vit-bowl', 'gibbs1976', 'hannah2005', 'vit-months'],
+     'En el equinoccio φ = arctan(sombra / altura) para estas latitudes norte. Se adopta ε = 360°/15 = 24° de IX.7.4. Para el ángulo anual λ, δ = arcsen(sen ε · sen λ). Con H₀ = arccos(−tan φ · tan δ) en grados, las horas de luz son D = 2H₀ / 15. La sombra vertical sobre el suelo mide h · tan(φ − δ) al mediodía. Una hora diurna dura 60D/12 minutos y el caudal relativo es 12/D. La fracción lunar iluminada se aproxima por (1 − cos(2πt/29,53059))/2 con t en días.',
+     note='Reconstrucción didáctica con horizonte plano, centro del Sol, declinación fija durante el día y sin refracción. La marca 1 coincide por convenio con el equinoccio de primavera boreal y las 365 marcas son equidistantes. Los botones de estación usan el ángulo exacto e indican la marca más cercana. El caudal supone volumen fijo y llenado uniforme cada día. Se excluyen pérdidas, presión variable y detalles constructivos desconocidos. El modelo no fecha testimonios ni identifica piezas arqueológicas.', lastmod='2026-12-18')
 # --- Método ------------------------------------------------------------------
 page('methodology.html', 'metodo', 'Metodología y límites', 'Métodos, fuentes y límites | HELIOS',
      'Cómo calcula HELIOS: marcos de referencia, escalas de tiempo, precesión y nutación, catálogos estelares, validación con JPL y ERFA, y límites conocidos.',
@@ -282,7 +291,7 @@ for s, m, t, d, r, me in ANNEX_PAGES:
 
 REDIRECTS = {'planetario-virtual.html': 'planetario.html', 'stellarium-web.html': 'sky.html', 'traffic.html': 'anexo.html',
              'sundials.html': 'horologia.html', 'analemma.html': 'horologia.html', 'solar-arcs.html': 'horologia.html',
-             'ancient-clocks.html': 'horologia.html', 'vitruvius.html': 'horologia.html', 'ancient-calendars.html': 'roman-calendar.html'}
+             'ancient-clocks.html': 'horologia.html', 'ancient-calendars.html': 'roman-calendar.html'}
 
 # ---------------------------------------------------------------------------
 # English edition (default).  slug: (menu, title, description, method, limits)
@@ -386,6 +395,10 @@ EN = {
  'seismic.html': ('Earthquakes & tsunamis', 'Earthquake and tsunami map | HELIOS', 'Recent earthquakes from the USGS and official tsunami warnings.', 'Data from the USGS real-time catalogue.', ''),
  'radiation.html': ('Environmental radiation', 'Environmental radiation | HELIOS', 'References on natural ionising radiation and links to official monitoring networks.', 'Directory of monitoring networks and UNSCEAR reference values.', ''),
 }
+EN['vitruvius.html'] = ('Vitruvius · clocks and calendars', 'Vitruvius, sundials and ancient calendars | HELIOS',
+    'Explore Vitruvius Books IX and X with a 3D scaphe, geometric analemma, five ancient cities, a water regulator and solar and lunar calendars.',
+    'At the equinox φ = arctan(shadow / height) at these northern latitudes. We use ε = 360°/15 = 24° from IX.7.4. For annual angle λ, δ = arcsin(sin ε · sin λ). With H₀ = arccos(−tan φ · tan δ) in degrees, daylight in hours is D = 2H₀ / 15. Noon shadow on level ground is h · tan(φ − δ). One day hour lasts 60D/12 minutes and relative flow is 12/D. The illuminated fraction of the Moon is approximated by (1 − cos(2πt/29.53059))/2 with t in days.',
+    'Educational reconstruction with a flat horizon, solar centre, constant declination during the day and no refraction. Mark 1 is the northern spring equinox by convention and all 365 marks are equally spaced. Season buttons use the exact angle and display the nearest mark. Flow assumes fixed volume and uniform filling each day. The model omits losses, variable pressure and unknown construction details. It cannot date evidence or identify archaeological objects.')
 EN['horologia.html'] = ('Sundials & Roman hours', 'Horologia: sundials, the analemma and Roman hours | HELIOS',
    'Horizontal sundial for any place and epoch with the lines of the Roman temporal hours, the annual analemma, the equation of time and the length of day and night hours, with reference to Vitruvius IX.',
    'The apparent position of the Sun (Astronomy Engine, standard refraction) is computed for the place and date, in the Julian or Gregorian calendar. The shadow tip of a vertical gnomon on a horizontal plane is projected every 5 minutes on the solstices and the equinox of the year; temporal hours divide the interval from sunrise to sunset (upper limb, −0.833°) into twelve equal parts. The equation of time is apparent minus mean solar time.',
