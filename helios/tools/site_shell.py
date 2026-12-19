@@ -72,7 +72,8 @@ def ref_en(r):
                  ('Informe a la Asamblea General, vol. I, anexo B. New York: Naciones Unidas', 'Report to the General Assembly, vol. I, annex B. New York: United Nations'),
                  ('Vitruvio', 'Vitruvius'), ('libro IX (gnomónica, astronomía and relojes). Edición digital', 'Book IX (gnomonics, astronomy and clocks). Digital edition'),
                  ('elementos orbitales GP/TLE públicos', 'public GP/TLE orbital elements'), ('objeto', 'object'),
-                 ('88 constelaciones and límites de Delporte (1930)', '88 constellations and Delporte (1930) boundaries')]:
+                 ('88 constelaciones and límites de Delporte (1930)', '88 constellations and Delporte (1930) boundaries'),
+                 ('Viena', 'Vienna'), ('Censorino.', 'Censorinus.'), ('». En ', '». In ')]:
         r = r.replace(a, b)
     return r
 

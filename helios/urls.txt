@@ -57,6 +57,7 @@ https://helios-sky.org/es/seismic
 https://helios-sky.org/es/sextant
 https://helios-sky.org/es/sky
 https://helios-sky.org/es/solar
+https://helios-sky.org/es/sothic-dating
 https://helios-sky.org/es/spaceflight
 https://helios-sky.org/es/starman
 https://helios-sky.org/es/stellar
@@ -98,6 +99,7 @@ https://helios-sky.org/seismic
 https://helios-sky.org/sextant
 https://helios-sky.org/sky
 https://helios-sky.org/solar
+https://helios-sky.org/sothic-dating
 https://helios-sky.org/spaceflight
 https://helios-sky.org/starman
 https://helios-sky.org/stellar

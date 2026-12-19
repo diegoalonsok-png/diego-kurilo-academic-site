@@ -1,0 +1,2113 @@
+{
+ "generated": "2026-12-19T21:32:34.889Z",
+ "method": "ancient-calendars-core.js rising(); civil year of 365 days from JDN 1448638 (1 Thoth, Nabonassar year 1, 26 Feb 747 BCE Julian)",
+ "years": "astronomical (0 = 1 BCE); Julian calendar for the month/day of the rising",
+ "records": [
+  {
+   "id": "illahun",
+   "civil": [
+    1,
+    4,
+    16
+   ],
+   "regnal": 7,
+   "king": "Senusret III",
+   "guess": -1870,
+   "ordinal": 226
+  },
+  {
+   "id": "ebers",
+   "civil": [
+    2,
+    3,
+    9
+   ],
+   "regnal": 9,
+   "king": "Amenhotep I",
+   "guess": -1535,
+   "ordinal": 309
+  }
+ ],
+ "rows": [
+  {
+   "site": "memphis",
+   "h": 2,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1864,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1863,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1862,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1861,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1533,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1532,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1531,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1530,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "site": "memphis",
+   "h": 2,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1869,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1868,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1867,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1866,
+     "julian": [
+      7,
+      16
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1538,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1537,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1536,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1535,
+     "julian": [
+      7,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "site": "memphis",
+   "h": 2,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1874,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1873,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1872,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1871,
+     "julian": [
+      7,
+      17
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1543,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1542,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1541,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1540,
+     "julian": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "site": "memphis",
+   "h": 2,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1879,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1878,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1877,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1876,
+     "julian": [
+      7,
+      18
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1548,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1547,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1546,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1545,
+     "julian": [
+      7,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "site": "memphis",
+   "h": 3,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1869,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1868,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1867,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1866,
+     "julian": [
+      7,
+      16
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1538,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1537,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1536,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1535,
+     "julian": [
+      7,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "site": "memphis",
+   "h": 3,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1874,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1873,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1872,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1871,
+     "julian": [
+      7,
+      17
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1542,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1541,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1540,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1539,
+     "julian": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "site": "memphis",
+   "h": 3,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1879,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1878,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1877,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1876,
+     "julian": [
+      7,
+      18
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1547,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1546,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1545,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1544,
+     "julian": [
+      7,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "site": "memphis",
+   "h": 3,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1884,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1883,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1882,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1881,
+     "julian": [
+      7,
+      20
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1552,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1551,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1550,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1549,
+     "julian": [
+      7,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 2,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1861,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1860,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1859,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1858,
+     "julian": [
+      7,
+      14
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1530,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1529,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1528,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1527,
+     "julian": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 2,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1866,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1865,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1864,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1863,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1535,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1534,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1533,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1532,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 2,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1871,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1870,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1869,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1868,
+     "julian": [
+      7,
+      16
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1540,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1539,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1538,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1537,
+     "julian": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 2,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1876,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1875,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1874,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1873,
+     "julian": [
+      7,
+      18
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1545,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1544,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1543,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1542,
+     "julian": [
+      7,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 3,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1866,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1865,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1864,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1863,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1535,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1534,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1533,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1532,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 3,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1871,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1870,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1869,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1868,
+     "julian": [
+      7,
+      16
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1540,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1539,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1538,
+     "julian": [
+      7,
+      17
+     ]
+    },
+    {
+     "year": -1537,
+     "julian": [
+      7,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 3,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1876,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1875,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1874,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1873,
+     "julian": [
+      7,
+      18
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1545,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1544,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1543,
+     "julian": [
+      7,
+      18
+     ]
+    },
+    {
+     "year": -1542,
+     "julian": [
+      7,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "site": "illahun",
+   "h": 3,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1881,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1880,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1879,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1878,
+     "julian": [
+      7,
+      19
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1550,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1549,
+     "julian": [
+      7,
+      20
+     ]
+    },
+    {
+     "year": -1548,
+     "julian": [
+      7,
+      19
+     ]
+    },
+    {
+     "year": -1547,
+     "julian": [
+      7,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 2,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1846,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1845,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1844,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1843,
+     "julian": [
+      7,
+      10
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1516,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1515,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1514,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1513,
+     "julian": [
+      7,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 2,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1851,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1850,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1849,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1848,
+     "julian": [
+      7,
+      11
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1520,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1519,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1518,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1517,
+     "julian": [
+      7,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 2,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1856,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1855,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1854,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1853,
+     "julian": [
+      7,
+      13
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1525,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1524,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1523,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1522,
+     "julian": [
+      7,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 2,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1861,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1860,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1859,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1858,
+     "julian": [
+      7,
+      14
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1530,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1529,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1528,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1527,
+     "julian": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 3,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1851,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1850,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1849,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1848,
+     "julian": [
+      7,
+      11
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1520,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1519,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1518,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1517,
+     "julian": [
+      7,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 3,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1856,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1855,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1854,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1853,
+     "julian": [
+      7,
+      13
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1525,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1524,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1523,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1522,
+     "julian": [
+      7,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 3,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1860,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1859,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1858,
+     "julian": [
+      7,
+      14
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1530,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1529,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1528,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1527,
+     "julian": [
+      7,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "site": "thebes",
+   "h": 3,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1865,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1864,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1863,
+     "julian": [
+      7,
+      15
+     ]
+    },
+    {
+     "year": -1862,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1535,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1534,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1533,
+     "julian": [
+      7,
+      16
+     ]
+    },
+    {
+     "year": -1532,
+     "julian": [
+      7,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 2,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1839,
+     "julian": [
+      7,
+      9
+     ]
+    },
+    {
+     "year": -1838,
+     "julian": [
+      7,
+      9
+     ]
+    },
+    {
+     "year": -1837,
+     "julian": [
+      7,
+      9
+     ]
+    },
+    {
+     "year": -1836,
+     "julian": [
+      7,
+      8
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1509,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1508,
+     "julian": [
+      7,
+      9
+     ]
+    },
+    {
+     "year": -1507,
+     "julian": [
+      7,
+      9
+     ]
+    },
+    {
+     "year": -1506,
+     "julian": [
+      7,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 2,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1844,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1843,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1842,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1841,
+     "julian": [
+      7,
+      10
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1514,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1513,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1512,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1511,
+     "julian": [
+      7,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 2,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1849,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1848,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1847,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1846,
+     "julian": [
+      7,
+      11
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1519,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1518,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1517,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1516,
+     "julian": [
+      7,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 2,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1854,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1853,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1852,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1851,
+     "julian": [
+      7,
+      12
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1523,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1522,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1521,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1520,
+     "julian": [
+      7,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 3,
+   "dep": 6,
+   "illahun": [
+    {
+     "year": -1844,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1843,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1842,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1841,
+     "julian": [
+      7,
+      10
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1514,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1513,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1512,
+     "julian": [
+      7,
+      10
+     ]
+    },
+    {
+     "year": -1511,
+     "julian": [
+      7,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 3,
+   "dep": 7,
+   "illahun": [
+    {
+     "year": -1849,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1848,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1847,
+     "julian": [
+      7,
+      11
+     ]
+    },
+    {
+     "year": -1846,
+     "julian": [
+      7,
+      11
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1519,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1518,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1517,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1516,
+     "julian": [
+      7,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 3,
+   "dep": 8,
+   "illahun": [
+    {
+     "year": -1854,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1853,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1852,
+     "julian": [
+      7,
+      12
+     ]
+    },
+    {
+     "year": -1851,
+     "julian": [
+      7,
+      12
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1523,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1522,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1521,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1520,
+     "julian": [
+      7,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "site": "elephantine",
+   "h": 3,
+   "dep": 9,
+   "illahun": [
+    {
+     "year": -1859,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1858,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1857,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1856,
+     "julian": [
+      7,
+      13
+     ]
+    },
+    {
+     "year": -1855,
+     "julian": [
+      7,
+      13
+     ]
+    }
+   ],
+   "ebers": [
+    {
+     "year": -1528,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1527,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1526,
+     "julian": [
+      7,
+      14
+     ]
+    },
+    {
+     "year": -1525,
+     "julian": [
+      7,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}
