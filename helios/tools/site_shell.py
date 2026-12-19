@@ -73,7 +73,7 @@ def ref_en(r):
                  ('Vitruvio', 'Vitruvius'), ('libro IX (gnomónica, astronomía and relojes). Edición digital', 'Book IX (gnomonics, astronomy and clocks). Digital edition'),
                  ('elementos orbitales GP/TLE públicos', 'public GP/TLE orbital elements'), ('objeto', 'object'),
                  ('88 constelaciones and límites de Delporte (1930)', '88 constellations and Delporte (1930) boundaries'),
-                 ('Viena', 'Vienna'), ('Censorino.', 'Censorinus.'), ('». En ', '». In '), ('Copenhague', 'Copenhagen'), ('Tabla de reyes según', 'Table of kings after'), ('Tablas cronológicas. En ', 'Chronological tables. In '), ('vol. I, parte 2', 'vol. I, part 2'), (' (eds.)', ' (eds.)')]:
+                 ('Viena', 'Vienna'), ('Censorino.', 'Censorinus.'), ('». En ', '». In '), ('Copenhague', 'Copenhagen'), ('Tabla de reyes según', 'Table of kings after'), ('Tablas cronológicas. En ', 'Chronological tables. In '), ('vol. I, parte 2', 'vol. I, part 2'), ('Lovaina', 'Leuven'), ('Jerusalén', 'Jerusalem'), (' (eds.)', ' (eds.)')]:
         r = r.replace(a, b)
     return r
 
@@ -399,6 +399,11 @@ ICON_LABELS = {'en': {'←': 'Rotate left', '→': 'Rotate right', '↑': 'Rotat
 
 def icon_labels(s, lang):
     lab = ICON_LABELS[lang]
+    if lang == 'es':
+        # The English source already carries English icon labels; give the Spanish edition its own.
+        for k, en in ICON_LABELS['en'].items():
+            es = ICON_LABELS['es'][k]
+            s = s.replace(f'aria-label="{en}" title="{en}">{k}<', f'aria-label="{es}" title="{es}">{k}<')
 
     def fix(m):
         attrs, label = m.group(1), m.group(2).strip()
