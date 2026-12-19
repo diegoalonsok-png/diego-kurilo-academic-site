@@ -1,4 +1,7 @@
 /* Local styles for the bilingual reading of the atlas. */
+/* Long source identifiers and native select controls must fit narrow screens. */
+.atomic-math p { overflow-wrap: anywhere }
+.pyramid-controls select { min-width: 0; max-width: 100% }
 #oganesson {
   --ink: #17314a;
   --teal: #086d6c;

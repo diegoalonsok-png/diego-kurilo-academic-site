@@ -77,4 +77,18 @@ module.exports = async function checkNeutronBalance(page,root,lang) {
     el.getBoundingClientRect().right<=el.parentElement.getBoundingClientRect().right+0.1)));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
   assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
+  const size=page.viewportSize();
+  if (size && size.width===390) {
+    try {
+      await page.setViewportSize({width:320,height:size.height});
+      await pin.click();
+      await panel.locator('#nb-presets [data-z="1"]').click();
+      assert.equal((await delta())[1],'−176');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),
+        'Keep long source references and the abundance selector within a narrow screen');
+      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    } finally {
+      await page.setViewportSize(size);
+    }
+  }
 };
