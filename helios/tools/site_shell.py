@@ -73,7 +73,7 @@ def ref_en(r):
                  ('Vitruvio', 'Vitruvius'), ('libro IX (gnomónica, astronomía and relojes). Edición digital', 'Book IX (gnomonics, astronomy and clocks). Digital edition'),
                  ('elementos orbitales GP/TLE públicos', 'public GP/TLE orbital elements'), ('objeto', 'object'),
                  ('88 constelaciones and límites de Delporte (1930)', '88 constellations and Delporte (1930) boundaries'),
-                 ('Viena', 'Vienna'), ('Censorino.', 'Censorinus.'), ('». En ', '». In '), ('Copenhague', 'Copenhagen'), ('Tabla de reyes según', 'Table of kings after'), ('Tablas cronológicas. En ', 'Chronological tables. In '), ('vol. I, parte 2', 'vol. I, part 2'), ('Lovaina', 'Leuven'), ('Jerusalén', 'Jerusalem'), (' (eds.)', ' (eds.)')]:
+                 ('Viena', 'Vienna'), ('Censorino.', 'Censorinus.'), ('». En ', '». In '), ('Copenhague', 'Copenhagen'), ('Tabla de reyes según', 'Table of kings after'), ('Tablas cronológicas. En ', 'Chronological tables. In '), ('vol. I, parte 2', 'vol. I, part 2'), ('Lovaina', 'Leuven'), ('Jerusalén', 'Jerusalem'), (', trad. ', ', trans. '), (' (eds.)', ' (eds.)')]:
         r = r.replace(a, b)
     return r
 
