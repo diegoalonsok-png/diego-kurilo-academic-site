@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T04:29:06.195Z",
+ "generated": "2026-12-19T21:27:18.514Z",
  "reference": "JPL Horizons, astrometric geocentric ICRF vectors (DE441 outside 1550–2650)",
  "engine": "Astronomy Engine GeoVector, aberration off",
  "epochs_years": [
@@ -800,6 +800,777 @@
     }
    ],
    "max_arcsec": 4324.19
+  },
+  "Uranus": {
+   "horizons_id": 7,
+   "header": "Target body name: Uranus Barycenter (7)           {source: DE441}",
+   "points": [
+    {
+     "year": -3000,
+     "sep_arcsec": 22.72,
+     "dist_ratio": 0.0005192
+    },
+    {
+     "year": -2999.98,
+     "sep_arcsec": 24.61,
+     "dist_ratio": 0.0005207
+    },
+    {
+     "year": -2750,
+     "sep_arcsec": 150.57,
+     "dist_ratio": 0.0002708
+    },
+    {
+     "year": -2749.98,
+     "sep_arcsec": 150.99,
+     "dist_ratio": 0.0002683
+    },
+    {
+     "year": -2500,
+     "sep_arcsec": 74.93,
+     "dist_ratio": 0.0003546
+    },
+    {
+     "year": -2499.98,
+     "sep_arcsec": 76.06,
+     "dist_ratio": 0.0003542
+    },
+    {
+     "year": -2250,
+     "sep_arcsec": 89.72,
+     "dist_ratio": 0.0003273
+    },
+    {
+     "year": -2249.98,
+     "sep_arcsec": 90.61,
+     "dist_ratio": 0.0003266
+    },
+    {
+     "year": -2000,
+     "sep_arcsec": 72.88,
+     "dist_ratio": 0.0001707
+    },
+    {
+     "year": -1999.98,
+     "sep_arcsec": 73.93,
+     "dist_ratio": 0.0001715
+    },
+    {
+     "year": -1750,
+     "sep_arcsec": 75.12,
+     "dist_ratio": 0.0002609
+    },
+    {
+     "year": -1749.98,
+     "sep_arcsec": 75.91,
+     "dist_ratio": 0.0002605
+    },
+    {
+     "year": -1500,
+     "sep_arcsec": 91.02,
+     "dist_ratio": -0.00005927
+    },
+    {
+     "year": -1499.98,
+     "sep_arcsec": 91.37,
+     "dist_ratio": -0.00005891
+    },
+    {
+     "year": -1250,
+     "sep_arcsec": 79.39,
+     "dist_ratio": 0.0001572
+    },
+    {
+     "year": -1249.98,
+     "sep_arcsec": 79.59,
+     "dist_ratio": 0.0001561
+    },
+    {
+     "year": -1000,
+     "sep_arcsec": 79.73,
+     "dist_ratio": -0.0001526
+    },
+    {
+     "year": -999.98,
+     "sep_arcsec": 79.71,
+     "dist_ratio": -0.0001519
+    },
+    {
+     "year": -750,
+     "sep_arcsec": 80.68,
+     "dist_ratio": 0.0001107
+    },
+    {
+     "year": -749.98,
+     "sep_arcsec": 80.46,
+     "dist_ratio": 0.0001099
+    },
+    {
+     "year": -500,
+     "sep_arcsec": 71.98,
+     "dist_ratio": -0.0001409
+    },
+    {
+     "year": -499.98,
+     "sep_arcsec": 71.74,
+     "dist_ratio": -0.0001398
+    },
+    {
+     "year": -250,
+     "sep_arcsec": 80.62,
+     "dist_ratio": -0.00002591
+    },
+    {
+     "year": -249.98,
+     "sep_arcsec": 80.24,
+     "dist_ratio": -0.00002569
+    },
+    {
+     "year": 0,
+     "sep_arcsec": 75.52,
+     "dist_ratio": -0.000134
+    },
+    {
+     "year": 0.02,
+     "sep_arcsec": 75.17,
+     "dist_ratio": -0.0001328
+    },
+    {
+     "year": 250,
+     "sep_arcsec": 77.05,
+     "dist_ratio": -0.00003487
+    },
+    {
+     "year": 250.02,
+     "sep_arcsec": 76.65,
+     "dist_ratio": -0.00003433
+    },
+    {
+     "year": 500,
+     "sep_arcsec": 47.91,
+     "dist_ratio": -0.00002376
+    },
+    {
+     "year": 500.02,
+     "sep_arcsec": 47.71,
+     "dist_ratio": -0.0000232
+    },
+    {
+     "year": 750,
+     "sep_arcsec": 30.62,
+     "dist_ratio": -0.00001894
+    },
+    {
+     "year": 750.02,
+     "sep_arcsec": 30.57,
+     "dist_ratio": -0.00001858
+    },
+    {
+     "year": 1000,
+     "sep_arcsec": 11.49,
+     "dist_ratio": 0.000006437
+    },
+    {
+     "year": 1000.02,
+     "sep_arcsec": 11.5,
+     "dist_ratio": 0.00000653
+    },
+    {
+     "year": 1250,
+     "sep_arcsec": 8.86,
+     "dist_ratio": -0.00005549
+    },
+    {
+     "year": 1250.02,
+     "sep_arcsec": 8.94,
+     "dist_ratio": -0.00005524
+    },
+    {
+     "year": 1500,
+     "sep_arcsec": 0.48,
+     "dist_ratio": -0.00001821
+    },
+    {
+     "year": 1500.02,
+     "sep_arcsec": 0.53,
+     "dist_ratio": -0.000018
+    },
+    {
+     "year": 1750,
+     "sep_arcsec": 2.16,
+     "dist_ratio": -0.00002115
+    },
+    {
+     "year": 1750.02,
+     "sep_arcsec": 2.18,
+     "dist_ratio": -0.00002094
+    },
+    {
+     "year": 2000,
+     "sep_arcsec": 11.98,
+     "dist_ratio": 5.615e-7
+    },
+    {
+     "year": 2000.02,
+     "sep_arcsec": 11.91,
+     "dist_ratio": 2.955e-7
+    },
+    {
+     "year": 2250,
+     "sep_arcsec": 6.37,
+     "dist_ratio": -0.00001523
+    },
+    {
+     "year": 2250.02,
+     "sep_arcsec": 6.4,
+     "dist_ratio": -0.00001497
+    },
+    {
+     "year": 2500,
+     "sep_arcsec": 13.23,
+     "dist_ratio": -0.00001584
+    },
+    {
+     "year": 2500.02,
+     "sep_arcsec": 13.29,
+     "dist_ratio": -0.0000153
+    },
+    {
+     "year": 2750,
+     "sep_arcsec": 27.23,
+     "dist_ratio": 0.00002228
+    },
+    {
+     "year": 2750.02,
+     "sep_arcsec": 27.21,
+     "dist_ratio": 0.00002298
+    },
+    {
+     "year": 3000,
+     "sep_arcsec": 22.37,
+     "dist_ratio": -0.0000144
+    },
+    {
+     "year": 3000.02,
+     "sep_arcsec": 22.43,
+     "dist_ratio": -0.00001368
+    }
+   ],
+   "max_arcsec": 150.99
+  },
+  "Neptune": {
+   "horizons_id": 8,
+   "header": "Target body name: Neptune Barycenter (8)          {source: DE441}",
+   "points": [
+    {
+     "year": -3000,
+     "sep_arcsec": 146,
+     "dist_ratio": 0.00003262
+    },
+    {
+     "year": -2999.98,
+     "sep_arcsec": 147.25,
+     "dist_ratio": 0.00003627
+    },
+    {
+     "year": -2750,
+     "sep_arcsec": 104.73,
+     "dist_ratio": -0.00007562
+    },
+    {
+     "year": -2749.98,
+     "sep_arcsec": 103.79,
+     "dist_ratio": -0.00007797
+    },
+    {
+     "year": -2500,
+     "sep_arcsec": 126.08,
+     "dist_ratio": 0.0001029
+    },
+    {
+     "year": -2499.98,
+     "sep_arcsec": 127.29,
+     "dist_ratio": 0.0001052
+    },
+    {
+     "year": -2250,
+     "sep_arcsec": 79.75,
+     "dist_ratio": -0.0001284
+    },
+    {
+     "year": -2249.98,
+     "sep_arcsec": 78.84,
+     "dist_ratio": -0.0001291
+    },
+    {
+     "year": -2000,
+     "sep_arcsec": 88.61,
+     "dist_ratio": 0.0001464
+    },
+    {
+     "year": -1999.98,
+     "sep_arcsec": 89.64,
+     "dist_ratio": 0.0001478
+    },
+    {
+     "year": -1750,
+     "sep_arcsec": 54.83,
+     "dist_ratio": -0.0001682
+    },
+    {
+     "year": -1749.98,
+     "sep_arcsec": 54.08,
+     "dist_ratio": -0.0001679
+    },
+    {
+     "year": -1500,
+     "sep_arcsec": 56.09,
+     "dist_ratio": 0.0001261
+    },
+    {
+     "year": -1499.98,
+     "sep_arcsec": 56.84,
+     "dist_ratio": 0.0001268
+    },
+    {
+     "year": -1250,
+     "sep_arcsec": 26.66,
+     "dist_ratio": -0.0001954
+    },
+    {
+     "year": -1249.98,
+     "sep_arcsec": 26.01,
+     "dist_ratio": -0.0001946
+    },
+    {
+     "year": -1000,
+     "sep_arcsec": 58.43,
+     "dist_ratio": 0.0001795
+    },
+    {
+     "year": -999.98,
+     "sep_arcsec": 58.98,
+     "dist_ratio": 0.0001798
+    },
+    {
+     "year": -750,
+     "sep_arcsec": 45.5,
+     "dist_ratio": -0.000192
+    },
+    {
+     "year": -749.98,
+     "sep_arcsec": 45.14,
+     "dist_ratio": -0.0001908
+    },
+    {
+     "year": -500,
+     "sep_arcsec": 61.41,
+     "dist_ratio": 0.0002258
+    },
+    {
+     "year": -499.98,
+     "sep_arcsec": 61.88,
+     "dist_ratio": 0.0002258
+    },
+    {
+     "year": -250,
+     "sep_arcsec": 70.64,
+     "dist_ratio": -0.00013
+    },
+    {
+     "year": -249.98,
+     "sep_arcsec": 70.39,
+     "dist_ratio": -0.0001285
+    },
+    {
+     "year": 0,
+     "sep_arcsec": 39.13,
+     "dist_ratio": 0.0001554
+    },
+    {
+     "year": 0.02,
+     "sep_arcsec": 39.43,
+     "dist_ratio": 0.0001551
+    },
+    {
+     "year": 250,
+     "sep_arcsec": 36.88,
+     "dist_ratio": -0.000119
+    },
+    {
+     "year": 250.02,
+     "sep_arcsec": 36.88,
+     "dist_ratio": -0.0001178
+    },
+    {
+     "year": 500,
+     "sep_arcsec": 27.33,
+     "dist_ratio": 0.00007967
+    },
+    {
+     "year": 500.02,
+     "sep_arcsec": 27.46,
+     "dist_ratio": 0.00007926
+    },
+    {
+     "year": 750,
+     "sep_arcsec": 12.93,
+     "dist_ratio": -0.0001358
+    },
+    {
+     "year": 750.02,
+     "sep_arcsec": 13.1,
+     "dist_ratio": -0.0001353
+    },
+    {
+     "year": 1000,
+     "sep_arcsec": 17.86,
+     "dist_ratio": 0.00007098
+    },
+    {
+     "year": 1000.02,
+     "sep_arcsec": 17.95,
+     "dist_ratio": 0.00007064
+    },
+    {
+     "year": 1250,
+     "sep_arcsec": 12.59,
+     "dist_ratio": -0.00007814
+    },
+    {
+     "year": 1250.02,
+     "sep_arcsec": 12.68,
+     "dist_ratio": -0.00007777
+    },
+    {
+     "year": 1500,
+     "sep_arcsec": 12.68,
+     "dist_ratio": 0.00005648
+    },
+    {
+     "year": 1500.02,
+     "sep_arcsec": 12.63,
+     "dist_ratio": 0.00005672
+    },
+    {
+     "year": 1750,
+     "sep_arcsec": 9.03,
+     "dist_ratio": 0.00002475
+    },
+    {
+     "year": 1750.02,
+     "sep_arcsec": 9.08,
+     "dist_ratio": 0.00002461
+    },
+    {
+     "year": 2000,
+     "sep_arcsec": 11.78,
+     "dist_ratio": -0.000004601
+    },
+    {
+     "year": 2000.02,
+     "sep_arcsec": 11.81,
+     "dist_ratio": -0.000004384
+    },
+    {
+     "year": 2250,
+     "sep_arcsec": 15.63,
+     "dist_ratio": 0.00002952
+    },
+    {
+     "year": 2250.02,
+     "sep_arcsec": 15.68,
+     "dist_ratio": 0.00002929
+    },
+    {
+     "year": 2500,
+     "sep_arcsec": 13.87,
+     "dist_ratio": -0.00003159
+    },
+    {
+     "year": 2500.02,
+     "sep_arcsec": 13.77,
+     "dist_ratio": -0.0000317
+    },
+    {
+     "year": 2750,
+     "sep_arcsec": 12.8,
+     "dist_ratio": -0.0000201
+    },
+    {
+     "year": 2750.02,
+     "sep_arcsec": 12.83,
+     "dist_ratio": -0.00002028
+    },
+    {
+     "year": 3000,
+     "sep_arcsec": 7.44,
+     "dist_ratio": -0.00004143
+    },
+    {
+     "year": 3000.02,
+     "sep_arcsec": 7.43,
+     "dist_ratio": -0.00004108
+    }
+   ],
+   "max_arcsec": 147.25
+  },
+  "Pluto": {
+   "horizons_id": 9,
+   "header": "Target body name: Pluto Barycenter (9)            {source: DE441}",
+   "points": [
+    {
+     "year": -3000,
+     "sep_arcsec": 2473.41,
+     "dist_ratio": -0.004392
+    },
+    {
+     "year": -2999.98,
+     "sep_arcsec": 2469.52,
+     "dist_ratio": -0.004424
+    },
+    {
+     "year": -2750,
+     "sep_arcsec": 2605.65,
+     "dist_ratio": -0.00438
+    },
+    {
+     "year": -2749.98,
+     "sep_arcsec": 2602.51,
+     "dist_ratio": -0.004418
+    },
+    {
+     "year": -2500,
+     "sep_arcsec": 2722.98,
+     "dist_ratio": -0.004293
+    },
+    {
+     "year": -2499.98,
+     "sep_arcsec": 2720.91,
+     "dist_ratio": -0.004336
+    },
+    {
+     "year": -2250,
+     "sep_arcsec": 2770.75,
+     "dist_ratio": -0.004061
+    },
+    {
+     "year": -2249.98,
+     "sep_arcsec": 2770.1,
+     "dist_ratio": -0.004108
+    },
+    {
+     "year": -2000,
+     "sep_arcsec": 2778.66,
+     "dist_ratio": -0.003746
+    },
+    {
+     "year": -1999.98,
+     "sep_arcsec": 2779.64,
+     "dist_ratio": -0.003794
+    },
+    {
+     "year": -1750,
+     "sep_arcsec": 2701.06,
+     "dist_ratio": -0.003299
+    },
+    {
+     "year": -1749.98,
+     "sep_arcsec": 2703.72,
+     "dist_ratio": -0.003346
+    },
+    {
+     "year": -1500,
+     "sep_arcsec": 2588.37,
+     "dist_ratio": -0.002822
+    },
+    {
+     "year": -1499.98,
+     "sep_arcsec": 2592.61,
+     "dist_ratio": -0.002866
+    },
+    {
+     "year": -1250,
+     "sep_arcsec": 2390.08,
+     "dist_ratio": -0.002284
+    },
+    {
+     "year": -1249.98,
+     "sep_arcsec": 2395.49,
+     "dist_ratio": -0.002321
+    },
+    {
+     "year": -1000,
+     "sep_arcsec": 2141,
+     "dist_ratio": -0.001752
+    },
+    {
+     "year": -999.98,
+     "sep_arcsec": 2147.12,
+     "dist_ratio": -0.001781
+    },
+    {
+     "year": -750,
+     "sep_arcsec": 1780.38,
+     "dist_ratio": -0.001206
+    },
+    {
+     "year": -749.98,
+     "sep_arcsec": 1786.34,
+     "dist_ratio": -0.001226
+    },
+    {
+     "year": -500,
+     "sep_arcsec": 1360.67,
+     "dist_ratio": -0.0007284
+    },
+    {
+     "year": -499.98,
+     "sep_arcsec": 1365.77,
+     "dist_ratio": -0.0007396
+    },
+    {
+     "year": -250,
+     "sep_arcsec": 853.73,
+     "dist_ratio": -0.0003344
+    },
+    {
+     "year": -249.98,
+     "sep_arcsec": 857.15,
+     "dist_ratio": -0.0003386
+    },
+    {
+     "year": 0,
+     "sep_arcsec": 303.29,
+     "dist_ratio": -0.00006953
+    },
+    {
+     "year": 0.02,
+     "sep_arcsec": 304.51,
+     "dist_ratio": -0.00006976
+    },
+    {
+     "year": 250,
+     "sep_arcsec": 276.34,
+     "dist_ratio": -0.00005197
+    },
+    {
+     "year": 250.02,
+     "sep_arcsec": 277.45,
+     "dist_ratio": -0.00005132
+    },
+    {
+     "year": 500,
+     "sep_arcsec": 239.74,
+     "dist_ratio": -0.00001169
+    },
+    {
+     "year": 500.02,
+     "sep_arcsec": 240.69,
+     "dist_ratio": -0.0000104
+    },
+    {
+     "year": 750,
+     "sep_arcsec": 206.9,
+     "dist_ratio": 0.00002349
+    },
+    {
+     "year": 750.02,
+     "sep_arcsec": 207.67,
+     "dist_ratio": 0.00002532
+    },
+    {
+     "year": 1000,
+     "sep_arcsec": 169.53,
+     "dist_ratio": 0.00003945
+    },
+    {
+     "year": 1000.02,
+     "sep_arcsec": 170.11,
+     "dist_ratio": 0.0000413
+    },
+    {
+     "year": 1250,
+     "sep_arcsec": 129.47,
+     "dist_ratio": 0.00002013
+    },
+    {
+     "year": 1250.02,
+     "sep_arcsec": 129.87,
+     "dist_ratio": 0.00002173
+    },
+    {
+     "year": 1500,
+     "sep_arcsec": 90.89,
+     "dist_ratio": 0.00000543
+    },
+    {
+     "year": 1500.02,
+     "sep_arcsec": 91.15,
+     "dist_ratio": 0.000006712
+    },
+    {
+     "year": 1750,
+     "sep_arcsec": 46.19,
+     "dist_ratio": 2.543e-7
+    },
+    {
+     "year": 1750.02,
+     "sep_arcsec": 46.3,
+     "dist_ratio": 0.000001002
+    },
+    {
+     "year": 2000,
+     "sep_arcsec": 0.07,
+     "dist_ratio": 0.000001706
+    },
+    {
+     "year": 2000.02,
+     "sep_arcsec": 0.05,
+     "dist_ratio": 0.000001723
+    },
+    {
+     "year": 2250,
+     "sep_arcsec": 40.5,
+     "dist_ratio": -0.00001391
+    },
+    {
+     "year": 2250.02,
+     "sep_arcsec": 40.54,
+     "dist_ratio": -0.00001468
+    },
+    {
+     "year": 2500,
+     "sep_arcsec": 81.32,
+     "dist_ratio": -0.00004645
+    },
+    {
+     "year": 2500.02,
+     "sep_arcsec": 81.36,
+     "dist_ratio": -0.00004804
+    },
+    {
+     "year": 2750,
+     "sep_arcsec": 117.89,
+     "dist_ratio": -0.00008591
+    },
+    {
+     "year": 2750.02,
+     "sep_arcsec": 117.91,
+     "dist_ratio": -0.00008822
+    },
+    {
+     "year": 3000,
+     "sep_arcsec": 153.05,
+     "dist_ratio": -0.0001349
+    },
+    {
+     "year": 3000.02,
+     "sep_arcsec": 153.01,
+     "dist_ratio": -0.0001378
+    }
+   ],
+   "max_arcsec": 2779.64
   },
   "Sun": {
    "horizons_id": 10,
