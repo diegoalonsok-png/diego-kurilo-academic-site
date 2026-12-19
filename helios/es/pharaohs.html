@@ -38,6 +38,7 @@ const extra=new Map(P.names.map(n=>[n.d+'|'+n.name,n]));
 const absentAby=new Set(['18|Hatshepsut','18|Ajenatón / Akhenaten','18|Neferneferuaton','18|Smenkhkare','18|Tutankhamun','18|Ay','12|Nefrusobek']);
 const dynOf=d=>P.dynasties.find(x=>x.d===d||(x.d.includes('-')&&x.d.split('-').includes(d)));
 const kings=K.kings.map(k=>{const x=extra.get(k.d+'|'+k.name)||{};return {...k,x,per:dnum(k.d)===11?(k.from&&k.from<2030?3:2):K.periods.findIndex(p=>{const n=dnum(k.d);return n>=p[2]&&n<=p[3]})}});
+const yrs=v=>v==='to his 100th year'?L('hasta su año centésimo','to his 100th year'):v;
 const cart=g=>g?'<span class="cart" lang="egy">'+g+'</span>':'';
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fill(){K.periods.forEach((p,i)=>$('pp').add(new Option(L(p[0],p[1]),i)));[...new Set(kings.map(k=>k.d))].forEach(d=>$('pd').add(new Option(dlabel(d),d)));
@@ -51,7 +52,7 @@ function search(){const q=norm($('pq').value),y=$('py').value===''?null:+$('py')
  $('pc').textContent=r.length+(r.length===1?L(' rey',' king'):L(' reyes',' kings'))+(dyn.length?' · '+L('HKW 2006: dinastía ','HKW 2006: Dynasty ')+dyn.map(D=>D.d.split('-').map(x=>roman[+x]).join('–')).join(', '):'');
  $('pr').innerHTML=r.map(k=>{const x=k.x,ab=k.ab?L('n.º ','no. ')+k.ab+(k.cart?' · '+esc(k.cart):''):(absentAby.has(k.d+'|'+k.name)?'<b>'+L('ausente','absent')+'</b>':'—');
   const nm=es&&x.es?x.es:k.name.replace('Ajenatón / ','');const note=es?x.idm_es:x.idm;
-  return '<tr><td>'+dlabel(k.d)+'</td><td><b>'+esc(nm)+'</b>'+(k.aka?'<br><small>'+esc(k.aka)+'</small>':'')+(note?'<br><small class="ph-note">'+esc(note)+'</small>':'')+'</td><td class="glyphs">'+cart(x.gp)+cart(x.gn)+'</td><td><i>'+esc([x.pre,x.nom].filter(Boolean).join(' · '))+'</i></td><td>'+(x.afr?esc(x.afr[0])+(x.afr[1]!=='—'?' · '+esc(x.afr[1]):''):'—')+'</td><td>'+(x.eus?esc(x.eus[0])+(x.eus[1]!=='—'?' · '+esc(x.eus[1]):''):'—')+'</td><td>'+ab+'</td><td>'+(k.from?k.from+'–'+k.to:'—')+'</td></tr>'}).join('')}
+  return '<tr><td>'+dlabel(k.d)+'</td><td><b>'+esc(nm)+'</b>'+(k.aka&&norm(k.aka)!==norm(nm)?'<br><small>'+esc(k.aka)+'</small>':'')+(note?'<br><small class="ph-note">'+esc(note)+'</small>':'')+'</td><td class="glyphs">'+cart(x.gp)+cart(x.gn)+'</td><td><i>'+esc([x.pre,x.nom].filter(Boolean).join(' · '))+'</i></td><td>'+(x.afr?esc(x.afr[0])+(x.afr[1]!=='—'?' · '+esc(yrs(x.afr[1])):''):'—')+'</td><td>'+(x.eus?esc(x.eus[0])+(x.eus[1]!=='—'?' · '+esc(yrs(x.eus[1])):''):'—')+'</td><td>'+ab+'</td><td>'+(k.from?k.from+'–'+k.to:'—')+'</td></tr>'}).join('')}
 fill();$('pf').onsubmit=e=>{e.preventDefault();search()};$('pf').onreset=()=>setTimeout(search,0);
 document.querySelectorAll('.examples button').forEach(b=>b.onclick=()=>{$('pf').reset();if(b.dataset.q)$('pq').value=b.dataset.q;if(b.dataset.y)$('py').value=b.dataset.y;if(b.dataset.s)$('ps').value=b.dataset.s;if(b.dataset.d)$('pd').value=b.dataset.d;search()});
 const u=new URLSearchParams(location.search);if(u.get('q'))$('pq').value=u.get('q');if(u.get('year'))$('py').value=u.get('year');search();
