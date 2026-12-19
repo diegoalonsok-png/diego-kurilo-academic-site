@@ -63,3 +63,8 @@ table.hx-table th,table.hx-table td{border-bottom:1px solid #26364a;padding:7px 
 table.hx-table td:first-child{white-space:nowrap;color:#cfb27a}
 html[lang="es"] .hx-only-en{display:none!important}
 .hx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hx-commentary{max-width:860px;margin:36px auto 12px;padding:24px clamp(16px,4vw,32px);border-top:1px solid #2a3a4f;font:17px/1.7 "Iowan Old Style",Palatino,Georgia,serif;color:#dbe3ec}
+.hx-commentary h2{font:400 clamp(26px,3vw,34px)/1.2 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 10px;color:#e9eef5}
+.hx-commentary h3{font:600 12.5px/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfb27a;margin:26px 0 6px}
+.hx-commentary p{margin:0 0 12px}.hx-commentary .hx-lead{font-size:19px;color:#e9eef5}
+.hx-commentary table{font:14px/1.5 system-ui,sans-serif;margin:8px 0 14px}

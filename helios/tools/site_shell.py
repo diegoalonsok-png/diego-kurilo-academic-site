@@ -418,7 +418,7 @@ def footer_html(lang):
 def only(s, lang):
     """data-only="es" blocks stay (hidden) in the English source; data-only="en" blocks are removed from the Spanish copy."""
     if lang == 'en':
-        return re.sub(r'(<\w+)([^>]*\sdata-only="es")(?![^>]*\shidden)', r'\1 hidden\2', s)
+        return re.sub(r'<\w+[^>]*\sdata-only="es"[^>]*>', lambda m: m.group(0) if re.search(r'\shidden(?=[\s>=])', m.group(0)) else re.sub(r'^(<\w+)', r'\1 hidden', m.group(0)), s)
     while True:
         m = re.search(r'<(\w+)[^>]*\sdata-only="en"', s)
         if not m:
@@ -464,7 +464,7 @@ def apply(path, p):
     if p['slug'] in HAND_ES and dest.exists():
         # Spanish edition maintained by hand: refresh only the generated shell blocks.
         cur = dest.read_text(encoding='utf-8')
-        for a, b in (('<!--hx-head-->', '<!--/hx-head-->'), ('<!--hx-bar-->', '<!--/hx-bar-->'), ('<!--hx-foot-->', '<!--/hx-foot-->')):
+        for a, b in (('<!--hx-head-->', '<!--/hx-head-->'), ('<!--hx-bar-->', '<!--/hx-bar-->'), ('<!--hx-sources-->', '<!--/hx-sources-->'), ('<!--hx-foot-->', '<!--/hx-foot-->')):
             if a in cur and a in es:
                 cur = cur[:cur.index(a)] + es[es.index(a):es.index(b) + len(b)] + cur[cur.index(b) + len(b):]
         es = cur

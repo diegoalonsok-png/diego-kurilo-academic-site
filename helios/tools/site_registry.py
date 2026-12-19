@@ -104,6 +104,23 @@ REFS = {
  'nist-codata': 'Tiesinga, E., P. J. Mohr, D. B. Newell y B. N. Taylor. 2021. «CODATA Recommended Values of the Fundamental Physical Constants: 2018». <i>Reviews of Modern Physics</i> 93: 025010. <a href="https://doi.org/10.1103/RevModPhys.93.025010">doi:10.1103/RevModPhys.93.025010</a>.',
  'exoplanet-archive': 'NASA Exoplanet Science Institute. <i>NASA Exoplanet Archive</i>. IPAC/Caltech. <a href="https://exoplanetarchive.ipac.caltech.edu/">exoplanetarchive.ipac.caltech.edu</a>.',
  'starman-horizons': 'NASA/JPL Horizons, objeto −143205 (Tesla Roadster / Falcon Heavy, 2018-017A). <a href="https://ssd.jpl.nasa.gov/horizons/">ssd.jpl.nasa.gov/horizons</a>.',
+ 'price1974': 'Price, D. J. de S. 1974. «Gears from the Greeks: The Antikythera Mechanism — A Calendar Computer from ca. 80 B.C.». <i>Transactions of the American Philosophical Society</i>, n. s., 64 (7): 1–70.',
+ 'freeth2008': 'Freeth, T., A. Jones, J. M. Steele y Y. Bitsakis. 2008. «Calendars with Olympiad Display and Eclipse Prediction on the Antikythera Mechanism». <i>Nature</i> 454: 614–617. <a href="https://doi.org/10.1038/nature07130">doi:10.1038/nature07130</a>.',
+ 'freethjones2012': 'Freeth, T. y A. Jones. 2012. «The Cosmos in the Antikythera Mechanism». <i>ISAW Papers</i> 4. Nueva York: Institute for the Study of the Ancient World.',
+ 'freeth2014': 'Freeth, T. 2014. «Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine Known as the Antikythera Mechanism». <i>PLoS ONE</i> 9 (7): e103275. <a href="https://doi.org/10.1371/journal.pone.0103275">doi:10.1371/journal.pone.0103275</a>.',
+ 'carman2014': 'Carman, C. C. y J. Evans. 2014. «On the Epoch of the Antikythera Mechanism and Its Eclipse Predictor». <i>Archive for History of Exact Sciences</i> 68: 693–774.',
+ 'iversen2017': 'Iversen, P. A. 2017. «The Calendar on the Antikythera Mechanism and the Corinthian Family of Calendars». <i>Hesperia</i> 86 (1): 129–203.',
+ 'jones2017': 'Jones, A. 2017. <i>A Portable Cosmos: Revealing the Antikythera Mechanism, Scientific Wonder of the Ancient World</i>. Nueva York: Oxford University Press.',
+ 'meritt1961': 'Meritt, B. D. 1961. <i>The Athenian Year</i>. Sather Classical Lectures 32. Berkeley: University of California Press.',
+ 'pritchett1947': 'Pritchett, W. K. y O. Neugebauer. 1947. <i>The Calendars of Athens</i>. Cambridge (Massachusetts): Harvard University Press.',
+ 'trumpy1997': 'Trümpy, C. 1997. <i>Untersuchungen zu den altgriechischen Monatsnamen und Monatsfolgen</i>. Heidelberg: Winter.',
+ 'evans-berggren2006': 'Evans, J. y J. L. Berggren. 2006. <i>Geminos’s Introduction to the Phenomena: A Translation and Study of a Hellenistic Survey of Astronomy</i>. Princeton: Princeton University Press.',
+ 'lehoux2007': 'Lehoux, D. 2007. <i>Astronomy, Weather, and Calendars in the Ancient World: Parapegmata and Related Texts in Classical and Near-Eastern Societies</i>. Cambridge: Cambridge University Press.',
+ 'hannah2009': 'Hannah, R. 2009. <i>Time in Antiquity</i>. Londres y Nueva York: Routledge.',
+ 'winter2013': 'Winter, E. 2013. <i>Zeitzeichen: Zur Entwicklung und Verwendung antiker Zeitmesser</i>. 2 vols. Berlín y Boston: De Gruyter.',
+ 'talbert2017': 'Talbert, R. J. A. 2017. <i>Roman Portable Sundials: The Empire in Your Hand</i>. Nueva York: Oxford University Press.',
+ 'toomer1984': 'Toomer, G. J., trad. 1984. <i>Ptolemy’s Almagest</i>. Londres: Duckworth.',
+ 'christesen2007': 'Christesen, P. 2007. <i>Olympic Victor Lists and Ancient Greek History</i>. Cambridge: Cambridge University Press.',
  'wilkinson2019': 'Wilkinson, M. D. et al. 2016. «The FAIR Guiding Principles for Scientific Data Management and Stewardship». <i>Scientific Data</i> 3: 160018. <a href="https://doi.org/10.1038/sdata.2016.18">doi:10.1038/sdata.2016.18</a>.',
 }
 
@@ -247,17 +264,17 @@ page('ancient-calendars.html', 'historico', 'Egipto y Mesopotamia', 'Calendarios
      note='Horizonte plano, altura del observador de 0 m, refracción estándar para la estrella y ΔT según el modelo de Astronomy Engine. Antes del año astronómico −1999 la estimación de ΔT extrapola el intervalo del canon de NASA. El polvo, la extinción, el relieve y la agudeza visual pueden desplazar la primera visibilidad. Los ejemplos de los textos antiguos son independientes de esta simulación.', lastmod='2026-12-19')
 page('greek-calendar.html', 'historico', 'Calendarios griegos', 'Calendarios griegos locales | HELIOS',
      'Comparación de meses de Atenas, Delos, Delfos y del mecanismo de Anticitera, sin convertir días ni suponer comienzos de año idénticos.',
-     ['samuel1972', 'hannah2005', 'freeth2006'], 'Alineación relativa de meses según la bibliografía especializada; no es una conversión día a día.')
+     ['samuel1972', 'hannah2005', 'freeth2006', 'meritt1961', 'pritchett1947', 'trumpy1997', 'evans-berggren2006', 'iversen2017', 'bickerman1980', 'lehoux2007'], 'Alineación relativa de meses según la bibliografía especializada; no es una conversión día a día.')
 page('olympia.html', 'historico', 'Olimpiadas', 'Olimpiadas griegas: cronología desde 776 a. C. | HELIOS',
      'Conversión de años históricos a la era olímpica convencional, que comienza en 776 a. C., con sus límites documentales.',
-     ['samuel1972', 'bickerman1980'], 'La era olímpica es una convención cronográfica posterior; la herramienta sitúa un año en el ciclo, no fecha un festival concreto.')
+     ['samuel1972', 'bickerman1980', 'christesen2007', 'freeth2008', 'hannah2005'], 'La era olímpica es una convención cronográfica posterior; la herramienta sitúa un año en el ciclo, no fecha un festival concreto.')
 page('antikythera.html', 'historico', 'Mecanismo de Anticitera', 'Mecanismo de Anticitera y ciclos astronómicos | HELIOS',
      'Modelo didáctico del mecanismo de Anticitera: diales metónico, de saros y olímpico, con las relaciones de engranajes publicadas.',
-     ['freeth2006', 'freeth2021', 'evans1998'],
+     ['freeth2006', 'freeth2021', 'evans1998', 'price1974', 'freeth2008', 'freeth2014', 'freethjones2012', 'carman2014', 'iversen2017', 'jones2017'],
      'Las relaciones de engranajes siguen las reconstrucciones publicadas por Freeth et al. (2006, 2021); la animación es un modelo, no una réplica mecánica.')
 page('gnomonica.html', 'historico', 'Gnomónica', 'Gnomónica: relojes de sol y sombras | HELIOS',
      'Geometría del gnomon y de los relojes de sol antiguos: sombras, horas temporales y declinación solar, con referencia al libro IX de Vitruvio.',
-     ['gibbs1976', 'vitruvius', 'evans1998', 'meeus'], 'Geometría ideal del gnomon sobre plano horizontal; la declinación solar se introduce o se calcula para la fecha.')
+     ['gibbs1976', 'vitruvius', 'evans1998', 'meeus', 'hannah2009', 'winter2013', 'talbert2017', 'toomer1984'], 'Geometría ideal del gnomon sobre plano horizontal; la declinación solar se introduce o se calcula para la fecha.')
 page('sextant.html', 'historico', 'Sextante y navegación', 'Sextante histórico y astronomía de posición | HELIOS',
      'Reducción de alturas observadas con sextante: corrección de índice, depresión del horizonte, refracción y recta de altura.',
      ['bowditch', 'meeus', 'simbad', 'astronomy-engine', 'usno-celnav'], 'Se usan 21 posiciones estelares J2000 precargadas y efemérides topocéntricas de Astronomy Engine. El modelo de refracción de Sæmundsson se evalúa sobre la altura geométrica y se invierte por bisección entre 3° y 90°. El ajuste local utiliza mínimos cuadrados sobre las rectas de altura. SIMBAD se ofrece como referencia.', lastmod='2026-12-18')
