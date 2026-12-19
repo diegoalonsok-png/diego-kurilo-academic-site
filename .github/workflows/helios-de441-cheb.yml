@@ -30,7 +30,7 @@ jobs:
       - name: Fit Chebyshev series to DE441
         run: python3 helios/tools/build_de441_cheb.py
       - name: Check evaluator against archived JPL Horizons vectors
-        run: node helios/tests/de441-horizons.cjs
+        run: DE441_DEBUG=1 node helios/tests/de441-horizons.cjs
       - name: Publish
         run: |
           git config user.name 'github-actions[bot]'
