@@ -69,7 +69,10 @@
   /** Replace the planetary theory inside an Astronomy Engine J2000 vector (AU) for body at time t. */
   function correct(A, body, t, vec) {
     const jd = t.tt + J2000; if (!covered(jd) || !ready(jd)) return null;
-    const e = body === 'Moon' ? A.GeoMoon(t) : A.GeoVector(A.Body[body], t, false), d = geo(body, jd);
+    if (!(body in NAMES)) return null;
+    // Astronomy Engine's GeoMoon is geometric (no light time); compare it with the geometric DE441 Moon, so that
+    // the light-time and aberration handling of the caller's apparent vector is not counted twice.
+    const e = body === 'Moon' ? A.GeoMoon(t) : A.GeoVector(A.Body[body], t, false), d = body === 'Moon' ? evalBody('moon', jd) : geo(body, jd);
     return {x: vec.x + d[0] - e.x, y: vec.y + d[1] - e.y, z: vec.z + d[2] - e.z, t: vec.t};
   }
   const api = {init, ensure, ready, covered, geo, earth, evalBody, correct, centuryOf, get manifest() { return manifest; }};
