@@ -2,7 +2,7 @@
 
 Reads the official DE441 SPK files (JPL SSD), evaluates barycentric positions (ICRF, km, TDB)
 and refits each body with Chebyshev polynomials over equal sub-intervals of one Julian century
-(36 525 d). One binary file per century: helios/data/de441/c<k>.bin, k = −50 … 9, where century
+(36 525 d). One binary file per century: helios/data/de441/c<k>.bin, k = −51 … 10, where century
 k covers JD(TDB) 2451545 + 36525·k … +36525. Coefficients are little-endian float32, ordered
 body → segment → axis (x, y, z) → coefficient. The manifest lists the layout and the fit error
 measured against DE441 at points between the fitting nodes.
@@ -26,12 +26,12 @@ EMRAT = 81.30056907419062  # Earth/Moon mass ratio of DE440/DE441 (Park et al. 2
 BODIES = [
     ('sun',     [(0, 10)],          285, 9),
     ('emb',     [(0, 3)],           571, 13),
-    ('mercury', [(0, 1)],           571, 13),
+    ('mercury', [(0, 1)],          1141, 15),
     ('venus',   [(0, 2)],           285, 12),
     ('mars',    [(0, 4)],           285, 11),
     ('jupiter', [(0, 5)],            71, 9),
     ('saturn',  [(0, 6)],            36, 9),
-    ('moon',    [(3, 301), (-3, 399)], 1141, 15),
+    ('moon',    [(3, 301), (-3, 399)], 2283, 16),
 ]
 
 def fetch():
@@ -99,7 +99,7 @@ def main():
         'century_origin_jd': J2000, 'century_days': CENT, 'emrat': EMRAT,
         'layout': [{'name': n, 'segments': s, 'coefficients': c} for n, _, s, c in BODIES],
         'files': {}, 'max_fit_error_km': {}}
-    for k in range(-50, 10):
+    for k in range(-51, 11):
         data, errs = fit_century(kernels, k)
         fn = f'c{k}.bin'
         with open(os.path.join(OUT, fn), 'wb') as f:
