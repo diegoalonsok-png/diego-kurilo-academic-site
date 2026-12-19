@@ -2,12 +2,14 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
 const D = require('../helios-de441.js');
-const dir = path.join(__dirname, '../data'), ids = {10: 'Sun', 301: 'Moon', 199: 'Mercury', 299: 'Venus', 4: 'Mars', 5: 'Jupiter', 6: 'Saturn'};
+const dir = path.join(__dirname, '../data'), ids = {10: 'Sun', 301: 'Moon', 199: 'Mercury', 299: 'Venus', 4: 'Mars', 5: 'Jupiter', 6: 'Saturn', 7: 'Uranus', 8: 'Neptune', 9: 'Pluto'};
 const sep = (a, b) => { const na = Math.hypot(...a), nb = Math.hypot(...b); const x = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; return Math.atan2(Math.hypot(...x)/(na*nb), (a[0]*b[0]+a[1]*b[1]+a[2]*b[2])/(na*nb)) * 206264.806; };
 (async () => {
   await D.init({base: path.join(dir, 'de441') + '/', fetch: async f => ({ok: true, json: async () => JSON.parse(fs.readFileSync(f, 'utf8')), arrayBuffer: async () => { const b = fs.readFileSync(f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); }})});
   const out = {}; let worst = 0;
   for (const [id, name] of Object.entries(ids)) {
+    if (!D.has(name)) { console.log('skip', name, '(not in this build)'); continue; }
+    if (!fs.existsSync(path.join(dir, 'de441-ancient', id + '.json'))) { console.error('No Horizons reference for', name); process.exit(1); }
     const s = JSON.parse(fs.readFileSync(path.join(dir, 'de441-ancient', id + '.json'), 'utf8'));
     const r = JSON.parse(s.raw).result, rows = r.slice(r.indexOf('$$SOE') + 5, r.indexOf('$$EOE')).trim().split('\n').map(l => l.split(',').map(x => x.trim()));
     let m = 0;

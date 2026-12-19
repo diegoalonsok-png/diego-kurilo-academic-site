@@ -8,7 +8,7 @@ body → segment → axis (x, y, z) → coefficient. The manifest lists the layo
 measured against DE441 at points between the fitting nodes.
 
 Bodies: SSB-centred Sun (10), Earth–Moon barycentre (3), Mercury (1), Venus (2), Mars (4),
-Jupiter (5) and Saturn (6) system barycentres; geocentric Moon (301 − 399).
+Jupiter (5), Saturn (6), Uranus (7), Neptune (8) and Pluto (9) system barycentres; geocentric Moon (301 − 399).
 """
 import json, math, os, sys, urllib.request, hashlib
 import numpy as np
@@ -32,6 +32,10 @@ BODIES = [
     ('jupiter', [(0, 5)],            71, 9),
     ('saturn',  [(0, 6)],            36, 9),
     ('moon',    [(3, 301), (-3, 399)], 2283, 16),
+    # appended after the Moon so that the layout of the earlier bodies is unchanged
+    ('uranus',  [(0, 7)],            18, 9),
+    ('neptune', [(0, 8)],            12, 9),
+    ('pluto',   [(0, 9)],            12, 9),
 ]
 
 def fetch():
