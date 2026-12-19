@@ -140,6 +140,9 @@ page('index.html', 'home', 'Inicio', 'HELIOS · Laboratorio de astronomía compu
 page('autor.html', 'autor', 'Autor y cita', 'Autor, versión, registro de cambios y cita de HELIOS',
      'Autoría, versión 3.0.0, registro de cambios, licencia y forma recomendada de citar HELIOS, laboratorio independiente de astronomía computacional de Diego Kurilo.',
      ['sofa', 'wilkinson2019'], '', in_menu=False, sources=False)
+page('privacy.html', 'autor', 'Privacidad', 'Privacidad y estadísticas de visitas | HELIOS',
+     'Qué datos trata HELIOS: estadísticas anónimas de visitas con Google Analytics 4, alojamiento en Cloudflare y GitHub, y los servicios astronómicos externos que consultan algunos módulos.',
+     [], '', in_menu=False, sources=False, lastmod='2026-12-19')
 page('anexo.html', 'anexo', 'Anexo · Tierra y vuelos espaciales', 'Anexo: Tierra y vuelos espaciales | HELIOS',
      'Herramientas complementarias fuera del núcleo astronómico de HELIOS: satélites, sondas, cámaras espaciales, geofísica y meteorología, con sus fuentes institucionales.',
      [], '', in_menu=False, sources=False)
@@ -328,7 +331,7 @@ LABELS_ES = {'metodo': 'Método', 'autor': 'Autor y cita', 'anexo': 'Anexo', 'an
              'sources': 'Fuentes, método y límites', 'm': 'Método', 'l': 'Límites', 'b': 'Bibliografía y datos', 'c': 'Cómo citar este módulo',
              'accessed': 'consultado el …', 'see': 'DOI: <a href="https://doi.org/10.5281/zenodo.25309150">10.5281/zenodo.25309150</a>.',
              'in': 'En', 'version': 'versión', 'author_cite': 'Autor, versión y cita', 'code': 'Código fuente',
-             'noads': 'Sin publicidad. <a style="display:inline" href="privacy.html#es">Privacidad</a>.', 'legal_role': 'arquitecto con orientación en urbanismo',
+             'noads': 'Sin publicidad. <a style="display:inline" href="privacy.html">Privacidad</a>.', 'legal_role': 'arquitecto con orientación en urbanismo',
              'license': 'Textos bajo CC BY 4.0; código según el repositorio', 'lang_switch': 'English', 'lang_switch_label': 'Read in English'}
 
 EN = {
@@ -346,6 +349,7 @@ EN = {
    'The home demonstration computes the visible sky for a place and date: each star is propagated from its catalogue epoch with proper motion, parallax and radial velocity; Vondrák et al. (2011) precession and IAU 2000B nutation are applied; planets and the Moon come from Astronomy Engine. Earth rotation uses IERS UT1 from 1973 onwards and, for earlier dates, the Espenak and Meeus (2006) ΔT, whose uncertainty is shown on screen.', ''),
  'autor.html': ('Author & citation', 'Author, version, change log and citation of HELIOS',
    'Authorship, version 3.0.0, change log, licence and recommended citation of HELIOS, an independent computational astronomy laboratory by Diego Kurilo.', '', ''),
+ 'privacy.html': ('Privacy', 'Privacy and visit statistics | HELIOS', 'What data HELIOS processes: anonymous visit statistics with Google Analytics 4, hosting on Cloudflare and GitHub, and the external astronomical services queried by some modules.', '', ''),
  'anexo.html': ('Annex · Earth and spaceflight', 'Annex: Earth and spaceflight | HELIOS',
    'Complementary tools outside the astronomical core of HELIOS: satellites, probes, space cameras, geophysics and weather, with their institutional sources.', '', ''),
  'planetario.html': ('Planetarium & ephemerides', 'Planetarium and ephemerides | HELIOS',

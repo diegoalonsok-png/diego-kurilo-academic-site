@@ -102,7 +102,7 @@ window.HELIOS_EN={
   "Perfil": "Side",
   "Isométrica": "Isometric",
   "Exportar vectores 3D": "Export 3D vectors",
-  "Arrastrá para rotar · rueda para acercar o alejar · selecciona un planeta para ver su posición y velocidad. La escala lineal preserva las proporciones del modelo tridimensional; el tamaño de cada marcador es simbólico.": "Drag to rotate, scroll to zoom, and select a planet for position and velocity. Linear scale preserves model proportions; marker sizes are symbolic.",
+  "Arrastra para rotar · rueda para acercar o alejar · selecciona un planeta para ver su posición y velocidad. La escala lineal preserva las proporciones del modelo tridimensional; el tamaño de cada marcador es simbólico.": "Drag to rotate, scroll to zoom, and select a planet for position and velocity. Linear scale preserves model proportions; marker sizes are symbolic.",
   "03 / Buscar astros y constelaciones": "03 / Search celestial objects and constellations",
   "Los objetos bajo el horizonte no aparecen en el mapa local; se pueden consultar en la ficha o en el mapa ecuatorial.": "Objects below the horizon are omitted from the local sky, but remain available in the object details and equatorial map.",
   "04 / Tierra · día y noche": "04 / Earth · day and night",
@@ -396,7 +396,7 @@ Object.assign(window.HELIOS_EN,{
   "Sur": "South",
   "Oeste": "West",
   "PANORAMA 360° · 0–90°": "360° PANORAMA · 0–90°",
-  "Arrastrá para mirar alrededor. Panorama 360° muestra el hemisferio visible completo, del horizonte al cenit. El terreno es un horizonte ideal, no un paisaje geográfico real.": "Drag to look around. The 360° panorama displays the complete visible hemisphere, from horizon to zenith. The ground is an ideal horizon, not a geographical landscape.",
+  "Arrastra para mirar alrededor. Panorama 360° muestra el hemisferio visible completo, del horizonte al cenit. El terreno es un horizonte ideal, no un paisaje geográfico real.": "Drag to look around. The 360° panorama displays the complete visible hemisphere, from horizon to zenith. The ground is an ideal horizon, not a geographical landscape.",
   "Vista topocéntrica desde el suelo. La dirección y altura de los astros se calculan para la fecha y coordenadas elegidas. Brillo atmosférico y suelo esquemáticos; tamaños simbólicos. No es una fotografía ni predice visibilidad real con clima, relieve o contaminación lumínica.": "Topocentric ground-level view. Object directions and altitudes are computed for the selected date and coordinates. Atmospheric brightness and ground are schematic; marker sizes are symbolic. Not a photograph or a prediction of actual visibility accounting for weather, terrain or light pollution."
 });
 

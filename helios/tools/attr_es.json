@@ -1,0 +1,10 @@
+{
+ "aria-label=\"Interactive sky map\"": "aria-label=\"Mapa interactivo del cielo\"",
+ "aria-label=\"Selectable Earth map\"": "aria-label=\"Mapa terrestre seleccionable\"",
+ "aria-label=\"Additional instruments\"": "aria-label=\"Instrumentos adicionales\"",
+ "aria-label=\"Research\"": "aria-label=\"Research / Investigación\"",
+ "aria-label=\"Projection\"": "aria-label=\"Projection / Proyección\"",
+ "aria-label=\"Jupiter planetary atlas\"": "aria-label=\"Jupiter planetary atlas / Atlas planetario de Júpiter\"",
+ "alt=\"Io · Galileo · PIA02308\"": "alt=\"Ío · Galileo · PIA02308\"",
+ "The interactive planetarium requires JavaScript. <a class=\"hx-only-en\" href=\"es/planetario.html\" hreflang=\"es\" lang=\"es\">Planetario en español</a> · <a href=\"methodology.html\">Methods and sources</a>.": "El planetario interactivo requiere JavaScript. <a href=\"methodology.html\">Métodos y fuentes</a>."
+}

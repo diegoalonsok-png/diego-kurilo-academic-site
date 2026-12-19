@@ -44,6 +44,7 @@ https://helios-sky.org/es/observatories
 https://helios-sky.org/es/olympia
 https://helios-sky.org/es/planetario
 https://helios-sky.org/es/planets
+https://helios-sky.org/es/privacy
 https://helios-sky.org/es/radiation
 https://helios-sky.org/es/radio
 https://helios-sky.org/es/research

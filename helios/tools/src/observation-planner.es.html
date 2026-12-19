@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="observation.css?v=1">
 </head><body><main id="hx-main"><div id="planner-page">
 <h1>Planificador de observación astronómica</h1>
-<p>Calculá las ventanas geométricas de observación de un objetivo desde un lugar terrestre. Compará altura, crepúsculo, masa de aire y Luna; descargá las muestras y el plan reproducible completo.</p>
+<p>Calcula las ventanas geométricas de observación de un objetivo desde un lugar terrestre. Compara altura, crepúsculo, masa de aire y Luna; descarga las muestras y el plan reproducible completo.</p>
 <form id="plannerForm"><div class="op-layout">
 <div class="op-card"><h2>Lugar de observación</h2>
 <label>Observatorio de referencia<select id="observerPreset"><option value="custom">Coordenadas propias</option></select></label>
 <div class="op-fields"><label>Latitud ° (norte +)<input id="latObs" type="number" value="-31.7986" min="-90" max="90" step="any" required></label><label>Longitud ° (este +)<input id="lonObs" type="number" value="-69.2956" min="-180" max="180" step="any" required></label><label>Altitud (m)<input id="heightObs" type="number" value="2552" min="-500" max="9000" step="any" required></label></div><p id="siteInfo" class="op-note"></p></div>
 <div class="op-card"><h2>Objetivo</h2><label>Objeto o dirección<select id="targetPreset"><option value="m42" selected>M42 · Nebulosa de Orión</option><option value="m31">M31 · Andrómeda</option><option value="m45">M45 · Pléyades</option><option value="omega">NGC 5139 · Omega Centauri</option><option value="tuc">NGC 104 · 47 Tucanae</option><option value="custom">Coordenadas propias J2000</option><option value="Moon">Luna</option><option value="Mercury">Mercurio</option><option value="Venus">Venus</option><option value="Mars">Marte</option><option value="Jupiter">Júpiter</option><option value="Saturn">Saturno</option><option value="Uranus">Urano</option><option value="Neptune">Neptuno</option></select></label>
 <div id="fixedFields" class="op-fields"><label>Ascensión recta J2000 (h)<input id="raObs" type="number" value="5.588" min="0" max="23.999999" step="any" required></label><label>Declinación J2000 (°)<input id="decObs" type="number" value="-5.391" min="-90" max="90" step="any" required></label></div>
-<p id="targetInfo" class="op-note"></p><p class="op-note">Para coordenadas precisas de catálogo consultá <a href="https://simbad.cds.unistra.fr/simbad/" target="_blank" rel="noopener">SIMBAD</a> o <a href="stellar.html">Gaia DR3</a>.</p></div>
+<p id="targetInfo" class="op-note"></p><p class="op-note">Para coordenadas precisas de catálogo consulta <a href="https://simbad.cds.unistra.fr/simbad/" target="_blank" rel="noopener">SIMBAD</a> o <a href="stellar.html">Gaia DR3</a>.</p></div>
 <div class="op-card"><h2>Intervalo temporal · UTC</h2>
 <div class="op-fields"><label>Inicio (UTC)<input id="startObs" type="datetime-local" required></label><label>Final (UTC)<input id="endObs" type="datetime-local" required></label></div>
 <div class="op-fields"><label>Cadencia de muestreo<select id="stepObs"><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select></label><label>Intervalo rápido<button type="button" id="setDay">24 horas desde el inicio</button></label></div>

@@ -503,7 +503,7 @@ def sitemap():
             rows.append(f"  <url><loc>{loc}</loc><lastmod>{q['lastmod']}</lastmod><priority>{pr:.1f}</priority>{alt}</url>")
             urls.append(loc)
     # Standalone static module (not in the registry): Cosmic Nucleogenesis.
-    for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology', 0.6), ('privacy', 0.3)):
+    for extra, pr in (('nucleogenesis/', 0.8), ('nucleogenesis/stellar-chronology', 0.6)):
         rows.append(f'  <url><loc>{BASE}{extra}</loc><lastmod>{RELEASE_DATE}</lastmod><priority>{pr:.1f}</priority></url>')
         urls.append(BASE + extra)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
