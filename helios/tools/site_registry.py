@@ -16,6 +16,15 @@ OG_IMAGE = BASE + 'assets/og/helios-og.png'
 # Bibliografía (Chicago, autor-fecha abreviado).  Solo obras verificables.
 # ---------------------------------------------------------------------------
 REFS = {
+ 'eg-time': 'The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/essays/telling-time-in-ancient-egypt">Telling Time in Ancient Egypt</a>. <i>Heilbrunn Timeline of Art History</i>.',
+ 'eg-ucl': 'University College London. <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/calendar.html">The Egyptian – Coptic calendar</a>. <i>Digital Egypt for Universities</i>.',
+ 'eg-jones': 'Jones, A. 1997. <a href="https://archive.nyu.edu/jspui/bitstream/2451/48015/2/Jones%201997%20Reconstructed%20Macedonian%20and%20Egyptian%20ZPE.pdf">On the Reconstructed Macedonian and Egyptian Lunar Calendars</a>. <i>Zeitschrift für Papyrologie und Epigraphik</i>.',
+ 'eg-sirius': 'Gautschy, R. <a href="https://www.gautschy.ch/~rita/archast/sirius/siriuseng.htm">Sirius</a>. <a href="https://edoc.unibas.ch/entities/publication/29a0fb89-9a08-4638-88a1-bf8dfb4469f5">Der Stern Sirius im Alten Ägypten</a>. Universität Basel.',
+ 'eg-imcce': 'IMCCE, Observatoire de Paris. <a href="https://promenade.imcce.fr/en/pages6/724.html">Heliacal rise of Sirius</a>.',
+ 'ur-firth': 'Firth, R. 2016. <a href="https://cdli.earth/articles/cdlj/2016-1">Synchronization of the Drehem, Nippur, and Umma Calendars During the Latter Part of Ur III</a>. <i>Cuneiform Digital Library Journal</i> 2016 (1), §§ 1.2, 2.4–2.7.',
+ 'bab-months': 'Van Gent, R. H. Utrecht University. <i>The Babylonian Calendar</i>. <a href="https://webspace.science.uu.nl/~gent0113/babylon/babycal_introduction.htm">Introduction</a> · <a href="https://webspace.science.uu.nl/~gent0113/babylon/babycal_months.htm">Months and intercalations</a>.',
+ 'bab-chal': '<i>Encyclopædia Iranica</i>. <a href="https://www.iranicaonline.org/articles/chaldeans-kaldu-west-semitic-tribes/">Chaldeans</a> · <a href="https://www.iranicaonline.org/articles/berossus-babylonian-4th-3rd-century-priest-chronicler-whose-work-has-some-bearing-on-iranian-history/">Berossus</a>.',
+ 'bab-vit': 'Vitruvius. <i>De architectura</i> IX.8.1. <a href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.1">Vitruvius Digital Library</a> · <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/9*.html#8">LacusCurtius</a>.',
  'kasten1989': 'Kasten, F. and A. T. Young. 1989. Revised optical air mass tables and approximation formula. <i>Applied Optics</i> 28 (22): 4735–4738. <a href="https://doi.org/10.1364/AO.28.004735">doi:10.1364/AO.28.004735</a>.',
  'astroplan': 'Astroplan documentation. <a href="https://astroplan.readthedocs.io/en/latest/tutorials/constraints.html">Defining Observing Constraints</a>.',
  'goodman2010': 'Goodman, J. y J. Weare. 2010. «Ensemble Samplers with Affine Invariance». <i>Communications in Applied Mathematics and Computational Science</i> 5 (1): 65–80. <a href="https://doi.org/10.2140/camcos.2010.5.65">doi:10.2140/camcos.2010.5.65</a>.',
@@ -228,6 +237,11 @@ page('roman-calendar.html', 'historico', 'Calendario romano', 'Calendarium Roman
      'Calendas, nonas e idus, años consulares y ab urbe condita, y un catálogo de acontecimientos con su grado de certeza documental.',
      ['feeney2007', 'samuel1972', 'bickerman1980', 'hannah2005'],
      'Las fechas se expresan en calendario juliano proléptico; las anteriores a la reforma de 46 a. C. se señalan como aproximadas, porque la intercalación republicana no es reconstruible con exactitud.')
+page('ancient-calendars.html', 'historico', 'Egipto y Mesopotamia', 'Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia | HELIOS',
+     'Recorre el año egipcio, calcula el orto helíaco de Sirio en cinco lugares del Nilo y compara los calendarios de Sumer y la tradición caldea de Babilonia.',
+     ['eg-time','eg-ucl','eg-jones','eg-sirius','eg-imcce','ur-firth','bab-months','bab-chal','bab-vit','hip2007','vondrak2011','mccarthy2003','astronomy-engine','espenak2006'],
+     'El ordinal civil empieza en 1. Cada mes regular suma 30 días. Las comparaciones usan una lunación media de 29,530589 días y un año trópico medio de 365,24219 días. Para Sirio se propaga HIP 32349 desde J1991,25 con movimiento propio, velocidad radial, paralaje y aberración anual. Se aplican precesión de Vondrák y nutación IAU 2000B. Se busca por bisección la hora a la que Sirio alcanza la altura aparente elegida y se evalúa la altura geométrica del centro del Sol. Se comprueban dos amaneceres consecutivos entre junio y agosto julianos.',
+     note='Horizonte plano, altura del observador de 0 m, refracción estándar para la estrella y ΔT según el modelo de Astronomy Engine. Antes del año astronómico −1999 la estimación de ΔT extrapola el intervalo del canon de NASA. El polvo, la extinción, el relieve y la agudeza visual pueden desplazar la primera visibilidad. Los ejemplos de los textos antiguos son independientes de esta simulación.', lastmod='2026-12-19')
 page('greek-calendar.html', 'historico', 'Calendarios griegos', 'Calendarios griegos locales | HELIOS',
      'Comparación de meses de Atenas, Delos, Delfos y del mecanismo de Anticitera, sin convertir días ni suponer comienzos de año idénticos.',
      ['samuel1972', 'hannah2005', 'freeth2006'], 'Alineación relativa de meses según la bibliografía especializada; no es una conversión día a día.')
@@ -292,7 +306,7 @@ for s, m, t, d, r, me in ANNEX_PAGES:
 
 REDIRECTS = {'planetario-virtual.html': 'planetario.html', 'stellarium-web.html': 'sky.html', 'traffic.html': 'anexo.html',
              'sundials.html': 'horologia.html', 'analemma.html': 'horologia.html', 'solar-arcs.html': 'horologia.html',
-             'ancient-clocks.html': 'horologia.html', 'ancient-calendars.html': 'roman-calendar.html'}
+             'ancient-clocks.html': 'horologia.html'}
 
 # ---------------------------------------------------------------------------
 # English edition (default).  slug: (menu, title, description, method, limits)
@@ -405,3 +419,8 @@ EN['horologia.html'] = ('Sundials & Roman hours', 'Horologia: sundials, the anal
    'The apparent position of the Sun (Astronomy Engine, standard refraction) is computed for the place and date, in the Julian or Gregorian calendar. The shadow tip of a vertical gnomon on a horizontal plane is projected every 5 minutes on the solstices and the equinox of the year; temporal hours divide the interval from sunrise to sunset (upper limb, −0.833°) into twelve equal parts. The equation of time is apparent minus mean solar time.',
    'Ideal horizontal plane and point gnomon; spherical (scaphe) and declining vertical dials are not modelled. Before 1600 mean-time clock readings depend on ΔT; the solar geometry (declination) does not.')
 DEV_EN = 'Module in preparation: the interface is published for testing and is not part of the academic edition. Its results should not be cited.'
+
+EN['ancient-calendars.html'] = ('Egypt and Mesopotamia', 'Calendars of Egypt and Mesopotamia · Sothis, Sumer and Babylon | HELIOS',
+    'Explore the Egyptian year, estimate the heliacal rising of Sirius at five sites along the Nile and compare local Sumerian calendars with Babylonian and Chaldean traditions.',
+    'Civil day numbers start at 1. Each regular month adds 30 days. Comparisons use a mean lunation of 29.530589 days and a mean tropical year of 365.24219 days. HIP 32349 is propagated from J1991.25 with proper motion, radial velocity, parallax and annual aberration. Vondrák precession and IAU 2000B nutation are applied. Bisection locates the time when Sirius reaches the chosen apparent altitude. The geometric altitude of the centre of the Sun is then evaluated. Two consecutive mornings between June and August in the Julian calendar bracket each crossing.',
+    'Flat horizon, observer at 0 m, standard stellar refraction and the Astronomy Engine model of ΔT. Before astronomical year −1999 the ΔT estimate extrapolates beyond the NASA canon. Dust, extinction, terrain and visual acuity may shift first visibility. Textual examples are independent of the simulation.')

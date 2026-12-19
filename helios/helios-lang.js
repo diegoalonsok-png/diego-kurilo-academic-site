@@ -28,6 +28,25 @@
   window.HeliosLanguage = lang;
   document.documentElement.lang = lang;
 
+  // Older editions of the shared header predate the calendars page.
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.querySelector('.hx-menu a[href$="greek-calendar.html"]')?.parentElement;
+    if (menu && !menu.querySelector('a[href*="ancient-calendars"]')) {
+      const a = document.createElement('a');
+      const greek = menu.querySelector('a[href$="greek-calendar.html"]');
+      a.href = new URL('ancient-calendars.html', greek.href).href;
+      a.textContent = es ? 'Egipto y Mesopotamia' : 'Egypt and Mesopotamia';
+      greek.before(a);
+    }
+    // Spanish pages use a parent <base> for assets. Local anchors stay here.
+    if (es && document.querySelector('base')) {
+      for (const a of document.querySelectorAll('a[href^="#"]')) {
+        const target = a.getAttribute('href').slice(1);
+        if (target && document.getElementById(target)) a.href = new URL('#'+target,location.href).href;
+      }
+    }
+  });
+
   // Keep GitHub Pages file paths intact. On the custom domain use the final URL
   // directly, including when a visitor has a previous offline worker installed.
   if (here.hostname === 'helios-sky.org' || here.hostname === 'www.helios-sky.org') {

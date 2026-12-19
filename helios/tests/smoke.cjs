@@ -55,7 +55,9 @@ async function checkSpanishLessons(page) {
     assert.deepEqual([...urls].sort(),[...links].sort());
     const mainSitemap=fs.readFileSync('sitemap.xml','utf8');
     const siteLinks=[...mainSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.includes('/helios/')).map(u=>('https://helios-sky.org/'+u.split('/helios/')[1]).replace(/\.html$/,''));
-    assert.deepEqual([...siteLinks].sort(),[...links].sort());
+    // The academic site's root sitemap must not submit copies of HELIOS.
+    assert.deepEqual(siteLinks,[]);
+    assert.ok(links.every(u=>new URL(u).origin==='https://helios-sky.org'));
   });
   for(const link of links) await test('sitemap '+new URL(link).pathname,async()=>{
     const path=new URL(link).pathname.slice(1);
@@ -133,7 +135,7 @@ async function checkSpanishLessons(page) {
       const pre=lang==='es'?'es/':'';
       await page.goto(root+pre+'sextant.html',{waitUntil:'domcontentloaded'});
       assert.match(await page.locator('h1').innerText(),lang==='es'?/Sextante histórico/:/Historical sextant/);
-      await page.locator('#utc').fill('2026-12-19T02:00:00');
+      await page.locator('#utc').fill('2026-12-19T02:00');
       await page.locator('#apply').click();
       for(let n=1;n<=2;n++){
         await page.locator('#prepare').click();
@@ -559,6 +561,25 @@ async function checkSpanishLessons(page) {
     await extra.locator('#file').setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from('invalid')});
     await extra.waitForFunction(()=>document.getElementById('status').textContent.includes('Previous catalogue retained'));
     assert.match(await extra.locator('#gaiaAnalysisStatus').innerText(),/BP\/RP: 2/);
+  });
+  for(const edition of ['es/',''])await test('Sothis, rites and chronology '+(edition||'en'),async()=>{
+    await extra.goto(new URL(edition+'ancient-calendars.html',root).href);
+    assert.equal(await extra.locator('#sky-results tbody tr').count(),5);
+    assert.equal(await extra.locator('#month-table .glyph').count(),12);
+    assert.equal(await extra.locator('#cart-list button').count(),76);
+    await extra.locator('#holy [data-day="365"]').click();
+    assert.equal(await extra.locator('#civil-month').inputValue(),'13');
+    assert.equal(await extra.locator('#civil-day').inputValue(),'5');
+    await extra.locator('#see-date').click();
+    assert.match(await extra.locator('#hits').innerText(),/Neftis|Nephthys/);
+    await extra.locator('[data-find="amarna"]').click();
+    assert.match(await extra.locator('#hits').innerText(),/IV Peret 13/);
+    await extra.locator('[data-find="birth"]').click();
+    assert.match(await extra.locator('#hits').innerText(),/Hemsuf/);
+    await extra.locator('[data-bday="2100-09-12"]').click();
+    assert.match(await extra.locator('#compare').innerText(),/1 Thout 1817/);
+    await extra.locator('#site').selectOption('thebes');
+    assert.match(await extra.locator('#sky-message').innerText(),/13 jul/i);
   });
   await extra.close();
   await browser.close();
