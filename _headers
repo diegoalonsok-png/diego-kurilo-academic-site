@@ -1,0 +1,21 @@
+# Cloudflare Pages response headers. Scope: HELIOS only (helios/ and its domain helios-sky.org).
+/helios/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)
+  Strict-Transport-Security: max-age=31536000
+
+/helios/data/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/helios/data/de441/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/helios/vendor/*
+  Cache-Control: public, max-age=604800
+
+/helios/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/helios/assets/*
+  Cache-Control: public, max-age=604800

@@ -36,10 +36,14 @@
   /** Make sure the centuries needed for [jd − 1 d, jd + 1 d] are loaded (light time < 1.5 h). */
   async function ensure(jd) { const ks = new Set([centuryOf(jd - 1), centuryOf(jd + 1)]); await Promise.all([...ks].map(load)); }
   function ready(jd) { return chunks.has(centuryOf(jd - 1)) && chunks.has(centuryOf(jd + 1)); }
-  function evalBody(name, jd) {
-    const k = centuryOf(jd), a = chunks.get(k); if (!a) throw Error('DE441 century ' + k + ' not loaded');
+  /* ref (optional): evaluate in the century and segment that contain ref, extrapolating slightly if jd lies
+     just outside it. Used for the Earth displacement during the lunar light time, so that both epochs share
+     one polynomial and its fit error cancels instead of jumping at a segment or century boundary. */
+  function evalBody(name, jd, ref) {
+    const r = ref === undefined ? jd : ref;
+    const k = centuryOf(r), a = chunks.get(k); if (!a) throw Error('DE441 century ' + k + ' not loaded');
     const L = lay[name], len = CENT / L.n, t0 = J2000 + CENT * k;
-    let s = Math.floor((jd - t0) / len); if (s >= L.n) s = L.n - 1; if (s < 0) s = 0;
+    let s = Math.floor((r - t0) / len); if (s >= L.n) s = L.n - 1; if (s < 0) s = 0;
     const u = 2 * (jd - t0 - s * len) / len - 1, out = [0, 0, 0];
     for (let ax = 0; ax < 3; ax++) { // Clenshaw recurrence
       const o = L.o + (s * 3 + ax) * L.c; let b1 = 0, b2 = 0;
@@ -49,13 +53,13 @@
     return out;
   }
   const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]], norm = v => Math.hypot(v[0], v[1], v[2]);
-  function earth(jd) { const emb = evalBody('emb', jd), m = evalBody('moon', jd), f = 1 / (1 + manifest.emrat); return [emb[0] - f * m[0], emb[1] - f * m[1], emb[2] - f * m[2]]; }
+  function earth(jd, ref) { const emb = evalBody('emb', jd, ref), m = evalBody('moon', jd, ref), f = 1 / (1 + manifest.emrat); return [emb[0] - f * m[0], emb[1] - f * m[1], emb[2] - f * m[2]]; }
   /** Astrometric geocentric vector (AU, ICRF) at JD(TDB), light-time corrected. */
   function geo(body, jd) {
     const name = NAMES[body] || body;
     if (name === 'moon') { // astrometric: Moon(t − τ) − Earth(t) = geo(t − τ) + Earth(t − τ) − Earth(t)
       let tau = norm(evalBody('moon', jd)) / C_AUD, g;
-      for (let i = 0; i < 2; i++) { const E0 = earth(jd), E1 = earth(jd - tau), m = evalBody('moon', jd - tau); g = [m[0] + E1[0] - E0[0], m[1] + E1[1] - E0[1], m[2] + E1[2] - E0[2]]; tau = norm(g) / C_AUD; }
+      for (let i = 0; i < 2; i++) { const E0 = earth(jd), E1 = earth(jd - tau, jd), m = evalBody('moon', jd - tau); g = [m[0] + E1[0] - E0[0], m[1] + E1[1] - E0[1], m[2] + E1[2] - E0[2]]; tau = norm(g) / C_AUD; }
       return g;
     }
     const E = earth(jd); let tau = 0, g;

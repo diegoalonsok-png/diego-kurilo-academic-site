@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/helios-de441-cheb.yml'
       - 'helios/tools/build_de441_cheb.py'
+      - 'helios/helios-de441.js'
+      - 'helios/tests/de441-horizons.cjs'
 permissions:
   contents: write
 concurrency:
