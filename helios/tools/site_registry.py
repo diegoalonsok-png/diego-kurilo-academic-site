@@ -506,3 +506,52 @@ EN['ancient-calendars.html'] = ('Egypt and Mesopotamia', 'Calendars of Egypt and
     'Explore the Egyptian year, estimate the heliacal rising of Sirius at five sites along the Nile and compare local Sumerian calendars with Babylonian and Chaldean traditions.',
     'Civil day numbers start at 1. Each regular month adds 30 days. Comparisons use a mean lunation of 29.530589 days and a mean tropical year of 365.24219 days. HIP 32349 is propagated from J1991.25 with proper motion, radial velocity, parallax and annual aberration. Vondrák precession and IAU 2000B nutation are applied. Bisection locates the time when Sirius reaches the chosen apparent altitude. The geometric altitude of the centre of the Sun is then evaluated. Two consecutive mornings between June and August in the Julian calendar bracket each crossing.',
     'Flat horizon, observer at 0 m, standard stellar refraction and the Astronomy Engine model of ΔT. Before astronomical year −1999 the ΔT estimate extrapolates beyond the NASA canon. Dust, extinction, terrain and visual acuity may shift first visibility. Textual examples are independent of the simulation.')
+
+# --- Límites declarados por módulo (19 dic 2026) ------------------------------
+_LIM = {
+ 'sky.html': ('Hereda los límites del planetario: precisión de minuto de arco entre 1700 y 2200, que se degrada fuera de ese intervalo; las figuras de constelaciones son convenciones modernas de la IAU.',
+   'It inherits the limits of the planetarium: arc-minute precision between 1700 and 2200, degrading outside that interval; constellation figures are modern IAU conventions.'),
+ 'stellarium.html': ('Las posiciones, los catálogos y los efectos atmosféricos son los de Stellarium Web Engine y HELIOS no los valida; para cálculos de precisión, la referencia documentada son el planetario y el cielo histórico de HELIOS.',
+   'Positions, catalogues and atmospheric effects are those of Stellarium Web Engine and are not validated by HELIOS; for precise work, the documented reference is the HELIOS planetarium and historical sky.'),
+ 'lunar-2027.html': ('Instantes geocéntricos con la precisión típica de la búsqueda de fases, alrededor de un minuto frente al USNO; la fecha local depende de la zona horaria, de modo que una fase próxima a la medianoche puede caer en otro día en otro huso.',
+   'Geocentric instants with the typical precision of the phase search, about one minute against USNO; the local date depends on the time zone, so a phase near midnight can fall on another day in another zone.'),
+ 'observatories.html': ('Las coordenadas son las que publica cada institución y no se verifican sobre el terreno; el cielo calculado no tiene en cuenta el horizonte local ni las condiciones de observación.',
+   'Coordinates are those published by each institution and are not verified on the ground; the computed sky does not account for the local horizon or observing conditions.'),
+ 'cycles.html': ('Los períodos son medios: las sizigias y los eclipses verdaderos se apartan de ellos en horas; un residuo pequeño frente a las duraciones modernas no prueba que una cultura antigua conociera el ciclo.',
+   'Periods are mean values: true syzygies and eclipses depart from them by hours; a small residual against modern durations does not show that an ancient culture knew the cycle.'),
+ 'chronos.html': ('Las fechas en calendarios lunisolares o de intercalación irregular son aproximadas; antes de la era, la cuenta astronómica de años difiere en uno de la histórica; el resultado es una conversión, no la atestiguación de un acontecimiento.',
+   'Dates in lunisolar or irregularly intercalated calendars are approximate; before the era, astronomical year numbering differs by one from the historical count; the result is a conversion, not the attestation of an event.'),
+ 'roman-calendar.html': ('Antes de 45 a. C. la equivalencia juliana es aproximada y puede errar en días o semanas; entre 45 y 8 a. C. la intercalación trienal errónea de los pontífices desplaza también las fechas, según la reconstrucción que se adopte.',
+   'Before 45 BCE the Julian equivalent is approximate and may be wrong by days or weeks; between 45 and 8 BCE the pontiffs’ erroneous triennial intercalation also shifts dates, depending on the reconstruction adopted.'),
+ 'greek-calendar.html': ('Las equivalencias son alineaciones de meses, no fechas julianas exactas: los calendarios civiles griegos dependían de intercalaciones locales que en su mayoría no se conservan.',
+   'Equivalences are alignments of months, not exact Julian dates: Greek civil calendars depended on local intercalations most of which are not preserved.'),
+ 'olympia.html': ('Situar un año en una olimpiada no fecha los juegos dentro de ese año; como el año olímpico va de verano a verano, un acontecimiento cae en uno u otro año juliano según la mitad del año en que ocurrió.',
+   'Placing a year in an Olympiad does not date the games within that year; since the Olympic year runs from summer to summer, an event falls in one or the other Julian year depending on the half of the year in which it happened.'),
+ 'antikythera.html': ('Los engranajes de las partes perdidas son hipótesis publicadas, no lecturas del instrumento; la animación no reproduce los errores mecánicos ni las tolerancias del original.',
+   'The gearing of the lost parts consists of published hypotheses, not readings of the instrument; the animation does not reproduce the mechanical errors or tolerances of the original.'),
+ 'gnomonica.html': ('El gnomon y el plano son ideales: no se modelan la penumbra, la refracción ni la orientación imperfecta o los errores de construcción de un cuadrante real.',
+   'Gnomon and plane are ideal: penumbra, refraction and the imperfect orientation or construction errors of a real dial are not modelled.'),
+ 'sextant.html': ('La refracción de Sæmundsson supone una atmósfera estándar y se invierte solo entre 3° y 90° de altura; el ajuste por mínimos cuadrados supone errores de altura independientes y no estima los errores instrumentales.',
+   'Sæmundsson refraction assumes a standard atmosphere and is inverted only between 3° and 90° of altitude; the least-squares fit assumes independent altitude errors and does not estimate instrumental errors.'),
+ 'science.html': ('Los residuos valen solo para los intervalos, astros y marcos documentados; no garantizan la exactitud en otras épocas ni para posiciones aparentes que no se compararon.',
+   'Residuals hold only for the documented intervals, bodies and frames; they do not guarantee accuracy at other epochs or for apparent positions that were not compared.'),
+ 'academic-ai.html': ('La ordenación semántica puede omitir resultados pertinentes o destacar otros que no lo son; cada registro devuelto debe verificarse en el archivo de origen.',
+   'Semantic ranking can miss relevant results or promote irrelevant ones; each returned record must be checked in its source archive.'),
+}
+for _s, (_es, _en) in _LIM.items():
+    if not P[_s]['note']:
+        P[_s]['note'] = 'Límites: ' + _es
+    if _s in EN and len(EN[_s]) >= 5 and not EN[_s][4]:
+        EN[_s] = EN[_s][:4] + (_en,) + EN[_s][5:]
+
+# --- Uniformidad bibliográfica (autor-fecha de Chicago, 19 dic 2026) ------------
+import re as _re
+for _k in ['eg-time','eg-ucl','eg-sirius','eg-imcce','bab-months','astroplan','horizons','iers-finals','sofa','iau-wgsn','d3celestial',
+           'nasa-eclipse','usno-moon','nasa-svs-moon','silso','swpc-cycle','nssdc','jpl-ssd-phys','celestrak','usgs-eq','metno','epic',
+           'dsn','usno-celnav','exoplanet-archive','unicode-egy']:
+    _t = REFS[_k]; _m = _re.search(r'<(i|a)\b', _t)
+    if _m and _t[:_m.start()].endswith('. ') and 's. f.' not in _t:
+        REFS[_k] = _t[:_m.start()] + 's. f. ' + _t[_m.start():]
+REFS['kasten1989'] = REFS['kasten1989'].replace('Kasten, F. and A. T. Young. 1989. Revised optical air mass tables and approximation formula.',
+    'Kasten, F. y A. T. Young. 1989. «Revised Optical Air Mass Tables and Approximation Formula».')
+REFS['hayes1971'] = REFS['hayes1971'].replace('1971. Tablas cronológicas. En ', '1971. «Tablas cronológicas». En ')

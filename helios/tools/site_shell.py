@@ -63,7 +63,7 @@ def url_of(slug, lang):
 
 def ref_en(r):
     r = r.replace(' y ', ' and ')
-    for a, b in [('3.ª ed.', '3rd ed.'), ('2.ª ed.', '2nd ed.'), ('4.ª ed.', '4th ed.'), ('Londres', 'London'), ('Múnich', 'Munich'),
+    for a, b in [('. s. f. ', '. n.d. '), ('«Tablas cronológicas»', '«Chronological Tables»'), ('3.ª ed.', '3rd ed.'), ('2.ª ed.', '2nd ed.'), ('4.ª ed.', '4th ed.'), ('Londres', 'London'), ('Múnich', 'Munich'),
                  ('Nueva York', 'New York'), ('Fráncfort del Meno', 'Frankfurt am Main'), ('Bruselas', 'Brussels'),
                  ('Catálogo VizieR', 'VizieR catalogue'), ('Biblioteca de cálculo astronómico, licencia MIT', 'Astronomical computation library, MIT licence'),
                  ('implementación libre ERFA', 'open implementation ERFA'), ('datos de estrellas', 'star data'), ('y figuras de constelaciones', 'and constellation figures'),
