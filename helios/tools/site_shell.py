@@ -98,10 +98,46 @@ SCHOLARLY = {
 }
 
 
+def module_meta(p, lang, url):
+    # Highwire Press / Google Scholar and Dublin Core tags for every citable module page, so that
+    # reference managers (Zotero, Mendeley) and Scholar read the same record as "How to cite this module".
+    if not p['index'] or not p['sources'] or p['slug'] == 'index.html':
+        return ''
+    t = T(p, lang)
+    ymd = RELEASE_DATE.replace('-', '/')
+    mod = p.get('lastmod', RELEASE_DATE)
+    tags = [('citation_title', t['menu']), ('citation_author', 'Kurilo, Diego'), ('citation_author_orcid', ORCID),
+            ('citation_publication_date', ymd), ('citation_online_date', mod.replace('-', '/')),
+            ('citation_inbook_title', 'HELIOS: Computational Astronomy Laboratory and Historical Sky, version ' + VERSION),
+            ('citation_publisher', 'HELIOS'), ('citation_language', lang),
+            ('citation_abstract_html_url', url), ('citation_fulltext_html_url', url),
+            ('DC.title', t['menu']), ('DC.creator', 'Kurilo, Diego'), ('DC.date', mod), ('DC.type', 'InteractiveResource'),
+            ('DC.language', lang), ('DC.rights', 'https://creativecommons.org/licenses/by/4.0/'),
+            ('DC.relation', 'https://doi.org/10.5281/zenodo.25309150')]
+    return ''.join(f'<meta name="{k}" content="{esc(v)}">' for k, v in tags)
+
+
+def cite_exports(p, lang):
+    # BibTeX and RIS records of the module citation, served as data: downloads (no script needed).
+    from urllib.parse import quote
+    t = T(p, lang)
+    url = url_of(p['slug'], lang)
+    key = 'kurilo2026helios-' + re.sub(r'[^a-z0-9]+', '-', p['slug'].replace('.html', '').lower()).strip('-')
+    bib = (f'@misc{{{key},\n  author = {{Kurilo, Diego}},\n  title = {{{t["menu"].replace('&', chr(92) + '&')}}},\n'
+           f'  howpublished = {{HELIOS: Computational Astronomy Laboratory and Historical Sky, version {VERSION}}},\n'
+           f'  year = {{2026}},\n  url = {{{url}}},\n  doi = {{10.5281/zenodo.25309150}},\n  language = {{{lang}}}\n}}\n')
+    ris = '\r\n'.join(['TY  - ELEC', 'AU  - Kurilo, Diego', f'TI  - {t["menu"]}',
+                         'T2  - HELIOS: Computational Astronomy Laboratory and Historical Sky', f'ET  - {VERSION}',
+                         'PY  - 2026', 'PB  - HELIOS', f'UR  - {url}', 'DO  - 10.5281/zenodo.25309150', f'LA  - {lang}', 'ER  - ', ''])
+    stem = key.replace('kurilo2026helios-', 'helios-')
+    return (f' <span class="hx-cite-export"><a download="{stem}.bib" href="data:application/x-bibtex;charset=utf-8,{quote(bib)}">BibTeX</a>'
+            f' · <a download="{stem}.ris" href="data:application/x-research-info-systems;charset=utf-8,{quote(ris)}">RIS</a></span>')
+
+
 def scholarly_meta(p, lang, url):
     d = SCHOLARLY.get(p['slug'])
     if not d:
-        return '', None
+        return module_meta(p, lang, url), None
     ymd = d['date'].replace('-', '/')
     tags = [('citation_title', d['title'][lang]), ('citation_author', 'Kurilo, Diego'),
             ('citation_author_orcid', ORCID), ('citation_publication_date', ymd), ('citation_online_date', ymd),
@@ -397,7 +433,7 @@ def sources_html(p, lang):
         out.append('</ol>')
     q1, q2 = ('«', '»') if lang == 'es' else ('“', '”')
     out.append(f'<h3>{L["c"]}</h3><p class="hx-cite">Kurilo, Diego. 2026. {q1}{esc(t["menu"])}{q2}. {L["in"]} <i>HELIOS</i>, {L["version"]} {VERSION}. '
-               f'{url_of(p["slug"], lang)} ({L["accessed"]}). {L["see"]}</p>')
+               f'{url_of(p["slug"], lang)} ({L["accessed"]}). {L["see"]}{cite_exports(p, lang)}</p>')
     out.append('</section><!--/hx-sources-->')
     return ''.join(out)
 
