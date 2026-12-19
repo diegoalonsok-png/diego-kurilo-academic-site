@@ -33,6 +33,7 @@ https://helios-sky.org/es/gravitational-waves
 https://helios-sky.org/es/greek-calendar
 https://helios-sky.org/es/guia
 https://helios-sky.org/es/historical
+https://helios-sky.org/es/historical-eclipses
 https://helios-sky.org/es/horologia
 https://helios-sky.org/es/labs
 https://helios-sky.org/es/lunar
@@ -70,6 +71,7 @@ https://helios-sky.org/gravitational-waves
 https://helios-sky.org/greek-calendar
 https://helios-sky.org/guia
 https://helios-sky.org/historical
+https://helios-sky.org/historical-eclipses
 https://helios-sky.org/horologia
 https://helios-sky.org/labs
 https://helios-sky.org/lunar
