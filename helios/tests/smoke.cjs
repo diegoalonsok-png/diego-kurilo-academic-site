@@ -217,6 +217,7 @@ async function checkSpanishLessons(page) {
       assert.equal(await page.locator('#day').inputValue(),'22');
       assert.match(await page.locator('#simpleComparison').innerText(),/28/);
     });
+    await test(label+'nucleogenesis, neutron ratios, ions and pinned reference',()=>require('./neutron-balance-browser.cjs')(page,root,lang));
     await test(label+'no lab exceptions',async()=>assert.deepEqual(errors,[]));
     await context.close();
   }
