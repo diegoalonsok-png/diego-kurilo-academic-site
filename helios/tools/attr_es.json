@@ -2,9 +2,17 @@
  "aria-label=\"Interactive sky map\"": "aria-label=\"Mapa interactivo del cielo\"",
  "aria-label=\"Selectable Earth map\"": "aria-label=\"Mapa terrestre seleccionable\"",
  "aria-label=\"Additional instruments\"": "aria-label=\"Instrumentos adicionales\"",
- "aria-label=\"Research\"": "aria-label=\"Research / Investigación\"",
- "aria-label=\"Projection\"": "aria-label=\"Projection / Proyección\"",
- "aria-label=\"Jupiter planetary atlas\"": "aria-label=\"Jupiter planetary atlas / Atlas planetario de Júpiter\"",
+ "aria-label=\"Research\"": "aria-label=\"Investigación\"",
+ "aria-label=\"Projection\"": "aria-label=\"Proyección\"",
+ "aria-label=\"Jupiter planetary atlas\"": "aria-label=\"Atlas planetario de Júpiter\"",
  "alt=\"Io · Galileo · PIA02308\"": "alt=\"Ío · Galileo · PIA02308\"",
- "The interactive planetarium requires JavaScript. <a class=\"hx-only-en\" href=\"es/planetario.html\" hreflang=\"es\" lang=\"es\">Planetario en español</a> · <a href=\"methodology.html\">Methods and sources</a>.": "El planetario interactivo requiere JavaScript. <a href=\"methodology.html\">Métodos y fuentes</a>."
+ "The interactive planetarium requires JavaScript. <a class=\"hx-only-en\" href=\"es/planetario.html\" hreflang=\"es\" lang=\"es\">Planetario en español</a> · <a href=\"methodology.html\">Methods and sources</a>.": "El planetario interactivo requiere JavaScript. <a href=\"methodology.html\">Métodos y fuentes</a>.",
+ "aria-label=\"Formatted citation\"": "aria-label=\"Cita con formato\"",
+ "aria-label=\"Search celestial objects and constellations\"": "aria-label=\"Buscar astros y constelaciones\"",
+ "aria-label=\"Period shown\"": "aria-label=\"Período mostrado\"",
+ "aria-label=\"Orbital elements (OMM JSON or TLE)\"": "aria-label=\"Elementos orbitales (OMM JSON o TLE)\"",
+ "aria-label=\"JPL Horizons response\"": "aria-label=\"Respuesta de JPL Horizons\"",
+ "aria-label=\"Three-dimensional Earth orbit of the selected object\"": "aria-label=\"Órbita terrestre tridimensional del objeto seleccionado\"",
+ "aria-label=\"Plot of the JPL Horizons vectors\"": "aria-label=\"Gráfico de los vectores de JPL Horizons\"",
+ "aria-label=\"Front and back dials of the Antikythera mechanism, reconstruction\"": "aria-label=\"Esferas anterior y posterior del mecanismo de Anticitera, reconstrucción\""
 }
