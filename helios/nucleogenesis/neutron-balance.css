@@ -68,6 +68,18 @@
 #oganesson .nb-presets button { border: 1px solid var(--rule); border-radius: 4px; min-width: 52px; font-size: 14px; background: #fff }
 #oganesson .nb-presets button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink) }
 .nb-footnote { padding: 13px 28px 18px }
+.nb-comparison { margin: 14px 28px 0; font: 14px/1.45 var(--ui) }
+.nb-pin-line { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 16px }
+#oganesson #nb-pin { border-radius: 4px; background: var(--teal); color: white; min-height: 39px }
+#oganesson #nb-pin[aria-expanded="true"] { background: var(--ink) }
+#nb-hint { font-size: 13px; color: #455e70; flex: 1 1 230px }
+#nb-pair { max-width: 760px; margin-top: 12px }
+#nb-pair caption { text-align: left; padding-bottom: 6px; font-weight: 600 }
+#nb-pair :is(th,td) { padding: 6px 10px; text-align: right; text-transform: none; font: inherit }
+#nb-pair th { font-weight: 600; background: #eff4f5 }
+#nb-pair th:first-child { text-align: left }
+#nb-pair tbody tr:last-child > * { font-weight: 600; background: #eaf5f3; color: #055f5c }
+#nb-difference { margin: 9px 0 0; color: var(--ink) }
 .nb-text { padding: 0 28px 18px }
 .nb-explain { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding-top: 22px; border-top: 1px solid var(--rule) }
 #oganesson h3 { font: 400 23px/1.22 Georgia, serif; color: var(--ink); margin: 0 0 10px; text-wrap: balance }
@@ -120,10 +132,19 @@
   #oganesson .nb-mode button { flex: 1; padding-inline: 2px; font-size: 12px }
   #nb-chart { height: 218px }
   .nb-presets { margin-inline: 14px; display: grid; grid-template-columns: repeat(5,1fr); gap: 4px }
+  .nb-comparison { margin-inline: 14px }
+  #oganesson #nb-pin { width: 100%; min-height: 44px }
+  #nb-pair :is(th,td) { padding: 6px 2px; font-size: clamp(11px,3.35vw,14px) }
   .nb-presets > span { grid-column: 1/-1; margin-bottom: 4px }
   #oganesson .nb-presets button { padding-inline: 2px; min-width: 0; font-size: 13px }
   .nb-trend { padding: 14px 12px 5px }
   #oganesson h3 { font-size: 21px }
   #nb-table :is(th,td) { font-size: 12px; padding: 6px 2px }
   .nb-equations { font-size: 16px; padding: 10px }
+}
+@media (max-width: 370px) {
+  .nb-line { flex-wrap: wrap }
+  .nb-controls { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) }
+  #nb-table :is(th,td) { font-size: 11px; padding-inline: 1px }
+  .nb-stats { flex-wrap: wrap }
 }

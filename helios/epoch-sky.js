@@ -4,7 +4,7 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id),H=window.HeliosAstrometry,A=window.Astronomy,R=Math.PI/180,ES=(window.HeliosLanguage||document.documentElement.lang)==='es',L=(en,es)=>ES?es:en;
 const PRESETS={
- giza:{label:'Giza, −2560',place:L('Giza (Egypt)','Giza (Egipto)'),lat:29.9792,lon:31.1342,y:-2559,m:6,d:21,h:21,
+ giza:{label:L('Giza, 2560 BCE','Giza, 2560 a. C.'),place:L('Giza (Egypt)','Giza (Egipto)'),lat:29.9792,lon:31.1342,y:-2559,m:6,d:21,h:21,
   text:L('At the traditional date of the Great Pyramid the north celestial pole lay just over 1° from Thuban (α Draconis), not near today’s Polaris; its closest approach, 0.1°, came around −2800. The difference is due to precession. The date is illustrative: Khufu’s reign is not known to the year.','En la época tradicional de la Gran Pirámide, el polo norte celeste estaba a poco más de 1° de Thuban (α Draconis), no junto a la actual Polar; su máximo acercamiento, de 0,1°, se produjo hacia −2800. La diferencia es efecto de la precesión. La fecha es ilustrativa: el reinado de Keops no se conoce con precisión de años.')},
  meton:{label:L('Athens, 432 BCE','Atenas, 432 a. C.'),place:L('Athens (Greece)','Atenas (Grecia)'),lat:37.9715,lon:23.7257,y:-431,m:6,d:27,h:5,
   text:L('Ptolemy (Almagest III.1) reports that Meton and Euctemon observed the summer solstice in the archonship of Apseudes, 432 BCE, a date equivalent to 27 June in the Julian calendar. The sky is shown at local dawn.','Ptolomeo (Almagesto III.1) transmite que Metón y Euctemón observaron el solsticio de verano el año del arconte Apseudes, 432 a. C., fecha que equivale al 27 de junio del calendario juliano. El cielo se muestra al alba local.')},
@@ -88,7 +88,13 @@ function panel(){
   [L('Epoch of positions','Época de las posiciones'),'J'+s.epj.toLocaleString(ES?'es-ES':'en-GB',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2}).replace('-','−')]
  ].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
  const p=s.p,q=new URLSearchParams(p.now?{}:{date:String(p.y).padStart(p.y<0?5:4,'0').replace(/^0-/,'-')+'-'+String(p.m).padStart(2,'0')+'-'+String(p.d).padStart(2,'0'),hour:String(p.h).padStart(2,'0')+':00',lat:p.lat,lon:p.lon});
- $('epochOpen').href='historical.html'+(p.now?'':'?'+q.toString());
+ // The historical viewer takes local mean solar time, including for today.
+ if(p.now){
+  const local=new Date(H.msFromJd(s.jd)+p.lon*240000+30000).toISOString();
+  q.set('date',local.slice(0,10));q.set('hour',local.slice(11,16));
+  q.set('lat',p.lat);q.set('lon',p.lon);
+ }
+ $('epochOpen').href=new URL('historical.html?'+q.toString(),location.href).href;
 }
 function run(key){if(!ready)return;try{state=compute(PRESETS[key]);draw();panel();document.querySelectorAll('[data-epoch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.epoch===key))}catch(e){console.error(e);$('epochText').textContent=L('The sky could not be computed: ','No se pudo calcular el cielo: ')+e.message}}
 document.querySelectorAll('[data-epoch]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.epoch)));

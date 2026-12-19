@@ -28,8 +28,15 @@
     return lines.join('\r\n') + '\r\n';
   }
 
+  // The reference includes its original charge, even when the same nuclide
+  // is selected again with a different electron count.
+  function difference(current, reference) {
+    return Object.fromEntries(['z','n','electrons','charge','ratio'].map(key =>
+      [key, current[key] - reference[key]]));
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { counts, optimum, csv };
+    module.exports = { counts, optimum, csv, difference };
     return;
   }
 
@@ -58,7 +65,7 @@
     Roentgenio Copernicio Nihonio Flerovio Moscovio Livermorio Teneso Oganesón`.split(/\s+/);
   const requested = new URLSearchParams(location.search).get('lang') || navigator.language;
   let spanish = /^es\b/i.test(requested);
-  let z = 118, view = 'ratio', points = [];
+  let z = 118, view = 'ratio', points = [], reference = null;
   const t = (es, en) => spanish ? es : en;
   const fmt = (x, decimals = 3) => x.toFixed(decimals).replace('.', t(',', '.'));
   const sign = q => q === 0 ? '0' : q > 0 ? '+1' : '−1';
@@ -77,6 +84,55 @@
     const charges = [t('Anión','Anion'), t('Neutro','Neutral'), t('Catión','Cation')];
     Array.from(charge.options).forEach((o,i) => { o.textContent = sign(i - 1) + ' · ' + charges[i]; });
     update();
+  }
+
+  function compare(current) {
+    const pin = find('pin');
+    pin.setAttribute('aria-expanded', String(!!reference));
+    find('pair').hidden = !reference;
+    const name = label(current.a, current.symbol);
+    pin.textContent = reference ? t('Quitar referencia', 'Clear reference')
+      : t('Fijar ' + name + ' para comparar', 'Pin ' + name + ' for comparison');
+    find('hint').textContent = reference
+      ? t('Cambia el elemento, el isótopo o la carga. La primera fila queda fija.',
+          'Change the element, isotope or charge. The first row stays fixed.')
+      : t('Guarda la selección actual como referencia para la siguiente.',
+          'Keep the current selection as a reference for the next one.');
+    if (!reference) return;
+    const delta = difference(current,reference);
+    const signed = (v,decimals=0) => (v > 0 ? '+' : '') + fmt(v,decimals).replace('-', '−');
+    const record = r => [label(r.a,r.symbol),r.z,r.n,r.electrons,sign(r.charge),fmt(r.ratio)];
+    const data = [record(reference),record(current),
+      ['Δ',signed(delta.z),signed(delta.n),signed(delta.electrons),signed(delta.charge),signed(delta.ratio,3)]];
+    find('values').replaceChildren(...data.map(row => {
+      const tr = document.createElement('tr');
+      row.forEach((value,i) => {
+        const cell = document.createElement(i ? 'td' : 'th');
+        if (!i) cell.scope = 'row';
+        cell.textContent = value;
+        tr.append(cell);
+      });
+      return tr;
+    }));
+    let note;
+    if (!delta.z && !delta.n) {
+      note = delta.electrons
+        ? t('Mismo núcleo. Al cambiar la cantidad de electrones cambia la carga. N/Z se conserva.',
+            'Same nucleus. Changing the electron count changes the charge. N/Z stays the same.')
+        : t('Prueba a cambiar solo la carga para ver qué ocurre con los electrones.',
+            'Try changing just the charge to see what happens to the electrons.');
+    } else if (!delta.z) {
+      note = t('Dos isótopos del mismo elemento. Los protones se conservan y cambia la cantidad de neutrones.',
+               'Two isotopes of the same element. The proton count stays fixed and the neutron count changes.');
+    } else if (delta.n * delta.ratio < 0) {
+      const more = delta.n > 0 ? current : reference;
+      note = label(more.a,more.symbol) + t(' tiene más neutrones, pero menos neutrones por protón.',
+                                         ' has more neutrons, but fewer neutrons per proton.');
+    } else {
+      note = t('N cuenta neutrones. N/Z indica cuántos hay por cada protón.',
+               'N counts neutrons. N/Z gives the number of neutrons per proton.');
+    }
+    find('difference').textContent = t('Δ = selección actual − referencia. ','Δ = current selection − reference. ') + note;
   }
 
   function update() {
@@ -102,6 +158,7 @@
     presets.querySelectorAll('button').forEach(b => {
       b.setAttribute('aria-pressed', +b.dataset.z === z && +b.dataset.a === r.a);
     });
+    compare(r);
     draw();
   }
 
@@ -159,8 +216,8 @@
     });
     const flip = selected.x > (left+right)/2;
     // Keep the callout outside the band of nuclides and within the plotting frame.
-    const above = selected.y >= top + 36;
-    const calloutY = selected.y + (above ? -24 : 32);
+    const above = count ? selected.y >= top + 36 : current.ratio < 0.8;
+    const calloutY = selected.y + (above ? -24 : 34);
     svg.push(`<circle cx="${selected.x}" cy="${selected.y}" r="6" stroke="white" stroke-width="2" fill="#b8491e"/>
       <text x="${selected.x + (flip ? -5 : 5)}" y="${calloutY}" class="nb-annotation" text-anchor="${flip?'end':'start'}">${label(current.a,current.symbol)} · ${count?current.n:fmt(current.ratio)}</text>`);
     chart.innerHTML = svg.join('');
@@ -175,6 +232,11 @@
     } else update();
   }
 
+  find('pin').addEventListener('click', () => {
+    const current = rows()[z-1];
+    reference = reference ? null : current;
+    compare(current);
+  });
   for (const tr of section.querySelectorAll('#nb-table tbody tr')) {
     const b = document.createElement('button');
     b.type = 'button';

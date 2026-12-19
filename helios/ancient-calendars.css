@@ -1,0 +1,135 @@
+@font-face{font-family:Sothis;src:url("fonts/sothis.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#e4ecf6;background:radial-gradient(ellipse 65% 52rem at 74% 21rem,#14263870,transparent),#0b111b;font:16px/1.58 var(--hx-sans,system-ui);color-scheme:dark}
+main{max-width:1180px;margin:0 auto 2rem;padding:0 clamp(16px,4vw,42px);--rule:#304156;--mist:#acbdcf;--sand:#edd09a;--teal:#9dd9cd}
+main *{min-width:0;scroll-margin-top:7rem}
+main a{color:#9ed9ef;text-decoration-thickness:1px;text-underline-offset:4px}
+main a:hover{color:#ffdaa1}
+main p{max-width:85ch;margin:.6rem 0 1rem;color:#c5d2e1}
+.intro{padding:clamp(1rem,4vw,3rem) 0 1.4rem}
+.intro p{font-size:clamp(16px,1.75vw,19px);max-width:70ch}
+.intro nav,.actions,.examples,.row,#skyform{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.intro nav{gap:9px 22px;font-size:14px;margin-top:1.5rem}
+.intro nav a{text-decoration:none;border-bottom:1px solid #53829a}
+h1,h2,h3{font-family:var(--hx-serif,Georgia);line-height:1.14;font-weight:400;text-wrap:balance;margin:0 0 .6rem}
+h1{font-size:clamp(36px,5.45vw,67px);letter-spacing:-.022em}
+h2{font-size:clamp(31px,3.85vw,46px);margin-bottom:1.1rem}
+h3{font-size:clamp(23px,2.5vw,29px);margin-top:1rem;color:#f3e1c1}
+main section{padding:clamp(28px,4.8vw,58px) 0;border-top:1px solid var(--rule)}
+#egypt{padding-top:26px}
+.kicker{font:600 12px/1.4 var(--hx-sans);color:var(--sand);text-transform:uppercase;letter-spacing:.17em;margin-bottom:.7rem}
+main small,.fine,main figcaption{font-size:14px;color:var(--mist);line-height:1.55}
+main small{display:block}
+main label{display:block;font-size:14px;color:#b9cbde}
+main input,main select,main button,main textarea{font:inherit;line-height:1.35;background:#111f30;border-radius:6px;color:#f1f4fa;border:1px solid #3a5069;max-width:100%;min-height:41px;padding:8px 11px}
+main input,main select{display:block;width:100%;margin-top:5px;font-size:16px;font-variant-numeric:tabular-nums}
+main input[type=range]{accent-color:var(--sand);padding:0;min-height:28px;margin:0;cursor:pointer}
+main button,main summary,main select{cursor:pointer}
+main summary,main output{color:var(--sand)}
+main output{font-size:16px;font-weight:600;margin-left:.3em}
+main button{font-size:14px;transition:background .15s}
+main button:hover,main button[aria-pressed=true]{border-color:var(--sand);background:#394354;color:#fff6e4}
+main button:disabled{opacity:.52;cursor:default}
+main :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+main .primary,main button[aria-pressed=true]{background:var(--sand);color:#101b2b;border-color:var(--sand);font-weight:600}
+main .primary:hover{background:#ffebc5;color:#182539}
+main input:invalid{border-color:#efa38c}
+.split,.pair,#hits{display:grid;gap:clamp(14px,3.1vw,40px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{align-items:center}
+main figure{margin:0;text-align:center}
+#dial{display:block;width:100%;max-width:544px;margin:0 auto;text-anchor:middle;font-family:var(--hx-sans);cursor:crosshair;touch-action:pan-y}
+main figcaption{max-width:42ch;margin:0 auto}
+#skyform{display:grid;grid-template-columns:1.15fr 1fr;gap:8px 15px;align-items:end}
+#skyform small,#skyform details{grid-column:1/-1}
+#skyform small{font-size:13px}
+#skyform summary{font-size:14px}
+#skyform button{grid-area:2/2}
+#skyform .row{display:grid;grid-template-columns:1.3fr 1fr;margin:0}
+.row{margin:12px 0;align-items:end}
+.row label:first-child{flex:2}
+.row label+label{flex:1}
+#sky-message,#advance,#sky-status,#lunar,#range-status,#solstice{margin:1rem 0;color:var(--teal);font-variant-numeric:tabular-nums}
+#model{margin:.45rem 0;min-height:3em}
+#civil-name{border-left:2px solid var(--sand);padding:.3rem 0 .3rem 1rem;margin:.75rem 0;font-size:15px}
+#civil-name strong{font-size:17px;color:#ffdfa9}
+.invalid :is(figure,#model,#civil-name,#grid,#chosen-signs,#month-title,#ordinal){visibility:hidden}
+.actions,.examples{font-size:14px;margin:1rem 0}
+.between{justify-content:space-between}
+.between .actions,.between h3{margin:0}
+.split+.between{margin-top:2.1rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+#chosen-signs{margin:1.2rem 0}
+.glyph,#sign-text{font:normal 29px/1.42 Sothis,"Noto Sans Egyptian Hieroglyphs",serif;letter-spacing:.04em;color:#f2d299;overflow-wrap:anywhere;user-select:text}
+#chosen-signs .glyph{font-size:clamp(29px,3.6vw,41px)}
+#sign-text{height:18rem;width:100%}
+#grid,#cart-list,#holy,.cities,#sequence,.filters{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+#grid button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 2px;font-variant-numeric:tabular-nums}
+#grid .sirius{box-shadow:inset 0 -3px #81d8da}
+#holy,.cities{grid-template-columns:repeat(5,minmax(0,1fr));margin:1.2rem 0}
+#holy button,.cities div{padding:14px 4px;text-align:center;font:normal 22px/1.4 var(--hx-serif)}
+#holy small,.cities b{font:600 14px/1.8 system-ui;display:block;color:var(--sand);letter-spacing:.14em}
+#holy button[aria-pressed=true] small{color:inherit}
+#gods{margin-top:2.4rem;padding:1.6rem 0 .65rem;border-top:1px solid var(--rule)}
+main .note{padding:15px 18px;background:#101b2a;border:1px solid var(--rule);border-radius:8px;margin-top:1.2rem}
+main article{padding:clamp(16px,2vw,26px);background:#101a28;border-radius:9px;border:1px solid #28394b}
+main article h3:first-child{margin-top:0}
+main article>:last-child{margin-bottom:0}
+.pair{margin:1.7rem 0}
+.filters{grid-template-columns:1.65fr 1.15fr 1fr 1.2fr;gap:12px;align-items:end;margin-bottom:12px}
+.filters.lower{grid-template-columns:1fr 1fr 1.5fr .8fr auto auto}
+#cart-list{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#cart-list button{padding:4px 1px;min-height:35px;font-size:13px}
+#hits{gap:14px}
+#hits h3{font-size:22px;margin-top:.45rem}
+#hits article small{color:var(--teal)}
+#hits p{font-size:15px}
+.pages{justify-content:center}
+.cities div,#sequence span{background:#142233;border-radius:6px}
+#sequence{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+#sequence span{padding:8px;font-size:14px}
+#sequence .inter{background:var(--sand);color:#111c2c}
+main table{width:100%;border-collapse:collapse;font-size:14px;margin:1rem 0;font-variant-numeric:tabular-nums}
+main th,main td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--rule)}
+main th{color:var(--mist);font-weight:500;background:#142132}
+main td:first-child{color:var(--sand)}
+main tr:hover td{background:#142132}
+main td button{background:transparent;border:0;color:#a7d9ec;text-align:left;padding:0}
+#month-table .glyph{font-size:clamp(19px,2vw,25px)}
+#month-table table tr:nth-child(4n+1)>td{border-top:2px solid #466076}
+@media(max-width:970px){
+ .split,.pair{grid-template-columns:1fr}
+ #skyform{grid-template-columns:1.3fr 1fr .8fr}
+ #skyform button{grid-area:1/3}
+ #skyform details,#skyform small{grid-column:1/-1}
+ #model{min-height:0}
+ .filters,.filters.lower{grid-template-columns:1fr 1fr}
+ #month-table table,#month-table tbody{display:block}
+ #month-table tbody{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ #month-table tr{display:block;border:1px solid var(--rule);padding:12px;border-radius:7px}
+ #month-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #month-table tr td{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:right;border:none;border-bottom:1px solid var(--rule);padding:6px 0}
+ #month-table td:before{content:attr(data-label);color:var(--mist);font-size:13px;text-align:left}
+ #month-table td:nth-child(3){display:block;text-align:center}
+ #month-table td:nth-child(3):before{content:none}
+ #month-table .glyph{font-size:26px}
+}
+@media(max-width:700px){
+ main *{scroll-margin-top:8rem}
+ #skyform{grid-template-columns:1fr .8fr}
+ #skyform button{grid-area:2/2}
+ #hits,#month-table tbody{grid-template-columns:1fr}
+ #grid,#cart-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #grid button{gap:4px;flex-direction:column;padding:5px 0}
+ #holy,.cities{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #holy button,.cities div{font-size:19px}
+ .cities div:last-child,#holy button:last-child{grid-column:1/-1}
+ #sequence{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main table,main tbody,main tr{display:block}
+ main thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ main tbody tr{margin:.8rem 0;border:1px solid var(--rule);padding:12px;border-radius:7px}
+ main tbody tr td{display:flex;align-items:center;justify-content:space-between;text-align:right;gap:6px;padding:6px 0}
+ main td:before{content:attr(data-label);color:var(--mist);font-size:13px;text-align:left}
+ main td:last-child{border:0}
+ #skyform .row{grid-template-columns:1fr 1fr;gap:7px}
+ main input,main select{padding:8px 5px}
+ #skyform label,.filters label{font-size:13px}
+}

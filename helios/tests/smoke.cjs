@@ -54,11 +54,10 @@ async function checkSpanishLessons(page) {
     assert.equal(new Set(urls).size,urls.length,'Duplicate discovery URL');
     assert.deepEqual([...urls].sort(),[...links].sort());
     const mainSitemap=fs.readFileSync('sitemap.xml','utf8');
-    // The academic sitemap no longer duplicates HELIOS after the canonical domain move.
-    const siteLinks = [...mainSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
-    assert.ok(siteLinks.length>0);
-    assert.ok(siteLinks.every(u=>u.host!=='helios-sky.org' && !u.pathname.includes('/helios/')));
-    assert.ok(links.includes('https://helios-sky.org/nucleogenesis/'));
+    const siteLinks=[...mainSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.includes('/helios/')).map(u=>('https://helios-sky.org/'+u.split('/helios/')[1]).replace(/\.html$/,''));
+    // The academic site's root sitemap must not submit copies of HELIOS.
+    assert.deepEqual(siteLinks,[]);
+    assert.ok(links.every(u=>new URL(u).origin==='https://helios-sky.org'));
   });
   for(const link of links) await test('sitemap '+new URL(link).pathname,async()=>{
     const path=new URL(link).pathname.slice(1);
@@ -136,7 +135,7 @@ async function checkSpanishLessons(page) {
       const pre=lang==='es'?'es/':'';
       await page.goto(root+pre+'sextant.html',{waitUntil:'domcontentloaded'});
       assert.match(await page.locator('h1').innerText(),lang==='es'?/Sextante histórico/:/Historical sextant/);
-      await page.locator('#utc').fill('2026-12-19T02:00:00');
+      await page.locator('#utc').fill('2026-12-19T02:00');
       await page.locator('#apply').click();
       for(let n=1;n<=2;n++){
         await page.locator('#prepare').click();
@@ -218,53 +217,7 @@ async function checkSpanishLessons(page) {
       assert.equal(await page.locator('#day').inputValue(),'22');
       assert.match(await page.locator('#simpleComparison').innerText(),/28/);
     });
-    await test(label+'nucleogenesis, charge, neutron ratios and synchronized isotope selection',async()=>{
-      await page.goto(root+'nucleogenesis/?lang='+lang+'#oganesson',{waitUntil:'domcontentloaded'});
-      const panel=page.locator('#oganesson');
-      const value=id=>page.locator('#nb-'+id).innerText();
-      assert.equal(await panel.getAttribute('lang'),lang);
-      assert.equal(await page.locator('#nb-element option').count(),118);
-      assert.equal(await page.locator('#nb-chart [data-point]').count(),118);
-      assert.equal(await value('nuclide'),'²⁹⁴Og');
-      assert.equal(await value('n'),'176');
-      assert.equal(await value('e'),'118');
-      assert.equal(await value('ratio'),lang==='es'?'1,492':'1.492');
-      await page.locator('#nb-charge').selectOption('1');
-      assert.equal(await value('e'),'117');
-      assert.equal(await value('n'),'176');
-      await panel.locator('[data-view="mass"]').click();
-      assert.match(await value('caption'),/110[.,]39.*183[.,]61/);
-      await page.locator('#nb-caption a').click();
-      assert.ok(await page.locator('#nb-model').evaluate(el=>el.open));
-      await panel.locator('[data-view="count"]').click();
-      await page.locator('#nb-element').selectOption('6');
-      await page.locator('#nb-isotope').selectOption('13');
-      assert.equal(await value('n'),'7');
-      const c=page.locator('.pyramid-isotope[data-z="6"]');
-      const ac=page.locator('[data-asym-z="6"] .asym-isotope');
-      assert.equal(await c.inputValue(),'13');
-      assert.equal(await ac.inputValue(),'13');
-      await ac.selectOption('12');
-      assert.equal(await value('n'),'6');
-      assert.equal(await page.locator('#nb-isotope').inputValue(),'12');
-      await panel.locator('[data-view="ratio"]').click();
-      await panel.locator('#nb-presets [data-z="1"]').click();
-      assert.equal(await value('n'),'0');
-      assert.equal(await value('e'),'0');
-      const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#nb-export').click()]);
-      const exported=fs.readFileSync(await dl.path(),'utf8').trim().split(/\r?\n/);
-      assert.equal(exported.length,119);
-      assert.match(exported[118],/^118,Og,294,176,117,1,58,/);
-      await page.locator('.atom[data-z="118"]').click();
-      assert.match(await page.locator('#element-record').innerText(),/Predicted shell populations: 2 · 8 · 18 · 32 · 32 · 18 · 8/);
-      await page.locator('#element-profile [data-nb-z="118"][lang="'+lang+'"]').click();
-      assert.equal(await page.locator('#element-profile').isVisible(),false);
-      assert.equal(await value('nuclide'),'²⁹⁴Og');
-      assert.equal(await value('e'),'118');
-      await panel.locator('#nb-table summary').click();
-      assert.equal(await panel.locator('tbody tr').count(),10);
-      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
-    });
+    await test(label+'nucleogenesis, neutron ratios, ions and pinned reference',()=>require('./neutron-balance-browser.cjs')(page,root,lang));
     await test(label+'no lab exceptions',async()=>assert.deepEqual(errors,[]));
     await context.close();
   }
@@ -609,6 +562,25 @@ async function checkSpanishLessons(page) {
     await extra.locator('#file').setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from('invalid')});
     await extra.waitForFunction(()=>document.getElementById('status').textContent.includes('Previous catalogue retained'));
     assert.match(await extra.locator('#gaiaAnalysisStatus').innerText(),/BP\/RP: 2/);
+  });
+  for(const edition of ['es/',''])await test('Sothis, rites and chronology '+(edition||'en'),async()=>{
+    await extra.goto(new URL(edition+'ancient-calendars.html',root).href);
+    assert.equal(await extra.locator('#sky-results tbody tr').count(),5);
+    assert.equal(await extra.locator('#month-table .glyph').count(),12);
+    assert.equal(await extra.locator('#cart-list button').count(),76);
+    await extra.locator('#holy [data-day="365"]').click();
+    assert.equal(await extra.locator('#civil-month').inputValue(),'13');
+    assert.equal(await extra.locator('#civil-day').inputValue(),'5');
+    await extra.locator('#see-date').click();
+    assert.match(await extra.locator('#hits').innerText(),/Neftis|Nephthys/);
+    await extra.locator('[data-find="amarna"]').click();
+    assert.match(await extra.locator('#hits').innerText(),/IV Peret 13/);
+    await extra.locator('[data-find="birth"]').click();
+    assert.match(await extra.locator('#hits').innerText(),/Hemsuf/);
+    await extra.locator('[data-bday="2100-09-12"]').click();
+    assert.match(await extra.locator('#compare').innerText(),/1 Thout 1817/);
+    await extra.locator('#site').selectOption('thebes');
+    assert.match(await extra.locator('#sky-message').innerText(),/13 jul/i);
   });
   await extra.close();
   await browser.close();

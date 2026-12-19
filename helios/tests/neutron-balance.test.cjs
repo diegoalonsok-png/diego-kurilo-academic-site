@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { counts, optimum, csv } = require('../nucleogenesis/neutron-balance.js');
+const { counts, optimum, csv, difference } = require('../nucleogenesis/neutron-balance.js');
 const read = name => fs.readFileSync(path.join(__dirname,'../nucleogenesis',name),'utf8');
 const html = read('index.html');
 
@@ -57,4 +57,38 @@ test('stationarity at fixed A, not at fixed Z', () => {
   assert.equal(optimum(294).z.toFixed(2),'110.39');
   assert.equal(optimum(294).n.toFixed(2),'183.61');
   assert.equal(optimum(294).ratio.toFixed(3),'1.663');
+});
+
+test('a pinned reference separates ionization, isotope change and neutron fraction', () => {
+  const og = Object.freeze(counts(118,294));
+  assert.deepEqual(difference(counts(118,294,1),og),{z:0,n:0,electrons:-1,charge:1,ratio:0});
+  assert.deepEqual(difference(counts(118,294,-1),og),{z:0,n:0,electrons:1,charge:-1,ratio:0});
+  const carbon = difference(counts(6,13),counts(6,12));
+  assert.equal(carbon.n,1);
+  assert.equal(carbon.z,0);
+  assert.equal(carbon.electrons,0);
+  assert.ok(Math.abs(carbon.ratio - 1/6) < 1e-15);
+  const uranium = counts(92,238);
+  const diff = difference(og,uranium);
+  assert.equal(diff.n,30);
+  assert.equal(diff.z,26);
+  assert.equal(diff.ratio.toFixed(3),'-0.095');
+  assert.equal(difference(uranium,og).ratio,-diff.ratio);
+});
+
+test('the static and interactive neutron pyramids use one scale for both counts and the model', () => {
+  const max = Number(html.match(/asymMax=(\d+)/)[1]);
+  const rows = [...html.matchAll(/<div class="asym-row" data-asym-z="(\d+)">(.*?)<span class="asym-count">/g)];
+  assert.equal(rows.length,118);
+  for (const [,number,body] of rows) {
+    const z = Number(number);
+    const masses = [...body.matchAll(/<option value="(\d+)"/g)].map(m=>Number(m[1]));
+    for (const a of masses) {
+      assert.ok(Math.max(z,a-z,optimum(a).n) < max, 'scale exceeded for Z='+z+' A='+a);
+    }
+    const [a] = masses;
+    const percentages = [...body.matchAll(/(?:width|left):([\d.]+)%/g)].map(m=>Number(m[1]));
+    assert.equal(percentages.length,3);
+    [z,a-z,optimum(a).n].forEach((v,i) => assert.ok(Math.abs(v - max * percentages[i] / 100) < 1e-7));
+  }
 });

@@ -1,5 +1,187 @@
-<!doctype html><html lang="es"><head>
+<!doctype html>
+<html lang="es"><head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R229JBN31H"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R229JBN31H');</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HELIOS</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://helios-sky.org/es/roman-calendar"><meta http-equiv="refresh" content="0;url=https://helios-sky.org/es/roman-calendar"></head><body style="background:#0b111b;color:#e9eef5;font:16px system-ui;padding:24px"><p><a style="color:#cfb27a" href="https://helios-sky.org/es/roman-calendar">https://helios-sky.org/es/roman-calendar</a></p></body></html>
+<meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><!--hx-head--><title>Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia | HELIOS</title><meta name="description" content="Recorre el año egipcio, calcula el orto helíaco de Sirio en cinco lugares del Nilo y compara los calendarios de Sumer y la tradición caldea de Babilonia."><link rel="canonical" href="https://helios-sky.org/es/ancient-calendars"><link rel="alternate" hreflang="en" href="https://helios-sky.org/ancient-calendars"><link rel="alternate" hreflang="es" href="https://helios-sky.org/es/ancient-calendars"><link rel="alternate" hreflang="x-default" href="https://helios-sky.org/ancient-calendars"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Diego Kurilo"><meta name="theme-color" content="#0b111b"><meta property="og:type" content="website"><meta property="og:site_name" content="HELIOS"><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_GB"><meta property="og:title" content="Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia | HELIOS"><meta property="og:description" content="Recorre el año egipcio, calcula el orto helíaco de Sirio en cinco lugares del Nilo y compara los calendarios de Sumer y la tradición caldea de Babilonia."><meta property="og:url" content="https://helios-sky.org/es/ancient-calendars"><meta property="og:image" content="https://helios-sky.org/assets/og/helios-og-es.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia | HELIOS"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia | HELIOS"><meta name="twitter:description" content="Recorre el año egipcio, calcula el orto helíaco de Sirio en cinco lugares del Nilo y compara los calendarios de Sumer y la tradición caldea de Babilonia."><meta name="twitter:image" content="https://helios-sky.org/assets/og/helios-og-es.png"><meta name="twitter:image:alt" content="Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia | HELIOS"><link rel="icon" type="image/svg+xml" href="helios-icon.svg?v=3"><link rel="stylesheet" href="helios-shell.css?v=3.0.0"><script src="helios-lang.js?v=3.0.0"></script><script defer src="helios-glossary.js?v=3.0.0"></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://helios-sky.org/es/ancient-calendars#page", "url": "https://helios-sky.org/es/ancient-calendars", "name": "Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia | HELIOS", "description": "Recorre el año egipcio, calcula el orto helíaco de Sirio en cinco lugares del Nilo y compara los calendarios de Sumer y la tradición caldea de Babilonia.", "inLanguage": "es", "dateModified": "2026-12-19", "isPartOf": {"@type": "WebSite", "@id": "https://helios-sky.org/#site", "name": "HELIOS", "url": "https://helios-sky.org/"}, "author": {"@type": "Person", "name": "Diego Kurilo", "sameAs": ["https://orcid.org/0009-0004-3527-1588"]}, "version": "3.0.0", "license": "https://creativecommons.org/licenses/by/4.0/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HELIOS", "item": "https://helios-sky.org/es/"}, {"@type": "ListItem", "position": 2, "name": "Cielo histórico", "item": "https://helios-sky.org/es/#historico"}, {"@type": "ListItem", "position": 3, "name": "Egipto y Mesopotamia", "item": "https://helios-sky.org/es/ancient-calendars"}]}]</script><!--/hx-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="ancient-calendars.css?v=1">
+<script defer src="vendor/astronomy.browser.min.js"></script>
+<script defer src="helios-astrometry.js?v=1.0"></script>
+<script defer src="ancient-calendars-core.js?v=1"></script>
+<script defer src="egypt-kings.js?v=1"></script>
+<script defer src="ancient-calendars-ui.js?v=1"></script>
+</head><body><!--hx-bar--><a class="hx-skip" href="es/ancient-calendars.html#hx-main">Ir al contenido</a><header class="hx-bar" id="hx-bar"><a class="hx-brand" href="es/" aria-label="HELIOS, inicio"><img src="helios-icon.svg?v=3" alt="" width="30" height="30"><span><b>HELIOS</b><small>Laboratorio de astronomía computacional</small></span></a><button class="hx-toggle" type="button" aria-expanded="false" aria-controls="hx-nav" onclick="var b=document.getElementById('hx-bar');var o=b.classList.toggle('hx-open');this.setAttribute('aria-expanded',o)">Menú</button><nav class="hx-nav" id="hx-nav" aria-label="HELIOS"><details><summary>Planetario</summary><div class="hx-menu"><p>El cielo de hoy desde cualquier lugar: estrellas, planetas, Luna y fenómenos.</p><a href="es/planetario.html">Planetario y efemérides</a><a href="es/sky.html">Cielo 360°</a><a href="es/stellarium.html">Motor Stellarium</a><a href="es/lunar.html">Fase lunar de hoy</a><a href="es/lunar-2027.html">Calendario lunar 2027</a><a href="es/events.html">Eclipses y fenómenos</a><a href="es/stellar.html">Astrometría Gaia DR3</a><a href="es/observatories.html">Observatorios</a><a href="es/observation-planner.html">Planificador de observación</a><a href="es/guia.html">Cómo observar</a></div></details><details><summary>Sistema solar</summary><div class="hx-menu"><p>Planetas, el Sol y su ciclo de actividad, y laboratorios de dinámica.</p><a href="es/planets.html">Atlas planetario</a><a href="es/solar.html">Sol y clima espacial</a><a href="es/bayes.html">Inferencia bayesiana</a><a href="es/fits.html">Imágenes FITS</a><a href="es/gravitational-waves.html">Ondas gravitacionales</a><a href="es/labs.html">Laboratorios de dinámica</a><a href="nucleogenesis/">Nucleogénesis cósmica</a></div></details><details class="hx-current"><summary>Cielo histórico</summary><div class="hx-menu"><p>El cielo de fechas antiguas, calendarios, ciclos e instrumentos.</p><a href="es/historical.html">Simulador del cielo histórico</a><a href="es/cycles.html">Ciclos astronómicos</a><a href="es/chronos.html">CHRONOS · cronología</a><a href="es/roman-calendar.html">Calendario romano</a><a href="es/ancient-calendars.html" aria-current="page">Egipto y Mesopotamia</a><a href="es/greek-calendar.html">Calendarios griegos</a><a href="es/olympia.html">Olimpiadas</a><a href="es/antikythera.html">Mecanismo de Anticitera</a><a href="es/gnomonica.html">Gnomónica</a><a href="es/sextant.html">Sextante y navegación</a><a href="es/horologia.html">Relojes de sol y horas romanas</a><a href="es/vitruvius.html">Vitruvio · relojes y calendarios</a></div></details><details><summary class="hx-minor">Método</summary><div class="hx-menu"><p>Cómo se calcula, se valida y se cita.</p><a href="es/methodology.html">Metodología y límites</a><a href="es/science.html">Validación con JPL y ERFA</a><a href="es/academic-standards.html">Normas académicas</a><a href="es/research.html">Centro de investigación</a><a href="es/teaching.html">Docencia</a><a href="es/academic-ai.html">Búsqueda académica asistida</a></div></details><a class="hx-minor" href="es/autor.html">Autor y cita</a><a class="hx-minor" href="es/anexo.html">Anexo</a><a class="hx-lang" href="ancient-calendars.html" hreflang="en" lang="en" aria-label="Read in English">English</a></nav></header><nav class="hx-crumbs" aria-label="Ruta"><ol><li><a href="es/">HELIOS</a></li><li><a href="es/index.html#historico">Cielo histórico</a></li><li><span aria-current="page">Egipto y Mesopotamia</span></li></ol></nav><!--/hx-bar--><!--hx-stub--><div class="helios-languages" hidden aria-hidden="true"><a id="lang"></a><a id="es"></a><a id="en"></a><a id="language"></a><span hreflang="es"></span><span hreflang="en"></span></div><!--/hx-stub-->
+<main id="hx-main">
+<header class="intro">
+<div class="kicker">Egipto y Mesopotamia · Cielo histórico</div>
+<h1>Calendario sotíaco de Egipto</h1>
+<p>Elige un lugar y un año. Sigue a Sirio al amanecer y explora el Sol y la Luna a lo largo de los doce meses y los cinco días de los dioses.</p>
+<nav aria-label="Secciones">
+<a href="es/ancient-calendars.html#egypt">Año egipcio</a><a href="es/ancient-calendars.html#gods">Los cinco días</a><a href="es/ancient-calendars.html#months">Jeroglíficos y meses</a><a href="es/ancient-calendars.html#legacy">Juliano, gregoriano y copto</a><a href="es/ancient-calendars.html#sothis">Sotis</a><a href="es/ancient-calendars.html#archive">Reyes y fechas</a><a href="es/ancient-calendars.html#witnesses">Manetón y Abidos</a><a href="es/ancient-calendars.html#sumer">Sumer</a><a href="es/ancient-calendars.html#babylon">Babilonia y los caldeos</a><a href="es/ancient-calendars.html#fuentes">Fuentes</a>
+</nav></header>
+<noscript>Puedes leer los textos y las fuentes sin JavaScript. Actívalo para filtrar fechas, mover la rueda y calcular la salida de Sirio.</noscript>
+<section id="egypt"><div class="split">
+<div><div class="kicker">01 &nbsp; / &nbsp; Valle del Nilo</div><h2>El año egipcio</h2>
+<form id="skyform">
+<div class="row"><label>Año histórico<input id="syear" type="number" required min="1" max="3000" value="1350"></label>
+<label>Era<select id="era"><option value="bce">a. C.</option><option value="ce">d. C.</option></select></label></div>
+<label>Lugar<select id="site"></select></label>
+<details><summary>Umbral de visibilidad de Sirio</summary><div class="row"><label>Altura aparente de Sirio<select id="height"><option value="2">2°</option><option value="3">3°</option></select></label>
+<label>Centro del Sol a esa altura<select id="dip"><option value="6">≤ −6°</option><option value="7" selected>≤ −7°</option><option value="8">≤ −8°</option><option value="9">≤ −9°</option></select></label>
+</div></details>
+<button type="submit" class="primary">Calcular</button>
+<small>3000 a. C. a 300 d. C. Sin año cero en la entrada.</small></form>
+<div role="status" id="sky-message"></div>
+<label>Inicio del año<select id="year-type">
+<option value="sothic">Sotíaco · al reaparecer Sirio</option>
+<option value="civil">Civil móvil · 365 días</option>
+<option value="alex">Alejandrino / copto · 365 o 366 días</option></select></label>
+<p class="fine" id="model"></p>
+<div class="row"><label>Mes o días adicionales<select id="civil-month"></select></label><label>Día<select id="civil-day"></select></label></div>
+<label>Día del año <output id="ordinal"></output><input type="range" id="ruler" min="1" max="365" value="1"></label>
+<div id="civil-name" aria-live="polite"></div>
+<div class="actions"><button id="see-date">Buscar este día en el archivo</button><button id="epag">Ir a Sotis</button><a id="day-sky">Ver cielo</a></div>
+</div>
+<figure><svg id="dial" viewBox="-228 -228 456 456" role="img" aria-labelledby="wheel-title"></svg><figcaption id="wheel-title">Elige un día en la rueda. El punto dorado indica tu selección y la estrella marca la salida de Sirio.</figcaption></figure>
+</div>
+<div class="between actions"><h3 id="month-title"></h3><div class="actions"><button id="prev-day">Día anterior</button><button id="next-day">Día siguiente</button><button id="csv-year">CSV del año</button></div></div>
+<div id="chosen-signs"></div><div id="grid"></div>
+<div id="gods">
+<div class="kicker">360 + 5</div>
+<h3>Los cinco días de los dioses</h3>
+<p>En los días añadidos al año (<i>ḥryw rnpt</i>), entre IV Shemu y I Akhet se celebraban cinco nacimientos divinos. Pulsa uno para consultar su fecha y la Luna de ese día.</p>
+<div id="holy"></div>
+<p class="fine">El segundo nacimiento corresponde a Horus el Mayor, Haroeris. La variante griega llama Tifón a Seth. <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/ideology/festivaldates.html">UCL · Digital Egypt</a> · <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html#12">Plutarco, Isis y Osiris, 12</a></p>
+</div>
+<p>Akhet, la inundación. Peret, la salida de la tierra y el crecimiento. Shemu, la cosecha. Cuatro meses de 30 días por estación y cinco días adicionales, llamados epagómenos, completan el año civil. Con el tiempo, los nombres dejaron de coincidir con las estaciones agrícolas.</p>
+<p class="fine">Los nombres tardíos de los meses facilitan la consulta. El calendario alejandrino agrega un sexto día cada cuatro años. El calendario copto conserva esta estructura.</p>
+
+<details class="note"><summary>Cómo se relacionan la Luna, el Sol y Sotis</summary>
+<p>La rueda superpone tres maneras de medir el tiempo. El año civil tiene 36 períodos de diez días y cinco epagómenos. La Luna sigue su propio ciclo de unos 29,53 días. El orto helíaco de Sirio proporciona una referencia estelar. La fase calculada al mediodía solar medio local no determina por sí sola el primer día del mes ritual.</p>
+<p>El modo sotíaco hace coincidir el día 1 con el orto a modo de ensayo. El año civil móvil que contiene el orto se calcula en intervalos de 365 días desde el 1 de Thoth del año 1 de Nabonasar, 26 de febrero de 747 a. C. juliano, JDN 1448638. La variante alejandrina usa el 29 de agosto de 284 d. C. como inicio de la era copta. Las proyecciones anteriores a cada origen sirven para comparar modelos. <a href="https://aa.usno.navy.mil/downloads/c15_usb_online.pdf">USNO · Calendars</a></p></details>
+</section>
+<section id="months">
+<div class="kicker">Ajet · Peret · Shemu</div>
+<h2>Los doce meses en jeroglíficos</h2>
+<p>En el Reino Nuevo convivían las fechas por estación y número con nombres de meses ligados a divinidades y fiestas. Los escribas emplearon distintas grafías según el período. En muchos nombres <i>pa-en-</i> quiere decir «el de». Una fiesta también podía celebrarse al comienzo del mes siguiente. Elige el nombre de un mes para situarlo en la rueda.</p>
+<div class="actions between">
+<label>Año en que empieza 1 de Tot (d. C.)<input id="cyear" type="number" min="1583" max="2500" required value="2026"></label>
+<div class="actions"><button id="copy-signs">Copiar los 12 nombres</button><button id="csv-months">Exportar tabla CSV</button></div>
+</div>
+<p id="range-status" role="status"></p>
+<div id="month-table"></div>
+<p class="fine">Los intervalos corresponden al año alejandrino o copto seleccionado. La fecha civil faraónica se desplazaba entre estaciones. A partir de marzo de 1900 y hasta febrero de 2100 la diferencia entre las fechas julianas y gregorianas es de 13 días. El cálculo incluye los cambios de siglo.</p>
+<p class="fine">Los signos son una composición didáctica lineal de izquierda a derecha, sin agrupación en cuadratines. Las lecturas son convencionales. La grafía de Mechir incluye la forma larga. Las fechas e inscripciones de la antigüedad pueden presentar variantes. <a href="https://escholarship.org/content/qt4zq1z7q1/qt4zq1z7q1.pdf">UCLA Encyclopedia of Egyptology</a> · <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/calendar.html">UCL</a> · J. P. Allen, <i>Middle Egyptian</i>, 2014, p. 133 · <a href="https://en.wikipedia.org/wiki/Egyptian_calendar#Months">Adaptación de los signos · Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="fonts/OFL-Egyptian.txt">Noto Sans Egyptian Hieroglyphs · SIL OFL</a></p>
+</section>
+<section id="legacy">
+<div class="kicker">Del Nilo a Roma</div>
+<h2>Una fecha, cuatro calendarios</h2>
+<p>Prueba con un nacimiento o un aniversario. Elige una fecha gregoriana del 1 de enero de 1583 al 31 de diciembre de 2500. La equivalencia civil egipcia prolonga el año de 365 días del modelo de Nabonasar.</p>
+<div class="actions"><label>Fecha gregoriana<input id="birthday" required type="date" min="1583-01-01" max="2500-12-31" value="2026-09-11"></label>
+<button data-bday="2023-09-12">Neyruz de 2023</button><button data-bday="2100-09-12">Año 2100</button><button id="csv-compare">CSV</button></div>
+<div id="compare" aria-live="polite"></div>
+<div class="pair">
+<article><h3>46–45 a. C. · La vía romana</h3>
+<p>El año republicano ordinario tenía 355 días. Los pontífices decidían cuándo intercalar un mes, y el calendario terminó desfasado respecto de las estaciones. César impulsó la reforma en el 46 a. C. con el asesoramiento de Sosígenes de Alejandría. El nuevo año comenzó el 1 de enero del 45 a. C.</p>
+<p>Roma distribuyó diez días adicionales entre los meses existentes. Cada cuatro años debía repetirse el sexto día antes de las calendas de marzo, <i>bis sextus</i>, de donde procede «bisiesto». La regla recuerda a Canopo. El paralelo aritmético por sí solo no demuestra que Sosígenes copiara el decreto.</p>
+<a href="es/roman-calendar.html">Explorar Roma</a> · <a href="https://ccdl.claremont.edu/digital/collection/cce/id/406/">Coptic Encyclopedia</a></article>
+<article><h3>Alejandría y la continuidad copta</h3>
+<p>En el Egipto de Augusto se mantuvieron los doce meses de treinta días. Al final de cada cuarto año se agregaba un sexto epagómeno. El primer día de Tot quedó en el 29 o 30 de agosto juliano. La era copta de los Mártires cuenta los años desde el 284 d. C.</p>
+<h3>1582 · El ajuste gregoriano</h3>
+<p>El año juliano supera al año trópico medio en unos 11 minutos y 15 segundos. El equinoccio se adelantaba aproximadamente un día cada 128 años. Donde se adoptó la reforma de Gregorio XIII en octubre de 1582, al jueves 4 le siguió el viernes 15. El nuevo ciclo cuenta 97 bisiestos en 400 años.</p>
+<a href="https://aa.usno.navy.mil/faq/calendars">US Naval Observatory</a></article>
+</div></section>
+<section id="sothis">
+<div class="kicker">02 &nbsp; / &nbsp; Sopdet · Sotis · Sirio</div>
+<h2>La primera mañana de Sirio</h2>
+<p>Tras varias semanas en el resplandor solar, Sirio vuelve a verse al este antes del amanecer. Los egipcios vincularon este orto helíaco con la crecida del Nilo. ¿En qué fecha se cumpliría el mismo criterio de visibilidad en cinco lugares distintos?</p>
+<div id="solstice"></div><div class="results">
+
+<div><div id="sky-status" role="status"></div><div id="sky-results"></div><div class="actions"><button id="csv-sky" type="button" disabled>CSV · Cinco lugares</button><button id="adjust">Cambiar parámetros</button></div>
+<p class="fine">Fechas julianas y hora solar media local. Elige un lugar para abrir el cielo histórico al minuto más cercano. El azimut se mide desde el norte hacia el este. Los nombres localizan sitios actuales, incluso antes de su fundación.</p></div>
+</div>
+<details class="note"><summary>Precisión y comparación con las tablas de Rita Gautschy</summary>
+<p>En 40 años de prueba por lugar, con Sirio a 2° y el Sol a −7° o más bajo, HELIOS dio el mismo día que las <a href="https://www.gautschy.ch/~rita/archast/sirius/siriuseng.htm">tablas 2/−7</a> o la víspera en Menfis, Tebas, Elefantina y Alejandría. En El Lahun los 40 resultados se adelantaron dos o tres días. La diferencia sigue abierta. Cambiar el umbral deja ver cuánto depende la fecha de las hipótesis.</p>
+<p>La salida calculada es una posibilidad geométrica. La primera observación real exige condiciones atmosféricas favorables. La hora de cálculo sirve para reconstruir el modelo. No establece la hora de un suceso antiguo.</p></details>
+<div class="pair">
+<article><h3>Ciclo sótico ideal</h3>
+<p>El Año Nuevo civil se adelanta un día cada cuatro años de 365,25 días. En 533 265 días caben 1460 años julianos o 1461 años civiles. El orto real de Sirio varía con la época y el lugar.</p>
+<label>Años transcurridos <output id="nyears"></output><input id="drift" type="range" min="0" max="1460" value="400"></label><div id="advance"></div><div class="actions"><button data-years="4">4</button><button data-years="120">120</button><button data-years="1460">1460</button></div></article>
+<article><h3>El calendario lunar egipcio</h3>
+<p>La desaparición de la Luna menguante marcaba un comienzo lunar en la tradición egipcia. En una reconstrucción del calendario tardío, 25 años civiles de 365 días se comparan con 309 lunaciones. La pequeña diferencia ilustra el alcance de esa aproximación.</p><div id="lunar"></div><a href="es/lunar.html">Explorar fases de la Luna</a></article>
+</div>
+<h3>Del Decreto de Canopo a la reforma de Augusto</h3>
+<p>El 1 de Ajet ideal reunía la reaparición de Sirio y el comienzo de la crecida del Nilo, cerca del solsticio boreal en algunas épocas. Los tres fenómenos podían separarse. En el año civil sin bisiestos el Año Nuevo se adelantaba casi un cuarto de día por año frente a las estaciones.</p>
+<p>En 238 a. C., bajo Ptolomeo III, el <a href="https://www.attalus.org/docs/ogis/s56.html">Decreto de Canopo</a> propuso sumar un sexto día cada cuatro años. La reforma alejandrina de época de Augusto consolidó la intercalación. Los documentos de época ptolemaica también emplean meses macedónicos y años de reinado. El decreto de Menfis grabado en la piedra de Rosetta conserva una doble fecha.</p>
+<div class="actions"><button data-find="canopus">Decreto de Canopo</button><button data-find="rosetta">Piedra de Rosetta</button></div>
+</section>
+<section id="archive" aria-labelledby="a-title">
+<div class="kicker">03 &nbsp; / &nbsp; Archivo de Egipto</div>
+<h2 id="a-title">Reinados, nacimientos y acontecimientos</h2>
+<form id="lookup">
+<div class="filters">
+<label class="wide">Persona, lugar o texto<input id="q" type="search" placeholder="Ajenatón, Keops, Rosetta…" maxlength="90"></label>
+<label>Época<select id="period"><option value="">Todas las épocas</option></select></label>
+<label>Dinastía<select id="dyn"><option value="">Todas</option></select></label>
+<label>Registro<select id="kind">
+<option value="">Todos</option><option value="king">Reinados y nombres</option>
+<option value="aby">Cartuchos de Abidos</option>
+<option value="birth">Nacimientos</option><option value="rite">Fiestas y ritos</option><option value="festival">Cumpleaños rituales</option><option value="god">Días de los dioses</option><option value="event">Acontecimientos</option>
+</select></label></div>
+<div class="filters lower">
+<label>Año a. C.<input id="bce" type="number" min="1" max="3200" placeholder="Ej. 1350"></label>
+<label>Año de reinado<input id="reg" type="number" min="1" max="120" placeholder="Ej. 5"></label>
+<label>Mes egipcio<select id="month"><option value="">Todos los meses</option></select></label>
+<label>Día<input id="day" type="number" min="1" max="30" placeholder="1–30"></label>
+<button type="submit" class="primary">Buscar</button><button type="reset">Limpiar</button></div>
+</form>
+<div class="examples"><span>Explorar</span>
+<button data-find="amarna">Amarna · año 5</button><button data-find="rite">Fiestas</button><button data-find="birth">Nacimientos</button><button data-find="aby">76 cartuchos</button><button data-find="rosetta">Rosetta</button><button data-find="new">Reino Nuevo</button></div>
+<p class="fine">El año a. C. busca reinados que abarcan ese año y sucesos con año absoluto conocido. El año de reinado y el mes filtran testimonios que conservan ese dato. Los reinados pueden superponerse.</p>
+<div class="actions between"><strong id="count" role="status"></strong><div class="actions"><a id="link-find" href="es/ancient-calendars.html#archive">Enlace a la consulta</a><button id="csv-find">Descargar CSV</button></div></div>
+<div id="hits"></div>
+<div class="actions pages"><button id="back">Anterior</button><span id="position"></span><button id="next">Siguiente</button></div>
+<p class="fine">Selección de testimonios. La ausencia de una fecha señala un límite del índice. Para una fecha de nacimiento sin día conservado, HELIOS no asigna un solsticio ni una hora ficticia.</p>
+</section>
+<section id="witnesses"><div class="kicker">04 &nbsp; / &nbsp; Dos fuentes, dos formas de ordenar el pasado</div>
+<h2>Manetón y la Lista Real de Abidos</h2>
+<div class="pair">
+<article><h3>La tradición de Manetón</h3>
+<p>La <i>Aegyptiaca</i> de Manetón, del siglo III a. C., se conserva en citas y resúmenes. Julio Africano y Eusebio transmiten versiones diferentes. Para la VII dinastía, uno cuenta 70 reyes en 70 días y el otro cinco en 75 días. La diferencia impide sumar las duraciones sin cotejo.</p>
+<p>Las dinastías I–XXX siguen la división tradicional. La XXXI figura como continuación en la edición de Waddell. Abre un fragmento o busca sus testimonios en el índice.</p>
+<label>Dinastía en la edición de Waddell<select id="fragment"></select></label>
+<div class="actions"><a id="reader" href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Manetho/home.html">Leer a Manetón</a><button id="use-frag">Ver en el índice</button></div>
+</article>
+<article><h3>Los 76 cartuchos de Seti I</h3>
+<p>En el templo de Abidos, Seti I y su hijo Ramsés presentan ofrendas a sus antepasados. Los dos primeros registros reúnen 38 cartuchos cada uno. El tercero repite los nombres de Seti I. Esta selección ritual omite a Hatshepsut y a los reyes de Amarna.</p>
+<p>Del cartucho 73, Amenhotep III, se pasa al 74, Horemheb. Pulsa cualquier número para leer la ficha. El orden de la pared no da la duración de los reinados.</p>
+<div id="cart-list"></div>
+<div class="actions"><a href="https://arce.org/abydos-king-list/">Relieve y modelo 3D · ARCE</a><a href="https://pharaoh.se/kinglists/abydos/">Lecturas · P. Lundström</a></div>
+</article></div>
+<p class="fine">Las fechas a. C. siguen principalmente la cronología del <a href="https://www.metmuseum.org/es/toah/hd/phar/hd_phar.htm">Metropolitan Museum</a>. Son aproximaciones modernas. Se distinguen las identificaciones propuestas, los nombres de la lista y los datos de cada texto. En los cartuchos 41–56 se mantiene una agrupación amplia VII–VIII. Una fecha civil aislada exige un sincronismo antes de convertirla a fecha juliana.</p>
+</section>
+<section id="sumer">
+<div class="kicker">05 &nbsp; / &nbsp; Mesopotamia meridional</div>
+<h2>Los calendarios de Sumer</h2>
+<p>¿En qué mes se recogía la cebada? En la época de la III dinastía de Ur, el mes de la cosecha, <i>še-sag₁₁-ku₅</i>, podía llevar un número diferente en cada ciudad. Los escribas fechaban las tablillas con nombres de año y de mes locales.</p>
+<div class="cities"><div>Girsu<b>XI</b></div><div>Drehem<b>XII</b></div><div>Nippur<b>XII</b></div><div>Umma<b>I</b></div><div>Ur<b>I</b></div></div>
+<p class="fine">Esquema anterior al año 3 de Šu-Suen. Con el cambio de calendario en Drehem la cosecha pasó al mes I. Para cotejar dos tablillas hay que identificar la ciudad, la época y los posibles meses intercalares. <a href="https://cdli.earth/articles/cdlj/2016-1">R. Firth · § 1.2</a></p>
+</section>
+<section id="babylon">
+<div class="kicker">06 &nbsp; / &nbsp; El año lunisolar</div>
+<h2>Babilonia y la tradición caldea</h2>
+<div class="pair">
+<article><h3>Doce o trece meses</h3>
+<p>El primer creciente visible después de la puesta del Sol indicaba el comienzo de un mes de 29 o 30 días. Añadir un mes en siete de cada diecinueve años permitía mantener la relación con las estaciones. Prueba los años 3, 17 y 19.</p>
+<label>Año del ciclo <output id="banum"></output><input type="range" min="1" max="19" value="3" id="ba"></label>
+<div id="sequence"></div><p id="bastats"></p></article>
+<article><h3>235 lunaciones</h3>
+<p id="baerror"></p>
+<p>La posición del año en el ciclo sigue la convención de Van Gent, contada desde Nabonasar. El esquema regularizado es tardío. Para las primeras intercalaciones se necesitan tablillas fechadas.</p>
+<p>Bajo el nombre de caldeos, los autores clásicos difundieron saberes astronómicos de Babilonia. Vitruvio atribuye a Beroso el caldeo un reloj de sol hemisférico recortado según la latitud.</p>
+<a href="es/vitruvius.html#catalogus">Relojes de Vitruvio · IX, 8, 1</a></article>
+</div>
+<div class="actions"><a href="es/cycles.html">Ciclos astronómicos</a><a href="es/greek-calendar.html">Calendarios griegos</a><a href="es/roman-calendar.html">Calendario romano</a></div>
+</section>
+</main><!--hx-sources--><section class="hx-sources" id="fuentes" aria-labelledby="hx-fuentes-t"><h2 id="hx-fuentes-t">Fuentes, método y límites</h2><h3>Método</h3><p>El ordinal civil empieza en 1. Cada mes regular suma 30 días. Las comparaciones usan una lunación media de 29,530589 días y un año trópico medio de 365,24219 días. Para Sirio se propaga HIP 32349 desde J1991,25 con movimiento propio, velocidad radial, paralaje y aberración anual. Se aplican precesión de Vondrák y nutación IAU 2000B. Se busca por bisección la hora a la que Sirio alcanza la altura aparente elegida y se evalúa la altura geométrica del centro del Sol. Se comprueban dos amaneceres consecutivos entre junio y agosto julianos.</p><h3>Límites</h3><p>Horizonte plano, altura del observador de 0 m, refracción estándar para la estrella y ΔT según el modelo de Astronomy Engine. Antes del año astronómico −1999 la estimación de ΔT extrapola el intervalo del canon de NASA. El polvo, la extinción, el relieve y la agudeza visual pueden desplazar la primera visibilidad. Los ejemplos de los textos antiguos son independientes de esta simulación.</p><h3>Bibliografía y datos</h3><ol><li>The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/essays/telling-time-in-ancient-egypt">Telling Time in Ancient Egypt</a>. <i>Heilbrunn Timeline of Art History</i>.</li><li>University College London. <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/calendar.html">The Egyptian – Coptic calendar</a>. <i>Digital Egypt for Universities</i>.</li><li>Jones, A. 1997. <a href="https://archive.nyu.edu/jspui/bitstream/2451/48015/2/Jones%201997%20Reconstructed%20Macedonian%20and%20Egyptian%20ZPE.pdf">On the Reconstructed Macedonian and Egyptian Lunar Calendars</a>. <i>Zeitschrift für Papyrologie und Epigraphik</i>.</li><li>Gautschy, R. <a href="https://www.gautschy.ch/~rita/archast/sirius/siriuseng.htm">Sirius</a>. <a href="https://edoc.unibas.ch/entities/publication/29a0fb89-9a08-4638-88a1-bf8dfb4469f5">Der Stern Sirius im Alten Ägypten</a>. Universität Basel.</li><li>IMCCE, Observatoire de Paris. <a href="https://promenade.imcce.fr/en/pages6/724.html">Heliacal rise of Sirius</a>.</li><li>Firth, R. 2016. <a href="https://cdli.earth/articles/cdlj/2016-1">Synchronization of the Drehem, Nippur, and Umma Calendars During the Latter Part of Ur III</a>. <i>Cuneiform Digital Library Journal</i> 2016 (1), §§ 1.2, 2.4–2.7.</li><li>Van Gent, R. H. Utrecht University. <i>The Babylonian Calendar</i>. <a href="https://webspace.science.uu.nl/~gent0113/babylon/babycal_introduction.htm">Introduction</a> · <a href="https://webspace.science.uu.nl/~gent0113/babylon/babycal_months.htm">Months and intercalations</a>.</li><li><i>Encyclopædia Iranica</i>. <a href="https://www.iranicaonline.org/articles/chaldeans-kaldu-west-semitic-tribes/">Chaldeans</a> · <a href="https://www.iranicaonline.org/articles/berossus-babylonian-4th-3rd-century-priest-chronicler-whose-work-has-some-bearing-on-iranian-history/">Berossus</a>.</li><li>Vitruvius. <i>De architectura</i> IX.8.1. <a href="https://vitruvius-digital-library.org/lector-bilingue?edition=recensio-es&amp;locus=9.8.1">Vitruvius Digital Library</a> · <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/9*.html#8">LacusCurtius</a>.</li><li>van Leeuwen, F. 2007. «Validation of the New Hipparcos Reduction». <i>Astronomy and Astrophysics</i> 474: 653–664. <a href="https://doi.org/10.1051/0004-6361:20078357">doi:10.1051/0004-6361:20078357</a>. Catálogo VizieR I/311.</li><li>Vondrák, J., N. Capitaine y P. Wallace. 2011. «New Precession Expressions, Valid for Long Time Intervals». <i>Astronomy and Astrophysics</i> 534: A22. <a href="https://doi.org/10.1051/0004-6361/201117274">doi:10.1051/0004-6361/201117274</a>. Corrigendum: 2012, <i>A&amp;A</i> 541: C1.</li><li>McCarthy, D. D. y B. J. Luzum. 2003. «An Abridged Model of the Precession-Nutation of the Celestial Pole». <i>Celestial Mechanics and Dynamical Astronomy</i> 85: 37–49. <a href="https://doi.org/10.1023/A:1021762727016">doi:10.1023/A:1021762727016</a>.</li><li>Cross, D. 2019–2025. <i>Astronomy Engine</i>, v2.1.19. Biblioteca de cálculo astronómico, licencia MIT. <a href="https://github.com/cosinekitty/astronomy">github.com/cosinekitty/astronomy</a>.</li><li>Espenak, F. y J. Meeus. 2006. <i>Five Millennium Canon of Solar Eclipses: −1999 to +3000</i>. NASA/TP-2006-214141. Greenbelt: NASA Goddard Space Flight Center. <a href="https://eclipse.gsfc.nasa.gov/SEpubs/5MCSE.html">eclipse.gsfc.nasa.gov</a>.</li></ol><h3>Cómo citar este módulo</h3><p class="hx-cite">Kurilo, Diego. 2026. «Egipto y Mesopotamia». En <i>HELIOS</i>, versión 3.0.0. https://helios-sky.org/es/ancient-calendars (consultado el …). DOI: <a href="https://doi.org/10.5281/zenodo.25309150">10.5281/zenodo.25309150</a>.</p></section><!--/hx-sources--><!--hx-foot--><footer class="hx-foot"><nav class="hx-row" aria-label="Pie de página"><a href="es/#planetario">Planetario</a><a href="es/#sistema-solar">Sistema solar</a><a href="es/#historico">Cielo histórico</a><a href="es/methodology.html">Método</a><a href="es/autor.html">Autor, versión y cita</a><a href="es/anexo.html">Anexo · Tierra y vuelos espaciales</a></nav><p class="hx-legal">HELIOS 3.0.0 (2026-12-16) · DOI <a style="display:inline" href="https://doi.org/10.5281/zenodo.25309150">10.5281/zenodo.25309150</a> · Diego Kurilo, arquitecto con orientación en urbanismo · <a style="display:inline" href="https://orcid.org/0009-0004-3527-1588">ORCID 0009-0004-3527-1588</a> · Textos bajo CC BY 4.0; código según el repositorio · <a style="display:inline" href="https://github.com/diegoalonsok-png/diego-kurilo-academic-site/tree/main/helios">Código fuente</a> · Sin publicidad. <a style="display:inline" href="privacy.html#es">Privacidad</a>.</p></footer><!--/hx-foot--></body></html>
