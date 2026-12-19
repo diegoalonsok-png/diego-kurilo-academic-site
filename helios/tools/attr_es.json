@@ -66,5 +66,6 @@
  ">Solar activity and space weather<": ">Actividad solar y clima espacial<",
  ">Moon phase and libration 2027<": ">Fase y libración de la Luna 2027<",
  ">Scientific sources and methodology<": ">Fuentes científicas y metodología<",
- "placeholder=\"Search a world\"": "placeholder=\"Buscar un mundo\""
+ "placeholder=\"Search a world\"": "placeholder=\"Buscar un mundo\"",
+ "aria-label=\"Altitude of the body and the Sun over 24 hours\"": "aria-label=\"Gráfico de altura del astro y del Sol durante 24 horas\""
 }

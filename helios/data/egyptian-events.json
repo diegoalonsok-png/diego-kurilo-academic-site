@@ -1,0 +1,1141 @@
+{
+ "generated_by": "helios/tools/egyptcal (python3 -m egyptcal build)",
+ "epochs": {
+  "nabonassar_jdn": 1448638,
+  "diocletian_jdn": 1825030,
+  "alexandrian_start_jdn": 1712533
+ },
+ "events": [
+  {
+   "id": "almagest-721",
+   "kind": "eclipse",
+   "title": {
+    "en": "Lunar eclipse observed at Babylon, first in Ptolemy’s series",
+    "es": "Eclipse de Luna observado en Babilonia, primero de la serie de Ptolomeo"
+   },
+   "attested": {
+    "en": "Year 1 of Mardokempados = Nabonassar 27, night of 29/30 Thoth (Almagest IV.6)",
+    "es": "Año 1 de Mardokempados = Nabonasar 27, noche del 29 al 30 de Thot (Almagesto IV.6)"
+   },
+   "note": {
+    "en": "The civil day is that of the evening; the eclipse fell in the night that followed. Exact, given the era of Nabonassar.",
+    "es": "El día civil es el de la tarde; el eclipse ocurrió en la noche siguiente. Exacta, dada la era de Nabonasar."
+   },
+   "certainty": "exact",
+   "sources": [
+    "toomer1984",
+    "depuydt1995"
+   ],
+   "certainty_label": {
+    "en": "exact, given the calendar",
+    "es": "exacta, dado el calendario"
+   },
+   "day": {
+    "jdn": 1458156,
+    "julian": [
+     -720,
+     3,
+     19
+    ],
+    "gregorian": [
+     -720,
+     3,
+     11
+    ],
+    "year": "721 BCE",
+    "civil": {
+     "nabonassar": 27,
+     "month": 1,
+     "day": 29,
+     "conventional": "I ꜣḫt 29",
+     "month_name": "Thoth",
+     "season_en": "Akhet (inundation)",
+     "season_es": "Ajet (inundación)",
+     "translit": "ꜣbd 1 ꜣḫt sw 29",
+     "glyphs": "𓇹𓐄𓆷 𓇳𓎆𓎆𓐂"
+    },
+    "canon": {
+     "king": "Mardokempados",
+     "realm": "Babylon",
+     "year": 1,
+     "first": 27,
+     "last": 38
+    }
+   }
+  },
+  {
+   "id": "illahun",
+   "kind": "sothic",
+   "title": {
+    "en": "Heliacal rising of Sothis announced at Illahun",
+    "es": "Orto helíaco de Sotis anunciado en Illahun"
+   },
+   "attested": {
+    "en": "Year 7 of Senusret III, IV prt 16 (pBerlin 10012)",
+    "es": "Año 7 de Senusret III, IV prt 16 (pBerlín 10012)"
+   },
+   "note": {
+    "en": "Absolute year computed by HELIOS for the observing site and visibility threshold; the civil date is attested.",
+    "es": "Año absoluto calculado por HELIOS según el lugar de observación y el umbral de visibilidad; la fecha civil está atestiguada."
+   },
+   "certainty": "model",
+   "sources": [
+    "borchardt1899",
+    "krauss1985",
+    "hkw2006"
+   ],
+   "certainty_label": {
+    "en": "computed for a model of visibility",
+    "es": "calculada según un modelo de visibilidad"
+   },
+   "candidates": [
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1038603,
+      "julian": [
+       -1869,
+       7,
+       17
+      ],
+      "gregorian": [
+       -1869,
+       7,
+       1
+      ],
+      "year": "1870 BCE",
+      "civil": {
+       "nabonassar": -1123,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    },
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1038968,
+      "julian": [
+       -1868,
+       7,
+       16
+      ],
+      "gregorian": [
+       -1868,
+       6,
+       30
+      ],
+      "year": "1869 BCE",
+      "civil": {
+       "nabonassar": -1122,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    },
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1039333,
+      "julian": [
+       -1867,
+       7,
+       16
+      ],
+      "gregorian": [
+       -1867,
+       6,
+       30
+      ],
+      "year": "1868 BCE",
+      "civil": {
+       "nabonassar": -1121,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    },
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1039698,
+      "julian": [
+       -1866,
+       7,
+       16
+      ],
+      "gregorian": [
+       -1866,
+       6,
+       30
+      ],
+      "year": "1867 BCE",
+      "civil": {
+       "nabonassar": -1120,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1047728,
+      "julian": [
+       -1844,
+       7,
+       10
+      ],
+      "gregorian": [
+       -1844,
+       6,
+       24
+      ],
+      "year": "1845 BCE",
+      "civil": {
+       "nabonassar": -1098,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1048093,
+      "julian": [
+       -1843,
+       7,
+       10
+      ],
+      "gregorian": [
+       -1843,
+       6,
+       24
+      ],
+      "year": "1844 BCE",
+      "civil": {
+       "nabonassar": -1097,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1048458,
+      "julian": [
+       -1842,
+       7,
+       10
+      ],
+      "gregorian": [
+       -1842,
+       6,
+       24
+      ],
+      "year": "1843 BCE",
+      "civil": {
+       "nabonassar": -1096,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1048823,
+      "julian": [
+       -1841,
+       7,
+       10
+      ],
+      "gregorian": [
+       -1841,
+       6,
+       24
+      ],
+      "year": "1842 BCE",
+      "civil": {
+       "nabonassar": -1095,
+       "month": 8,
+       "day": 16,
+       "conventional": "IV prt 16",
+       "month_name": "Pharmouthi",
+       "season_en": "Peret (emergence)",
+       "season_es": "Peret (emergencia)",
+       "translit": "ꜣbd 4 prt sw 16",
+       "glyphs": "𓇹𓐇𓉐𓂋𓏏 𓇳𓎆𓏿"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ebers",
+   "kind": "sothic",
+   "title": {
+    "en": "Rising of Sothis in the Ebers calendar",
+    "es": "Orto de Sotis en el calendario Ebers"
+   },
+   "attested": {
+    "en": "Year 9 of Amenhotep I, III šmw 9",
+    "es": "Año 9 de Amenofis I, III šmw 9"
+   },
+   "note": {
+    "en": "Whether the entry records an observed rising, and where, is debated.",
+    "es": "Se discute si la entrada registra un orto observado, y dónde."
+   },
+   "certainty": "model",
+   "sources": [
+    "krauss2006",
+    "hkw2006"
+   ],
+   "certainty_label": {
+    "en": "computed for a model of visibility",
+    "es": "calculada según un modelo de visibilidad"
+   },
+   "candidates": [
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1159501,
+      "julian": [
+       -1538,
+       7,
+       17
+      ],
+      "gregorian": [
+       -1538,
+       7,
+       3
+      ],
+      "year": "1539 BCE",
+      "civil": {
+       "nabonassar": -792,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    },
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1159866,
+      "julian": [
+       -1537,
+       7,
+       17
+      ],
+      "gregorian": [
+       -1537,
+       7,
+       3
+      ],
+      "year": "1538 BCE",
+      "civil": {
+       "nabonassar": -791,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    },
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1160231,
+      "julian": [
+       -1536,
+       7,
+       16
+      ],
+      "gregorian": [
+       -1536,
+       7,
+       2
+      ],
+      "year": "1537 BCE",
+      "civil": {
+       "nabonassar": -790,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    },
+    {
+     "site": "memphis",
+     "arcus": 7,
+     "day": {
+      "jdn": 1160596,
+      "julian": [
+       -1535,
+       7,
+       16
+      ],
+      "gregorian": [
+       -1535,
+       7,
+       2
+      ],
+      "year": "1536 BCE",
+      "civil": {
+       "nabonassar": -789,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1168261,
+      "julian": [
+       -1514,
+       7,
+       11
+      ],
+      "gregorian": [
+       -1514,
+       6,
+       27
+      ],
+      "year": "1515 BCE",
+      "civil": {
+       "nabonassar": -768,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1168626,
+      "julian": [
+       -1513,
+       7,
+       11
+      ],
+      "gregorian": [
+       -1513,
+       6,
+       27
+      ],
+      "year": "1514 BCE",
+      "civil": {
+       "nabonassar": -767,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1168991,
+      "julian": [
+       -1512,
+       7,
+       10
+      ],
+      "gregorian": [
+       -1512,
+       6,
+       26
+      ],
+      "year": "1513 BCE",
+      "civil": {
+       "nabonassar": -766,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    },
+    {
+     "site": "elephantine",
+     "arcus": 7,
+     "day": {
+      "jdn": 1169356,
+      "julian": [
+       -1511,
+       7,
+       10
+      ],
+      "gregorian": [
+       -1511,
+       6,
+       26
+      ],
+      "year": "1512 BCE",
+      "civil": {
+       "nabonassar": -765,
+       "month": 11,
+       "day": 9,
+       "conventional": "III šmw 9",
+       "month_name": "Epiphi",
+       "season_en": "Shemu (harvest)",
+       "season_es": "Shemu (cosecha)",
+       "translit": "ꜣbd 3 šmw sw 9",
+       "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "megiddo",
+   "kind": "battle",
+   "title": {
+    "en": "Battle of Megiddo",
+    "es": "Batalla de Megido"
+   },
+   "attested": {
+    "en": "Year 23 of Thutmose III, I šmw 21 (Annals, Karnak)",
+    "es": "Año 23 de Tutmosis III, I šmw 21 (Anales, Karnak)"
+   },
+   "note": {
+    "en": "Assumes accession on I šmw 4 of 1479 BCE and a continuous civil calendar; a different accession year moves the result by whole years and by a quarter day per year in the Julian date.",
+    "es": "Supone el ascenso el I šmw 4 de 1479 a. C. y un calendario civil continuo; otro año de ascenso desplaza el resultado en años enteros y en un cuarto de día por año en la fecha juliana."
+   },
+   "certainty": "chronology",
+   "sources": [
+    "hkw2006"
+   ],
+   "certainty_label": {
+    "en": "depends on the absolute chronology",
+    "es": "depende de la cronología absoluta"
+   },
+   "day": {
+    "jdn": 1189383,
+    "julian": [
+     -1456,
+     5,
+     9
+    ],
+    "gregorian": [
+     -1456,
+     4,
+     26
+    ],
+    "year": "1457 BCE",
+    "civil": {
+     "nabonassar": -710,
+     "month": 9,
+     "day": 21,
+     "conventional": "I šmw 21",
+     "month_name": "Pachon",
+     "season_en": "Shemu (harvest)",
+     "season_es": "Shemu (cosecha)",
+     "translit": "ꜣbd 1 šmw sw 21",
+     "glyphs": "𓇹𓐄𓈙𓅱 𓇳𓎆𓎆𓏺"
+    }
+   }
+  },
+  {
+   "id": "kadesh",
+   "kind": "battle",
+   "title": {
+    "en": "Battle of Kadesh, camp south of the city",
+    "es": "Batalla de Qadesh, campamento al sur de la ciudad"
+   },
+   "attested": {
+    "en": "Year 5 of Ramesses II, III šmw 9 (Bulletin)",
+    "es": "Año 5 de Ramsés II, III šmw 9 (Boletín)"
+   },
+   "note": {
+    "en": "Assumes accession on III šmw 27 of 1279 BCE; the regnal year counts from the accession day.",
+    "es": "Supone el ascenso el III šmw 27 de 1279 a. C.; el año de reinado se cuenta desde el día del ascenso."
+   },
+   "certainty": "chronology",
+   "sources": [
+    "hkw2006"
+   ],
+   "certainty_label": {
+    "en": "depends on the absolute chronology",
+    "es": "depende de la cronología absoluta"
+   },
+   "day": {
+    "jdn": 1256226,
+    "julian": [
+     -1273,
+     5,
+     12
+    ],
+    "gregorian": [
+     -1273,
+     5,
+     1
+    ],
+    "year": "1274 BCE",
+    "civil": {
+     "nabonassar": -527,
+     "month": 11,
+     "day": 9,
+     "conventional": "III šmw 9",
+     "month_name": "Epiphi",
+     "season_en": "Shemu (harvest)",
+     "season_es": "Shemu (cosecha)",
+     "translit": "ꜣbd 3 šmw sw 9",
+     "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
+    }
+   }
+  },
+  {
+   "id": "thales-585",
+   "kind": "eclipse",
+   "title": {
+    "en": "Solar eclipse of Thales (Herodotus 1.74)",
+    "es": "Eclipse de Sol de Tales (Heródoto 1.74)"
+   },
+   "attested": {
+    "en": "No calendar date in the source; identified astronomically with 28 May 585 BCE (Julian)",
+    "es": "Sin fecha de calendario en la fuente; identificado astronómicamente con el 28 de mayo de 585 a. C. (juliano)"
+   },
+   "note": {
+    "en": "The identification is modern and rests on the eclipse calculation, not on a dated record.",
+    "es": "La identificación es moderna y descansa en el cálculo del eclipse, no en un registro fechado."
+   },
+   "certainty": "identification",
+   "sources": [
+    "stephenson1997",
+    "espenak2006"
+   ],
+   "certainty_label": {
+    "en": "modern astronomical identification",
+    "es": "identificación astronómica moderna"
+   },
+   "day": {
+    "jdn": 1507900,
+    "julian": [
+     -584,
+     5,
+     28
+    ],
+    "gregorian": [
+     -584,
+     5,
+     22
+    ],
+    "year": "585 BCE",
+    "civil": {
+     "nabonassar": 163,
+     "month": 5,
+     "day": 13,
+     "conventional": "I prt 13",
+     "month_name": "Tybi",
+     "season_en": "Peret (emergence)",
+     "season_es": "Peret (emergencia)",
+     "translit": "ꜣbd 1 prt sw 13",
+     "glyphs": "𓇹𓐄𓉐𓂋𓏏 𓇳𓎆𓏼"
+    },
+    "canon": {
+     "king": "Nabokolassaros",
+     "realm": "Babylon",
+     "year": 20,
+     "first": 144,
+     "last": 186
+    }
+   }
+  },
+  {
+   "id": "nicias-413",
+   "kind": "eclipse",
+   "title": {
+    "en": "Lunar eclipse before the retreat from Syracuse (Thucydides 7.50)",
+    "es": "Eclipse de Luna antes de la retirada de Siracusa (Tucídides 7.50)"
+   },
+   "attested": {
+    "en": "Summer of the 19th year of the war; identified with 27 August 413 BCE (Julian)",
+    "es": "Verano del año 19 de la guerra; identificado con el 27 de agosto de 413 a. C. (juliano)"
+   },
+   "note": {
+    "en": "Identification by calculation; see the eclipse calculator for the local circumstances.",
+    "es": "Identificación por cálculo; véanse las circunstancias locales en la calculadora de eclipses."
+   },
+   "certainty": "identification",
+   "sources": [
+    "espenak2009"
+   ],
+   "certainty_label": {
+    "en": "modern astronomical identification",
+    "es": "identificación astronómica moderna"
+   },
+   "day": {
+    "jdn": 1570814,
+    "julian": [
+     -412,
+     8,
+     27
+    ],
+    "gregorian": [
+     -412,
+     8,
+     22
+    ],
+    "year": "413 BCE",
+    "civil": {
+     "nabonassar": 335,
+     "month": 9,
+     "day": 27,
+     "conventional": "I šmw 27",
+     "month_name": "Pachon",
+     "season_en": "Shemu (harvest)",
+     "season_es": "Shemu (cosecha)",
+     "translit": "ꜣbd 1 šmw sw 27",
+     "glyphs": "𓇹𓐄𓈙𓅱 𓇳𓎆𓎆𓐀"
+    },
+    "canon": {
+     "king": "Dareios II",
+     "realm": "Persia",
+     "year": 11,
+     "first": 325,
+     "last": 343
+    }
+   }
+  },
+  {
+   "id": "canopus",
+   "kind": "decree",
+   "title": {
+    "en": "Canopus decree",
+    "es": "Decreto de Canopo"
+   },
+   "attested": {
+    "en": "Year 9 of Ptolemy III, 7 Apellaios = 17 Tybi (OGIS 56)",
+    "es": "Año 9 de Ptolomeo III, 7 de Apelaios = 17 de Tybi (OGIS 56)"
+   },
+   "note": {
+    "en": "Egyptian date in the year of the Canon; the Macedonian date is attested but not convertible on its own.",
+    "es": "Fecha egipcia en el año del Canon; la fecha macedonia está atestiguada pero no es convertible por sí sola."
+   },
+   "certainty": "exact",
+   "sources": [
+    "bickerman1980",
+    "skeat1993"
+   ],
+   "certainty_label": {
+    "en": "exact, given the calendar",
+    "es": "exacta, dado el calendario"
+   },
+   "day": {
+    "jdn": 1634559,
+    "julian": [
+     -237,
+     3,
+     7
+    ],
+    "gregorian": [
+     -237,
+     3,
+     3
+    ],
+    "year": "238 BCE",
+    "civil": {
+     "nabonassar": 510,
+     "month": 5,
+     "day": 17,
+     "conventional": "I prt 17",
+     "month_name": "Tybi",
+     "season_en": "Peret (emergence)",
+     "season_es": "Peret (emergencia)",
+     "translit": "ꜣbd 1 prt sw 17",
+     "glyphs": "𓇹𓐄𓉐𓂋𓏏 𓇳𓎆𓐀"
+    },
+    "canon": {
+     "king": "Ptolemaios Euergetes",
+     "realm": "Ptolemaic",
+     "year": 9,
+     "first": 502,
+     "last": 526
+    }
+   }
+  },
+  {
+   "id": "rosetta",
+   "kind": "decree",
+   "title": {
+    "en": "Memphis decree (Rosetta Stone)",
+    "es": "Decreto de Menfis (Piedra de Rosetta)"
+   },
+   "attested": {
+    "en": "Year 9 of Ptolemy V, 4 Xandikos = 18 Mekhir (OGIS 90)",
+    "es": "Año 9 de Ptolomeo V, 4 de Xandikos = 18 de Mequir (OGIS 90)"
+   },
+   "note": {
+    "en": "Egyptian date in the year of the Canon.",
+    "es": "Fecha egipcia en el año del Canon."
+   },
+   "certainty": "exact",
+   "sources": [
+    "bickerman1980",
+    "skeat1993"
+   ],
+   "certainty_label": {
+    "en": "exact, given the calendar",
+    "es": "exacta, dado el calendario"
+   },
+   "day": {
+    "jdn": 1649920,
+    "julian": [
+     -195,
+     3,
+     27
+    ],
+    "gregorian": [
+     -195,
+     3,
+     24
+    ],
+    "year": "196 BCE",
+    "civil": {
+     "nabonassar": 552,
+     "month": 6,
+     "day": 18,
+     "conventional": "II prt 18",
+     "month_name": "Mechir",
+     "season_en": "Peret (emergence)",
+     "season_es": "Peret (emergencia)",
+     "translit": "ꜣbd 2 prt sw 18",
+     "glyphs": "𓇹𓐅𓉐𓂋𓏏 𓇳𓎆𓐁"
+    },
+    "canon": {
+     "king": "Ptolemaios Epiphanes",
+     "realm": "Ptolemaic",
+     "year": 9,
+     "first": 544,
+     "last": 567
+    }
+   }
+  },
+  {
+   "id": "actium",
+   "kind": "battle",
+   "title": {
+    "en": "Battle of Actium",
+    "es": "Batalla de Accio"
+   },
+   "attested": {
+    "en": "2 September 31 BCE, Roman calendar (Cassius Dio 51.1)",
+    "es": "2 de septiembre de 31 a. C., calendario romano (Dion Casio 51.1)"
+   },
+   "note": {
+    "en": "The Roman calendar of 31 BCE is taken as aligned with the proleptic Julian; the irregular pontifical intercalation of the period may shift it by a day or more.",
+    "es": "Se toma el calendario romano de 31 a. C. como alineado con el juliano; la intercalación pontifical irregular del período puede desplazarlo un día o más."
+   },
+   "certainty": "calendar",
+   "sources": [
+    "bickerman1980",
+    "samuel1972"
+   ],
+   "certainty_label": {
+    "en": "Roman calendar aligned with the Julian",
+    "es": "calendario romano alineado con el juliano"
+   },
+   "day": {
+    "jdn": 1710345,
+    "julian": [
+     -30,
+     9,
+     2
+    ],
+    "gregorian": [
+     -30,
+     8,
+     31
+    ],
+    "year": "31 BCE",
+    "civil": {
+     "nabonassar": 718,
+     "month": 1,
+     "day": 3,
+     "conventional": "I ꜣḫt 3",
+     "month_name": "Thoth",
+     "season_en": "Akhet (inundation)",
+     "season_es": "Ajet (inundación)",
+     "translit": "ꜣbd 1 ꜣḫt sw 3",
+     "glyphs": "𓇹𓐄𓆷 𓇳𓏼"
+    },
+    "canon": {
+     "king": "Kleopatra",
+     "realm": "Ptolemaic",
+     "year": 22,
+     "first": 697,
+     "last": 718
+    }
+   }
+  },
+  {
+   "id": "alexandria-30",
+   "kind": "conquest",
+   "title": {
+    "en": "Octavian enters Alexandria",
+    "es": "Octavio entra en Alejandría"
+   },
+   "attested": {
+    "en": "1 Sextilis (August) 30 BCE, kept as a festival in the Roman calendars",
+    "es": "1 de Sextilis (agosto) de 30 a. C., conmemorado como fiesta en los calendarios romanos"
+   },
+   "note": {
+    "en": "Same caveat on the Roman calendar as for Actium.",
+    "es": "Con la misma salvedad sobre el calendario romano que para Accio."
+   },
+   "certainty": "calendar",
+   "sources": [
+    "bickerman1980",
+    "samuel1972"
+   ],
+   "certainty_label": {
+    "en": "Roman calendar aligned with the Julian",
+    "es": "calendario romano alineado con el juliano"
+   },
+   "day": {
+    "jdn": 1710678,
+    "julian": [
+     -29,
+     8,
+     1
+    ],
+    "gregorian": [
+     -29,
+     7,
+     30
+    ],
+    "year": "30 BCE",
+    "civil": {
+     "nabonassar": 718,
+     "month": 12,
+     "day": 6,
+     "conventional": "IV šmw 6",
+     "month_name": "Mesore",
+     "season_en": "Shemu (harvest)",
+     "season_es": "Shemu (cosecha)",
+     "translit": "ꜣbd 4 šmw sw 6",
+     "glyphs": "𓇹𓐇𓈙𓅱 𓇳𓏿"
+    },
+    "canon": {
+     "king": "Kleopatra",
+     "realm": "Ptolemaic",
+     "year": 22,
+     "first": 697,
+     "last": 718
+    }
+   }
+  },
+  {
+   "id": "alexandrian-reform",
+   "kind": "calendar",
+   "title": {
+    "en": "First sixth epagomenal day of the Alexandrian calendar",
+    "es": "Primer sexto día epagómeno del calendario alejandrino"
+   },
+   "attested": {
+    "en": "29 August 22 BCE (Julian), after the reform of Augustus",
+    "es": "29 de agosto de 22 a. C. (juliano), tras la reforma de Augusto"
+   },
+   "note": {
+    "en": "From then on 1 Thoth falls on 29 August, or 30 August before a Julian leap year.",
+    "es": "Desde entonces el 1 de Thot cae el 29 de agosto, o el 30 de agosto antes de un año bisiesto juliano."
+   },
+   "certainty": "reconstruction",
+   "sources": [
+    "hannah2005",
+    "bickerman1980"
+   ],
+   "certainty_label": {
+    "en": "reconstruction of the reform",
+    "es": "reconstrucción de la reforma"
+   },
+   "day": {
+    "jdn": 1713628,
+    "julian": [
+     -21,
+     8,
+     29
+    ],
+    "gregorian": [
+     -21,
+     8,
+     27
+    ],
+    "year": "22 BCE",
+    "civil": {
+     "nabonassar": 727,
+     "month": 1,
+     "day": 1,
+     "conventional": "I ꜣḫt 1",
+     "month_name": "Thoth",
+     "season_en": "Akhet (inundation)",
+     "season_es": "Ajet (inundación)",
+     "translit": "ꜣbd 1 ꜣḫt sw 1",
+     "glyphs": "𓇹𓐄𓆷 𓇳𓏺"
+    },
+    "canon": {
+     "king": "Augustus",
+     "realm": "Rome",
+     "year": 9,
+     "first": 719,
+     "last": 761
+    },
+    "alexandrian": {
+     "diocletian": -305,
+     "month": 13,
+     "day": 6
+    }
+   }
+  },
+  {
+   "id": "diocletian-era",
+   "kind": "calendar",
+   "title": {
+    "en": "Epoch of the era of Diocletian (era of the Martyrs)",
+    "es": "Época de la era de Diocleciano (era de los Mártires)"
+   },
+   "attested": {
+    "en": "1 Thoth, year 1 of Diocletian = 29 August 284 CE (Julian)",
+    "es": "1 de Thot, año 1 de Diocleciano = 29 de agosto de 284 d. C. (juliano)"
+   },
+   "note": {
+    "en": "The Coptic calendar continues this era today.",
+    "es": "El calendario copto continúa hoy esta era."
+   },
+   "certainty": "exact",
+   "sources": [
+    "bickerman1980"
+   ],
+   "certainty_label": {
+    "en": "exact, given the calendar",
+    "es": "exacta, dado el calendario"
+   },
+   "day": {
+    "jdn": 1825030,
+    "julian": [
+     284,
+     8,
+     29
+    ],
+    "gregorian": [
+     284,
+     8,
+     29
+    ],
+    "year": "284 CE",
+    "civil": {
+     "nabonassar": 1032,
+     "month": 3,
+     "day": 18,
+     "conventional": "III ꜣḫt 18",
+     "month_name": "Athyr",
+     "season_en": "Akhet (inundation)",
+     "season_es": "Ajet (inundación)",
+     "translit": "ꜣbd 3 ꜣḫt sw 18",
+     "glyphs": "𓇹𓐆𓆷 𓇳𓎆𓐁"
+    },
+    "alexandrian": {
+     "diocletian": 1,
+     "month": 1,
+     "day": 1
+    }
+   }
+  }
+ ]
+}
