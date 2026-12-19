@@ -12,6 +12,7 @@ https://helios-sky.org/cycles
 https://helios-sky.org/deep-space
 https://helios-sky.org/earth-dual
 https://helios-sky.org/earth-live
+https://helios-sky.org/eclipse-calculator
 https://helios-sky.org/es/
 https://helios-sky.org/es/academic-ai
 https://helios-sky.org/es/academic-standards
@@ -26,6 +27,7 @@ https://helios-sky.org/es/cycles
 https://helios-sky.org/es/deep-space
 https://helios-sky.org/es/earth-dual
 https://helios-sky.org/es/earth-live
+https://helios-sky.org/es/eclipse-calculator
 https://helios-sky.org/es/events
 https://helios-sky.org/es/fits
 https://helios-sky.org/es/gnomonica
