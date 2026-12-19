@@ -1,0 +1,12 @@
+{
+ "checked": "2026-12-19T20:41:04.190Z",
+ "max_sep_arcsec": {
+  "Mars": 0.022,
+  "Jupiter": 0.012,
+  "Saturn": 0.008,
+  "Sun": 0.008,
+  "Mercury": 0.007,
+  "Venus": 0.021,
+  "Moon": 0.007
+ }
+}
