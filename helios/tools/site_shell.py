@@ -448,7 +448,8 @@ def shell(s, p, lang):
 
 HAND_ES = {'labs.html', 'fits.html', 'gravitational-waves.html', 'methodology.html', 'stellar.html', 'teaching.html',
            'roman-calendar.html', 'cycles.html', 'research.html', 'olympia.html', 'gnomonica.html',
-           'guia.html', 'academic-ai.html'}
+           'guia.html', 'academic-ai.html', 'weather.html', 'radiation.html', 'seismic.html', 'volcanoes.html',
+           'earth-live.html', 'earth-dual.html', 'satellites.html', 'deep-space.html', 'sky.html', 'radio.html', 'starman.html'}
 
 
 def apply(path, p):
