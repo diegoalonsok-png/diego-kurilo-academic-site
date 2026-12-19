@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Si usás HELIOS, citá esta versión."
+message: "If you use HELIOS, please cite this version."
 title: "HELIOS: laboratorio de astronomía computacional y cielo histórico"
 type: software
 version: 3.0.0
@@ -9,7 +9,7 @@ authors:
   - family-names: Kurilo
     given-names: Diego
     orcid: "https://orcid.org/0009-0004-3527-1588"
-url: "https://diegoalonsok-png.github.io/diego-kurilo-academic-site/helios/"
+url: "https://helios-sky.org/"
 repository-code: "https://github.com/diegoalonsok-png/diego-kurilo-academic-site"
 license: CC-BY-4.0
 keywords: [astronomy, historical astronomy, astrometry, precession, Gaia DR3, Hipparcos, planetarium, archaeoastronomy]
