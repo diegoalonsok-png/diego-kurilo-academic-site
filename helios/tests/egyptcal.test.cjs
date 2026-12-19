@@ -12,3 +12,9 @@ for(const v of V){
 assert.deepStrictEqual(E.julianFromJdn(E.jdnFromCivil(27,1,29)),[-720,3,19]);
 assert.deepStrictEqual(E.julianFromJdn(E.jdnFromCivil(E.nabonassarOf('Ptolemaios Euergetes',9),5,17)),[-237,3,7]);
 console.log('egyptcal: '+n+' vectors agree with the Python reference');
+// Lunar part
+const LV=require('./lunar-vectors.json');let m=0;
+for(const v of LV){const [d,c]=E.lunarDay(v.jdn,v.lon);assert.strictEqual(d,v.day);assert.strictEqual(c.k,v.k);assert.ok(Math.abs(c.jdUT-v.jd_ut)<1e-6);
+ assert.ok(Math.abs(E.deltaT(2000+(v.jdn-2451545)/365.25)-v.dt)<1e-6);m++}
+assert.ok(Math.abs(E.newMoonJDE(-283)-2443192.65118)<2/1440);
+console.log('egyptcal lunar: '+m+' vectors agree with the Python reference');

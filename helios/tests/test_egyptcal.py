@@ -1,4 +1,5 @@
 """Tests for tools/egyptcal: run with  python3 -m unittest discover -s tests -p 'test_egyptcal.py'  from helios/."""
+import json
 import random
 import sys
 import unittest
@@ -8,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from egyptcal import calendars as C  # noqa: E402
 from egyptcal.canon import canon_year, nabonassar_of, REIGNS  # noqa: E402
 from egyptcal.events import build, regnal_to_jdn  # noqa: E402
+HERE = Path(__file__).resolve().parent
 
 
 class Epochs(unittest.TestCase):
@@ -99,6 +101,37 @@ class Events(unittest.TestCase):
         a = regnal_to_jdn(-1278, (11, 27), 1, 11, 28)
         b = regnal_to_jdn(-1278, (11, 27), 1, 11, 26)  # last day of year 1
         self.assertEqual(b - a, 363)
+
+
+class LunarTests(unittest.TestCase):
+    def test_meeus_example(self):
+        from egyptcal import lunar
+        # Meeus, Astronomical Algorithms, example 49.a: new moon of 1977 February 18, JDE 2443192.65118
+        self.assertAlmostEqual(lunar.new_moon_jde(-283), 2443192.65118, delta=2 / 1440)
+
+    def test_against_de441(self):
+        from egyptcal import lunar
+        rows = json.loads((HERE / 'lunar-de441.json').read_text())['rows']
+        worst = max(abs(lunar.new_moon_jde(k) - jd) * 1440 for k, jd in rows)
+        self.assertLess(worst, 7.0)
+
+    def test_megiddo_new_moon(self):
+        from egyptcal import events
+        e = next(x for x in events.build() if x['id'] == 'megiddo')
+        self.assertEqual(e['lunar']['computed_day'], 1)   # the Annals' feast of the new moon
+
+    def test_cycle(self):
+        from egyptcal import lunar
+        self.assertAlmostEqual(lunar.MEAN_CYCLE_ERROR, -0.048, places=3)
+        self.assertLess(abs(lunar.cycle_shift(-30000)), 0.5)
+
+
+class DoubleDateTests(unittest.TestCase):
+    def test_horn_wood(self):
+        from egyptcal import doubledates
+        for d in doubledates.build():
+            self.assertIn(d['difference_days'], (0, 1), d['id'])          # Horn and Wood give the night-day pair d/d+1
+            self.assertTrue(1 <= d['days_after_conjunction'] <= 3, d['id'])  # month begins with the first crescent
 
 
 if __name__ == '__main__':

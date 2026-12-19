@@ -7,6 +7,7 @@ from pathlib import Path
 from .calendars import (jdn_from_civil, jdn_from_julian, julian_from_jdn, gregorian_from_jdn, civil_from_jdn,
                         alexandrian_from_jdn, ALEXANDRIAN_START, fmt_year, MONTHS, SEASON_EN, SEASON_ES)
 from .canon import canon_year, nabonassar_of
+from . import doubledates
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -155,6 +156,42 @@ def describe(jdn):
     return out
 
 
+# King of the pharaohs index (dynasty|name) whose reign the event dates, the place from which its sky is
+# shown (latitude, longitude °E) and the local mean time (hours) of that sky.
+KING = {'illahun': '12|Senusret III', 'ebers': '18|Amenhotep I', 'megiddo': '18|Thutmose III',
+        'kadesh': '19|Ramesses II', 'thales-585': '26|Apries', 'nicias-413': '27|Darius II',
+        'canopus': 'pt|Ptolemy III Euergetes I', 'rosetta': 'pt|Ptolemy V Epiphanes',
+        'actium': 'pt|Cleopatra VII', 'alexandria-30': 'pt|Cleopatra VII'}
+PLACES = {'babylon': (32.54, 44.42), 'memphis': (29.85, 31.25), 'thebes': (25.70, 32.65),
+          'elephantine': (24.09, 32.89), 'alexandria': (31.20, 29.92), 'megiddo': (32.585, 35.185),
+          'kadesh': (34.56, 36.52), 'canopus': (31.32, 30.06), 'syracuse': (37.07, 15.29), 'actium': (38.95, 20.77),
+          'sardis': (38.48, 28.04)}
+SKY = {'almagest-721': ('babylon', 21), 'illahun': ('memphis', 4.5), 'ebers': ('thebes', 4.5), 'megiddo': ('megiddo', 5),
+       'kadesh': ('kadesh', 21), 'thales-585': ('sardis', 18), 'nicias-413': ('syracuse', 22), 'canopus': ('canopus', 21),
+       'rosetta': ('memphis', 21), 'actium': ('actium', 21), 'alexandria-30': ('alexandria', 21),
+       'alexandrian-reform': ('alexandria', 4.5), 'diocletian-era': ('alexandria', 4.5)}
+# Lunar statements in the source: the day named is a lunar day (1 = psḏntyw, the day of the new-moon feast).
+LUNAR = {'megiddo': 1}
+
+
+def _sky(eid, jdn):
+    place, hour = SKY[eid]
+    lat, lon = PLACES[place]
+    ut = jdn - 0.5 + (hour - lon / 15) / 24          # JD (UT) of that local mean time
+    from .lunar import delta_t, delta_t_sigma
+    y = 2000 + (ut - 2451545) / 365.25
+    return {'place': place, 'lat': lat, 'lon': lon, 'lmt_hour': hour, 'jd_ut': round(ut, 5),
+            'delta_t_s': round(delta_t(y)), 'delta_t_sigma_s': round(delta_t_sigma(y))}
+
+
+def _lunar(eid, jdn):
+    from .lunar import lunar_day
+    lon = PLACES[SKY[eid][0]][1]
+    d, c = lunar_day(jdn, lon)
+    return {'stated_day': LUNAR[eid], 'computed_day': d, 'conjunction': list(julian_from_jdn(c['day'])),
+            'conjunction_hour_lmt': round(c['hour'], 1), 'sigma_hours': round(c['sigma_hours'], 2)}
+
+
 def _sothic():
     d = json.loads((ROOT / 'data' / 'sothic-anchors.json').read_text(encoding='utf-8'))
     return d
@@ -177,14 +214,39 @@ def build():
             rec['candidates'] = cands
         else:
             rec['day'] = describe(e['resolve']())
+        j = rec['day']['jdn'] if 'day' in rec else rec['candidates'][0]['day']['jdn']
+        if e['id'] in KING:
+            rec['king'] = KING[e['id']]
+        if e['id'] in SKY:
+            rec['sky'] = _sky(e['id'], j)
+        if e['id'] in LUNAR:
+            rec['lunar'] = _lunar(e['id'], j)
         out.append(rec)
     return out
+
+
+def lunar_cycle(years=(-2500, -2000, -1500, -1000, -500, 0, 144, 500, 1000)):
+    """For the civil year beginning in each Julian year: the new moon nearest 1 Thoth, and the shift of the
+    new moon 309 lunations later against the same civil date 25 civil years later (Memphis)."""
+    from . import lunar
+    rows = []
+    for y in years:
+        n = civil_year_of(y, 1, 1)
+        j = jdn_from_civil(n, 1, 1)
+        k = lunar.lunation_near(j)
+        d0, _ = lunar.local_day(lunar.new_moon_ut(k), lunar.SITES['memphis'])
+        d1, _ = lunar.local_day(lunar.new_moon_ut(k + lunar.CYCLE_MONTHS), lunar.SITES['memphis'])
+        c0 = civil_from_jdn(d0)
+        rows.append({'julian_year': y, 'nabonassar': c0.nabonassar, 'new_moon': list(julian_from_jdn(d0)),
+                     'civil': c0.conventional(), 'shift_days': d1 - (d0 + lunar.CYCLE_DAYS)})
+    return rows
 
 
 def write(path=None):
     path = Path(path) if path else ROOT / 'data' / 'egyptian-events.json'
     data = {'generated_by': 'helios/tools/egyptcal (python3 -m egyptcal build)',
             'epochs': {'nabonassar_jdn': 1448638, 'diocletian_jdn': 1825030, 'alexandrian_start_jdn': ALEXANDRIAN_START},
-            'events': build()}
+            'events': build(), 'double_dates': doubledates.build(),
+            'double_dates_sources': doubledates.SOURCES, 'lunar_cycle': lunar_cycle()}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     return path

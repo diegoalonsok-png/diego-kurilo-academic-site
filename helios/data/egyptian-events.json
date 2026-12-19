@@ -61,6 +61,15 @@
      "first": 27,
      "last": 38
     }
+   },
+   "sky": {
+    "place": "babylon",
+    "lat": 32.54,
+    "lon": 44.42,
+    "lmt_hour": 21,
+    "jd_ut": 1458156.25161,
+    "delta_t_s": 20621,
+    "delta_t_sigma_s": 516
    }
   },
   {
@@ -321,7 +330,17 @@
       }
      }
     }
-   ]
+   ],
+   "king": "12|Senusret III",
+   "sky": {
+    "place": "memphis",
+    "lat": 29.85,
+    "lon": 31.25,
+    "lmt_hour": 4.5,
+    "jd_ut": 1038602.60069,
+    "delta_t_s": 43514,
+    "delta_t_sigma_s": 1088
+   }
   },
   {
    "id": "ebers",
@@ -580,7 +599,17 @@
       }
      }
     }
-   ]
+   ],
+   "king": "18|Amenhotep I",
+   "sky": {
+    "place": "thebes",
+    "lat": 25.7,
+    "lon": 32.65,
+    "lmt_hour": 4.5,
+    "jd_ut": 1159500.59681,
+    "delta_t_s": 36051,
+    "delta_t_sigma_s": 902
+   }
   },
   {
    "id": "megiddo",
@@ -629,6 +658,27 @@
      "translit": "ꜣbd 1 šmw sw 21",
      "glyphs": "𓇹𓐄𓈙𓅱 𓇳𓎆𓎆𓏺"
     }
+   },
+   "king": "18|Thutmose III",
+   "sky": {
+    "place": "megiddo",
+    "lat": 32.585,
+    "lon": 35.185,
+    "lmt_hour": 5,
+    "jd_ut": 1189382.6106,
+    "delta_t_s": 34315,
+    "delta_t_sigma_s": 858
+   },
+   "lunar": {
+    "stated_day": 1,
+    "computed_day": 1,
+    "conjunction": [
+     -1456,
+     5,
+     9
+    ],
+    "conjunction_hour_lmt": 13.8,
+    "sigma_hours": 0.24
    }
   },
   {
@@ -678,6 +728,16 @@
      "translit": "ꜣbd 3 šmw sw 9",
      "glyphs": "𓇹𓐆𓈙𓅱 𓇳𓐂"
     }
+   },
+   "king": "19|Ramesses II",
+   "sky": {
+    "place": "kadesh",
+    "lat": 34.56,
+    "lon": 36.52,
+    "lmt_hour": 21,
+    "jd_ut": 1256226.27356,
+    "delta_t_s": 30585,
+    "delta_t_sigma_s": 765
    }
   },
   {
@@ -735,6 +795,16 @@
      "first": 144,
      "last": 186
     }
+   },
+   "king": "26|Apries",
+   "sky": {
+    "place": "sardis",
+    "lat": 38.48,
+    "lon": 28.04,
+    "lmt_hour": 18,
+    "jd_ut": 1507900.17211,
+    "delta_t_s": 18467,
+    "delta_t_sigma_s": 462
    }
   },
   {
@@ -791,6 +861,16 @@
      "first": 325,
      "last": 343
     }
+   },
+   "king": "27|Darius II",
+   "sky": {
+    "place": "syracuse",
+    "lat": 37.07,
+    "lon": 15.29,
+    "lmt_hour": 22,
+    "jd_ut": 1570814.37419,
+    "delta_t_s": 15708,
+    "delta_t_sigma_s": 398
    }
   },
   {
@@ -848,6 +928,16 @@
      "first": 502,
      "last": 526
     }
+   },
+   "king": "pt|Ptolemy III Euergetes I",
+   "sky": {
+    "place": "canopus",
+    "lat": 31.32,
+    "lon": 30.06,
+    "lmt_hour": 21,
+    "jd_ut": 1634559.2915,
+    "delta_t_s": 13248,
+    "delta_t_sigma_s": 338
    }
   },
   {
@@ -905,6 +995,16 @@
      "first": 544,
      "last": 567
     }
+   },
+   "king": "pt|Ptolemy V Epiphanes",
+   "sky": {
+    "place": "memphis",
+    "lat": 29.85,
+    "lon": 31.25,
+    "lmt_hour": 21,
+    "jd_ut": 1649920.28819,
+    "delta_t_s": 12728,
+    "delta_t_sigma_s": 325
    }
   },
   {
@@ -962,6 +1062,16 @@
      "first": 697,
      "last": 718
     }
+   },
+   "king": "pt|Cleopatra VII",
+   "sky": {
+    "place": "actium",
+    "lat": 38.95,
+    "lon": 20.77,
+    "lmt_hour": 21,
+    "jd_ut": 1710345.31731,
+    "delta_t_s": 10884,
+    "delta_t_sigma_s": 274
    }
   },
   {
@@ -1019,6 +1129,16 @@
      "first": 697,
      "last": 718
     }
+   },
+   "king": "pt|Cleopatra VII",
+   "sky": {
+    "place": "alexandria",
+    "lat": 31.2,
+    "lon": 29.92,
+    "lmt_hour": 21,
+    "jd_ut": 1710678.29189,
+    "delta_t_s": 10874,
+    "delta_t_sigma_s": 273
    }
   },
   {
@@ -1081,6 +1201,15 @@
      "month": 13,
      "day": 6
     }
+   },
+   "sky": {
+    "place": "alexandria",
+    "lat": 31.2,
+    "lon": 29.92,
+    "lmt_hour": 4.5,
+    "jd_ut": 1713627.60439,
+    "delta_t_s": 10791,
+    "delta_t_sigma_s": 271
    }
   },
   {
@@ -1135,7 +1264,921 @@
      "month": 1,
      "day": 1
     }
+   },
+   "sky": {
+    "place": "alexandria",
+    "lat": 31.2,
+    "lon": 29.92,
+    "lmt_hour": 4.5,
+    "jd_ut": 1825029.60439,
+    "delta_t_s": 7829,
+    "delta_t_sigma_s": 189
    }
+  }
+ ],
+ "double_dates": [
+  {
+   "id": "AP 5",
+   "king": "Xerxes",
+   "king_key": "27|Xerxes I",
+   "year": 15,
+   "babylonian": [
+    "Elul",
+    18
+   ],
+   "egyptian": [
+    9,
+    28
+   ],
+   "nabonassar": 277,
+   "canon_offset": 0,
+   "jdn": 1549645,
+   "julian": [
+    -470,
+    9,
+    12
+   ],
+   "horn_wood": [
+    -470,
+    9,
+    11
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -470,
+    8,
+    26
+   ],
+   "conjunction": {
+    "julian": [
+     -470,
+     8,
+     24
+    ],
+    "hour_lmt": 18.1
+   },
+   "days_after_conjunction": 2,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "I šmw 28",
+    "translit": "ḥsbt 15 ꜣbd 1 šmw sw 28",
+    "glyphs": "𓆳𓏏𓏤𓎆𓏾 𓇹𓐄𓈙𓅱 𓇳𓎆𓎆𓐁",
+    "month_name": "Pachon"
+   }
+  },
+  {
+   "id": "AP 6",
+   "king": "Xerxes",
+   "king_key": "27|Xerxes I",
+   "year": 21,
+   "babylonian": [
+    "Kislev",
+    18
+   ],
+   "egyptian": [
+    1,
+    17
+   ],
+   "nabonassar": 284,
+   "canon_offset": 1,
+   "jdn": 1551949,
+   "julian": [
+    -463,
+    1,
+    2
+   ],
+   "horn_wood": [
+    -463,
+    1,
+    1
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -464,
+    12,
+    16
+   ],
+   "conjunction": {
+    "julian": [
+     -464,
+     12,
+     15
+    ],
+    "hour_lmt": 0.8
+   },
+   "days_after_conjunction": 1,
+   "flag": "restored",
+   "note": {
+    "en": "Egyptian day restored. Dated in year 21 of Xerxes, the accession year of Artaxerxes I, in a civil year that the Canon already assigns to Artaxerxes I.",
+    "es": "Día egipcio restituido. Fechado en el año 21 de Jerjes, año de ascenso de Artajerjes I, en un año civil que el Canon ya asigna a Artajerjes I."
+   },
+   "civil": {
+    "conventional": "I ꜣḫt 17",
+    "translit": "ḥsbt 21 ꜣbd 1 ꜣḫt sw 17",
+    "glyphs": "𓆳𓏏𓏤𓎆𓎆𓏺 𓇹𓐄𓆷 𓇳𓎆𓐀",
+    "month_name": "Thoth"
+   }
+  },
+  {
+   "id": "Kraeling 1",
+   "king": "Artaxerxes I",
+   "king_key": "27|Artaxerxes I",
+   "year": 14,
+   "babylonian": [
+    "Sivan",
+    20
+   ],
+   "egyptian": [
+    7,
+    25
+   ],
+   "nabonassar": 297,
+   "canon_offset": 0,
+   "jdn": 1556882,
+   "julian": [
+    -450,
+    7,
+    6
+   ],
+   "horn_wood": [
+    -450,
+    7,
+    6
+   ],
+   "difference_days": 0,
+   "implied_month_start": [
+    -450,
+    6,
+    17
+   ],
+   "conjunction": {
+    "julian": [
+     -450,
+     6,
+     16
+    ],
+    "hour_lmt": 13.9
+   },
+   "days_after_conjunction": 1,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "III prt 25",
+    "translit": "ḥsbt 14 ꜣbd 3 prt sw 25",
+    "glyphs": "𓆳𓏏𓏤𓎆𓏽 𓇹𓐆𓉐𓂋𓏏 𓇳𓎆𓎆𓏾",
+    "month_name": "Phamenoth"
+   }
+  },
+  {
+   "id": "Kraeling 2",
+   "king": "Artaxerxes I",
+   "king_key": "27|Artaxerxes I",
+   "year": 16,
+   "babylonian": [
+    "Tammuz",
+    18
+   ],
+   "egyptian": [
+    8,
+    3
+   ],
+   "nabonassar": 299,
+   "canon_offset": 0,
+   "jdn": 1557620,
+   "julian": [
+    -448,
+    7,
+    13
+   ],
+   "horn_wood": [
+    -448,
+    7,
+    12
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -448,
+    6,
+    26
+   ],
+   "conjunction": {
+    "julian": [
+     -448,
+     6,
+     23
+    ],
+    "hour_lmt": 21.2
+   },
+   "days_after_conjunction": 3,
+   "flag": "restored",
+   "note": {
+    "en": "Both days restored.",
+    "es": "Ambos días restituidos."
+   },
+   "civil": {
+    "conventional": "IV prt 3",
+    "translit": "ḥsbt 16 ꜣbd 4 prt sw 3",
+    "glyphs": "𓆳𓏏𓏤𓎆𓏿 𓇹𓐇𓉐𓂋𓏏 𓇳𓏼",
+    "month_name": "Pharmouthi"
+   }
+  },
+  {
+   "id": "AP 13",
+   "king": "Artaxerxes I",
+   "king_key": "27|Artaxerxes I",
+   "year": 19,
+   "babylonian": [
+    "Kislev",
+    2
+   ],
+   "egyptian": [
+    12,
+    11
+   ],
+   "nabonassar": 302,
+   "canon_offset": 0,
+   "jdn": 1558843,
+   "julian": [
+    -445,
+    11,
+    18
+   ],
+   "horn_wood": [
+    -445,
+    11,
+    18
+   ],
+   "difference_days": 0,
+   "implied_month_start": [
+    -445,
+    11,
+    17
+   ],
+   "conjunction": {
+    "julian": [
+     -445,
+     11,
+     16
+    ],
+    "hour_lmt": 5.4
+   },
+   "days_after_conjunction": 1,
+   "flag": "uncertain",
+   "note": {
+    "en": "Both days uncertain in the reading.",
+    "es": "Ambos días de lectura incierta."
+   },
+   "civil": {
+    "conventional": "IV šmw 11",
+    "translit": "ḥsbt 19 ꜣbd 4 šmw sw 11",
+    "glyphs": "𓆳𓏏𓏤𓎆𓐂 𓇹𓐇𓈙𓅱 𓇳𓎆𓏺",
+    "month_name": "Mesore"
+   }
+  },
+  {
+   "id": "AP 14",
+   "king": "Artaxerxes I",
+   "king_key": "27|Artaxerxes I",
+   "year": 25,
+   "babylonian": [
+    "Ab",
+    14
+   ],
+   "egyptian": [
+    9,
+    19
+   ],
+   "nabonassar": 308,
+   "canon_offset": 0,
+   "jdn": 1560951,
+   "julian": [
+    -439,
+    8,
+    26
+   ],
+   "horn_wood": [
+    -439,
+    8,
+    26
+   ],
+   "difference_days": 0,
+   "implied_month_start": [
+    -439,
+    8,
+    13
+   ],
+   "conjunction": {
+    "julian": [
+     -439,
+     8,
+     12
+    ],
+    "hour_lmt": 19.3
+   },
+   "days_after_conjunction": 1,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "I šmw 19",
+    "translit": "ḥsbt 25 ꜣbd 1 šmw sw 19",
+    "glyphs": "𓆳𓏏𓏤𓎆𓎆𓏾 𓇹𓐄𓈙𓅱 𓇳𓎆𓐂",
+    "month_name": "Pachon"
+   }
+  },
+  {
+   "id": "Kraeling 3",
+   "king": "Artaxerxes I",
+   "king_key": "27|Artaxerxes I",
+   "year": 28,
+   "babylonian": [
+    "Elul",
+    7
+   ],
+   "egyptian": [
+    10,
+    9
+   ],
+   "nabonassar": 311,
+   "canon_offset": 0,
+   "jdn": 1562066,
+   "julian": [
+    -436,
+    9,
+    14
+   ],
+   "horn_wood": [
+    -436,
+    9,
+    14
+   ],
+   "difference_days": 0,
+   "implied_month_start": [
+    -436,
+    9,
+    8
+   ],
+   "conjunction": {
+    "julian": [
+     -436,
+     9,
+     7
+    ],
+    "hour_lmt": 12.1
+   },
+   "days_after_conjunction": 1,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "II šmw 9",
+    "translit": "ḥsbt 28 ꜣbd 2 šmw sw 9",
+    "glyphs": "𓆳𓏏𓏤𓎆𓎆𓐁 𓇹𓐅𓈙𓅱 𓇳𓐂",
+    "month_name": "Payni"
+   }
+  },
+  {
+   "id": "Kraeling 4",
+   "king": "Artaxerxes I",
+   "king_key": "27|Artaxerxes I",
+   "year": 31,
+   "babylonian": [
+    "Tishri",
+    25
+   ],
+   "egyptian": [
+    11,
+    25
+   ],
+   "nabonassar": 314,
+   "canon_offset": 0,
+   "jdn": 1563207,
+   "julian": [
+    -433,
+    10,
+    30
+   ],
+   "horn_wood": [
+    -433,
+    10,
+    29
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -433,
+    10,
+    6
+   ],
+   "conjunction": {
+    "julian": [
+     -433,
+     10,
+     4
+    ],
+    "hour_lmt": 8.6
+   },
+   "days_after_conjunction": 2,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "III šmw 25",
+    "translit": "ḥsbt 31 ꜣbd 3 šmw sw 25",
+    "glyphs": "𓆳𓏏𓏤𓎆𓎆𓎆𓏺 𓇹𓐆𓈙𓅱 𓇳𓎆𓎆𓏾",
+    "month_name": "Epiphi"
+   }
+  },
+  {
+   "id": "Kraeling 5",
+   "king": "Artaxerxes I",
+   "king_key": "27|Artaxerxes I",
+   "year": 38,
+   "babylonian": [
+    "Sivan",
+    20
+   ],
+   "egyptian": [
+    7,
+    7
+   ],
+   "nabonassar": 321,
+   "canon_offset": 0,
+   "jdn": 1565624,
+   "julian": [
+    -426,
+    6,
+    12
+   ],
+   "horn_wood": [
+    -426,
+    6,
+    11
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -426,
+    5,
+    24
+   ],
+   "conjunction": {
+    "julian": [
+     -426,
+     5,
+     22
+    ],
+    "hour_lmt": 5.0
+   },
+   "days_after_conjunction": 2,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "III prt 7",
+    "translit": "ḥsbt 38 ꜣbd 3 prt sw 7",
+    "glyphs": "𓆳𓏏𓏤𓎆𓎆𓎆𓐁 𓇹𓐆𓉐𓂋𓏏 𓇳𓐀",
+    "month_name": "Phamenoth"
+   }
+  },
+  {
+   "id": "Kraeling 6",
+   "king": "Dareios II",
+   "king_key": "27|Darius II",
+   "year": 3,
+   "babylonian": [
+    "Tammuz",
+    8
+   ],
+   "egyptian": [
+    8,
+    8
+   ],
+   "nabonassar": 328,
+   "canon_offset": 1,
+   "jdn": 1568210,
+   "julian": [
+    -419,
+    7,
+    11
+   ],
+   "horn_wood": [
+    -419,
+    7,
+    10
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -419,
+    7,
+    4
+   ],
+   "conjunction": {
+    "julian": [
+     -419,
+     7,
+     2
+    ],
+    "hour_lmt": 17.8
+   },
+   "days_after_conjunction": 2,
+   "flag": "",
+   "note": {
+    "en": "The regnal year falls one civil year later than the year of the Canon.",
+    "es": "El año de reinado cae un año civil después del año del Canon."
+   },
+   "civil": {
+    "conventional": "IV prt 8",
+    "translit": "ḥsbt 3 ꜣbd 4 prt sw 8",
+    "glyphs": "𓆳𓏏𓏤𓏼 𓇹𓐇𓉐𓂋𓏏 𓇳𓐁",
+    "month_name": "Pharmouthi"
+   }
+  },
+  {
+   "id": "Kraeling 8",
+   "king": "Dareios II",
+   "king_key": "27|Darius II",
+   "year": 8,
+   "babylonian": [
+    "Tishri",
+    6
+   ],
+   "egyptian": [
+    11,
+    22
+   ],
+   "nabonassar": 332,
+   "canon_offset": 0,
+   "jdn": 1569774,
+   "julian": [
+    -415,
+    10,
+    22
+   ],
+   "horn_wood": [
+    -415,
+    10,
+    21
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -415,
+    10,
+    17
+   ],
+   "conjunction": {
+    "julian": [
+     -415,
+     10,
+     14
+    ],
+    "hour_lmt": 17.0
+   },
+   "days_after_conjunction": 3,
+   "flag": "emended",
+   "note": {
+    "en": "Written Payni 22; Horn and Wood read Epiphi 22 as a scribal slip.",
+    "es": "Escrito Payni 22; Horn y Wood leen Epifi 22 como error del escriba."
+   },
+   "civil": {
+    "conventional": "III šmw 22",
+    "translit": "ḥsbt 8 ꜣbd 3 šmw sw 22",
+    "glyphs": "𓆳𓏏𓏤𓐁 𓇹𓐆𓈙𓅱 𓇳𓎆𓎆𓏻",
+    "month_name": "Epiphi"
+   }
+  },
+  {
+   "id": "AP 25",
+   "king": "Dareios II",
+   "king_key": "27|Darius II",
+   "year": 9,
+   "babylonian": [
+    "Kislev",
+    3
+   ],
+   "egyptian": [
+    1,
+    12
+   ],
+   "nabonassar": 333,
+   "canon_offset": 0,
+   "jdn": 1569829,
+   "julian": [
+    -415,
+    12,
+    16
+   ],
+   "horn_wood": [
+    -415,
+    12,
+    15
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -415,
+    12,
+    14
+   ],
+   "conjunction": {
+    "julian": [
+     -415,
+     12,
+     12
+    ],
+    "hour_lmt": 23.8
+   },
+   "days_after_conjunction": 2,
+   "flag": "",
+   "note": {
+    "en": "Year 8 in the Babylonian date, year 9 in the Egyptian one.",
+    "es": "Año 8 en la fecha babilónica y año 9 en la egipcia."
+   },
+   "civil": {
+    "conventional": "I ꜣḫt 12",
+    "translit": "ḥsbt 9 ꜣbd 1 ꜣḫt sw 12",
+    "glyphs": "𓆳𓏏𓏤𓐂 𓇹𓐄𓆷 𓇳𓎆𓏻",
+    "month_name": "Thoth"
+   }
+  },
+  {
+   "id": "AP 28",
+   "king": "Dareios II",
+   "king_key": "27|Darius II",
+   "year": 14,
+   "babylonian": [
+    "Shebat",
+    24
+   ],
+   "egyptian": [
+    3,
+    9
+   ],
+   "nabonassar": 338,
+   "canon_offset": 0,
+   "jdn": 1571711,
+   "julian": [
+    -409,
+    2,
+    10
+   ],
+   "horn_wood": [
+    -409,
+    2,
+    10
+   ],
+   "difference_days": 0,
+   "implied_month_start": [
+    -409,
+    1,
+    18
+   ],
+   "conjunction": {
+    "julian": [
+     -409,
+     1,
+     17
+    ],
+    "hour_lmt": 3.1
+   },
+   "days_after_conjunction": 1,
+   "flag": "",
+   "note": {
+    "en": "Year 13 in the Babylonian date, year 14 in the Egyptian one.",
+    "es": "Año 13 en la fecha babilónica y año 14 en la egipcia."
+   },
+   "civil": {
+    "conventional": "III ꜣḫt 9",
+    "translit": "ḥsbt 14 ꜣbd 3 ꜣḫt sw 9",
+    "glyphs": "𓆳𓏏𓏤𓎆𓏽 𓇹𓐆𓆷 𓇳𓐂",
+    "month_name": "Athyr"
+   }
+  },
+  {
+   "id": "Kraeling 9",
+   "king": "Artaxerxes II",
+   "king_key": null,
+   "year": 1,
+   "babylonian": [
+    "Marcheshvan",
+    24
+   ],
+   "egyptian": [
+    12,
+    29
+   ],
+   "nabonassar": 344,
+   "canon_offset": 0,
+   "jdn": 1574191,
+   "julian": [
+    -403,
+    11,
+    25
+   ],
+   "horn_wood": [
+    -403,
+    11,
+    25
+   ],
+   "difference_days": 0,
+   "implied_month_start": [
+    -403,
+    11,
+    2
+   ],
+   "conjunction": {
+    "julian": [
+     -403,
+     11,
+     1
+    ],
+    "hour_lmt": 10.7
+   },
+   "days_after_conjunction": 1,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "IV šmw 29",
+    "translit": "ḥsbt 1 ꜣbd 4 šmw sw 29",
+    "glyphs": "𓆳𓏏𓏤𓏺 𓇹𓐇𓈙𓅱 𓇳𓎆𓎆𓐂",
+    "month_name": "Mesore"
+   }
+  },
+  {
+   "id": "Kraeling 10",
+   "king": "Artaxerxes II",
+   "king_key": null,
+   "year": 3,
+   "babylonian": [
+    "Adar",
+    20
+   ],
+   "egyptian": [
+    4,
+    8
+   ],
+   "nabonassar": 346,
+   "canon_offset": 0,
+   "jdn": 1574660,
+   "julian": [
+    -401,
+    3,
+    9
+   ],
+   "horn_wood": [
+    -401,
+    3,
+    8
+   ],
+   "difference_days": 1,
+   "implied_month_start": [
+    -401,
+    2,
+    18
+   ],
+   "conjunction": {
+    "julian": [
+     -401,
+     2,
+     16
+    ],
+    "hour_lmt": 20.4
+   },
+   "days_after_conjunction": 2,
+   "flag": "",
+   "note": {
+    "en": "",
+    "es": ""
+   },
+   "civil": {
+    "conventional": "IV ꜣḫt 8",
+    "translit": "ḥsbt 3 ꜣbd 4 ꜣḫt sw 8",
+    "glyphs": "𓆳𓏏𓏤𓏼 𓇹𓐇𓆷 𓇳𓐁",
+    "month_name": "Choiak"
+   }
+  }
+ ],
+ "double_dates_sources": [
+  "horn-wood1954",
+  "cowley1923",
+  "kraeling1953",
+  "porten-yardeni",
+  "parker-dubberstein1956"
+ ],
+ "lunar_cycle": [
+  {
+   "julian_year": -2500,
+   "nabonassar": -1755,
+   "new_moon": [
+    -2500,
+    5,
+    1
+   ],
+   "civil": "IV šmw 27",
+   "shift_days": 1
+  },
+  {
+   "julian_year": -2000,
+   "nabonassar": -1255,
+   "new_moon": [
+    -2001,
+    12,
+    28
+   ],
+   "civil": "IV šmw 27",
+   "shift_days": 0
+  },
+  {
+   "julian_year": -1500,
+   "nabonassar": -753,
+   "new_moon": [
+    -1500,
+    9,
+    11
+   ],
+   "civil": "I ꜣḫt 10",
+   "shift_days": 0
+  },
+  {
+   "julian_year": -1000,
+   "nabonassar": -253,
+   "new_moon": [
+    -1000,
+    5,
+    8
+   ],
+   "civil": "I ꜣḫt 9",
+   "shift_days": -1
+  },
+  {
+   "julian_year": -500,
+   "nabonassar": 247,
+   "new_moon": [
+    -500,
+    12,
+    22
+   ],
+   "civil": "epag. 2",
+   "shift_days": 0
+  },
+  {
+   "julian_year": 0,
+   "nabonassar": 747,
+   "new_moon": [
+    0,
+    8,
+    18
+   ],
+   "civil": "epag. 1",
+   "shift_days": 0
+  },
+  {
+   "julian_year": 144,
+   "nabonassar": 892,
+   "new_moon": [
+    144,
+    7,
+    18
+   ],
+   "civil": "I ꜣḫt 1",
+   "shift_days": 0
+  },
+  {
+   "julian_year": 500,
+   "nabonassar": 1247,
+   "new_moon": [
+    500,
+    4,
+    14
+   ],
+   "civil": "IV šmw 30",
+   "shift_days": 0
+  },
+  {
+   "julian_year": 1000,
+   "nabonassar": 1749,
+   "new_moon": [
+    1000,
+    12,
+    28
+   ],
+   "civil": "I ꜣḫt 13",
+   "shift_days": 1
   }
  ]
 }

@@ -25,6 +25,20 @@ library only.
 * Dates in the Macedonian, Babylonian and Roman republican calendars are
   recorded as attested but not converted on their own.
 
+## Lunar calendar and double dates
+
+* `lunar.py` computes true new moons with Meeus, *Astronomical Algorithms* (1998), ch. 49, corrected by
+  a cubic in time fitted to 960 conjunctions computed with JPL DE441 from −3000 to +3000 (residuals:
+  rms 1.8 min, largest 6.4 min; `tests/lunar-de441.json`), and converts them to Universal Time with the
+  ΔT of Espenak and Meeus (2006); σ(ΔT) = 0.8 t² s is reported with each result. The lunar day is
+  counted from the civil day of conjunction at a given longitude; Parker's psḏntyw (first morning of
+  invisibility of the old crescent) falls on that day or the day before, which is not modelled. The
+  25-year cycle of Papyrus Carlsberg 9 (309 months = 9125 days) is evaluated against true new moons.
+* `doubledates.py` lists the fifteen complete Babylonian–Egyptian double dates of the Elephantine
+  Aramaic papyri in Horn and Wood (1954) and recomputes them: the Egyptian date exactly, the Babylonian
+  one through the day on which its month began, which falls one to three days after conjunction in
+  every case.
+
 ## Command line
 
 Run from `helios/tools`:
@@ -35,6 +49,8 @@ python3 -m egyptcal gregorian 2026 12 19
 python3 -m egyptcal civil 27 1 29                        # Nabonassar 27, 29 Thoth
 python3 -m egyptcal canon "Ptolemaios Euergetes" 9 5 17  # 17 Tybi, year 9
 python3 -m egyptcal alexandrian 1743 4 10                # era of Diocletian
+python3 -m egyptcal lunar -1456 5 9 thebes                # lunar day at a place
+python3 -m egyptcal double                               # Elephantine double dates
 python3 -m egyptcal events                               # the dated events
 python3 -m egyptcal build                                # writes ../data/egyptian-events.json
 ```
