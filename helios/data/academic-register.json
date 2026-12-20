@@ -1,0 +1,887 @@
+{
+  "schema": 1,
+  "edited": "2026-12-20",
+  "categories": {
+    "test": {
+      "es": "Contraste cuantitativo",
+      "en": "Quantitative comparison"
+    },
+    "data": {
+      "es": "Datos de referencia",
+      "en": "Reference data"
+    },
+    "history": {
+      "es": "Reconstrucción histórica",
+      "en": "Historical reconstruction"
+    },
+    "calc": {
+      "es": "Cálculo",
+      "en": "Calculation"
+    },
+    "model": {
+      "es": "Modelo o simulación",
+      "en": "Model or simulation"
+    },
+    "guide": {
+      "es": "Guía y documentación",
+      "en": "Guidance and documentation"
+    }
+  },
+  "pages": [
+    {
+      "id": "index",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "HELIOS · Laboratorio de astronomía computacional y cielo histórico",
+        "record": "Fecha, lugar, catálogo y módulo abierto.",
+        "limit": "El ejemplo de portada representa una selección de estrellas."
+      },
+      "en": {
+        "title": "HELIOS · Computational astronomy laboratory and historical sky",
+        "record": "Date, site, catalogue and selected module.",
+        "limit": "The home example represents a selection of stars."
+      }
+    },
+    {
+      "id": "science",
+      "category": "test",
+      "files": [
+        "jpl-epochs/manifest.json",
+        "jpl-reference/manifest.json",
+        "erfa-2050.csv"
+      ],
+      "es": {
+        "title": "Validación con NASA/JPL Horizons y ERFA",
+        "record": "Archivo de referencia, época, marco, muestra y estadístico del residuo.",
+        "limit": "Una comparación de vectores no mide por sí sola el error de posiciones aparentes."
+      },
+      "en": {
+        "title": "Validation against NASA/JPL Horizons and ERFA",
+        "record": "Reference file, epoch, frame, sample and residual statistic.",
+        "limit": "A vector comparison alone cannot determine errors in apparent positions."
+      }
+    },
+    {
+      "id": "historical-eclipses",
+      "category": "test",
+      "files": [
+        "lunar-benchmark.json",
+        "historical-eclipses.json"
+      ],
+      "es": {
+        "title": "Eclipses documentados: prueba del cielo histórico con JPL DE441",
+        "record": "Número de catálogo, escala temporal, lugar, ΔT y definición de magnitud.",
+        "limit": "Separar reproducción interna y contraste externo. En cuatro máximos lunares, HELIOS menos NASA da entre +45 y +101 s en tiempo terrestre."
+      },
+      "en": {
+        "title": "Documented eclipses: testing the historical sky with JPL DE441",
+        "record": "Catalogue number, time scale, site, ΔT and magnitude definition.",
+        "limit": "Separate internal replication from external comparison. For four lunar maxima, HELIOS minus NASA ranges from +45 to +101 s in terrestrial time."
+      }
+    },
+    {
+      "id": "stellar",
+      "category": "calc",
+      "files": [
+        "gaia-bright.manifest.json"
+      ],
+      "es": {
+        "title": "Laboratorio de astrometría estelar Gaia DR3",
+        "record": "Identificador de estrella, época del catálogo, movimiento propio y marco de salida.",
+        "limit": "Un contraste en J2050.0 no acota la incertidumbre milenios antes de esa época."
+      },
+      "en": {
+        "title": "Gaia DR3 stellar astrometry laboratory",
+        "record": "Star identifier, catalogue epoch, proper motion and output frame.",
+        "limit": "A check at J2050.0 does not bound uncertainty millennia earlier."
+      }
+    },
+    {
+      "id": "historical",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Simulador del cielo histórico",
+        "record": "Calendario, año astronómico, hora, coordenadas, ΔT e incertidumbre cronológica.",
+        "limit": "La incertidumbre de la fecha histórica puede superar la del cálculo. Las figuras modernas son convenciones gráficas."
+      },
+      "en": {
+        "title": "Historical sky simulator",
+        "record": "Calendar, astronomical year, time, coordinates, ΔT and dating uncertainty.",
+        "limit": "Historical dating uncertainty may exceed computational uncertainty. Modern figures are graphical conventions."
+      }
+    },
+    {
+      "id": "pharaohs",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Faraones y dinastías: Manetón, lista de Abidos y cronología",
+        "record": "Dinastía, nombre de trono o personal, testimonio, año de reinado y cronología adoptada.",
+        "limit": "El 1 de Thot proyectado es ilustrativo. Las corregencias y los reinados repetidos impiden contar personas a partir de las filas."
+      },
+      "en": {
+        "title": "Pharaohs and dynasties: Manetho, the Abydos King List and chronology",
+        "record": "Dynasty, throne or personal name, witness, regnal year and adopted chronology.",
+        "limit": "Projected 1 Thoth is illustrative. Co-regencies and repeated reigns prevent counting individuals from rows alone."
+      }
+    },
+    {
+      "id": "egyptian-events",
+      "category": "history",
+      "files": [
+        "egyptian-events.json"
+      ],
+      "es": {
+        "title": "Acontecimientos y calendarios egipcios: conversor y fechas atestiguadas",
+        "record": "Signatura, lectura de la fecha, calendario de origen, anclaje y días candidatos.",
+        "limit": "Un día egipcio atestiguado puede admitir varias correlaciones absolutas."
+      },
+      "en": {
+        "title": "Events and the Egyptian calendars: converter and attested dates",
+        "record": "Shelfmark, date reading, original calendar, anchor and candidate days.",
+        "limit": "An attested Egyptian day may allow several absolute correlations."
+      }
+    },
+    {
+      "id": "sothic-dating",
+      "category": "history",
+      "files": [
+        "sothic-anchors.json"
+      ],
+      "es": {
+        "title": "Fechación sótica: Illahun, Ebers y el orto helíaco de Sirio",
+        "record": "Documento, lugar supuesto, altura del horizonte y criterio de visibilidad de Sirio.",
+        "limit": "Distintos umbrales de visibilidad pueden modificar la cronología propuesta."
+      },
+      "en": {
+        "title": "Sothic dating: Illahun, Ebers and the heliacal rising of Sirius",
+        "record": "Document, assumed site, horizon altitude and Sirius visibility criterion.",
+        "limit": "Different visibility thresholds may change the proposed chronology."
+      }
+    },
+    {
+      "id": "ancient-calendars",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Calendarios de Egipto y Mesopotamia · Sotis, Sumer y Babilonia",
+        "record": "Era, comienzo del año, intercalación y correlación entre calendarios.",
+        "limit": "El calendario civil de 365 días y los meses lunares requieren reglas diferentes."
+      },
+      "en": {
+        "title": "Calendars of Egypt and Mesopotamia · Sothis, Sumer and Babylon",
+        "record": "Era, start of year, intercalation and calendar correlation.",
+        "limit": "The 365-day civil calendar and lunar months require different rules."
+      }
+    },
+    {
+      "id": "greek-calendar",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Calendarios griegos locales",
+        "record": "Polis, mes local, año y regla de intercalación elegida.",
+        "limit": "La equivalencia de un mes ático no se traslada automáticamente a otra polis."
+      },
+      "en": {
+        "title": "Local Greek calendars",
+        "record": "Polis, local month, year and selected intercalation rule.",
+        "limit": "An Attic month equivalent cannot automatically be applied to another polis."
+      }
+    },
+    {
+      "id": "roman-calendar",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Calendarium Romanum: calendario romano y juliano",
+        "record": "Fuente, consulado, cómputo inclusivo y fase de la reforma juliana.",
+        "limit": "La fecha juliana proléptica puede diferir del día civil romano observado."
+      },
+      "en": {
+        "title": "Calendarium Romanum: Roman and Julian calendar",
+        "record": "Source, consulship, inclusive counting and phase of the Julian reform.",
+        "limit": "A proleptic Julian date may differ from the Roman civil day actually observed."
+      }
+    },
+    {
+      "id": "olympia",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Olimpiadas griegas: cronología desde 776 a. C.",
+        "record": "Olimpíada, año del ciclo, fuente y convención de inicio.",
+        "limit": "La era convencional permite ubicar un año, pero no determina el día del certamen."
+      },
+      "en": {
+        "title": "Greek Olympiads: chronology from 776 BCE",
+        "record": "Olympiad, cycle year, source and starting convention.",
+        "limit": "The conventional era locates a year but cannot determine the day of the games."
+      }
+    },
+    {
+      "id": "chronos",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "CHRONOS: cronología astronómica y calendarios antiguos",
+        "record": "Era de entrada, año cero, regla de conversión y día juliano resultante.",
+        "limit": "La reversibilidad numérica no confirma una identificación histórica."
+      },
+      "en": {
+        "title": "CHRONOS: astronomical chronology and ancient calendars",
+        "record": "Input era, year-zero convention, conversion rule and resulting Julian day.",
+        "limit": "Numerical reversibility cannot confirm a historical identification."
+      }
+    },
+    {
+      "id": "vitruvius",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Vitruvio, relojes de sol y calendarios antiguos",
+        "record": "Libro, capítulo, pasaje, edición, variante y construcción geométrica.",
+        "limit": "Separar las instrucciones conservadas en el texto de las decisiones de la reconstrucción 3D."
+      },
+      "en": {
+        "title": "Vitruvius, sundials and ancient calendars",
+        "record": "Book, chapter, passage, edition, variant and geometric construction.",
+        "limit": "Distinguish surviving textual instructions from choices made in the 3D reconstruction."
+      }
+    },
+    {
+      "id": "gnomonica",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Gnomónica: relojes de sol y sombras",
+        "record": "Pasaje, latitud, altura del gnomon, orientación y declinación solar.",
+        "limit": "Una sombra ideal presupone una superficie y una vertical definidas."
+      },
+      "en": {
+        "title": "Gnomonics: sundials and shadows",
+        "record": "Passage, latitude, gnomon height, orientation and solar declination.",
+        "limit": "An ideal shadow presupposes a defined surface and vertical."
+      }
+    },
+    {
+      "id": "horologia",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Horologia: relojes de sol, analema y horas romanas",
+        "record": "Latitud, época, plano del reloj y convención de hora.",
+        "limit": "Las horas temporales varían con la duración del día y la estación."
+      },
+      "en": {
+        "title": "Horologia: sundials, the analemma and Roman hours",
+        "record": "Latitude, epoch, dial plane and hour convention.",
+        "limit": "Seasonal hours vary with daylight duration and season."
+      }
+    },
+    {
+      "id": "antikythera",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Mecanismo de Anticitera y ciclos astronómicos",
+        "record": "Dial, relación de engranajes, posición inicial y reconstrucción consultada.",
+        "limit": "Marcar las piezas restituidas y las relaciones inferidas por el modelo."
+      },
+      "en": {
+        "title": "The Antikythera mechanism and astronomical cycles",
+        "record": "Dial, gear ratio, starting position and reconstruction consulted.",
+        "limit": "Identify restored components and ratios inferred by the model."
+      }
+    },
+    {
+      "id": "cycles",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Ciclos astronómicos y cronología antigua",
+        "record": "Períodos empleados, unidades, número de ciclos y residuo acumulado.",
+        "limit": "Una recurrencia aproximada no garantiza la misma visibilidad local."
+      },
+      "en": {
+        "title": "Astronomical cycles and ancient chronology",
+        "record": "Periods used, units, cycle count and accumulated residual.",
+        "limit": "Approximate recurrence does not guarantee identical local visibility."
+      }
+    },
+    {
+      "id": "sextant",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Sextante histórico y astronomía de posición",
+        "record": "Altura observada, error de índice, elevación del ojo y correcciones atmosféricas.",
+        "limit": "La refracción cerca del horizonte depende de las condiciones locales."
+      },
+      "en": {
+        "title": "Historical sextant and position astronomy",
+        "record": "Observed altitude, index error, eye height and atmospheric corrections.",
+        "limit": "Near-horizon refraction depends on local conditions."
+      }
+    },
+    {
+      "id": "planetario",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Planetario y efemérides",
+        "record": "Instante, zona horaria, latitud, longitud, objeto y sistema de coordenadas.",
+        "limit": "La altura geométrica puede diferir de la aparente por refracción."
+      },
+      "en": {
+        "title": "Planetarium and ephemerides",
+        "record": "Instant, time zone, latitude, longitude, target and coordinate system.",
+        "limit": "Geometric altitude may differ from apparent altitude due to refraction."
+      }
+    },
+    {
+      "id": "sky",
+      "category": "model",
+      "files": [],
+      "es": {
+        "title": "Cielo 360° interactivo",
+        "record": "Fecha, lugar, orientación, campo visual y capas del visor.",
+        "limit": "Las ilustraciones de constelaciones son convencionales y dependen de la tradición gráfica."
+      },
+      "en": {
+        "title": "Interactive 360° sky",
+        "record": "Date, place, orientation, field of view and viewer layers.",
+        "limit": "Constellation artwork is conventional and depends on artistic tradition."
+      }
+    },
+    {
+      "id": "stellarium",
+      "category": "model",
+      "files": [],
+      "es": {
+        "title": "Stellarium Web Engine en HELIOS",
+        "record": "Versión del motor, catálogo, instante, observador y proyección.",
+        "limit": "La semejanza visual entre dos mapas no cuantifica un residuo astrométrico."
+      },
+      "en": {
+        "title": "Stellarium Web Engine in HELIOS",
+        "record": "Engine version, catalogue, instant, observer and projection.",
+        "limit": "Visual agreement between two maps cannot quantify an astrometric residual."
+      }
+    },
+    {
+      "id": "planets",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Atlas planetario y lunar",
+        "record": "Cuerpo, tabla de origen, unidad, definición física y época orbital.",
+        "limit": "Verificar el nivel de presión o la superficie de referencia antes de comparar temperaturas."
+      },
+      "en": {
+        "title": "Planetary and lunar atlas",
+        "record": "Body, source table, unit, physical definition and orbital epoch.",
+        "limit": "Check pressure level or reference surface before comparing temperatures."
+      }
+    },
+    {
+      "id": "lunar",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Fase lunar de hoy y calendario lunar",
+        "record": "Fecha, zona horaria, fase, edad e iluminación calculada.",
+        "limit": "La fracción iluminada por sí sola no determina la visibilidad del creciente."
+      },
+      "en": {
+        "title": "Today’s Moon phase and lunar calendar",
+        "record": "Date, time zone, phase, age and calculated illumination.",
+        "limit": "Illuminated fraction alone cannot determine crescent visibility."
+      }
+    },
+    {
+      "id": "lunar-2027",
+      "category": "calc",
+      "files": [
+        "lunar-2027-buenos-aires.csv"
+      ],
+      "es": {
+        "title": "Calendario lunar 2027: fases de la Luna mes a mes",
+        "record": "Ciudad, huso horario, fecha civil y hora de evaluación.",
+        "limit": "Un mismo instante de fase puede corresponder a días civiles distintos."
+      },
+      "en": {
+        "title": "2027 Moon phases: full-year lunar calendar",
+        "record": "City, time zone, civil date and evaluation time.",
+        "limit": "One phase instant can correspond to different civil days."
+      }
+    },
+    {
+      "id": "eclipse-calculator",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Calculadora de eclipses: cualquier fecha y lugar con JPL DE441",
+        "record": "Tipo de eclipse, sitio, escala temporal, contactos y modelo de sombra.",
+        "limit": "La magnitud solar mide una fracción del diámetro y la oscuración una fracción del área."
+      },
+      "en": {
+        "title": "Eclipse calculator: any date and place with JPL DE441",
+        "record": "Eclipse type, site, time scale, contacts and shadow model.",
+        "limit": "Solar magnitude measures a fraction of diameter and obscuration a fraction of area."
+      }
+    },
+    {
+      "id": "events",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Eclipses, conjunciones y fenómenos astronómicos",
+        "record": "Intervalo, ubicación, criterio angular y hora de cada fenómeno.",
+        "limit": "La proximidad aparente de dos cuerpos no implica cercanía física."
+      },
+      "en": {
+        "title": "Eclipses, conjunctions and astronomical events",
+        "record": "Interval, location, angular criterion and time of each phenomenon.",
+        "limit": "Apparent proximity of two bodies does not imply physical proximity."
+      }
+    },
+    {
+      "id": "observation-planner",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Planificador de observación astronómica",
+        "record": "Objeto, ventana horaria, umbral de altura y condiciones del cielo.",
+        "limit": "Una ventana geométrica favorable puede quedar inutilizada por nubes o relieve."
+      },
+      "en": {
+        "title": "Astronomical observation planner",
+        "record": "Object, time window, altitude threshold and sky conditions.",
+        "limit": "Clouds or terrain can invalidate a favourable geometric window."
+      }
+    },
+    {
+      "id": "observatories",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Observatorios astronómicos y lugares de observación",
+        "record": "Nombre, coordenadas, altitud y procedencia de la ubicación.",
+        "limit": "Las coordenadas de la sede pueden diferir de las de un instrumento concreto."
+      },
+      "en": {
+        "title": "Astronomical observatories and observing sites",
+        "record": "Name, coordinates, altitude and provenance of the location.",
+        "limit": "Site coordinates can differ from those of a particular instrument."
+      }
+    },
+    {
+      "id": "labs",
+      "category": "model",
+      "files": [],
+      "es": {
+        "title": "Laboratorios científicos de dinámica y astrofísica",
+        "record": "Ecuaciones, condiciones iniciales, paso, tolerancia y prueba de convergencia.",
+        "limit": "Comprobar la estabilidad numérica antes de interpretar una trayectoria."
+      },
+      "en": {
+        "title": "Scientific laboratories in dynamics and astrophysics",
+        "record": "Equations, initial conditions, step, tolerance and convergence test.",
+        "limit": "Check numerical stability before interpreting a trajectory."
+      }
+    },
+    {
+      "id": "bayes",
+      "category": "model",
+      "files": [],
+      "es": {
+        "title": "Laboratorio de inferencia bayesiana (MCMC)",
+        "record": "Datos, verosimilitud, distribuciones previas, semilla y diagnósticos de cadenas.",
+        "limit": "La convergencia de las cadenas no establece que el modelo sea adecuado."
+      },
+      "en": {
+        "title": "Bayesian inference laboratory (MCMC)",
+        "record": "Data, likelihood, priors, seed and chain diagnostics.",
+        "limit": "Chain convergence cannot establish model adequacy."
+      }
+    },
+    {
+      "id": "fits",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Laboratorio de imágenes astronómicas FITS",
+        "record": "Archivo, extensión, cabecera, unidades y transformación de píxeles.",
+        "limit": "La escala física de los píxeles no garantiza calibración fotométrica."
+      },
+      "en": {
+        "title": "Astronomical FITS image laboratory",
+        "record": "File, extension, header, units and pixel transformation.",
+        "limit": "Physical pixel scaling does not guarantee photometric calibration."
+      }
+    },
+    {
+      "id": "gravitational-waves",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Laboratorio de señales de ondas gravitacionales",
+        "record": "Detector, tiempo GPS, frecuencia de muestreo, ventana y normalización espectral.",
+        "limit": "Un pico espectral aislado no establece una detección astrofísica."
+      },
+      "en": {
+        "title": "Gravitational-wave strain signal laboratory",
+        "record": "Detector, GPS time, sampling rate, window and spectral normalization.",
+        "limit": "An isolated spectral peak cannot establish an astrophysical detection."
+      }
+    },
+    {
+      "id": "academic-ai",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Búsqueda académica asistida en archivos astronómicos",
+        "record": "Servicio, consulta íntegra, filtros, fecha y referencia recuperada.",
+        "limit": "La relevancia de una coincidencia se verifica en el documento original."
+      },
+      "en": {
+        "title": "Assisted search in astronomical archives",
+        "record": "Service, full query, filters, date and retrieved reference.",
+        "limit": "Verify the relevance of a match in the original document."
+      }
+    },
+    {
+      "id": "research",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Investigación, datos y fuentes astronómicas",
+        "record": "Pregunta, consulta ejecutada, versión del catálogo y selección de filas.",
+        "limit": "Una consulta reproducible aún puede contener sesgos de selección."
+      },
+      "en": {
+        "title": "Research, data and astronomical sources",
+        "record": "Question, executed query, catalogue release and row selection.",
+        "limit": "A reproducible query can still contain selection bias."
+      }
+    },
+    {
+      "id": "teaching",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Docencia y prácticas de laboratorio",
+        "record": "Práctica, conjunto de datos, cálculo y criterio de evaluación.",
+        "limit": "Los resultados de ejemplo dependen de los supuestos de la práctica."
+      },
+      "en": {
+        "title": "Teaching and laboratory exercises",
+        "record": "Exercise, dataset, calculation and assessment criterion.",
+        "limit": "Example results depend on exercise assumptions."
+      }
+    },
+    {
+      "id": "methodology",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Métodos, fuentes y límites",
+        "record": "Algoritmo, versión, constantes, marco y dominio de aplicación.",
+        "limit": "La descripción de un método debe cotejarse con el código de la versión utilizada."
+      },
+      "en": {
+        "title": "Methods, sources and limits",
+        "record": "Algorithm, version, constants, frame and domain of application.",
+        "limit": "Compare the method description with the code of the version used."
+      }
+    },
+    {
+      "id": "academic-standards",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Normas académicas, citación y reproducibilidad",
+        "record": "Módulo, tipo de evidencia, fecha de revisión y prueba consultada.",
+        "limit": "Esta clasificación editorial no acredita revisión externa."
+      },
+      "en": {
+        "title": "Academic standards, citation and reproducibility",
+        "record": "Module, evidence type, review date and check consulted.",
+        "limit": "This editorial classification does not certify external review."
+      }
+    },
+    {
+      "id": "autor",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Autor, versión, registro de cambios y cita de HELIOS",
+        "record": "Autor, versión, DOI y fecha de consulta.",
+        "limit": "Distinguir la versión archivada de los cambios posteriores del sitio."
+      },
+      "en": {
+        "title": "Author, version, change log and citation of HELIOS",
+        "record": "Author, version, DOI and access date.",
+        "limit": "Distinguish the archived release from later website changes."
+      }
+    },
+    {
+      "id": "privacy",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Privacidad y estadísticas de visitas",
+        "record": "Fecha de lectura, servicios mencionados y política vigente.",
+        "limit": "Las condiciones de terceros pueden cambiar de forma independiente."
+      },
+      "en": {
+        "title": "Privacy and visit statistics",
+        "record": "Reading date, listed services and current policy.",
+        "limit": "Third-party terms may change independently."
+      }
+    },
+    {
+      "id": "guia",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Cómo observar el cielo con HELIOS",
+        "record": "Ubicación, fecha y herramienta utilizada en cada paso.",
+        "limit": "Para citar un resultado hay que identificar el módulo que lo calculó."
+      },
+      "en": {
+        "title": "How to observe the sky with HELIOS",
+        "record": "Location, date and tool used at each step.",
+        "limit": "Citing a result requires identifying the module that computed it."
+      }
+    },
+    {
+      "id": "anexo",
+      "category": "guide",
+      "files": [],
+      "es": {
+        "title": "Anexo: Tierra y vuelos espaciales",
+        "record": "Recurso de destino, entidad responsable y fecha de consulta.",
+        "limit": "Cada recurso enlazado tiene su propio método y cobertura."
+      },
+      "en": {
+        "title": "Annex: Earth and spaceflight",
+        "record": "Target resource, responsible entity and access date.",
+        "limit": "Each linked resource has its own method and coverage."
+      }
+    },
+    {
+      "id": "cameras",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Cámaras de la Luna, Marte y observatorios",
+        "record": "Misión, cámara, filtro, identificador y hora de adquisición.",
+        "limit": "Una publicación reciente puede mostrar una imagen antigua."
+      },
+      "en": {
+        "title": "Moon, Mars and observatory cameras",
+        "record": "Mission, camera, filter, identifier and acquisition time.",
+        "limit": "A recent release may show an older image."
+      }
+    },
+    {
+      "id": "deep-space",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Cámaras del sistema solar",
+        "record": "Misión, instrumento, producto, banda y procesado publicado.",
+        "limit": "El color compuesto depende de la asignación de bandas."
+      },
+      "en": {
+        "title": "Solar System cameras",
+        "record": "Mission, instrument, product, band and published processing.",
+        "limit": "Composite colour depends on band assignment."
+      }
+    },
+    {
+      "id": "earth-live",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "La Tierra y la Luna desde satélites",
+        "record": "Satélite, producto, hora de captura y hora de consulta.",
+        "limit": "La última imagen disponible puede tener latencia."
+      },
+      "en": {
+        "title": "The Earth and Moon from satellites",
+        "record": "Satellite, product, capture time and retrieval time.",
+        "limit": "The latest available image may be delayed."
+      }
+    },
+    {
+      "id": "earth-dual",
+      "category": "model",
+      "files": [],
+      "es": {
+        "title": "Tierra dual en 3D",
+        "record": "Capas, proyección, resolución, orientación y escala vertical.",
+        "limit": "El relieve visual depende de la escala de representación."
+      },
+      "en": {
+        "title": "Dual Earth in 3D",
+        "record": "Layers, projection, resolution, orientation and vertical scale.",
+        "limit": "Visual relief depends on display scale."
+      }
+    },
+    {
+      "id": "magnetic",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Campo magnético terrestre en 3D (WMM2025)",
+        "record": "Versión de WMM, año decimal, coordenadas, altitud y componente.",
+        "limit": "Comprobar el intervalo de vigencia del modelo y las anomalías locales."
+      },
+      "en": {
+        "title": "Earth’s magnetic field in 3D (WMM2025)",
+        "record": "WMM version, decimal year, coordinates, altitude and component.",
+        "limit": "Check the model validity interval and local anomalies."
+      }
+    },
+    {
+      "id": "radio",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Radioastronomía y Deep Space Network",
+        "record": "Frecuencia, longitud de onda, diámetro y criterio de resolución.",
+        "limit": "Una resolución teórica no describe por completo la respuesta de una antena real."
+      },
+      "en": {
+        "title": "Radio astronomy and the Deep Space Network",
+        "record": "Frequency, wavelength, diameter and resolution criterion.",
+        "limit": "Theoretical resolution cannot fully describe a real antenna response."
+      }
+    },
+    {
+      "id": "radiation",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Radiación ambiental",
+        "record": "Red, estación, magnitud, unidad e intervalo de integración.",
+        "limit": "Una referencia regional no determina la exposición individual."
+      },
+      "en": {
+        "title": "Environmental radiation",
+        "record": "Network, station, quantity, unit and integration interval.",
+        "limit": "A regional reference cannot determine individual exposure."
+      }
+    },
+    {
+      "id": "satellites",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Satélites en órbita alrededor de la Tierra en 3D",
+        "record": "Identificador orbital, época de los elementos, instante de propagación y estación.",
+        "limit": "La antigüedad de los elementos y las maniobras afectan la predicción."
+      },
+      "en": {
+        "title": "Satellites orbiting the Earth in 3D",
+        "record": "Orbital identifier, element epoch, propagation time and station.",
+        "limit": "Element age and manoeuvres affect predictions."
+      }
+    },
+    {
+      "id": "seismic",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Mapa de sismos y tsunamis",
+        "record": "Agencia, identificador, escala de magnitud y hora de actualización.",
+        "limit": "Una solución preliminar puede cambiar tras la revisión del organismo."
+      },
+      "en": {
+        "title": "Earthquake and tsunami map",
+        "record": "Agency, identifier, magnitude scale and update time.",
+        "limit": "A preliminary solution can change after agency review."
+      }
+    },
+    {
+      "id": "solar",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Ciclo solar y clima espacial",
+        "record": "Instrumento, banda, índice, intervalo temporal y hora UTC.",
+        "limit": "Distinguir medición, pronóstico y escala de impacto."
+      },
+      "en": {
+        "title": "Solar cycle and space weather",
+        "record": "Instrument, band, index, time interval and UTC time.",
+        "limit": "Distinguish measurement, forecast and impact scale."
+      }
+    },
+    {
+      "id": "spaceflight",
+      "category": "calc",
+      "files": [],
+      "es": {
+        "title": "Satélites, sondas y vuelos espaciales",
+        "record": "Objeto, proveedor, época, centro, marco y hora de evaluación.",
+        "limit": "Comparar posiciones solo tras unificar origen, unidades y escala temporal."
+      },
+      "en": {
+        "title": "Satellites, space probes and spaceflight",
+        "record": "Object, provider, epoch, centre, frame and evaluation time.",
+        "limit": "Match origin, units and time scale before comparing positions."
+      }
+    },
+    {
+      "id": "starman",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Tesla Roadster y Starman en órbita solar",
+        "record": "Identificador de Horizons, centro, marco y época de la efeméride.",
+        "limit": "La posición orbital calculada y las imágenes del lanzamiento corresponden a productos distintos."
+      },
+      "en": {
+        "title": "The Tesla Roadster and Starman in solar orbit",
+        "record": "Horizons identifier, centre, frame and ephemeris epoch.",
+        "limit": "Computed orbital position and launch imagery are separate products."
+      }
+    },
+    {
+      "id": "volcanoes",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Atlas volcánico mundial",
+        "record": "Identificador del volcán, edición del catálogo y datación de la erupción.",
+        "limit": "La inclusión en un catálogo holoceno no indica actividad actual."
+      },
+      "en": {
+        "title": "World volcano atlas",
+        "record": "Volcano identifier, catalogue edition and eruption dating.",
+        "limit": "Inclusion in a Holocene catalogue does not imply current activity."
+      }
+    },
+    {
+      "id": "weather",
+      "category": "data",
+      "files": [],
+      "es": {
+        "title": "Tiempo y océano",
+        "record": "Proveedor, coordenadas, emisión del pronóstico y hora de validez.",
+        "limit": "Distinguir el pronóstico de una observación meteorológica local."
+      },
+      "en": {
+        "title": "Weather and ocean",
+        "record": "Provider, coordinates, forecast issue time and validity time.",
+        "limit": "Distinguish a forecast from a local weather observation."
+      }
+    }
+  ]
+}
