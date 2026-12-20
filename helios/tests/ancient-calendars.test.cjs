@@ -42,7 +42,7 @@ test('Sirius rising brackets the threshold on consecutive mornings',()=>{
       assert.ok(a.hour>0&&a.hour<10&&a.alt<=-a.depression&&a.previousAlt> -a.depression);
       assert.ok(a.az>90&&a.az<130);
     }
-    if(y===-1349&&alt===2)assert.equal(r[1].day,{memphis:17,thebes:13,elephantine:11,illahun:16,alexandria:18}[site]);
+    if(y===-1349&&alt===2)assert.equal(r[1].day,{memphis:17,thebes:13,elephantine:11,illahun:16,heliopolis:17,alexandria:18}[site]);
   }
 });
 test('local noon phases and solar positions remain physical through a complete year',()=>{
@@ -69,4 +69,30 @@ test('Babylonian cycle has 235 lunations and one second Ululu',()=>{
   assert.equal(Array.from({length:19},(_,i)=>C.babylon(i+1).sequence.length).reduce((a,b)=>a+b),235);
   assert.equal(C.babylon(17).extra,6);assert.equal(C.babylon(19).extra,12);
   assert.equal(C.drift(1460).julian,365);assert.throws(()=>C.babylon(0));
+});
+
+test('reign keys distinguish separate terms and join documents to their ruler',()=>{
+  assert.equal(new Set(K.kings.map(K.reignKey)).size,K.kings.length);
+  assert.equal(K.query({dyn:'15',q:'hicsos'}).length,2);
+  assert.equal(K.query({dyn:'15',q:'Apepi'})[0].ref,'apophis');
+  assert.equal(K.query({dyn:'15',q:'Seweserenre'})[0].ref,'khyan');
+  const terms=K.kings.filter(k=>k.name==='Ptolemy XII');
+  assert.equal(terms.length,2);
+  for(const k of terms){
+    const rows=K.query({reign:K.reignKey(k)});
+    assert.equal(rows.filter(r=>r.kind==='king').length,1);
+    assert.ok(rows.every(r=>r.from===k.from));
+  }
+});
+test('only anchored decrees receive Julian and proleptic Gregorian dates',()=>{
+  const pairs=K.records.map(C.decreeDate).filter(Boolean);
+  assert.equal(pairs.length,2);
+  for(const [i,y,j,g] of [[0,-237,7,3],[1,-195,27,24]]){
+    const r=pairs[i];
+    assert.equal(r.jdn,jd(y,3,j));
+    assert.equal(r.jdn,jd(y,3,g,'gregorian'));
+    assert.deepEqual(r.julian,{year:y,month:3,day:j});
+    assert.deepEqual(r.gregorian,{year:y,month:3,day:g});
+  }
+  assert.equal(C.decreeDate({...K.records.find(r=>r.ref==='ros'),day:17}),null);
 });

@@ -9,7 +9,7 @@ const era=y=>(y<=0?(1-y)+L(' a. C.',' BCE'):y+L(' d. C.',' CE'));
 const jul=['',...L('ene feb mar abr may jun jul ago sep oct nov dic','Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ')];
 const date=r=>r.day+' '+jul[r.month]+' '+era(r.year);
 const clock=h=>pad(Math.floor(Math.round(h*60)/60))+':'+pad(Math.round(h*60)%60);
-const siteNames={memphis:L('Menfis','Memphis'),thebes:L('Tebas','Thebes'),elephantine:L('Elefantina','Elephantine'),illahun:'El Lahun',alexandria:L('Alejandría','Alexandria')};
+const siteNames={memphis:L('Menfis','Memphis'),thebes:L('Tebas','Thebes'),elephantine:L('Elefantina','Elephantine'),illahun:'El Lahun',heliopolis:L('Heliópolis · Iunu','Heliopolis · Iunu'),alexandria:L('Alejandría','Alexandria')};
 function tag(name,text,cls=''){
   const el=document.createElement(name);
   if(text!==undefined) el.textContent=text;
@@ -40,16 +40,28 @@ function save(name,rows){
 function skyLink(r,hour){
   const url=new URL(location.hostname.endsWith('helios-sky.org')?'historical':'historical.html',location.href);
   const y=(r.year<0?'-':'')+String(Math.abs(r.year)).padStart(4,'0');
-  url.search=new URLSearchParams({date:y+'-'+pad(r.month)+'-'+pad(r.day),hour,lat:r.lat,lon:r.lon});
+  url.search=new URLSearchParams({cal:r.year<1582?'julian':'gregorian',date:y+'-'+pad(r.month)+'-'+pad(r.day),hour,lat:r.lat,lon:r.lon});
   return url.href;
 }
-const filters=['q','period','dyn','kind','bce','reg','month','day'];
+const filters=['q','period','dyn','reign','kind','bce','reg','month','day'];
 const controls=['cyear','site','syear','era','height','dip','year-type','ruler','drift','ba','fragment'];
 const params=new URL(location.href).searchParams;
 function state(ids){return Object.fromEntries(ids.map(k=>[k,$(k).value.trim()]));}
+function reignLabel(r){
+  return r.name+(r.from?' · c. '+r.from+'–'+era(1-r.to):r.ab?' · '+L('Abidos ','Abydos ')+r.ab:'');
+}
+function refreshReigns(value){
+  const sel=$('reign');
+  sel.length=1;
+  for(const r of K.query({...state(['period','dyn']),kind:'king'}))
+    sel.add(new Option(reignLabel(r),K.reignKey(r)));
+  sel.value=value;
+  if(sel.selectedIndex<0)sel.selectedIndex=0;
+}
 function setFields(data){
   for(const [id,v] of Object.entries(data)){
     const el=$(id),s=String(v);
+    if(id==='reign')refreshReigns(s);
     if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===s))continue;
     if((el.type==='number'||el.type==='range')&&s!==''&&(!/^\d+$/.test(s)||+s<+el.min||+s>+el.max))continue;
     el.value=s.slice(0,90);
@@ -82,6 +94,7 @@ for(const id of ['mac','pt'])$('dyn').add(new Option(dynasty(id),id));
 for(let i=1;i<=13;i++)for(const field of ['month','civil-month']) $(field).add(new Option(monthName(i),i));
 $('fragment').value='18';$('ruler').max=366;$('ruler').value=1;
 setFields(Object.fromEntries([...controls,...filters].filter(k=>params.has(k)).map(k=>[k,params.get(k)])));
+refreshReigns($('reign').value);
 const svgNS='http://www.w3.org/2000/svg',gold='#f5d394',colors=['#84c9e5','#89ceb4','#e6bb78','#f3a388'];
 function svg(parent,type,attrs,text){
   const v=document.createElementNS(svgNS,type);
@@ -294,6 +307,18 @@ function inspect(m,d){
 }
 $('see-date').onclick=()=>{if(current)find({month:$('civil-month').value,day:$('civil-day').value});};
 document.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>find(findExamples[b.dataset.find]));
+const groups=new Map();
+for(const r of K.kings){
+  if(!groups.has(r.d)){
+    const block=tag('section'),list=tag('div',undefined,'actions');
+    block.append(tag('h3',dynasty(r.d)),list);
+    $('succession').append(block);groups.set(r.d,list);
+  }
+  groups.get(r.d).append(button(reignLabel(r),()=>{
+    $('succession').parentElement.open=false;
+    find({dyn:r.d==='7-8'?'7':r.d,reign:K.reignKey(r)});
+  }));
+}
 function displayRecord(r){
   const article=tag('article'),desc=r.title[lang]||r.name;
   const when=join([r.d==='cult'?(r.kind==='god'?epag:L('Rito','Rite')):dynasty(r.d),
@@ -305,6 +330,13 @@ function displayRecord(r){
   if(r.note[lang])article.append(tag('p',r.note[lang]));
   if(r.kind==='king'&&!r.from)article.append(tag('p',L('Sin fechas absolutas en este índice.','No absolute dates in this index.')));
   const actions=tag('div',undefined,'actions');
+  const eq=C.decreeDate(r);
+  if(eq){
+    article.append(tag('p',join([K.dateLabel(r.month,r.day,lang),L('Juliano ','Julian ')+date(eq.julian),
+      L('Gregoriano proléptico ','Proleptic Gregorian ')+date(eq.gregorian),'JDN '+eq.jdn])));
+    const site=$('site').value,[lat,lon]=C.sites[site];
+    actions.append(link([L('Cielo simulado','Simulated sky')+' · '+siteNames[site]+' · 20:00',skyLink({...eq.julian,lat,lon},'20:00')]));
+  }
   if(r.month){
     const txt=join([K.dateLabel(r.month,r.day,lang),K.months[r.month-1]]);
     actions.append(r.day?button(txt+' ↗',()=>inspect(r.month,r.day)):tag('strong',txt));
@@ -325,15 +357,21 @@ function render(){
   if(!total)$('hits').append(tag('p',L('Sin coincidencias en esta selección. Prueba con menos filtros o con otra variante del nombre.','No matches in this selection. Try fewer filters or a different spelling.')));
 }
 function search(){
+  refreshReigns($('reign').value);
   const form=$('lookup');
   page=0;found=form.checkValidity()?K.query(state(filters)):[];
   render();sync();
 }
 $('lookup').onsubmit=e=>{e.preventDefault();search();$('count').scrollIntoView({block:'center'});};
-$('lookup').oninput=search;$('lookup').onreset=()=>setTimeout(search);
+$('lookup').oninput=e=>{if(['dyn','period'].includes(e.target.id))$('reign').value='';search();};
+$('site').addEventListener('change',render);$('lookup').onreset=()=>setTimeout(search);
 $('back').onclick=()=>{page--;render();go('count');};$('next').onclick=()=>{page++;render();go('count');};
-$('csv-find').onclick=()=>save('Abydos',[['type','dynasty','reign','record','BCE_start','BCE_end','Abydos','cartouche','BCE_event','regnal_year','Egypt_month','day','date','note','source','Manetho_dynasty'],
-  ...found.map(r=>[r.kind,r.d,r.name,r.title[lang],r.from,r.to,r.ab||'',r.cart,r.bce||'',r.reg||'',r.month||'',r.day||'',K.dateLabel(r.month,r.day,lang),r.note[lang],K.refs[r.ref][1],K.witness(r.d)?.[1]])]);
+function civilColumns(r){
+  const eq=C.decreeDate(r);
+  return eq?[eq.jdn,date(eq.julian),date(eq.gregorian)]:['','',''];
+}
+$('csv-find').onclick=()=>save('Abydos',[['type','dynasty','reign','record','BCE_start','BCE_end','Abydos','cartouche','BCE_event','regnal_year','Egypt_month','day','date','note','source','Manetho_dynasty','JDN','Julian','Gregorian_proleptic'],
+  ...found.map(r=>[r.kind,r.d,r.name,r.title[lang],r.from,r.to,r.ab||'',r.cart,r.bce||'',r.reg||'',r.month||'',r.day||'',K.dateLabel(r.month,r.day,lang),r.note[lang],K.refs[r.ref][1],K.witness(r.d)?.[1],...civilColumns(r)])]);
 K.cartouches.forEach((name,i)=>{
   const b=button(i+1,()=>find({q:'Abidos '+(i+1),kind:'aby'}));
   b.title=name;b.setAttribute('aria-label',(i+1)+' '+name);$('cart-list').append(b);

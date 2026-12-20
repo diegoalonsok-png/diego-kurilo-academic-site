@@ -366,7 +366,11 @@ async function checkSpanishLessons(page) {
   });
   await test('academic citation revisions and validation register',async()=>{
     await extra.goto(new URL('academic-standards.html?lang=es',root).href);
-    assert.equal(await extra.locator('#validation-register tbody tr').count(),7);
+    const register=await extra.locator('#validation-register tbody tr td:first-child a').evaluateAll(links=>links.map(a=>a.pathname.split('/').pop().replace(/(?:\.html)?$/,'.html')+a.hash));
+    for(const target of ['science.html','stellar.html','labs.html#thermal','labs.html#cosmology','labs.html#gravity','solar.html',
+      'observation-planner.html','historical.html','egyptian-events.html','egyptian-events.html#lunar',
+      'egyptian-events.html#double-dates','pharaohs.html','sothic-dating.html'])
+      assert.ok(register.includes(target),'Missing validation entry: '+target);
     assert.match(await extra.locator('#validation-register').innerText(),/Horizons/i);
     await extra.locator('#resource').selectOption('labs.html#thermal');
     await extra.locator('#format').selectOption('BibTeX');
@@ -415,9 +419,20 @@ async function checkSpanishLessons(page) {
     const u=await links();assert.ok(Math.abs(+u.searchParams.get('lat')+24.63)<.1);
     await extra.goto(u.href);
     await extra.waitForFunction(()=>document.getElementById('place').dataset.sunAltitude);
+    // The first frame can precede the asynchronous DE441 century load.
+    await extra.waitForFunction(stamp=>{
+      const time=window.Astronomy.MakeTime(new Date(stamp));
+      return window.HeliosDE441.ready(time.tt+2451545);
+    },stamp);
     const d=await extra.locator('#place').evaluate(e=>({...e.dataset}));
     assert.equal(d.epoch,stamp);assert.equal(+d.latitude,+u.searchParams.get('lat'));assert.equal(+d.longitude,+u.searchParams.get('lon'));
-    const expected=await extra.evaluate(({stamp,lat,lon,height})=>{const A=window.Astronomy,o=new A.Observer(lat,lon,height),t=new Date(stamp),e=A.Equator('Sun',t,o,true,true);return A.Horizon(t,o,e.ra,e.dec).altitude;},{stamp,lat:+u.searchParams.get('lat'),lon:+u.searchParams.get('lon'),height:2637});
+    const expected=await extra.evaluate(({stamp,lat,lon,height})=>{
+      const A=window.Astronomy,o=new A.Observer(lat,lon,height),t=new Date(stamp);
+      const base=A.Equator('Sun',t,o,true,true);
+      const corrected=window.HeliosDE441.correctOfDate(A,'Sun',A.MakeTime(t),base.vec);
+      const e=A.EquatorFromVector(corrected);
+      return A.Horizon(t,o,e.ra,e.dec).altitude;
+    },{stamp,lat:+u.searchParams.get('lat'),lon:+u.searchParams.get('lon'),height:2637});
     assert.ok(Math.abs(+d.sunAltitude-expected)<1e-8);
     assert.equal(await extra.locator('#speed').inputValue(),'0');
   });
@@ -565,7 +580,18 @@ async function checkSpanishLessons(page) {
   });
   for(const edition of ['es/',''])await test('Sothis, rites and chronology '+(edition||'en'),async()=>{
     await extra.goto(new URL(edition+'ancient-calendars.html',root).href);
-    assert.equal(await extra.locator('#sky-results tbody tr').count(),5);
+    assert.equal(await extra.locator('#sky-results tbody tr').count(),6);
+    await extra.locator('#site').selectOption('heliopolis');
+    await extra.locator('#dyn').selectOption('15');
+    assert.equal(await extra.locator('#reign option').count(),3);
+    await extra.locator('#reign').selectOption({index:1});
+    assert.match(await extra.locator('#hits').innerText(),/Khyan/);
+    await extra.locator('[data-find="rosetta"]').first().click();
+    assert.match(await extra.locator('#hits').innerText(),/24 mar 196/i);
+    const sky=new URL(await extra.locator('#hits a[href*="historical"]').first().getAttribute('href'));
+    assert.equal(sky.searchParams.get('date'),'-0195-03-27');
+    assert.equal(sky.searchParams.get('lat'),'30.1294');
+    assert.equal(sky.searchParams.get('cal'),'julian');
     assert.equal(await extra.locator('#month-table .glyph').count(),12);
     assert.equal(await extra.locator('#cart-list button').count(),76);
     await extra.locator('#holy [data-day="365"]').click();

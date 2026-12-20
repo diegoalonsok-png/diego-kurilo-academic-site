@@ -4,7 +4,7 @@
   'use strict';
   const SYNODIC = 29.530589, TROPICAL = 365.24219;
   const sites = {
-    memphis: [29.85, 31.25], thebes: [25.72, 32.61], elephantine: [24.09, 32.89],
+    heliopolis: [30.1294, 31.3075], memphis: [29.85, 31.25], thebes: [25.72, 32.61], elephantine: [24.09, 32.89],
     illahun: [29.24, 30.97], alexandria: [31.20, 29.92]
   };
   // HIP 32349, in the native units of data/star-astrometry.json. Pin this one
@@ -127,7 +127,18 @@
     const n=integer(year,1583,2500)-284;
     return yearWindow(1825030+365*n+Math.floor((n+1)/4),'alex');
   }
-  const api={julianDate,copticYear,yearWindow,daily,SYNODIC,TROPICAL,sites,sirius,egypt,ordinal,babylon,drift,astroYear,rising};
+  // 1 Thoth, Nabonassar 1 = JDN 1448638. Explicit year synchronisms
+  // only. A BCE year by itself does not identify an Egyptian civil year.
+  function decreeDate(r){
+    if(r.kind!=='event'||r.d!=='pt'||r.reg!==9)return null;
+    const n=r.ref==='can'&&r.bce===238&&r.month===5&&r.day===17?510:
+      r.ref==='ros'&&r.bce===196&&r.month===6&&r.day===18?552:null;
+    if(!n)return null;
+    const jdn=1448638+365*(n-1)+30*(r.month-1)+r.day-1;
+    const g=new Date((jdn-2440588)*86400000);
+    return {jdn,n,julian:julianDate(jdn),gregorian:{year:g.getUTCFullYear(),month:g.getUTCMonth()+1,day:g.getUTCDate()}};
+  }
+  const api={decreeDate,julianDate,copticYear,yearWindow,daily,SYNODIC,TROPICAL,sites,sirius,egypt,ordinal,babylon,drift,astroYear,rising};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.HeliosAncient=api;
 })(globalThis);

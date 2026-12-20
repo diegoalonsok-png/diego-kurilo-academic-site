@@ -82,6 +82,8 @@ const reigns=[
   ["12","Amenemhat III",1859,1813,64,"","met"],
   ["12","Amenemhat IV",1814,1805,65,"","met"],
   ["12","Nefrusobek",1805,1802,0,"Sobekneferu","met"],
+  ["15","Khyan · Seweserenre",null,null,0,"Khayan Hicsos Hyksos Jyan Seuserenre","khyan"],
+  ["15","Apofis / Apophis",null,null,0,"Apepi Apopi Hicsos Hyksos","apophis"],
   ["17","Kamose",1552,1550,0,"","met"],
   ["18","Ahmose",1550,1525,66,"Ahmose I Amosis I","met"],
   ["18","Amenhotep I",1525,1504,67,"Amenofis I Amenophis I","met"],
@@ -189,6 +191,8 @@ const reigns=[
 ];
 // Each citation is linked at the individual record. Civil month 13 = epagomenal days.
 const refs={
+ khyan:['Heraklion · Λ263','https://ca.heraklionmuseum.gr/ca/pawtucket/index.php/Detail/objects/45'],
+ apophis:['The Met · 21.2.78','https://www.metmuseum.org/art/collection/search/544429'],
  gods:['UCL · Digital Egypt','https://www.ucl.ac.uk/museums-static/digitalegypt/ideology/festivaldates.html'],
  met:['The Met','https://www.metmuseum.org/es/toah/hd/phar/hd_phar.htm'],
  aby:['Abidos · P. Lundström','https://pharaoh.se/kinglists/abydos/'],
@@ -250,6 +254,12 @@ function king(d,name,from,to,ab,aka,ref) {
     bce:0,title:[],note:[]};
 }
 const kings=reigns.map(r=>king(...r));
+kings.find(k=>k.ref==='khyan').note=[
+ 'Hicsos. La tapa de vaso de Cnosos conserva el nombre de trono Seweserenre y el nombre de hijo de Ra, Khyan. Lectura según el museo de Heraclión.',
+ 'Hyksos. The Knossos vessel lid preserves the throne name Seweserenre and the son of Re name Khyan, following the Heraklion museum reading.'];
+kings.find(k=>k.ref==='apophis').note=[
+ 'Hicsos. El Met atribuye el escarabeo de esteatita del Delta oriental a Apofis y lo fecha hacia 1581–1541 a. C. El intervalo corresponde a la datación museográfica de la pieza.',
+ 'Hyksos. The Met attributes this eastern Delta steatite scarab to Apophis and dates the object to ca. 1581–1541 BCE.'];
 const records=events.map(([d,name,kind,reg,month,day,bce,ref,es,en,esNote,enNote])=>{
   const k=kings.find(r=>r.name===name&&r.d===d&&(!bce||r.from>=bce&&r.to<=bce));
   if(!k) throw Error('Missing reign for '+name);
@@ -335,9 +345,11 @@ function dateLabel(month,day,lang=0) {
   if(month===13)return (lang?'Epagomenal day ':'Epágomeno ')+day;
   return roman[(month-1)%4+1]+' '+season[Math.floor((month-1)/4)]+' '+day;
 }
-function query({q='',kind='',period='',dyn='',bce='',reg='',month='',day=''}={}) {
+const reignKey=r=>[r.d,r.name,r.from||r.ab||''].join('|');
+function query({reign='',q='',kind='',period='',dyn='',bce='',reg='',month='',day=''}={}) {
   const needle=norm(q),result=[];
   for(const r of [...records,...kings]){
+    if(reign && reignKey(r)!==reign)continue;
     const n=dynNo(r.d);
     if(period!==''){
       const p=periods[Number(period)];
@@ -354,7 +366,7 @@ function query({q='',kind='',period='',dyn='',bce='',reg='',month='',day=''}={})
   }
   return kind==='aby'?result.sort((a,b)=>a.ab-b.ab):result;
 }
-const api={rites,monthRows,gods,cartouches,refs,roman,months,season,periods,kings,records,query,dateLabel,witness};
+const api={reignKey,rites,monthRows,gods,cartouches,refs,roman,months,season,periods,kings,records,query,dateLabel,witness};
 if(typeof module!=='undefined'&&module.exports) module.exports=api;
 else root.HeliosKings=api;
 })(globalThis);
