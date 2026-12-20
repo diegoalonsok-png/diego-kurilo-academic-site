@@ -17,8 +17,8 @@ let stars=[],lines=[],names={},astro=null,timeHelper=null,state=null,ready=false
 const canvas=$('epochCanvas'),ctx=canvas.getContext('2d');
 function yl(y){return y<=0?(1-y)+L(' BCE',' a. C.'):y+L(' CE',' d. C.')}function fmtDate(c,h){const hm=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');if(!ES){const mo=['January','February','March','April','May','June','July','August','September','October','November','December'][c.month-1];return c.day+' '+mo+' '+yl(c.year)+' · '+hm}const mo=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][c.month-1];return c.day+' de '+mo+' de '+yl(c.year)+' · '+hm}
 async function load(){
- let done=0;const bar=$('epochProgress'),tick=()=>{done++;if(bar)bar.style.width=(done/5*100)+'%';$('epochCatalog').textContent=L('Loading catalogues… ','Cargando catálogos… ')+done+'/5'};
- const get=p=>fetch('data/'+p).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json()}).finally(tick);
+ let done=0;const bar=$('epochProgress'),tick=()=>{done++;if(bar)bar.style.width=(done/5*100)+'%';$('epochCatalog').textContent=L('Static Giza · 2560 BCE · loading catalogues… ','Guiza · 2560 a. C. · cargando catálogos… ')+done+'/5'};
+ const get=p=>fetch('data/'+p,{signal:AbortSignal.timeout?.(12000)}).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json()}).finally(tick);
  const [st,ln,nm,as,iers]=await Promise.allSettled([get('stars.6.json'),get('constellations.lines.json'),get('starnames.json'),get('star-astrometry.json'),get('iers-ut1.json')]);
  if(st.status!=='fulfilled')throw Error(L('Star catalogue unavailable','Catálogo estelar no disponible'));
  if(iers.status==='fulfilled')H.setIERS(iers.value);
@@ -96,7 +96,7 @@ function panel(){
  }
  $('epochOpen').href=new URL('historical.html?'+q.toString(),location.href).href;
 }
-function run(key){if(!ready)return;try{state=compute(PRESETS[key]);draw();panel();document.querySelectorAll('[data-epoch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.epoch===key))}catch(e){console.error(e);$('epochText').textContent=L('The sky could not be computed: ','No se pudo calcular el cielo: ')+e.message}}
+function run(key){if(!ready)return;try{state=compute(PRESETS[key]);draw();canvas.style.backgroundImage="none";panel();document.querySelectorAll('[data-epoch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.epoch===key))}catch(e){console.error(e);$('epochText').textContent=L('The sky could not be computed: ','No se pudo calcular el cielo: ')+e.message}}
 document.querySelectorAll('[data-epoch]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.epoch)));
 $('epochLines').addEventListener('change',draw);window.addEventListener('resize',()=>draw());
 /* Exports: PNG (canvas), SVG (vector redraw), CSV and JSON (computed positions with metadata). */
@@ -120,6 +120,6 @@ bind('dlPng',()=>canvas.toBlob(b=>save(base()+'.png',b),'image/png'));
 bind('dlSvg',()=>save(base()+'.svg',new Blob([svg()],{type:'image/svg+xml'})));
 bind('dlCsv',()=>save(base()+'.csv',new Blob([csv()],{type:'text/csv;charset=utf-8'})));
 bind('dlJson',()=>save(base()+'.json',new Blob([JSON.stringify({meta:meta(),objects:rows()},null,1)],{type:'application/json'})));
-load().then(()=>run('giza')).catch(e=>{$('epochCatalog').textContent=L('Catalogues unavailable: ','Catálogos no disponibles: ')+e.message});
+load().then(()=>run('giza')).catch(e=>{$('epochCatalog').textContent=L('Static Giza · 2560 BCE · 21 h · magnitude ≤ 4. Catalogues unavailable. ','Vista estática de Guiza · 2560 a. C. · 21 h · magnitud ≤ 4. Catálogos no disponibles. ')+e.message});
 window.HeliosEpochSky={compute:k=>compute(PRESETS[k]),PRESETS};
 })();
