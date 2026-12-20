@@ -620,8 +620,12 @@ async function checkSpanishLessons(page) {
     assert.match(await extra.locator('#coverage').textContent(),/344/);
     await extra.locator('#ps').selectOption('dated');
     assert.equal(await extra.locator('#pr tr').count(),1);
-    const periodSky=await extra.locator('#pr a[href*="historical"]').first().evaluate(a=>a.href);
-    await extra.goto(periodSky);
+    await extra.setViewportSize({width:390,height:820});
+    const entry=extra.locator('#pr .open-epoch a').first();
+    assert.ok((await entry.boundingBox()).x<390);
+    await Promise.all([extra.waitForURL(/historical/),entry.click()]);
+    await extra.waitForFunction(()=>{const r=document.getElementById('dome').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});
+    await extra.setViewportSize({width:1280,height:820});
     assert.equal(await extra.locator('#day').inputValue(),'-1352-07-27');
     assert.equal(await extra.locator('#hour').inputValue(),'21:00');
     assert.equal(await extra.locator('#calendarMode').inputValue(),'hist');
