@@ -71,18 +71,18 @@
     return g;
   }
   /** Replace the planetary theory inside an Astronomy Engine J2000 vector (AU) for body at time t. */
-  function correct(A, body, t, vec) {
+  function correct(A, body, t, vec, precomputedGeo) {
     const jd = t.tt + J2000; if (!covered(jd) || !ready(jd)) return null;
     if (!(body in NAMES)) return null;
     // Astronomy Engine's GeoMoon is geometric (no light time); compare it with the geometric DE441 Moon, so that
     // the light-time and aberration handling of the caller's apparent vector is not counted twice.
-    const e = body === 'Moon' ? A.GeoMoon(t) : A.GeoVector(A.Body[body], t, false), d = body === 'Moon' ? evalBody('moon', jd) : geo(body, jd);
+    const e = body === 'Moon' ? A.GeoMoon(t) : (precomputedGeo || A.GeoVector(A.Body[body], t, false)), d = body === 'Moon' ? evalBody('moon', jd) : geo(body, jd);
     return {x: vec.x + d[0] - e.x, y: vec.y + d[1] - e.y, z: vec.z + d[2] - e.z, t: vec.t};
   }
   /** Same substitution for a vector in the mean equator and equinox of date (Astronomy Engine EQD), e.g. Equator(..., ofdate=true). */
-  function correctOfDate(A, body, t, vec) {
+  function correctOfDate(A, body, t, vec, precomputedGeo) {
     const jd = t.tt + J2000; if (!covered(jd) || !ready(jd) || !(body in NAMES)) return null;
-    const e = body === 'Moon' ? A.GeoMoon(t) : A.GeoVector(A.Body[body], t, false), d = body === 'Moon' ? evalBody('moon', jd) : geo(body, jd);
+    const e = body === 'Moon' ? A.GeoMoon(t) : (precomputedGeo || A.GeoVector(A.Body[body], t, false)), d = body === 'Moon' ? evalBody('moon', jd) : geo(body, jd);
     const r = A.RotateVector(A.Rotation_EQJ_EQD(t), new A.Vector(d[0] - e.x, d[1] - e.y, d[2] - e.z, t));
     return new A.Vector(vec.x + r.x, vec.y + r.y, vec.z + r.z, vec.t || t);
   }
