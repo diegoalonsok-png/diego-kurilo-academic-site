@@ -1,0 +1,67 @@
+{
+  "source": "NASA/GSFC Five Millennium Catalog of Lunar Eclipses, transcribed 2026-12-20",
+  "input": "historical-eclipses.json",
+  "method": "Julian calendar, astronomical years. Global greatest eclipse. HELIOS DE441 nominal UT to TT via Astronomy Engine Espenak-Meeus. NASA TD compared as TT. Nearest second. umag = umbral magnitude. No fitted offsets.",
+  "cases": [
+    {
+      "id": "babylon-721",
+      "julian_date": "-0720-03-20",
+      "nasa": {
+        "number": "03072",
+        "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0799--0700.html",
+        "td": "00:20:20",
+        "umag": 1.5227
+      },
+      "helios": {
+        "tt": "00:22:01",
+        "umag": 1.5236
+      },
+      "helios_minus_nasa_s": 101
+    },
+    {
+      "id": "nicias-413",
+      "julian_date": "-0412-08-28",
+      "nasa": {
+        "number": "03842",
+        "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0499--0400.html",
+        "td": "01:15:33",
+        "umag": 1.0804
+      },
+      "helios": {
+        "tt": "01:16:37",
+        "umag": 1.0808
+      },
+      "helios_minus_nasa_s": 64
+    },
+    {
+      "id": "gaugamela-331",
+      "julian_date": "-0330-09-20",
+      "nasa": {
+        "number": "04036",
+        "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0399--0300.html",
+        "td": "22:24:32",
+        "umag": 1.2105
+      },
+      "helios": {
+        "tt": "22:25:21",
+        "umag": 1.21
+      },
+      "helios_minus_nasa_s": 49
+    },
+    {
+      "id": "pydna-168",
+      "julian_date": "-0167-06-21",
+      "nasa": {
+        "number": "04406",
+        "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0199--0100.html",
+        "td": "22:04:14",
+        "umag": 1.2517
+      },
+      "helios": {
+        "tt": "22:04:59",
+        "umag": 1.2513
+      },
+      "helios_minus_nasa_s": 45
+    }
+  ]
+}
