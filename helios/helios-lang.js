@@ -60,6 +60,14 @@
       }
     });
   }
+  // Keep the initial render independent of the optional directory and search data.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.getElementById('hx-bar')) return;
+    const script = document.createElement('script');
+    script.src = new URL('helios-directory.js?v=1', document.baseURI).href;
+    script.async = true;
+    document.head.append(script);
+  });
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register(new URL('sw.js', document.baseURI), {updateViaCache:'none'}).catch(() => {});

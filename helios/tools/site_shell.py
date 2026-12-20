@@ -385,6 +385,7 @@ def es_links(s, slug):
     s = s.replace('href="es/es/', 'href="es/')
     # the language switch must leave the Spanish edition
     s = re.sub(r'<a class="hx-lang" href="es/([^"]*)"', r'<a class="hx-lang" href="\1"', s)
+    s = s.replace('<a class="hx-lang" href=""', '<a class="hx-lang" href="./"')
     s = s.replace('<a class="hx-lang" href="es/"', '<a class="hx-lang" href="./"')
     return s
 
@@ -578,6 +579,8 @@ def main():
             print('Missing file:', slug)
     for a, b in REDIRECTS.items():
         retired_traffic() if a == 'traffic.html' else redirect(a, b)
+    from build_directory import write_index
+    write_index()
     rows = sitemap()
     main_sitemap(rows)
     print('sitemap:', len(rows), 'URL')

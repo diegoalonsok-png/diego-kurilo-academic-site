@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-20 · Bilingual module finder and favourites
+
+- A search button in the header opens a finder over every published module in both editions, with area filter and favourites kept in this browser; nothing is sent to an external service.
+- Menus close with Escape and on outside focus, and fit the height of a phone screen.
+- The language switch keeps the section and query of the current page.
+
 ## 2026-12-18 · Historical sextant
 
 - Both editions include a guided pair of simulated centre sights and an explicit distinction between simulated and manual log entries. The sight log also exports eye height, index correction and the body identifier.
