@@ -124,7 +124,7 @@
       : (starred.has(item.slug)?0:1);
     const results=items.filter(it=>(!onlyStars||starred.has(it.slug))&&(!area.value||it.category===area.value)&&
       words.every(w=>it.text.includes(w))).sort((a,b)=>rank(a)-rank(b));
-    const query=input.value.trim(), keys=royalKey(query).split(' ').filter(Boolean);
+    const query=input.value.trim(), keys=royalKey(query).replace(/([a-z])\s*(\d{1,2})$/,(_,c,n)=>c+' '+(' i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx'.split(' ')[+n]||n)).split(' ').filter(Boolean);
     const match=keys.length && royal.some(tokens=>keys.every(w=>/^[ivxlcdm]+$|^\d+$/.test(w)
       ?tokens.includes(w):tokens.some(t=>t.startsWith(w))));
     const lookup=query && !onlyStars && (!area.value||area.value==='historico') && (match||!results.length);
