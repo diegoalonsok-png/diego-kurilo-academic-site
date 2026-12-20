@@ -565,7 +565,18 @@ async function checkSpanishLessons(page) {
   });
   for(const edition of ['es/',''])await test('Sothis, rites and chronology '+(edition||'en'),async()=>{
     await extra.goto(new URL(edition+'ancient-calendars.html',root).href);
-    assert.equal(await extra.locator('#sky-results tbody tr').count(),5);
+    assert.equal(await extra.locator('#sky-results tbody tr').count(),6);
+    await extra.locator('#site').selectOption('heliopolis');
+    await extra.locator('#dyn').selectOption('15');
+    assert.equal(await extra.locator('#reign option').count(),3);
+    await extra.locator('#reign').selectOption({index:1});
+    assert.match(await extra.locator('#hits').innerText(),/Khyan/);
+    await extra.locator('[data-find="rosetta"]').first().click();
+    assert.match(await extra.locator('#hits').innerText(),/24 mar 196/i);
+    const sky=new URL(await extra.locator('#hits a[href*="historical"]').first().getAttribute('href'));
+    assert.equal(sky.searchParams.get('date'),'-0195-03-27');
+    assert.equal(sky.searchParams.get('lat'),'30.1294');
+    assert.equal(sky.searchParams.get('cal'),'julian');
     assert.equal(await extra.locator('#month-table .glyph').count(),12);
     assert.equal(await extra.locator('#cart-list button').count(),76);
     await extra.locator('#holy [data-day="365"]').click();
