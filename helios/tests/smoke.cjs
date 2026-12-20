@@ -616,6 +616,10 @@ async function checkSpanishLessons(page) {
     await extra.locator('#pd').selectOption('18');
     await extra.locator('#pq').fill('Amenhotep IV');
     assert.equal(await extra.locator('#pr tr').count(),1);
+    assert.equal(await extra.locator('#edt tr').count(),22);
+    assert.match(await extra.locator('#coverage').textContent(),/344/);
+    await extra.locator('#ps').selectOption('dated');
+    assert.equal(await extra.locator('#pr tr').count(),1);
     const periodSky=await extra.locator('#pr a[href*="historical"]').first().evaluate(a=>a.href);
     await extra.goto(periodSky);
     assert.equal(await extra.locator('#day').inputValue(),'-1352-07-27');
