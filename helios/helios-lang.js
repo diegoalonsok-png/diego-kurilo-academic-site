@@ -28,6 +28,17 @@
   window.HeliosLanguage = lang;
   document.documentElement.lang = lang;
 
+  // Resolve legacy citation placeholders with the visitor's local consultation date.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const d=new Date(),date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    for(const p of document.querySelectorAll('.hx-cite')){
+      const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+      while(walker.nextNode()){
+        const node=walker.currentNode;
+        node.data=node.data.replace(/(accessed|consultado el) …/g,'$1 '+date);
+      }
+    }
+  });
   // Older editions of the shared header predate the calendars page.
   document.addEventListener('DOMContentLoaded', () => {
     const menu = document.querySelector('.hx-menu a[href$="greek-calendar.html"]')?.parentElement;

@@ -36,7 +36,8 @@ async function run(){
    const cells=row.split('<td>');
    const label=x=>x.kind+(es?', mag. umbral ':', umbral mag. ')+x.umag.toFixed(2).replace('.',es?',':'.');
    cells[6]=label(v)+' · '+hm(v.ut)+' UT · '+(es?'Luna ':'Moon ')+Math.round(v.alt)+'°</td>';
-   cells[7]=label(c.de441.minus)+' / '+label(c.de441.plus)+'</td>';
+   const seconds=n=>n.toFixed(1).replace('.',es?',':'.');
+   cells[7]=label(c.de441.minus)+' / '+label(c.de441.plus)+'<br><small>ΔT = '+seconds(c.delta_t_s)+' ± '+seconds(c.sigma_s)+' s</small></td>';
    if(!write)assert.equal(row,cells.join('<td>'));
    pages[es]=page.replace(pattern,cells.join('<td>'));
   });
