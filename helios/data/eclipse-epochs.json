@@ -1,0 +1,1212 @@
+{
+  "edition": "2026-12-20",
+  "reference": "HELIOS compact JPL DE441, Park et al. 2021, doi:10.3847/1538-3881/abd414",
+  "records": "https://webspace.science.uu.nl/~gent0113/babylon/babybibl_sunmoon.htm",
+  "catalogue": "NASA/GSFC Five Millennium Catalog of Lunar Eclipses, Espenak & Meeus, read 2026-12-20",
+  "calendar": "Julian, astronomical years. TT used as TDB approximation. UT via Espenak-Meeus. Topocentric altitudes use Astronomy Engine normal refraction. U1 sensitivity at minus and plus 0.8*((Julian astronomical year-1820)/100)^2 seconds relative to nominal delta T.",
+  "epochs": "Global lunar maxima computed from full phase and DE441 shadow. Solar epochs are archived nominal local maxima. Same eclipse at two sites counts as two epochs.",
+  "positions": "Geometric geocentric vectors in EQJ (Astronomy Engine 2.1.19) vs ICRF (compact DE441). No light time, aberration or frame bias correction. DE planetary system barycentres (1 to 6 except 3) may differ from planet centres.",
+  "residuals": "Unsigned separation in arcsec. Signed range in km = analytic minus DE441. Lunar time = nearest second HELIOS TT minus NASA TD. Umbral difference at four decimals. These are model comparisons, not errors of ancient observations.",
+  "sha256": {
+    "data/historical-eclipses.json": "211b54455a54f225787677593071f7d1d7b23a07453deff4ddf8158de9ad5742",
+    "data/lunar-benchmark.json": "11c4080752b1acb79c68b7cdd13d4ae84461befffb560802e4b1ab80be2a92ea",
+    "data/de441/manifest.json": "73747ee33007907e5d5e736430c1da52c7975404076e041a93b52084c0c55297",
+    "helios-de441.js": "3d84ec2fe384164dd5230d1478ebbc167d34e14401be55b714b2a53040174819",
+    "helios-eclipse.js": "d4e82b5007e73378384ad90e850cd486923a8435c60bbe32990be2c2a128508c",
+    "helios-astrometry.js": "5baa3cf5bd76110433c42b8e26597a415f2174a91a84ee29464cf71ee5239b01",
+    "vendor/astronomy.browser.min.js": "f41139a87941ea017ab902b954c9389fa27ea72083d7fab4971756d7769d14e6",
+    "data/de441/c-28.bin": "9a1c511264e9a763397153b0dccc2e92b0614456718e7cb19b67d3ccc2ef9c98",
+    "data/de441/c-27.bin": "b533d5c80daf2405ee235993b88f65db2f7e0bc8a4e47981de05596ad02b7bc2",
+    "data/de441/c-26.bin": "1535d09d90137840242b57aafa8d5cb26c9f3ce3bc934b2a7c67305b583fac55",
+    "data/de441/c-25.bin": "c1866ab97a44996d54254566f6fb148935782d47a5d40ac19a8a82f68aa29c64",
+    "data/de441/c-24.bin": "409329df5d835bb09c2f20e8783f4df3c7ed079e33d18b8db9715b64064bd2fb",
+    "data/de441/c-22.bin": "9a42c13888cd71adbe0d28aa466adafb5e03a04c3f75209ac54e42794f86ca6d"
+  },
+  "cases": [
+    {
+      "id": "bur-saggile-763",
+      "type": "solar",
+      "lat": 36.36,
+      "lon_east": 43.15,
+      "ut": "-0762-06-15T07:48:10",
+      "tt": "-0762-06-15T13:43:17",
+      "jd_tt": 1442903.0717258,
+      "altitude_deg": 69.4,
+      "delta_t_s": 21307.1,
+      "bodies": {
+        "Sun": {
+          "arcsec": 109.76,
+          "delta_km": -2542.8
+        },
+        "Moon": {
+          "arcsec": 1811.08,
+          "delta_km": 176.5
+        },
+        "Mercury": {
+          "arcsec": 360.83,
+          "delta_km": -31901.4
+        },
+        "Venus": {
+          "arcsec": 73.42,
+          "delta_km": -4916.2
+        },
+        "Mars": {
+          "arcsec": 282.75,
+          "delta_km": -27696.3
+        },
+        "Jupiter": {
+          "arcsec": 186.16,
+          "delta_km": 887794.1
+        },
+        "Saturn": {
+          "arcsec": 591.97,
+          "delta_km": -1474286
+        }
+      }
+    },
+    {
+      "id": "babylon-721",
+      "type": "lunar",
+      "almagest": "IV.6",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0720-03-19T18:38:18",
+      "tt": "-0720-03-20T00:22:01",
+      "jd_tt": 1458156.5152883,
+      "altitude_deg": 42.8,
+      "delta_t_s": 20622.6,
+      "u1_ut": "-0720-03-19T16:45:31",
+      "u4_ut": "-0720-03-19T20:31:08",
+      "alt_u1_deg": 21.3,
+      "alt_u4_deg": 58.2,
+      "sigma_s": 516.1,
+      "u1_sensitivity_deg": [
+        23.1,
+        19.5
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03072",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0799--0700.html",
+          "td": "-0720-03-20T00:20:20",
+          "umag": 1.5227
+        },
+        "umag": 1.5236,
+        "kind": "total",
+        "delta_s": 101,
+        "delta_umag": 0.0009
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 96.36,
+          "delta_km": 2248
+        },
+        "Moon": {
+          "arcsec": 1404.2,
+          "delta_km": -233.1
+        },
+        "Mercury": {
+          "arcsec": 39.71,
+          "delta_km": -68411.9
+        },
+        "Venus": {
+          "arcsec": 710.54,
+          "delta_km": 47989.3
+        },
+        "Mars": {
+          "arcsec": 66.59,
+          "delta_km": 32643.1
+        },
+        "Jupiter": {
+          "arcsec": 152.07,
+          "delta_km": -911617
+        },
+        "Saturn": {
+          "arcsec": 376.9,
+          "delta_km": -498303
+        }
+      }
+    },
+    {
+      "id": "babylon-03074",
+      "type": "lunar",
+      "almagest": "IV.6, IV.9",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0719-03-08T20:50:25",
+      "tt": "-0719-03-09T02:33:52",
+      "jd_tt": 1458510.6068468,
+      "altitude_deg": 64.6,
+      "delta_t_s": 20606.9,
+      "u1_ut": "-0719-03-08T20:09:53",
+      "u4_ut": "-0719-03-08T21:30:59",
+      "alt_u1_deg": 60.9,
+      "alt_u4_deg": 65.2,
+      "sigma_s": 515.7,
+      "u1_sensitivity_deg": [
+        62,
+        59.8
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03074",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0799--0700.html",
+          "td": "-0719-03-09T02:32:11",
+          "umag": 0.11
+        },
+        "umag": 0.111,
+        "kind": "partial",
+        "delta_s": 101,
+        "delta_umag": 0.001
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 111.62,
+          "delta_km": 3322.5
+        },
+        "Moon": {
+          "arcsec": 1259.38,
+          "delta_km": -65.6
+        },
+        "Mercury": {
+          "arcsec": 96.67,
+          "delta_km": -75878.4
+        },
+        "Venus": {
+          "arcsec": 37.46,
+          "delta_km": 13535.4
+        },
+        "Mars": {
+          "arcsec": 352.16,
+          "delta_km": 68957.7
+        },
+        "Jupiter": {
+          "arcsec": 140.38,
+          "delta_km": -942128.2
+        },
+        "Saturn": {
+          "arcsec": 372.63,
+          "delta_km": -424419.1
+        }
+      }
+    },
+    {
+      "id": "babylon-03075",
+      "type": "lunar",
+      "almagest": "IV.6",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0719-09-01T17:01:14",
+      "tt": "-0719-09-01T22:44:33",
+      "jd_tt": 1458687.4476076,
+      "altitude_deg": 16.1,
+      "delta_t_s": 20599,
+      "u1_ut": "-0719-09-01T15:50:05",
+      "u4_ut": "-0719-09-01T18:12:26",
+      "alt_u1_deg": 2.7,
+      "alt_u4_deg": 28.4,
+      "sigma_s": 515.7,
+      "u1_sensitivity_deg": [
+        4.4,
+        1.1
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03075",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0799--0700.html",
+          "td": "-0719-09-01T22:43:06",
+          "umag": 0.4886
+        },
+        "umag": 0.4894,
+        "kind": "partial",
+        "delta_s": 87,
+        "delta_umag": 0.0008
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 164.77,
+          "delta_km": -6136.6
+        },
+        "Moon": {
+          "arcsec": 1840.64,
+          "delta_km": -79.1
+        },
+        "Mercury": {
+          "arcsec": 222.3,
+          "delta_km": 7855.5
+        },
+        "Venus": {
+          "arcsec": 527.25,
+          "delta_km": -5856.8
+        },
+        "Mars": {
+          "arcsec": 121.99,
+          "delta_km": -30698.7
+        },
+        "Jupiter": {
+          "arcsec": 244.4,
+          "delta_km": -666154.2
+        },
+        "Saturn": {
+          "arcsec": 375.3,
+          "delta_km": -802572.9
+        }
+      }
+    },
+    {
+      "id": "archilochus-648",
+      "type": "solar",
+      "lat": 40.78,
+      "lon_east": 24.71,
+      "ut": "-0647-04-06T08:08:42",
+      "tt": "-0647-04-06T13:32:54",
+      "jd_tt": 1484837.0645184,
+      "altitude_deg": 41.9,
+      "delta_t_s": 19452.3,
+      "bodies": {
+        "Sun": {
+          "arcsec": 61.88,
+          "delta_km": 3413.6
+        },
+        "Moon": {
+          "arcsec": 1720.2,
+          "delta_km": -60.4
+        },
+        "Mercury": {
+          "arcsec": 138.73,
+          "delta_km": -28669.8
+        },
+        "Venus": {
+          "arcsec": 85.63,
+          "delta_km": 31393.7
+        },
+        "Mars": {
+          "arcsec": 44.89,
+          "delta_km": -14541.2
+        },
+        "Jupiter": {
+          "arcsec": 198.35,
+          "delta_km": -761953
+        },
+        "Saturn": {
+          "arcsec": 736.29,
+          "delta_km": -1664116.3
+        }
+      }
+    },
+    {
+      "id": "babylon-03325",
+      "type": "lunar",
+      "almagest": "V.14",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0620-04-22T02:03:29",
+      "tt": "-0620-04-22T07:20:37",
+      "jd_tt": 1494714.8059814,
+      "altitude_deg": 6.4,
+      "delta_t_s": 19027.7,
+      "u1_ut": "-0620-04-22T01:16:53",
+      "u4_ut": "-0620-04-22T02:50:02",
+      "alt_u1_deg": 15.5,
+      "alt_u4_deg": -2.5,
+      "sigma_s": 476.3,
+      "u1_sensitivity_deg": [
+        14,
+        17.1
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03325",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0699--0600.html",
+          "td": "-0620-04-22T07:19:16",
+          "umag": 0.1492
+        },
+        "umag": 0.1486,
+        "kind": "partial",
+        "delta_s": 81,
+        "delta_umag": -0.0006
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 26.7,
+          "delta_km": 675.8
+        },
+        "Moon": {
+          "arcsec": 1169.76,
+          "delta_km": 57.8
+        },
+        "Mercury": {
+          "arcsec": 103.9,
+          "delta_km": -44898.7
+        },
+        "Venus": {
+          "arcsec": 39.59,
+          "delta_km": 20032.4
+        },
+        "Mars": {
+          "arcsec": 102.7,
+          "delta_km": 23768.2
+        },
+        "Jupiter": {
+          "arcsec": 313.19,
+          "delta_km": 688622.5
+        },
+        "Saturn": {
+          "arcsec": 576.43,
+          "delta_km": -752609.5
+        }
+      }
+    },
+    {
+      "id": "thales-585",
+      "type": "solar",
+      "lat": 40,
+      "lon_east": 34,
+      "ut": "-0584-05-28T15:56:17",
+      "tt": "-0584-05-28T21:04:05",
+      "jd_tt": 1507900.3778376,
+      "altitude_deg": 9.1,
+      "delta_t_s": 18468.1,
+      "bodies": {
+        "Sun": {
+          "arcsec": 58.66,
+          "delta_km": -1185.5
+        },
+        "Moon": {
+          "arcsec": 1640.02,
+          "delta_km": -45.6
+        },
+        "Mercury": {
+          "arcsec": 193.04,
+          "delta_km": -25315.5
+        },
+        "Venus": {
+          "arcsec": 198.77,
+          "delta_km": 27300
+        },
+        "Mars": {
+          "arcsec": 65.99,
+          "delta_km": 13901
+        },
+        "Jupiter": {
+          "arcsec": 305.24,
+          "delta_km": 728834.6
+        },
+        "Saturn": {
+          "arcsec": 1101.15,
+          "delta_km": -437271.2
+        }
+      }
+    },
+    {
+      "id": "babylon-03574",
+      "type": "lunar",
+      "almagest": "V.14",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0522-07-16T20:32:24",
+      "tt": "-0522-07-17T01:24:28",
+      "jd_tt": 1530594.5586631,
+      "altitude_deg": 32.9,
+      "delta_t_s": 17524.7,
+      "u1_ut": "-0522-07-16T19:09:41",
+      "u4_ut": "-0522-07-16T21:55:10",
+      "alt_u1_deg": 27.3,
+      "alt_u4_deg": 32.3,
+      "sigma_s": 438.8,
+      "u1_sensitivity_deg": [
+        28,
+        26.5
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03574",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0599--0500.html",
+          "td": "-0522-07-17T01:23:12",
+          "umag": 0.5315
+        },
+        "umag": 0.5309,
+        "kind": "partial",
+        "delta_s": 76,
+        "delta_umag": -0.0006
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 137.89,
+          "delta_km": -4215.8
+        },
+        "Moon": {
+          "arcsec": 1100.25,
+          "delta_km": -107.5
+        },
+        "Mercury": {
+          "arcsec": 189.89,
+          "delta_km": -4393.3
+        },
+        "Venus": {
+          "arcsec": 680.99,
+          "delta_km": 35705.8
+        },
+        "Mars": {
+          "arcsec": 28.83,
+          "delta_km": 5686.2
+        },
+        "Jupiter": {
+          "arcsec": 111.15,
+          "delta_km": 383758.8
+        },
+        "Saturn": {
+          "arcsec": 666.24,
+          "delta_km": 1296324.4
+        }
+      }
+    },
+    {
+      "id": "babylon-03629",
+      "type": "lunar",
+      "almagest": "IV.9",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0501-11-19T20:56:06",
+      "tt": "-0501-11-20T01:42:53",
+      "jd_tt": 1538390.571443,
+      "altitude_deg": 76.5,
+      "delta_t_s": 17206.2,
+      "u1_ut": "-0501-11-19T20:03:26",
+      "u4_ut": "-0501-11-19T21:48:47",
+      "alt_u1_deg": 72.9,
+      "alt_u4_deg": 71.6,
+      "sigma_s": 431,
+      "u1_sensitivity_deg": [
+        73.8,
+        71.8
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03629",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0599--0500.html",
+          "td": "-0501-11-20T01:41:38",
+          "umag": 0.1918
+        },
+        "umag": 0.1911,
+        "kind": "partial",
+        "delta_s": 75,
+        "delta_umag": -0.0007
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 18.5,
+          "delta_km": -4032.3
+        },
+        "Moon": {
+          "arcsec": 1054.98,
+          "delta_km": -21.6
+        },
+        "Mercury": {
+          "arcsec": 46.3,
+          "delta_km": 86367.1
+        },
+        "Venus": {
+          "arcsec": 49.4,
+          "delta_km": -22316.1
+        },
+        "Mars": {
+          "arcsec": 36.84,
+          "delta_km": -26328.5
+        },
+        "Jupiter": {
+          "arcsec": 358.39,
+          "delta_km": 411303.7
+        },
+        "Saturn": {
+          "arcsec": 731.45,
+          "delta_km": -679418.8
+        }
+      }
+    },
+    {
+      "id": "babylon-03654",
+      "type": "lunar",
+      "almagest": "IV.9",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0490-04-25T19:39:11",
+      "tt": "-0490-04-26T00:22:50",
+      "jd_tt": 1542200.5158591,
+      "altitude_deg": 42.2,
+      "delta_t_s": 17019.7,
+      "u1_ut": "-0490-04-25T19:05:17",
+      "u4_ut": "-0490-04-25T20:13:17",
+      "alt_u1_deg": 38.6,
+      "alt_u4_deg": 44.8,
+      "sigma_s": 426.9,
+      "u1_sensitivity_deg": [
+        39.5,
+        37.6
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03654",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0499--0400.html",
+          "td": "-0490-04-26T00:21:38",
+          "umag": 0.0897
+        },
+        "umag": 0.0892,
+        "kind": "partial",
+        "delta_s": 72,
+        "delta_umag": -0.0005
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 17.65,
+          "delta_km": -160.2
+        },
+        "Moon": {
+          "arcsec": 1295.11,
+          "delta_km": -207
+        },
+        "Mercury": {
+          "arcsec": 31.05,
+          "delta_km": 3239.7
+        },
+        "Venus": {
+          "arcsec": 211.86,
+          "delta_km": 22080.6
+        },
+        "Mars": {
+          "arcsec": 100.73,
+          "delta_km": 6477.7
+        },
+        "Jupiter": {
+          "arcsec": 215.62,
+          "delta_km": 533909.6
+        },
+        "Saturn": {
+          "arcsec": 349.38,
+          "delta_km": 1649341.5
+        }
+      }
+    },
+    {
+      "id": "thucydides-431",
+      "type": "solar",
+      "lat": 37.97,
+      "lon_east": 23.73,
+      "ut": "-0430-08-03T15:57:25",
+      "tt": "-0430-08-03T20:24:03",
+      "jd_tt": 1564215.3500378,
+      "altitude_deg": 17.6,
+      "delta_t_s": 15997.8,
+      "bodies": {
+        "Sun": {
+          "arcsec": 139.96,
+          "delta_km": -3872.8
+        },
+        "Moon": {
+          "arcsec": 1170.27,
+          "delta_km": -191.4
+        },
+        "Mercury": {
+          "arcsec": 273.79,
+          "delta_km": 20658.9
+        },
+        "Venus": {
+          "arcsec": 30.08,
+          "delta_km": -8003.4
+        },
+        "Mars": {
+          "arcsec": 24.9,
+          "delta_km": -4110.4
+        },
+        "Jupiter": {
+          "arcsec": 162.33,
+          "delta_km": 532106.6
+        },
+        "Saturn": {
+          "arcsec": 126,
+          "delta_km": 1497075.1
+        }
+      }
+    },
+    {
+      "id": "nicias-413",
+      "type": "lunar",
+      "lat": 37.08,
+      "lon_east": 15.29,
+      "ut": "-0412-08-27T20:54:48",
+      "tt": "-0412-08-28T01:16:37",
+      "jd_tt": 1570814.5532094,
+      "altitude_deg": 32.4,
+      "delta_t_s": 15709.2,
+      "u1_ut": "-0412-08-27T19:13:33",
+      "u4_ut": "-0412-08-27T22:35:59",
+      "alt_u1_deg": 17.5,
+      "alt_u4_deg": 40.6,
+      "sigma_s": 398.5,
+      "u1_sensitivity_deg": [
+        18.6,
+        16.3
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03842",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0499--0400.html",
+          "td": "-0412-08-28T01:15:33",
+          "umag": 1.0804
+        },
+        "umag": 1.0808,
+        "kind": "total",
+        "delta_s": 64,
+        "delta_umag": 0.0004
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 135.78,
+          "delta_km": -4206.1
+        },
+        "Moon": {
+          "arcsec": 1197.18,
+          "delta_km": 173.7
+        },
+        "Mercury": {
+          "arcsec": 202.78,
+          "delta_km": 30931.2
+        },
+        "Venus": {
+          "arcsec": 525,
+          "delta_km": 1780.7
+        },
+        "Mars": {
+          "arcsec": 492.44,
+          "delta_km": -25048.5
+        },
+        "Jupiter": {
+          "arcsec": 22.54,
+          "delta_km": -578339.1
+        },
+        "Saturn": {
+          "arcsec": 230.13,
+          "delta_km": -510615
+        }
+      }
+    },
+    {
+      "id": "babylon-03915",
+      "type": "lunar",
+      "almagest": "IV.11",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0382-12-23T05:02:18",
+      "tt": "-0382-12-23T09:16:19",
+      "jd_tt": 1581888.886329,
+      "altitude_deg": -10.2,
+      "delta_t_s": 15241.2,
+      "u1_ut": "-0382-12-23T04:13:05",
+      "u4_ut": "-0382-12-23T05:51:22",
+      "alt_u1_deg": -1.7,
+      "alt_u4_deg": -17.9,
+      "sigma_s": 387.9,
+      "u1_sensitivity_deg": [
+        -2.9,
+        -0.5
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03915",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0399--0300.html",
+          "td": "-0382-12-23T09:15:28",
+          "umag": 0.2064
+        },
+        "umag": 0.2059,
+        "kind": "partial",
+        "delta_s": 51,
+        "delta_umag": -0.0005
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 59.04,
+          "delta_km": -3568.4
+        },
+        "Moon": {
+          "arcsec": 1289.22,
+          "delta_km": 128.3
+        },
+        "Mercury": {
+          "arcsec": 22.85,
+          "delta_km": 34778.4
+        },
+        "Venus": {
+          "arcsec": 105.89,
+          "delta_km": 13128.6
+        },
+        "Mars": {
+          "arcsec": 63.59,
+          "delta_km": 37744
+        },
+        "Jupiter": {
+          "arcsec": 101.61,
+          "delta_km": 522721
+        },
+        "Saturn": {
+          "arcsec": 214.55,
+          "delta_km": -429376.2
+        }
+      }
+    },
+    {
+      "id": "babylon-03916",
+      "type": "lunar",
+      "almagest": "IV.11",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0381-06-18T18:10:10",
+      "tt": "-0381-06-18T22:24:04",
+      "jd_tt": 1582066.4333815,
+      "altitude_deg": 21,
+      "delta_t_s": 15233.9,
+      "u1_ut": "-0381-06-18T16:50:36",
+      "u4_ut": "-0381-06-18T19:29:48",
+      "alt_u1_deg": 9,
+      "alt_u4_deg": 29.8,
+      "sigma_s": 387.6,
+      "u1_sensitivity_deg": [
+        10.1,
+        7.9
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03916",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0399--0300.html",
+          "td": "-0381-06-18T22:23:07",
+          "umag": 0.4839
+        },
+        "umag": 0.4834,
+        "kind": "partial",
+        "delta_s": 57,
+        "delta_umag": -0.0005
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 86.21,
+          "delta_km": -2273.5
+        },
+        "Moon": {
+          "arcsec": 970.95,
+          "delta_km": -91
+        },
+        "Mercury": {
+          "arcsec": 308.64,
+          "delta_km": -25741.6
+        },
+        "Venus": {
+          "arcsec": 195.19,
+          "delta_km": 23160
+        },
+        "Mars": {
+          "arcsec": 42.23,
+          "delta_km": 2735.2
+        },
+        "Jupiter": {
+          "arcsec": 14.04,
+          "delta_km": 498350.4
+        },
+        "Saturn": {
+          "arcsec": 204.82,
+          "delta_km": -311102.4
+        }
+      }
+    },
+    {
+      "id": "babylon-03917",
+      "type": "lunar",
+      "almagest": "IV.11",
+      "lat": 32.54,
+      "lon_east": 44.42,
+      "ut": "-0381-12-12T20:03:02",
+      "tt": "-0381-12-13T00:16:48",
+      "jd_tt": 1582243.5116684,
+      "altitude_deg": 73.8,
+      "delta_t_s": 15226.5,
+      "u1_ut": "-0381-12-12T18:20:13",
+      "u4_ut": "-0381-12-12T21:45:50",
+      "alt_u1_deg": 53.7,
+      "alt_u4_deg": 76.6,
+      "sigma_s": 387.6,
+      "u1_sensitivity_deg": [
+        55.1,
+        52.4
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "03917",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0399--0300.html",
+          "td": "-0381-12-13T00:15:56",
+          "umag": 1.4744
+        },
+        "umag": 1.4738,
+        "kind": "total",
+        "delta_s": 52,
+        "delta_umag": -0.0006
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 42.52,
+          "delta_km": -4472.9
+        },
+        "Moon": {
+          "arcsec": 1378.57,
+          "delta_km": -2.9
+        },
+        "Mercury": {
+          "arcsec": 33.79,
+          "delta_km": 39363.2
+        },
+        "Venus": {
+          "arcsec": 20.66,
+          "delta_km": -14499.2
+        },
+        "Mars": {
+          "arcsec": 39.2,
+          "delta_km": -41316.8
+        },
+        "Jupiter": {
+          "arcsec": 20.58,
+          "delta_km": 405093.3
+        },
+        "Saturn": {
+          "arcsec": 282.81,
+          "delta_km": -58246.4
+        }
+      }
+    },
+    {
+      "id": "gaugamela-331",
+      "type": "lunar",
+      "lat": 36.55,
+      "lon_east": 43.45,
+      "ut": "-0330-09-20T18:23:56",
+      "tt": "-0330-09-20T22:25:21",
+      "jd_tt": 1600788.4342745,
+      "altitude_deg": 35.7,
+      "delta_t_s": 14485.2,
+      "u1_ut": "-0330-09-20T16:45:16",
+      "u4_ut": "-0330-09-20T20:02:35",
+      "alt_u1_deg": 18.6,
+      "alt_u4_deg": 47.9,
+      "sigma_s": 369.8,
+      "u1_sensitivity_deg": [
+        19.8,
+        17.4
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "04036",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0399--0300.html",
+          "td": "-0330-09-20T22:24:32",
+          "umag": 1.2105
+        },
+        "umag": 1.21,
+        "kind": "total",
+        "delta_s": 49,
+        "delta_umag": -0.0005
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 107.84,
+          "delta_km": -3665.9
+        },
+        "Moon": {
+          "arcsec": 1315.67,
+          "delta_km": 28.6
+        },
+        "Mercury": {
+          "arcsec": 80.9,
+          "delta_km": -10892.8
+        },
+        "Venus": {
+          "arcsec": 35.7,
+          "delta_km": -23674.9
+        },
+        "Mars": {
+          "arcsec": 26.93,
+          "delta_km": -25410.9
+        },
+        "Jupiter": {
+          "arcsec": 93.95,
+          "delta_km": -401821.7
+        },
+        "Saturn": {
+          "arcsec": 334.49,
+          "delta_km": -789399.8
+        }
+      }
+    },
+    {
+      "id": "agathocles-310",
+      "type": "solar",
+      "lat": 37.2,
+      "lon_east": 15,
+      "ut": "-0309-08-15T06:36:15",
+      "tt": "-0309-08-15T10:32:49",
+      "jd_tt": 1608421.9394515,
+      "altitude_deg": 28.1,
+      "delta_t_s": 14193.7,
+      "bodies": {
+        "Sun": {
+          "arcsec": 129.1,
+          "delta_km": -3683.9
+        },
+        "Moon": {
+          "arcsec": 1274.14,
+          "delta_km": 58.3
+        },
+        "Mercury": {
+          "arcsec": 89.18,
+          "delta_km": 25700.7
+        },
+        "Venus": {
+          "arcsec": 53.67,
+          "delta_km": -12438.6
+        },
+        "Mars": {
+          "arcsec": 93.08,
+          "delta_km": -19997.4
+        },
+        "Jupiter": {
+          "arcsec": 100.17,
+          "delta_km": 381725.7
+        },
+        "Saturn": {
+          "arcsec": 435.08,
+          "delta_km": 926561.7
+        }
+      }
+    },
+    {
+      "id": "hipparchus-190-alex",
+      "type": "solar",
+      "lat": 31.2,
+      "lon_east": 29.92,
+      "ut": "-0189-03-14T06:19:30",
+      "tt": "-0189-03-14T09:50:28",
+      "jd_tt": 1652097.9100452,
+      "altitude_deg": 24.4,
+      "delta_t_s": 12657.5,
+      "bodies": {
+        "Sun": {
+          "arcsec": 68.06,
+          "delta_km": 2326.6
+        },
+        "Moon": {
+          "arcsec": 1073.4,
+          "delta_km": 102
+        },
+        "Mercury": {
+          "arcsec": 27.86,
+          "delta_km": -12302.3
+        },
+        "Venus": {
+          "arcsec": 165.5,
+          "delta_km": -7476.6
+        },
+        "Mars": {
+          "arcsec": 121.25,
+          "delta_km": 18357.7
+        },
+        "Jupiter": {
+          "arcsec": 147.38,
+          "delta_km": 151626.4
+        },
+        "Saturn": {
+          "arcsec": 302.08,
+          "delta_km": 369642.2
+        }
+      }
+    },
+    {
+      "id": "hipparchus-190",
+      "type": "solar",
+      "lat": 40.2,
+      "lon_east": 26.4,
+      "ut": "-0189-03-14T06:33:43",
+      "tt": "-0189-03-14T10:04:40",
+      "jd_tt": 1652097.919908,
+      "altitude_deg": 20.9,
+      "delta_t_s": 12657.5,
+      "bodies": {
+        "Sun": {
+          "arcsec": 68.05,
+          "delta_km": 2326.5
+        },
+        "Moon": {
+          "arcsec": 1073.09,
+          "delta_km": 102.3
+        },
+        "Mercury": {
+          "arcsec": 27.9,
+          "delta_km": -12332.2
+        },
+        "Venus": {
+          "arcsec": 165.44,
+          "delta_km": -7473.6
+        },
+        "Mars": {
+          "arcsec": 121.24,
+          "delta_km": 18354.5
+        },
+        "Jupiter": {
+          "arcsec": 147.39,
+          "delta_km": 151604.5
+        },
+        "Saturn": {
+          "arcsec": 302.08,
+          "delta_km": 369636.3
+        }
+      }
+    },
+    {
+      "id": "pydna-168",
+      "type": "lunar",
+      "lat": 40.39,
+      "lon_east": 22.6,
+      "ut": "-0167-06-21T18:38:26",
+      "tt": "-0167-06-21T22:04:59",
+      "jd_tt": 1660233.4201247,
+      "altitude_deg": 6,
+      "delta_t_s": 12393.2,
+      "u1_ut": "-0167-06-21T16:47:40",
+      "u4_ut": "-0167-06-21T20:29:09",
+      "alt_u1_deg": -11,
+      "alt_u4_deg": 19.1,
+      "sigma_s": 315.9,
+      "u1_sensitivity_deg": [
+        -10.1,
+        -11.9
+      ],
+      "lunar": {
+        "nasa": {
+          "number": "04406",
+          "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE-0199--0100.html",
+          "td": "-0167-06-21T22:04:14",
+          "umag": 1.2517
+        },
+        "umag": 1.2513,
+        "kind": "total",
+        "delta_s": 45,
+        "delta_umag": -0.0004
+      },
+      "bodies": {
+        "Sun": {
+          "arcsec": 76.1,
+          "delta_km": -3372.5
+        },
+        "Moon": {
+          "arcsec": 816.12,
+          "delta_km": 73.9
+        },
+        "Mercury": {
+          "arcsec": 64.53,
+          "delta_km": -21182.5
+        },
+        "Venus": {
+          "arcsec": 346.38,
+          "delta_km": 19251
+        },
+        "Mars": {
+          "arcsec": 23.24,
+          "delta_km": 15802.6
+        },
+        "Jupiter": {
+          "arcsec": 93.97,
+          "delta_km": 464848.6
+        },
+        "Saturn": {
+          "arcsec": 436.11,
+          "delta_km": 621540.8
+        }
+      }
+    },
+    {
+      "id": "hipparchus-129",
+      "type": "solar",
+      "lat": 40.2,
+      "lon_east": 26.4,
+      "ut": "-0128-11-20T13:49:32",
+      "tt": "-0128-11-20T17:08:32",
+      "jd_tt": 1674630.2142566,
+      "altitude_deg": 10.5,
+      "delta_t_s": 11939.9,
+      "bodies": {
+        "Sun": {
+          "arcsec": 14.98,
+          "delta_km": -2887
+        },
+        "Moon": {
+          "arcsec": 1016.74,
+          "delta_km": -112.6
+        },
+        "Mercury": {
+          "arcsec": 57.93,
+          "delta_km": 40460.7
+        },
+        "Venus": {
+          "arcsec": 73.56,
+          "delta_km": -9831.6
+        },
+        "Mars": {
+          "arcsec": 48.98,
+          "delta_km": 24446.8
+        },
+        "Jupiter": {
+          "arcsec": 82.08,
+          "delta_km": -589542.1
+        },
+        "Saturn": {
+          "arcsec": 140.11,
+          "delta_km": 873635.8
+        }
+      }
+    },
+    {
+      "id": "hipparchus-129-alex",
+      "type": "solar",
+      "lat": 31.2,
+      "lon_east": 29.92,
+      "ut": "-0128-11-20T14:03:38",
+      "tt": "-0128-11-20T17:22:38",
+      "jd_tt": 1674630.2240531,
+      "altitude_deg": 10.8,
+      "delta_t_s": 11939.9,
+      "bodies": {
+        "Sun": {
+          "arcsec": 14.97,
+          "delta_km": -2887.1
+        },
+        "Moon": {
+          "arcsec": 1017.03,
+          "delta_km": -112.3
+        },
+        "Mercury": {
+          "arcsec": 57.92,
+          "delta_km": 40493.7
+        },
+        "Venus": {
+          "arcsec": 73.55,
+          "delta_km": -9831.9
+        },
+        "Mars": {
+          "arcsec": 48.98,
+          "delta_km": 24456.2
+        },
+        "Jupiter": {
+          "arcsec": 82.08,
+          "delta_km": -589540
+        },
+        "Saturn": {
+          "arcsec": 140.11,
+          "delta_km": 873625.8
+        }
+      }
+    }
+  ]
+}

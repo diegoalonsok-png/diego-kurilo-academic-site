@@ -1,6 +1,7 @@
 /* Offline regression suite. Run with Node 22+ in a checkout, without network. */
 'use strict';
 require('./navigation.test.cjs');
+require('./eclipse-epochs.test.cjs');
 require('./ancient-calendars.test.cjs');
 require('./vitruvius-core.test.cjs');
 require('./sextant-core.test.cjs');
