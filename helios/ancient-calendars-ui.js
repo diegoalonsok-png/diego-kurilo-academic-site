@@ -48,7 +48,7 @@ const controls=['cyear','site','syear','era','height','dip','year-type','ruler',
 const params=new URL(location.href).searchParams;
 function state(ids){return Object.fromEntries(ids.map(k=>[k,$(k).value.trim()]));}
 function reignLabel(r){
-  return r.name+(r.from?' · c. '+r.from+'–'+era(1-r.to):r.ab?' · '+L('Abidos ','Abydos ')+r.ab:'');
+  return r.name+(r.from?' · c. '+(r.from===r.to?'':r.from+'–')+era(1-r.to):r.ab?' · '+L('Abidos ','Abydos ')+r.ab:'');
 }
 function refreshReigns(value){
   const sel=$('reign');
@@ -59,6 +59,8 @@ function refreshReigns(value){
   if(sel.selectedIndex<0)sel.selectedIndex=0;
 }
 function setFields(data){
+  if(['7','8'].includes(data.dyn))data.dyn='7-8';
+  if(['9','10'].includes(data.dyn))data.dyn='9-10';
   for(const [id,v] of Object.entries(data)){
     const el=$(id),s=String(v);
     if(id==='reign')refreshReigns(s);
@@ -82,13 +84,22 @@ function dayName(n){
   return n>360?K.dateLabel(13,n-360,lang):K.dateLabel(1+Math.floor((n-1)/30),1+(n-1)%30,lang);
 }
 function dynasty(d){
+  if(d==='0')return L('Dinastía 0 · propuesta','Dynasty 0 · proposed');
+  if(d==='abydos')return L('Grupo de Abidos','Abydos group');
+  if(d==='9-10')return L('Dinastías IX–X','Dynasties IX–X');
   return d==='cult'?epag:d==='mac'?K.periods[8][lang]:d==='pt'?K.periods[9][lang]:
     L('Dinastía ','Dynasty ')+(d==='7-8'?'VII–VIII':K.roman[+d]);
 }
 for(const [id,title] of Object.entries(siteNames))$('site').add(new Option(title,id));
 K.periods.forEach((p,i)=>$('period').add(new Option(p[lang],i)));
+$('dyn').add(new Option(dynasty('0'),'0'));
 for(let n=1;n<=31;n++){
-  $('dyn').add(new Option(dynasty(String(n)),n));$('fragment').add(new Option(dynasty(String(n)),n));
+  if(n!==8&&n!==10){
+    const id=n===7?'7-8':n===9?'9-10':String(n);
+    $('dyn').add(new Option(dynasty(id),id));
+  }
+  if(n===16)$('dyn').add(new Option(dynasty('abydos'),'abydos'));
+  $('fragment').add(new Option(dynasty(String(n)),n));
 }
 for(const id of ['mac','pt'])$('dyn').add(new Option(dynasty(id),id));
 for(let i=1;i<=13;i++)for(const field of ['month','civil-month']) $(field).add(new Option(monthName(i),i));
@@ -316,17 +327,24 @@ for(const r of K.kings){
   }
   groups.get(r.d).append(button(reignLabel(r),()=>{
     $('succession').parentElement.open=false;
-    find({dyn:r.d==='7-8'?'7':r.d,reign:K.reignKey(r)});
+    find({dyn:r.d,reign:K.reignKey(r)});
   }));
 }
 function displayRecord(r){
   const article=tag('article'),desc=r.title[lang]||r.name;
   const when=join([r.d==='cult'?(r.kind==='god'?epag:L('Rito','Rite')):dynasty(r.d),
     r.reg?L('Año de reinado ','Regnal year ')+r.reg:'',
-    r.bce?era(1-r.bce):r.kind==='king'&&r.from?'c. '+r.from+'–'+era(1-r.to):'']);
+    r.bce?era(1-r.bce):r.kind==='king'&&r.from?'c. '+(r.from===r.to?'':r.from+'–')+era(1-r.to):'']);
   article.append(tag('small',when),tag('h3',desc));
   const label=join([r.kind!=='king'?r.name:'',r.ab?L('Abidos ','Abydos ')+r.ab+' · '+r.cart:'']);
   if(label)article.append(tag('div',label));
+  if(r.onomastics){
+    const x=r.onomastics;
+    const names=join([!lang&&x.es!==r.name?x.es:'',x.pre,x.nom]);
+    if(names)article.append(tag('p',names));
+  }
+  if(r.kind==='king'&&r.d==='15'&&r.xe&&r.xe.name!==r.name)article.append(tag('p',r.xe.name));
+  if(r.xe?.aka)article.append(tag('p',r.xe.aka));
   if(r.note[lang])article.append(tag('p',r.note[lang]));
   if(r.kind==='king'&&!r.from)article.append(tag('p',L('Sin fechas absolutas en este índice.','No absolute dates in this index.')));
   const actions=tag('div',undefined,'actions');
@@ -341,10 +359,22 @@ function displayRecord(r){
     const txt=join([K.dateLabel(r.month,r.day,lang),K.months[r.month-1]]);
     actions.append(r.day?button(txt+' ↗',()=>inspect(r.month,r.day)):tag('strong',txt));
   }
+  if(r.kind==='king'){
+    const s=K.scenario(r,+$('bce').value);
+    const anchor=H.jdFromCalendar(1-s.year,1,1,'julian')+.5;
+    const start=1448638+365*Math.ceil((anchor-1448638)/365);
+    const j=C.julianDate(start),site=$('site').value,[lat,lon]=C.sites[site];
+    const level=r.from?L('Referencia del intervalo','Reign reference'):L('Ejemplo de época sin atribución individual','Period example without individual attribution');
+    article.append(tag('p',level+L(' · 1 de Thot proyectado al ',' · 1 Thoth projected to ')+date(j)+L(' juliano. No representa la coronación ni el nacimiento.',' Julian. This does not date the coronation or birth.')));
+    const url=new URL(skyLink({...j,lat,lon},'21:00'));
+    url.searchParams.set('scenario',s.scope);
+    actions.append(link([L('Abrir cielo','Open sky')+' · '+siteNames[site]+' · 21:00',url.href]));
+  }
   actions.append(link(K.refs[r.ref]));
+  if(r.xe&&r.ref!==r.xe.src)actions.append(link(K.refs[r.xe.src]));
   if(r.ab&&r.ref!=='aby')actions.append(link(K.refs.aby));
   const w=K.witness(r.d);if(w)actions.append(link(w));
-  if(r.kind==='king'&&found.length>1&&K.records.some(v=>v.name===r.name))actions.append(button(L('Ver documentos','See records'),()=>find({q:r.name,dyn:r.d})));
+  if(r.kind==='king'&&found.length>1&&K.records.some(v=>K.reignKey(v)===K.reignKey(r)))actions.append(button(L('Ver documentos','See records'),()=>find({reign:K.reignKey(r),dyn:r.d})));
   article.append(actions);return article;
 }
 function render(){
@@ -364,7 +394,11 @@ function search(){
 }
 $('lookup').onsubmit=e=>{e.preventDefault();search();$('count').scrollIntoView({block:'center'});};
 $('lookup').oninput=e=>{if(['dyn','period'].includes(e.target.id))$('reign').value='';search();};
-$('site').addEventListener('change',render);$('lookup').onreset=()=>setTimeout(search);
+const skySite=$('archive-site');
+for(const [id,title] of Object.entries(siteNames))skySite.add(new Option(title,id));
+skySite.value=$('site').value;
+skySite.onchange=()=>{$('site').value=skySite.value;$('site').dispatchEvent(new Event('change'))};
+$('site').addEventListener('change',()=>{skySite.value=$('site').value;render()});$('lookup').onreset=()=>setTimeout(search);
 $('back').onclick=()=>{page--;render();go('count');};$('next').onclick=()=>{page++;render();go('count');};
 function civilColumns(r){
   const eq=C.decreeDate(r);
@@ -466,6 +500,8 @@ document.querySelectorAll('.intro nav a').forEach(a=>{
   a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();go(id);}};
 });
 calculate(!params.has('ruler'));ranges();compare();drift();babylon();fragment();search();
+if(window.HeliosDendur)window.HeliosDendur.mount({$,L,A,H,C,skyLink,date,jul,clock,
+  selected:()=>current?win.start+ordinal-1:null});
 const id=location.hash.slice(1);
 if(id&&$(id))requestAnimationFrame(()=>$(id).scrollIntoView());
 })();
