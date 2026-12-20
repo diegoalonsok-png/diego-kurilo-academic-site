@@ -116,17 +116,33 @@
     el.title=(saved?L('Quitar de favoritos','Remove from favourites'):L('Guardar en favoritos','Add to favourites'))+' · '+item.name;
     el.setAttribute('aria-label',el.title);
   };
+  const royalKey=s=>normalize(s).replace(/[ꜣꜥ]/g,'a').replace(/[^a-z0-9]+/g,' ').trim();
+  let royal=[];
   function list(){
     const q=normalize(input.value),words=q.split(' ').filter(Boolean);
     const rank=item=>q ? (item.nameKey===q?0:item.nameKey.startsWith(q)?1:item.nameKey.includes(q)?2:3)
       : (starred.has(item.slug)?0:1);
     const results=items.filter(it=>(!onlyStars||starred.has(it.slug))&&(!area.value||it.category===area.value)&&
       words.every(w=>it.text.includes(w))).sort((a,b)=>rank(a)-rank(b));
+    const query=input.value.trim(), keys=royalKey(query).split(' ').filter(Boolean);
+    const match=keys.length && royal.some(tokens=>keys.every(w=>/^[ivxlcdm]+$|^\d+$/.test(w)
+      ?tokens.includes(w):tokens.some(t=>t.startsWith(w))));
+    const lookup=query && !onlyStars && (!area.value||area.value==='historico') && (match||!results.length);
     hits.replaceChildren();
     if(!loading)count.textContent=results.length?results.length+L(' de ',' of ')+items.length+
       (ready?'':L(' · Menú disponible sin conexión',' · Local menu only')):
       onlyStars&&!starred.size?L('Marca una estrella para agregar un favorito.','Use a star to add a favourite.'):
         L('Sin coincidencias. Prueba otra palabra o área.','No matches. Try a different term or area.');
+    if(lookup){
+      const li=document.createElement('li'),a=document.createElement('a'),url=new URL(link('pharaohs'));
+      url.searchParams.set('q',query);
+      url.hash='pf';
+      a.href=url.href;
+      a.textContent=L('Buscar en faraones','Search pharaohs')+' · '+query;
+      a.addEventListener('click',()=>dialog.close());
+      li.append(a);hits.append(li);
+      if(!results.length)count.textContent=match?L('Coincidencia en el registro real','Royal register match'):L('Consultar el registro real','Try the royal register');
+    }
     for(const item of results){
       const li=document.createElement('li'),a=document.createElement('a'),tag=document.createElement('small');
       const star=document.createElement('button');
@@ -170,6 +186,9 @@
     loading=true;
     count.textContent=L('Cargando directorio…','Loading directory…');
     items=index(localMenu());list();
+    fetch(new URL('data/royal-search.json?v=1',root),{signal:AbortSignal.timeout(5000)})
+      .then(r=>r.json()).then(rows=>{royal=rows.map(s=>royalKey(s).split(' '));if(dialog.open&&!hits.contains(document.activeElement))list();})
+      .catch(()=>{});
     try{
       const result=await fetch(new URL('module-index.json?v=1',root),{signal:AbortSignal.timeout(5000)});
       if(!result.ok)throw Error('Unavailable');
