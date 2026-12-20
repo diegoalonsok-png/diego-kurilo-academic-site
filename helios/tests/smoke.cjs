@@ -581,10 +581,14 @@ async function checkSpanishLessons(page) {
   for(const edition of ['es/',''])await test('Sothis, rites and chronology '+(edition||'en'),async()=>{
     await extra.goto(new URL(edition+'ancient-calendars.html',root).href);
     assert.equal(await extra.locator('#sky-results tbody tr').count(),6);
+    await extra.locator('#t-import').click();
+    await extra.waitForFunction(()=>document.querySelector('#temple-warning').textContent.length>0);
+    await extra.locator('[data-view="plan"]').click();
+    assert.equal(await extra.locator('#t-tilt').inputValue(),'90');
     await extra.locator('#site').selectOption('heliopolis');
     await extra.locator('#dyn').selectOption('15');
-    assert.equal(await extra.locator('#reign option').count(),3);
-    await extra.locator('#reign').selectOption({index:1});
+    assert.equal(await extra.locator('#reign option').count(),7);
+    await extra.locator('#reign').selectOption({label:'Khyan · Seweserenre'});
     assert.match(await extra.locator('#hits').innerText(),/Khyan/);
     await extra.locator('[data-find="rosetta"]').first().click();
     assert.match(await extra.locator('#hits').innerText(),/24 mar 196/i);
@@ -607,6 +611,16 @@ async function checkSpanishLessons(page) {
     assert.match(await extra.locator('#compare').innerText(),/1 Thout 1817/);
     await extra.locator('#site').selectOption('thebes');
     assert.match(await extra.locator('#sky-message').innerText(),/13 jul/i);
+    await extra.goto(new URL(edition+'pharaohs.html?dyn=15',root).href);
+    assert.equal(await extra.locator('#pr tr').count(),6);
+    await extra.locator('#pd').selectOption('18');
+    await extra.locator('#pq').fill('Amenhotep IV');
+    assert.equal(await extra.locator('#pr tr').count(),1);
+    const periodSky=await extra.locator('#pr a[href*="historical"]').first().evaluate(a=>a.href);
+    await extra.goto(periodSky);
+    assert.equal(await extra.locator('#day').inputValue(),'-1352-07-27');
+    assert.equal(await extra.locator('#hour').inputValue(),'21:00');
+    assert.equal(await extra.locator('#calendarMode').inputValue(),'hist');
   });
   await extra.close();
   await browser.close();

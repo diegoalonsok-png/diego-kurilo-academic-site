@@ -133,3 +133,16 @@ main td button{background:transparent;border:0;color:#a7d9ec;text-align:left;pad
  main input,main select{padding:8px 5px}
  #skyform label,.filters label{font-size:13px}
 }
+
+#dendur .stage{position:relative;border:1px solid #395061;border-radius:14px;overflow:hidden;background:#0f1f2c}
+#dendur canvas{display:block;width:100%;aspect-ratio:1.65;touch-action:pan-y;cursor:grab}
+#dendur canvas:active{cursor:grabbing}
+#dendur .box{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(244px,1fr);gap:22px}
+#dendur .panel{display:grid;align-content:start;gap:12px}
+#dendur .stage p{font:14px/1.5 var(--hx-sans,sans-serif);border-top:1px solid var(--rule);margin:0;padding:12px 16px;color:#c9e9e3}
+#dendur .actions{margin:10px 0}
+#dendur .row label{flex:1}
+#dendur [hidden]{display:none}
+#dendur .panel output{font-size:14px}
+#dendur #temple-warning{color:#f2c084}
+@media(max-width:820px){#dendur .box{grid-template-columns:1fr;gap:4px}#dendur canvas{aspect-ratio:1.25}}

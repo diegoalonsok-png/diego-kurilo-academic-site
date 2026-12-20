@@ -247,8 +247,8 @@ const periods=[
  ['Tercer Período Intermedio','Third Intermediate Period',21,24],['Época tardía','Late Period',25,31],
  ['Época macedónica','Macedonian period',32,32],['Época ptolemaica','Ptolemaic period',33,33]
 ];
-const dynNo=d=>d==='pt'?33:d==='mac'?32:parseInt(d,10);
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const dynNo=d=>d==='abydos'?16.5:d==='pt'?33:d==='mac'?32:parseInt(d,10);
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ꜣꜥ]/g,'a').replace(/[^a-z0-9]+/g,' ').trim();
 function king(d,name,from,to,ab,aka,ref) {
   return {d,name,from,to,ab,aka,ref,kind:'king',cart:ab?cartouches[ab-1]:'',reg:0,month:0,day:0,
     bce:0,title:[],note:[]};
@@ -355,13 +355,14 @@ function query({reign='',q='',kind='',period='',dyn='',bce='',reg='',month='',da
       const p=periods[Number(period)];
       if(!p||!Number.isFinite(n)||n<p[2]||n>p[3]||n===11&&((+period===2&&r.from<2030)||(+period===3&&r.to>2030)))continue;
     }
-    if(dyn && !(r.d===dyn||r.d==='7-8'&&(dyn==='7'||dyn==='8')))continue;
+    if(n===11&&period!==''&&bce!==''&&((+period===2&&+bce<2030)||(+period===3&&+bce>2030)))continue;
+    if(dyn && !(r.d===dyn||r.d==='7-8'&&(dyn==='7'||dyn==='8')||r.d==='9-10'&&(dyn==='9'||dyn==='10')))continue;
     if(kind==='aby'?(!r.ab||r.kind!=='king'):kind&&r.kind!==kind)continue;
     if(bce!=='' && !(r.kind==='king' ? r.from&&r.from>=+bce&&r.to<=+bce : r.bce&&r.bce===+bce))continue;
     if(reg!==''&&r.reg!==+reg||month!==''&&r.month!==+month||day!==''&&r.day!==+day)continue;
-    const hay=norm([r.name,r.aka,r.cart,r.ab?'Abidos '+r.ab+' Abydos '+r.ab:'',r.month?months[r.month-1]:'',...(monthRows[r.month-1]||[]),
-      dateLabel(r.month,r.day),...r.title,...r.note,refs[r.ref][0],r.kind==='festival'?'cumpleaños nacimiento aniversario birthday':''].join(' '));
-    if(needle && !needle.split(' ').every(w=>hay.split(' ').some(t=>/^[ivxlcdm]+$|^\d+$/.test(w)?t===w:t.includes(w))))continue;
+    const hay=norm([r.name,r.aka,r.xe?.tag,r.xe?.es,r.onomastics?.es,r.onomastics?.pre,r.onomastics?.nom,r.cart,r.ab?'Abidos '+r.ab+' Abydos '+r.ab:'',r.month?months[r.month-1]:'',...(monthRows[r.month-1]||[]),
+      dateLabel(r.month,r.day),...r.title,...(r.kind==='king'?[]:r.note),refs[r.ref][0],r.kind==='festival'?'cumpleaños nacimiento aniversario birthday':''].join(' '));
+    if(needle && !needle.split(' ').every(w=>hay.split(' ').some(t=>/^[ivxlcdm]+$|^\d+$/.test(w)?t===w:t.startsWith(w))))continue;
     result.push(r);
   }
   return kind==='aby'?result.sort((a,b)=>a.ab-b.ab):result;
