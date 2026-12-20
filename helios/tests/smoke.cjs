@@ -366,7 +366,11 @@ async function checkSpanishLessons(page) {
   });
   await test('academic citation revisions and validation register',async()=>{
     await extra.goto(new URL('academic-standards.html?lang=es',root).href);
-    assert.equal(await extra.locator('#validation-register tbody tr').count(),7);
+    const register=await extra.locator('#validation-register tbody tr td:first-child a').evaluateAll(links=>links.map(a=>a.pathname.split('/').pop().replace(/(?:\.html)?$/,'.html')+a.hash));
+    for(const target of ['science.html','stellar.html','labs.html#thermal','labs.html#cosmology','labs.html#gravity','solar.html',
+      'observation-planner.html','historical.html','egyptian-events.html','egyptian-events.html#lunar',
+      'egyptian-events.html#double-dates','pharaohs.html','sothic-dating.html'])
+      assert.ok(register.includes(target),'Missing validation entry: '+target);
     assert.match(await extra.locator('#validation-register').innerText(),/Horizons/i);
     await extra.locator('#resource').selectOption('labs.html#thermal');
     await extra.locator('#format').selectOption('BibTeX');
@@ -415,9 +419,20 @@ async function checkSpanishLessons(page) {
     const u=await links();assert.ok(Math.abs(+u.searchParams.get('lat')+24.63)<.1);
     await extra.goto(u.href);
     await extra.waitForFunction(()=>document.getElementById('place').dataset.sunAltitude);
+    // The first frame can precede the asynchronous DE441 century load.
+    await extra.waitForFunction(stamp=>{
+      const time=window.Astronomy.MakeTime(new Date(stamp));
+      return window.HeliosDE441.ready(time.tt+2451545);
+    },stamp);
     const d=await extra.locator('#place').evaluate(e=>({...e.dataset}));
     assert.equal(d.epoch,stamp);assert.equal(+d.latitude,+u.searchParams.get('lat'));assert.equal(+d.longitude,+u.searchParams.get('lon'));
-    const expected=await extra.evaluate(({stamp,lat,lon,height})=>{const A=window.Astronomy,o=new A.Observer(lat,lon,height),t=new Date(stamp),e=A.Equator('Sun',t,o,true,true);return A.Horizon(t,o,e.ra,e.dec).altitude;},{stamp,lat:+u.searchParams.get('lat'),lon:+u.searchParams.get('lon'),height:2637});
+    const expected=await extra.evaluate(({stamp,lat,lon,height})=>{
+      const A=window.Astronomy,o=new A.Observer(lat,lon,height),t=new Date(stamp);
+      const base=A.Equator('Sun',t,o,true,true);
+      const corrected=window.HeliosDE441.correctOfDate(A,'Sun',A.MakeTime(t),base.vec);
+      const e=A.EquatorFromVector(corrected);
+      return A.Horizon(t,o,e.ra,e.dec).altitude;
+    },{stamp,lat:+u.searchParams.get('lat'),lon:+u.searchParams.get('lon'),height:2637});
     assert.ok(Math.abs(+d.sunAltitude-expected)<1e-8);
     assert.equal(await extra.locator('#speed').inputValue(),'0');
   });
