@@ -71,6 +71,12 @@
       }
     });
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    const script = document.createElement('script');
+    script.src = new URL('academic-record.js?v=1',document.baseURI).href;
+    script.async = true;
+    document.head.append(script);
+  });
   // Keep the initial render independent of the optional directory and search data.
   document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('hx-bar')) return;
