@@ -24,7 +24,7 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
    '<div class="royal-row"><div><strong>'+esc(name(k))+'</strong>'+(extra?'<small>'+esc(extra)+'</small>':'')+
    '<small><a href="'+esc(ref[1])+'">'+esc(ref[0])+'</a> · <a href="'+esc(location.pathname+location.search)+'#royal-detail-'+i+'" data-detail="'+i+'">'+L('Ficha','Entry')+'</a></small></div>'+
    '<div>'+dates(k)+'<small>'+L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example')+' · '+esc(L(a,b))+' · 21:00</small></div>'+
-   '<div>'+skyA(j,21,lat,lon,L('Abrir cielo','Open sky'),s.scope,true)+'<small>1 Thot'+(es?'':'h')+' · '+fdj(j)+L(' jul.',' Jul.')+'</small></div>'+
+   '<div>'+skyA(j,21,lat,lon,L('Abrir cielo','Open sky'),s.scope,true,k)+'<small>1 Thot'+(es?'':'h')+' · '+fdj(j)+L(' jul.',' Jul.')+'</small></div>'+
    '<button type="button" data-day="'+i+'">'+L('Elegir día y lugar','Choose day and place')+'</button></div>';
   }).join('');
   $('royal-csv').disabled=!rows.length;
@@ -59,7 +59,7 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
   $('rs-year').textContent=civil?L('Año juliano del 1 de Thot (a. C.)','Julian year of 1 Thoth (BCE)'):L('Año juliano (a. C.)','Julian year (BCE)');
   $('rs-result').innerHTML=esc(EC.describe(j).civil.conventional)+' · '+fdj(j)+L(' (juliano) · ',' (Julian) · ')+greg(j)+L(' (gregoriano proléptico)',' (proleptic Gregorian)')+
    (outside?'<p>'+L('La fecha cae fuera del intervalo estimado.','This date falls outside the estimated interval.')+'</p>':'')+
-   '<div>'+skyA(j,+hour.value,lat,lon,L('Abrir cielo de este día','Open sky for this day'),'custom')+'</div>';
+   '<div>'+skyA(j,+hour.value,lat,lon,L('Abrir cielo de este día','Open sky for this day'),'custom',false,chosen)+'</div>';
  }
  function months(){
   mm.replaceChildren();
@@ -75,7 +75,7 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
    const sk=e.sky;
    const site=({memphis:L('Menfis','Memphis'),thebes:L('Tebas','Thebes'),kadesh:L('Qadesh','Kadesh'),megiddo:L('Megido','Megiddo'),sardis:L('Sardes','Sardis'),syracuse:L('Siracusa','Syracuse'),canopus:L('Canopo','Canopus'),actium:L('Accio','Actium'),alexandria:L('Alejandría','Alexandria')})[sk.place]||sk.place;
    return '<h4>'+esc(e.title[lang])+'</h4><p>'+esc(e.attested[lang])+' · '+esc(e.certainty_label[lang])+' · <a href="'+(es?'es/':'')+'egyptian-events.html#ev-'+esc(e.id)+'">'+L('Fuentes y supuestos','Sources and assumptions')+'</a></p>'+
-   (e.day?[e.day]:e.candidates.map(c=>c.day)).map(o=>'<div>'+skyA(o.jdn,sk.lmt_hour,sk.lat,sk.lon,fdj(o.jdn)+' · '+site+' · '+String(Math.floor(sk.lmt_hour)).padStart(2,'0')+(sk.lmt_hour%1?':30':':00'),'event')+'</div>').join('');
+   (e.day?[e.day]:e.candidates.map(c=>c.day)).map(o=>'<div>'+skyA(o.jdn,sk.lmt_hour,sk.lat,sk.lon,fdj(o.jdn)+' · '+site+' · '+String(Math.floor(sk.lmt_hour)).padStart(2,'0')+(sk.lmt_hour%1?':30':':00'),'event',false,chosen,e.id)+'</div>').join('');
   }).join('');
  }
  dir.onclick=e=>{
