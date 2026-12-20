@@ -36,3 +36,11 @@ test('documents linked to individual terms retain regnal date precision',()=>{
   const terms=kings({q:'Ptolomeo XII'});
   assert.equal(K.query({kind:'birth',reign:K.reignKey(terms[1])}).length,0);
 });
+
+test('Amarna proclamations retain distinct regnal readings and evidence',()=>{
+  const rows=K.records.filter(r=>r.name.startsWith('Ajenatón'));
+  assert.deepEqual(rows.map(r=>[r.reg,r.month,r.day]),[[5,8,13],[6,8,13],[8,5,8],[12,6,8]]);
+  assert.match(rows[0].note[0],/dañado/);
+  assert.match(K.refs[rows[1].ref][1],/ucl.ac.uk/);
+  assert.ok(rows.every(r=>!r.bce));
+});
