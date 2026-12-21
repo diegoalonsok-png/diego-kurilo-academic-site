@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-20 · Olympia register and calendar comparison
+
+- Added 293 conventional four-year cycle starts, 274 from 700 BCE, filtered CSV and synchronized links to Greek, Roman and sky views. The calendar comparison uses an illustrative 15 July Julian.
+- The 65 CE cycle retains its number when the celebration is moved to 67. The late cutoff is conventional. The 293 calculated starts do not represent 293 attested celebrations.
+- Preserved the Egyptian sky provenance panel. Test the two historical links together on mobile and desktop.
+
 ## 2026-12-20 · Royal chronologies and historical skies
 
 - The bilingual register shows 342 distinct group/name keys across 344 entries in 33 groups. Repeated reigns, disputed powers, combined dynasties and regional claimants remain visible. The counts describe the register and do not settle disputed historical totals.

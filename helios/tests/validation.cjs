@@ -3,6 +3,7 @@
 require('./navigation.test.cjs');
 require('./eclipse-epochs.test.cjs');
 require('./royal-calendar.test.cjs');
+require('./olympic-register.test.cjs');
 require('./ancient-calendars.test.cjs');
 require('./vitruvius-core.test.cjs');
 require('./sextant-core.test.cjs');
