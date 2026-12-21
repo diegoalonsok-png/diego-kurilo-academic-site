@@ -1,5 +1,14 @@
 # HELIOS — Scientific change log
 
+## 2026-12-20 · Royal chronologies and historical skies
+
+- The bilingual register shows 342 distinct group/name keys across 344 entries in 33 groups. Repeated reigns, disputed powers, combined dynasties and regional claimants remain visible. The counts describe the register and do not settle disputed historical totals.
+- Added a sourced life-date index for 48 names (28 births and 48 deaths, including approximate dates and limits). Never substitute a reign boundary for a life date. The CSV includes dates, links and full group counts.
+- Added the civil year at Heliopolis with a 40-year comparison. Fifteen dual-dated Aramaic records at Elephantine show Babylonian months, ordinal Old Persian parallels, restoration flags and the offset from Horn and Wood. DB I §13 supplies a separate Old Persian date.
+- Included 12 Roman rulers from the Canon, inclusive Roman dates, nominal early dates and Alexandrian months. Roman entries stay separate from the dynastic counts.
+- The event selector includes the camp at Kadesh, the first Persian invasion at Pelusium, Behistun and the reconquest of Egypt. The sky record checks the selected witness against the local day and, where required, the site. The simulated hour and the chosen viewpoint are independent of ancient testimony.
+- Added offline support, mobile checks, calendar tests and a negative test for a changed date.
+
 ## 2026-12-20 · Ancient eclipse comparisons and planetary atlas
 
 - Compared 22 eclipse epochs (including paired sites) with compact DE441 for seven bodies. The 154 geometric geocentric comparisons use TT as an approximation to TDB. The sampled differences cannot be extrapolated to the full ephemeris.
