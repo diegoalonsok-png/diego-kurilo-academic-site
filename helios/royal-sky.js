@@ -9,21 +9,22 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
  const other=k=>[k.x.pre,k.x.nom].filter(Boolean).join(' · ')||
   (k.cart?L('Abidos · ','Abydos · ')+k.cart:name(k)!==k.name?k.name:'');
  const label=d=>['abydos','mac','pt'].includes(d)?dlabel(d):L('Dinastía ','Dynasty ')+dlabel(d);
+ const timeline=window.HeliosRoyalCalendar&&window.royalTimeline?.({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events,name,label});
  let current=[],year,sites,chosen;
  const option=(s,v,t)=>s.add(new Option(t,v));
  function render(rows,y){
   current=rows;year=y;
   $('rs-jump').innerHTML='<option value="">'+L('Elegir…','Choose…')+'</option>'+rows.map((k,i)=>'<option value="'+i+'">'+esc(dlabel(k.d)+' · '+name(k)+(k.from?' · '+dates(k):''))+'</option>').join('');
-  let group='';
+  const matched=window.HeliosRoyalCalendar?.groups(rows);let group='';
   dir.innerHTML=rows.map((k,i)=>{
    const s=K.scenario(k,y),j=start(s.year),[lat,lon,a,b]=seatOf(k);
    const first=group!==k.d;group=k.d;
    const ref=K.refs[k.ref];
    const extra=other(k);
-   return (first?'<h3>'+esc(label(group))+'</h3>':'')+
+   return (first?'<h3>'+esc(label(group))+(timeline?'<small> · '+matched.get(group).names.size+L(' de ',' of ')+timeline.groupCount(group)+L(' nombres',' names')+'</small>':'')+'</h3>':'')+
    '<div class="royal-row"><div><strong>'+esc(name(k))+'</strong>'+(extra?'<small>'+esc(extra)+'</small>':'')+
    '<small><a href="'+esc(ref[1])+'">'+esc(ref[0])+'</a> · <a href="'+esc(location.pathname+location.search)+'#royal-detail-'+i+'" data-detail="'+i+'">'+L('Ficha','Entry')+'</a></small></div>'+
-   '<div>'+dates(k)+'<small>'+L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example')+' · '+esc(L(a,b))+' · 21:00</small></div>'+
+   '<div>'+L('Reinado · ','Reign · ')+dates(k)+(timeline?.basics(k)||'')+'<small>'+L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example')+' · '+esc(L(a,b))+' · 21:00</small></div>'+
    '<div>'+skyA(j,21,lat,lon,L('Abrir cielo','Open sky'),s.scope,true,k)+'<small>1 Thot'+(es?'':'h')+' · '+fdj(j)+L(' jul.',' Jul.')+'</small></div>'+
    '<button type="button" data-day="'+i+'">'+L('Elegir día y lugar','Choose day and place')+'</button></div>';
   }).join('');
@@ -37,10 +38,11 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
  $('royal-csv').onclick=()=>{
   const lines=[L(['Dinastía','Nombre','Referencia nominal','Trono','Nacimiento (nombre)','Desde a. C.','Hasta a. C.','Fuente','Tipo','Lugar','Juliano','Gregoriano proléptico','Cielo 1 Thot 21 h'],
    ['Dynasty','Name','Index name','Throne name','Birth name','From BCE','To BCE','Source','Type','Place','Julian','Proleptic Gregorian','Sky 1 Thoth 21 h'])];
+  if(timeline)lines[0].push(...L(['Nombres en el grupo','Fecha de nacimiento','Fecha de muerte','Fuente de nacimiento','Fuente de muerte'],['Names in group','Birth date','Death date','Birth source','Death source']));
   const links=dir.querySelectorAll('.royal-row div:nth-child(3) a');
   current.forEach((k,i)=>{
    const j=start(K.scenario(k,year).year),[, ,a,b]=seatOf(k);
-   lines.push([label(k.d),name(k),k.name,k.x.pre,k.x.nom,k.from,k.to,K.refs[k.ref][1],L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example'),L(a,b),fdj(j),greg(j),links[i].href]);
+   lines.push([label(k.d),name(k),k.name,k.x.pre,k.x.nom,k.from,k.to,K.refs[k.ref][1],L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example'),L(a,b),fdj(j),greg(j),links[i].href,...(timeline?.toCSV(k)||[])]);
   });
   const csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='HELIOS-'+lang+'-pharaohs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
@@ -54,6 +56,7 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
   dd.value=d;
   const j=civil?EC.jdnFromCivil(thothIn(1-y),m,d):EC.jdnFromJulian(1-y,m,d);
   const [lat,lon]=sites[+place.value];
+  timeline?.dialog(chosen,[lat,lon,place.selectedOptions[0].text],+hour.value);
   const actual=1-EC.julianFromJdn(j)[0];
   const outside=chosen.from&&(actual<chosen.to||actual>chosen.from);
   $('rs-year').textContent=civil?L('Año juliano del 1 de Thot (a. C.)','Julian year of 1 Thoth (BCE)'):L('Año juliano (a. C.)','Julian year (BCE)');
@@ -71,6 +74,7 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
  for(let h=0;h<24;h++)option(hour,h,String(h).padStart(2,'0')+':00');
  function witnesses(){
   const ev=events();if(!ev||!chosen)return;
+  if(dlg.open)refresh();
   $('rs-events').innerHTML=ev.events.filter(e=>e.king===chosen.d+'|'+chosen.name&&e.sky).map(e=>{
    const sk=e.sky;
    const site=({memphis:L('Menfis','Memphis'),thebes:L('Tebas','Thebes'),kadesh:L('Qadesh','Kadesh'),megiddo:L('Megido','Megiddo'),sardis:L('Sardes','Sardis'),syracuse:L('Siracusa','Syracuse'),canopus:L('Canopo','Canopus'),actium:L('Accio','Actium'),alexandria:L('Alejandría','Alexandria')})[sk.place]||sk.place;
@@ -92,5 +96,5 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
   place.replaceChildren();sites.forEach((a,i)=>option(place,i,L(a[2],a[3])));
   months();witnesses();dlg.showModal();dlg.scrollTop=0;
  };
- return {render,witnesses};
+ return {render,witnesses,groupCount:timeline?.groupCount,loaded:timeline?.loaded,unavailable:timeline?.unavailable};
 };

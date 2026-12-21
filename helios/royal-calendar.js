@@ -1,0 +1,143 @@
+/* Historical years in this file: negative BCE, positive CE, no year zero.
+ * Only convert to astronomical years at the Julian calendar boundary.
+ * A life date is never inferred from the catalogue's regnal interval. */
+(function (root, factory) {
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ else root.HeliosRoyalCalendar=api;
+})(typeof window==='undefined'?globalThis:window,function(){
+ 'use strict';
+ const liv='https://www.livius.org/articles/person/';
+ const iran='https://www.iranicaonline.org/articles/';
+ const museum='https://egyptianmuseum.org/explore/new-kingdom-';
+ const pelusium=iran+'cambyses-opers/cambyses-ii-cambyses-ii/';
+ const db='https://www.livius.org/sources/content/behistun-persian-text/behistun-t-07';
+ const regnal=iran+'egypt-i/';
+ const sources={pelusium,db,regnal};
+ const key=k=>k.d+'|'+k.name;
+ function groups(rows){
+  const out=new Map();
+  for(const k of rows){
+   if(!out.has(k.d))out.set(k.d,{names:new Set(),reigns:0});
+   const g=out.get(k.d);g.reigns++;g.names.add(k.name);
+  }
+  return out;
+ }
+ function date(y,m=0,d=0,kind='year',es='',en=''){return {y,m,d,kind,es,en}}
+ const bc=(y,m,d)=>date(-y,m,d,d?'day':m?'month':'year');
+ const approx=y=>date(-y,0,0,'approx');
+ const range=(y,m,d,es,en)=>date(-y,m,d,'range',es,en);
+ const hypothesis=(y,m,d)=>date(-y,m,d,'proposed');
+ const lives=Object.create(null);
+ function add(id,birth,death,ref,deathRef){
+  const source=x=>x.startsWith('https:')?x:liv+x+'/';
+  lives[id]={birth,death,url:source(ref),deathURL:source(deathRef||ref)};
+ }
+ add('18|Thutmose III',approx(1482),bc(1425),museum+'ruler-thutmose-iii');
+ add('18|Hatshepsut',approx(1507),bc(1458),museum+'ruler-hatshepsut');
+ add('18|Amenhotep III',null,approx(1352),museum+'rulers-amenhotep-iii');
+ add('18|Ajenatón / Akhenaten',null,approx(1336),museum+'ruler-amenhotep-iv');
+ add('18|Tutankhamun',approx(1341),approx(1323),'https://www.slam.org/collection/constituents/32743/');
+ add('19|Ramesses II',approx(1303),approx(1213),'https://www.nationalgeographic.com/culture/article/ramses-ii');
+ add('20|Ramesses III',null,approx(1155),'https://doi.org/10.1136/bmj.e8268');
+ add('25|Taharqo',null,bc(664),'necho-i');
+ add('26|Necho I',null,bc(664),'necho-i');
+ add('26|Psamtik I',null,bc(610),'psammetichus-i');
+ add('26|Necho II',null,bc(595),'necho-ii');
+ add('26|Psamtik II',null,bc(589),'psammetichus-ii');
+ add('26|Apries',null,bc(567),'apries');
+ add('26|Amasis',null,bc(526,12),'amasis');
+ add('26|Psamtik III',null,approx(523),'psammetichus-iii');
+ add('27|Cambyses',null,bc(522),regnal);
+ add('27|Darius I',bc(550),bc(486,10),iran+'darius-iii/');
+ add('27|Xerxes I',null,range(465,8,6,'4–8 ago 465','4–8 Aug 465'),'xerxes-i');
+ add('27|Artaxerxes I',null,range(424,12,31,'tras el 24 dic 424 y antes del 7 ene 423','after 24 Dec 424 and before 7 Jan 423'),'artaxerxes-i-makrocheir');
+ add('27|Darius II',null,range(404,4,2,'1–3 abr 404','1–3 Apr 404'),'darius-ii-nothus');
+ add('31|Artaxerxes III Ochus',null,range(338,9,10,'26 ago–25 sep 338','26 Aug–25 Sep 338'),'artaxerxes-iii-ochus');
+ add('31|Arses',null,range(336,7,15,'verano boreal de 336','northern summer 336'),'darius-iii-codomannus');
+ add('31|Darius III Codoman',null,bc(330,7),'darius-iii-codomannus');
+ add('mac|Alexander the Great',bc(356),hypothesis(323,6,11),'alexander-the-great','https://www.livius.org/sources/content/arrian/anabasis/the-death-of-alexander?level=1');
+ add('mac|Philip Arrhidaeus',null,hypothesis(317,12,25),'https://www.livius.org/sources/content/diodorus/the-death-of-philip-arridaeus');
+ add('mac|Alexander IV',bc(323),bc(310),'alexander-iv');
+ const pt=(name,...args)=>add('pt|'+name,...args);
+ pt('Ptolemy I Soter I',bc(367),bc(282),'ptolemy-i-soter');
+ pt('Ptolemy II Philadelphos',bc(308),bc(246,1,28),'ptolemy-ii-philadelphus');
+ pt('Arsinoe II',approx(316),bc(268),'arsinoe-ii');
+ pt('Ptolemy III Euergetes I',bc(284),bc(222,2,5),'ptolemy-iii-euergetes');
+ pt('Berenike II',range(269,7,1,'después de 270','after 270'),bc(221),'berenice-ii');
+ pt('Ptolemy IV Philopator',range(245,7,1,'245 o 244','245 or 244'),range(204,8,1,'jul o ago 204','Jul or Aug 204'),'ptolemy-iv-philopator');
+ pt('Ptolemy V Epiphanes',bc(210,10,9),bc(180),'ptolemy-v-epiphanes');
+ pt('Cleopatra I',bc(204),range(176,4,15,'primavera boreal de 176','northern spring 176'),'cleopatra-i-syra');
+ pt('Ptolemy VI Philometor',bc(186),bc(145,7),'ptolemy-vi-philometor');
+ pt('Cleopatra II',approx(189),approx(115),'cleopatra-ii');
+ pt('Ptolemy VIII Euergetes II',range(182,7,1,'182 o 181','182 or 181'),bc(116,6,28),'ptolemy-viii-physcon');
+ pt('Cleopatra III',bc(160),bc(101,10,26),'cleopatra-iii');
+ pt('Ptolemy IX Soter II',range(140,7,1,'140 o 139','140 or 139'),bc(81,12),'ptolemy-ix-soter');
+ pt('Ptolemy X Alexander',null,range(88,12,15,'posiblemente dic 88','possibly Dec 88'),'ptolemy-x-alexander');
+ pt('Cleopatra Berenice III',approx(120),bc(80),'berenice-iii');
+ pt('Ptolemy XI Alexander',approx(105),bc(80),'ptolemy-xi-alexander');
+ pt('Ptolemy XII',range(114,7,1,'después de 115','after 115'),range(51,3,1,'feb o mar 51','Feb or Mar 51'),'ptolemy-xii-auletes');
+ pt('Berenice IV',approx(76),bc(55,7),'berenice-iv');
+ pt('Cleopatra VII',range(69,1,1,'dic 70 o ene 69','Dec 70 or Jan 69'),hypothesis(30,8,12),'cleopatra-vii');
+ pt('Ptolemy XIII',bc(61),bc(47,1,14),'ptolemy-xiii');
+ pt('Ptolemy XIV',approx(59),range(44,8,1,'después del 26 jul 44','after 26 Jul 44'),'ptolemy-xiv');
+ pt('Ptolemy XV Caesarion',hypothesis(47,6,23),bc(30),'ptolemy-xv-caesarion');
+ const rome=[
+  ['Augustus','Augusto','Augustus',[-63,9,23],[14,8,19]],
+  ['Tiberius','Tiberio','Tiberius',[-42,11,16],[37,3,16]],
+  ['Gaius','Calígula','Caligula',[12,8,31],[41,1,24]],
+  ['Claudius','Claudio','Claudius',[-10,8,1],[54,10,13]],
+  ['Nero','Nerón','Nero',[37,12,15],[68,6,9]],
+  ['Vespasianus','Vespasiano','Vespasian',[9,11,17],[79,6,23]],
+  ['Titus','Tito','Titus',[39,12,30],[81,9,13]],
+  ['Domitianus','Domiciano','Domitian',[51,10,24],[96,9,18]],
+  ['Nerva','Nerva','Nerva',[30,11,30],[98,1,27]],
+  ['Traianus','Trajano','Trajan',[53,9,18],[117,8,7]],
+  ['Hadrianus','Adriano','Hadrian',[76,1,24],[138,7,10]],
+  ['Antoninus','Antonino Pío','Antoninus Pius',[86,9,19],[161,3,7]]
+ ].map(([king,es,en,b,d],i)=>({king,es,en,birth:date(...b,b[0]<0?'nominal':'day'),death:date(...d,i===8?'proposed':'day'),
+  url:'https://www.livius.org/articles/misc/list-of-roman-emperors/'+(i<10?'':'list-of-roman-emperors-2/')}));
+ const persian='Adukanaiša Thûravâhara Thâigaciš Garmapada Turnabaziš Karbašiyaš Bâgayâdiš Markâsanaš Âçiyâdiya Anâmaka Samiyamaš Viyaxana'.split(' ');
+ const aramaic='Nisan Iyyar Sivan Tammuz Ab Elul Tishri Marcheshvan Kislev Tebeth Shebat Adar'.split(' ');
+ const astronomical=y=>y<0?y+1:y;
+ const jdn=(EC,t)=>EC.jdnFromJulian(astronomical(t.y),t.m||7,t.d||(t.m?15:1));
+ const simulated=t=>!['day','proposed'].includes(t.kind);
+ function pretty(t,lang){
+  const es=lang==='es';
+  if(!t)return es?'sin fecha en las fuentes reunidas':'undated in the sources collected';
+  const era=t.y<0?(es?' a. C.':' BCE'):(es?' d. C.':' CE');
+  if(t.kind==='range')return t[lang]+era;
+  const months=(es?'ene feb mar abr may jun jul ago sep oct nov dic':'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ');
+  return (t.kind==='approx'?'c. ':'')+(t.d?t.d+' ':'')+(t.m?months[t.m-1]+' ':'')+Math.abs(t.y)+era+
+   (t.kind==='proposed'?(es?' (propuesta)':' (proposed)'):t.kind==='nominal'?(es?' (nominal)':' (nominal)'):'');
+ }
+ // Inclusive Roman count. February 24 is the inserted bis sextum in this convention.
+ function roman(y,m,d){
+  const mon='Ian. Feb. Mart. Apr. Mai. Iun. Iul. Aug. Sept. Oct. Nov. Dec.'.split(' ');
+  const nums='– I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX'.split(' ');
+  const ides=[3,5,7,10].includes(m)?15:13,nones=ides-8;
+  const leap=m===2&&y%4===0,days=[31,28,31,30,31,30,31,31,30,31,30,31][m-1];
+  if(!Number.isInteger(d)||d<1||!days||d>days+(leap?1:0))throw RangeError('Roman day');
+  const target=d===1?'Kal.':d<=nones?'Non.':d<=ides?'Id.':'Kal.';
+  const count=d===1?1:d<=nones?nones-d+1:d<=ides?ides-d+1:days-d+2+(leap&&d>=25?1:0);
+  return (count===1?'':count===2?'prid. ':'a.d. '+(leap&&d===24?'bis ':'')+nums[count]+' ')+target+' '+mon[d>ides?m%12:m-1]+' · '+(y+753)+' AUC';
+ }
+ const extra=[
+  {id:'pelusium',keys:['26|Psamtik III','27|Cambyses'],source:pelusium,
+   title:{es:'Invasión persa · batalla de Pelusio',en:'Persian invasion · Battle of Pelusium'},
+   attested:{es:'Primavera boreal de 525 a. C. Cambises II derrota a Psamético III en el delta oriental.',en:'Northern spring 525 BCE. Cambyses II defeats Psamtik III in the eastern Delta.'},
+   certainty_label:{es:'Día ilustrativo. Se eligió el 15 de mayo para explorar la estación. Se desconoce el día de la batalla.',en:'Illustrative day. May 15 samples the season. The day of the battle is unknown.'},
+   sky:{place:'pelusium',lat:31.04,lon:32.54,lmt_hour:21},t:bc(525,5,15),illustration:true},
+  {id:'behistun',keys:['27|Darius I'],source:db,
+   title:{es:'Darío I y Gaumata · inscripción de Behistún',en:'Darius I and Gaumata · Behistun inscription'},
+   attested:{es:'10 de Bâgayâdiš, 522 a. C. Darío relata la muerte de Gaumata en Media (DB I, §13).',en:'10 Bâgayâdiš, 522 BCE. Darius reports the killing of Gaumata in Media (DB I, §13).'},
+   certainty_label:{es:'Correlación juliana de la edición de Livius. Vista simultánea desde Heliópolis, en Egipto.',en:'Julian correlation from Livius. Simultaneous view from Heliopolis, Egypt.'},
+   sky:{place:'heliopolis',lat:30.13,lon:31.31,lmt_hour:21},t:bc(522,9,29)},
+  {id:'reconquest',keys:['31|Artaxerxes III Ochus','30|Nectanebo II'],source:regnal,
+   title:{es:'Segunda dominación persa · Artajerjes III',en:'Second Persian rule · Artaxerxes III'},
+   attested:{es:'Reconquista del valle del Nilo en 342 a. C. según Encyclopaedia Iranica.',en:'Reconquest of the Nile valley in 342 BCE according to Encyclopaedia Iranica.'},
+   certainty_label:{es:'Se ilustra el 1 de julio desde Menfis. La cronología del índice puede diferir en un año.',en:'July 1 is illustrative, viewed from Memphis. The catalogue chronology may differ by one year.'},
+   sky:{place:'memphis',lat:29.85,lon:31.25,lmt_hour:21},t:bc(342,7,1),illustration:true}
+ ];
+ return {key,groups,lives,rome,persian,aramaic,astronomical,jdn,pretty,simulated,roman,extra,sources};
+});
