@@ -1,5 +1,28 @@
 # HELIOS — Scientific change log
 
+## 2026-12-20 · Olympia register and calendar comparison
+
+- Added 293 conventional four-year cycle starts, 274 from 700 BCE, filtered CSV and synchronized links to Greek, Roman and sky views. The calendar comparison uses an illustrative 15 July Julian.
+- The 65 CE cycle retains its number when the celebration is moved to 67. The late cutoff is conventional. The 293 calculated starts do not represent 293 attested celebrations.
+- Preserved the Egyptian sky provenance panel. Test the two historical links together on mobile and desktop.
+
+## 2026-12-20 · Royal chronologies and historical skies
+
+- The bilingual register shows 342 distinct group/name keys across 344 entries in 33 groups. Repeated reigns, disputed powers, combined dynasties and regional claimants remain visible. The counts describe the register and do not settle disputed historical totals.
+- Added a sourced life-date index for 48 names (28 births and 48 deaths, including approximate dates and limits). Never substitute a reign boundary for a life date. The CSV includes dates, links and full group counts.
+- Added the civil year at Heliopolis with a 40-year comparison. Fifteen dual-dated Aramaic records at Elephantine show Babylonian months, ordinal Old Persian parallels, restoration flags and the offset from Horn and Wood. DB I §13 supplies a separate Old Persian date.
+- Included 12 Roman rulers from the Canon, inclusive Roman dates, nominal early dates and Alexandrian months. Roman entries stay separate from the dynastic counts.
+- The event selector includes the camp at Kadesh, the first Persian invasion at Pelusium, Behistun and the reconquest of Egypt. The sky record checks the selected witness against the local day and, where required, the site. The simulated hour and the chosen viewpoint are independent of ancient testimony.
+- Added offline support, mobile checks, calendar tests and a negative test for a changed date.
+
+## 2026-12-20 · Ancient eclipse comparisons and planetary atlas
+
+- Compared 22 eclipse epochs (including paired sites) with compact DE441 for seven bodies. The 154 geometric geocentric comparisons use TT as an approximation to TDB. The sampled differences cannot be extrapolated to the full ephemeris.
+- Nine further Almagest records complete the ten Babylonian cases in this selection. The 13 lunar maxima include the four previous controls. HELIOS TT minus NASA TD is +45 to +101 s, median +72 s, with no fitted correction. The cause is open. The 383 BCE entry explicitly separates local moonset from global maximum.
+- Reproduce offline with `node tools/eclipse-epochs.cjs`, `node tools/eclipse-pages.cjs` and `node tools/lunar-benchmark.cjs` inside helios. The first two commands compare the published files by default. Use `--write` in that order only to regenerate after review. The compact blocks are verified against the DE441 manifest.
+- The two editions share one deferred planetary viewer. On small screens the 36-body selector collapses, rotation starts paused and the atlas keeps at most two 1024 × 512 RGBA maps. Distances are loaded near their panel. Globe animation pauses off screen.
+- Errata. Replaced the stale historical-eclipses.json checksum prefix c9155394b256ead1 with 211b54455a54f225 after the lunar revision. Removed a general 0.02″ accuracy claim and distinguished model residuals from observer accuracy. The original numerical archive is unchanged.
+
 ## 2026-12-20 · Bilingual module finder and favourites
 
 - A search button in the header opens a finder over every published module in both editions, with area filter and favourites kept in this browser; nothing is sent to an external service.

@@ -4,6 +4,9 @@ const root=process.env.HELIOS_URL||'http://127.0.0.1:8765/helios/';
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}: {})});
  try{
+  await require('./eclipse-atlas-browser.cjs')(browser,root);
+  await require('./royal-calendar-browser.cjs')(browser,root);
+  await require('./olympia-browser.cjs')(browser,root);
   for(const [lang,width,module] of [['en',1440,'greek-calendar'],['es',390,'roman-calendar']]){
    const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true,serviceWorkers:'block'}),page=await context.newPage();
    const base=root+(lang==='es'?'es/':'');
