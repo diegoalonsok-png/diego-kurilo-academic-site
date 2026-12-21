@@ -22,7 +22,8 @@ module.exports=async(browser,root)=>{
   assert.equal(await size('.royal-row'),8);
   assert.match(await page.textContent('#royal-directory'),/1303/);
   await page.click('[data-day="2"]');
-  assert.equal(await size('#rs-life .rt-sky a'),2);
+  assert.equal(await size('#rs-life article > .rt-sky a'),2);
+  assert.equal(await size('#rs-life details .rt-sky a'),11);
   await page.selectOption('#rs-h','19');
   assert.equal((await href('#rs-life .rt-sky a')).searchParams.get('hour'),'19:00');
   await page.locator('#royal-day form button').click();
