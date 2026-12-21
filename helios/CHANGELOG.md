@@ -1,5 +1,13 @@
 # HELIOS — Scientific change log
 
+## 2026-12-20 · Ancient eclipse comparisons and planetary atlas
+
+- Compared 22 eclipse epochs (including paired sites) with compact DE441 for seven bodies. The 154 geometric geocentric comparisons use TT as an approximation to TDB. The sampled differences cannot be extrapolated to the full ephemeris.
+- Nine further Almagest records complete the ten Babylonian cases in this selection. The 13 lunar maxima include the four previous controls. HELIOS TT minus NASA TD is +45 to +101 s, median +72 s, with no fitted correction. The cause is open. The 383 BCE entry explicitly separates local moonset from global maximum.
+- Reproduce offline with `node tools/eclipse-epochs.cjs`, `node tools/eclipse-pages.cjs` and `node tools/lunar-benchmark.cjs` inside helios. The first two commands compare the published files by default. Use `--write` in that order only to regenerate after review. The compact blocks are verified against the DE441 manifest.
+- The two editions share one deferred planetary viewer. On small screens the 36-body selector collapses, rotation starts paused and the atlas keeps at most two 1024 × 512 RGBA maps. Distances are loaded near their panel. Globe animation pauses off screen.
+- Errata. Replaced the stale historical-eclipses.json checksum prefix c9155394b256ead1 with 211b54455a54f225 after the lunar revision. Removed a general 0.02″ accuracy claim and distinguished model residuals from observer accuracy. The original numerical archive is unchanged.
+
 ## 2026-12-20 · Bilingual module finder and favourites
 
 - A search button in the header opens a finder over every published module in both editions, with area filter and favourites kept in this browser; nothing is sent to an external service.
