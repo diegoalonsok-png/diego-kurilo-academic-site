@@ -38,7 +38,7 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
  $('royal-csv').onclick=()=>{
   const lines=[L(['Dinastía','Nombre','Referencia nominal','Trono','Nacimiento (nombre)','Desde a. C.','Hasta a. C.','Fuente','Tipo','Lugar','Juliano','Gregoriano proléptico','Cielo 1 Thot 21 h'],
    ['Dynasty','Name','Index name','Throne name','Birth name','From BCE','To BCE','Source','Type','Place','Julian','Proleptic Gregorian','Sky 1 Thoth 21 h'])];
-  if(timeline)lines[0].push(...L(['Nombres en el grupo','Fecha de nacimiento','Fecha de muerte','Fuente de nacimiento','Fuente de muerte'],['Names in group','Birth date','Death date','Birth source','Death source']));
+  if(timeline)lines[0].push(...L(['Nombres en el grupo','Fecha de nacimiento','Fecha de muerte','Fuente de nacimiento','Fuente de muerte','Fuente de la fecha civil egipcia'],['Names in group','Birth date','Death date','Birth source','Death source','Egyptian civil date source']));
   const links=dir.querySelectorAll('.royal-row div:nth-child(3) a');
   current.forEach((k,i)=>{
    const j=start(K.scenario(k,year).year),[, ,a,b]=seatOf(k);

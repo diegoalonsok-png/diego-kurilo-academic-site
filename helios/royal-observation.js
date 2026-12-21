@@ -13,7 +13,7 @@ window.setupRoyalObservation=async function({q,L,en,HA,initial,read}){
  const imperial=q.get('royal')?.startsWith('rome|');
  try{
   await Promise.all([load('egypt-kings.js?v=4'),load('egypt-pharaohs.js?v=2'),load('egypt-kinglists.js?v=4'),load('helios-egyptcal.js?v=2'),
-   bio||extra||imperial?load('royal-calendar.js?v=1'):null,
+   bio||extra||imperial?load('royal-calendar.js?v=2'):null,
    wid&&!bio&&!extra?fetch(url('data/egyptian-events.json')).then(r=>r.json()).then(x=>{events=x.events;papers=x.double_dates}).catch(()=>{}):null]);
   await load('egypt-register.js?v=1');
  }catch{return}
@@ -52,13 +52,13 @@ window.setupRoyalObservation=async function({q,L,en,HA,initial,read}){
   let witness=locationEvent&&(locationEvent.day?.jdn===j||locationEvent.candidates?.some(v=>v.day.jdn===j))?locationEvent:null;
   if(custom&&custom.sky.lat===lat&&custom.sky.lon===lon&&R.jdn(C,custom.t)===j){
    witness={...custom,day:{jdn:j},sources:[custom.source],details:custom.source,category:custom.illustration?'event_illustration':'event_correlation'};
-  }else if(stamp&&R.jdn(C,stamp)===j){
+  }else if(stamp&&R.matches(C,stamp,j)){
    const ref=part==='death'?life.deathURL||life.url:life.url;
    const term=part==='birth'?L('Nacimiento','Birth'):L('Muerte','Death');
-   const info=R.simulated(stamp)?L('Ejemplo para ilustrar la época. El día no está acreditado.','Illustrative date. The day is not established.'):
+   const info=stamp.civil?stamp.civil[lang]:R.simulated(stamp)?L('Ejemplo para ilustrar la época. El día no está acreditado.','Illustrative date. The day is not established.'):
     L('Día de la cronología citada. El lugar de observación es elegido.','Day in the cited chronology. The viewpoint is selected.');
    witness={id:wid,category:R.simulated(stamp)?'life_illustration':'life_date',title:{[lang]:term},attested:{[lang]:R.pretty(stamp,lang)},
-    certainty_label:{[lang]:info},sources:[ref],details:ref};
+    certainty_label:{[lang]:info},sources:stamp.civil?[ref,stamp.civil.source]:[ref],details:stamp.civil?.source||ref};
   }else if(paper&&paper.jdn===j&&lat===24.09&&lon===32.89){
    witness={id:wid,category:'papyrus',title:{[lang]:paper.id},attested:{[lang]:paper.babylonian.join(' ')},
     certainty_label:{[lang]:paper.note?.[lang]||L('Doble fecha de Elefantina','Elephantine double date')},sources:[paper.id],details:page('egyptian-events')+'#double-dates'};
@@ -91,8 +91,14 @@ window.setupRoyalObservation=async function({q,L,en,HA,initial,read}){
   summary.textContent=title+' · '+(o.site||o.latitude_deg+'°, '+o.longitude_east_deg+'°')+' · '+L('Fecha y fuentes','Date and sources');
   date.textContent=d.egyptian_civil_projection+L(' (proyección) · ',' (projection) · ')+numberDate(d.julian)+L(' juliano · ',' Julian · ')+numberDate(d.proleptic_gregorian)+L(' gregoriano proléptico · ',' proleptic Gregorian · ')+d.local_mean_time+L(' hora media local',' local mean time');
   status.textContent=(r.modified_since_open?L('Escenario modificado. ','Modified scenario. '):'')+r.interpretation+' '+L('La hora es simulada.','The hour is simulated.');
+  const origin=document.getElementById('epochOrigin');
+  if(origin&&r.event&&!r.modified_since_open){
+   origin.textContent=title+' · '+(o.site||o.latitude_deg+'°, '+o.longitude_east_deg+'°')+' · '+numberDate(d.julian)+
+    L(' juliano · ',' Julian · ')+d.local_mean_time.slice(0,5)+L(' hora media local simulada. ',' simulated local mean time. ')+r.interpretation;
+  }
   sources.replaceChildren(link(royalURL.href,L('Volver al reinado','Return to reign')),' · ',link(source,edition));
   if(r.replay_url)sources.append(' · ',link(r.replay_url,L('Enlace a este cielo','Link to this sky')));
+  if(stamp?.civil&&r.event)sources.append(' · ',link(r.event.sources[0],L('Año de referencia','Reference year')));
   if(r.event)sources.append(' · ',link(r.event.details,L('Fuente de la fecha','Date source')));
  };
  save.onclick=()=>{

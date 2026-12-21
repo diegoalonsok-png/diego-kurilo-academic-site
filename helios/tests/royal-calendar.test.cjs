@@ -22,7 +22,7 @@ test('Royal index distinguishes distinct names within a group from reigns',()=>{
  for(const k of [...ids])assert(!k.startsWith('rome|'));
 });
 test('Independent biographical dates with source URLs, precision and calendar round trips',()=>{
- assert.equal(Object.keys(C.lives).length,48);
+ assert.equal(Object.keys(C.lives).length,49);
  assert.equal(Object.values(C.lives).filter(x=>x.birth).length,28);
  assert.equal(C.lives['26|Psamtik III'].death.y,-523);
  assert.equal(C.lives['26|Psamtik III'].birth,null);
@@ -71,5 +71,25 @@ test('Roman Canon and inclusive reckoning including the Julian bissextile day',(
  for(const r of C.rome){
   assert(C.jdn(E,r.birth)<C.jdn(E,r.death));
   for(const t of [r.birth,r.death])assert(!C.roman(...E.julianFromJdn(C.jdn(E,t))).includes('undefined'));
+ }
+});
+test('Native records round-trip to the intended wandering day and cannot outgrow their evidence',()=>{
+ const expected=[
+  ['12|Amenemhat I',[-1951,2,28],'III ꜣḫt 7'],
+  ['18|Thutmose III',[-1424,3,11],'III prt 30'],
+  ['19|Ramesses II',[-1212,7,29],'II ꜣḫt 8'],
+  ['20|Ramesses III',[-1154,4,18],'III šmw 15']
+ ];
+ for(const [key,julian,civil] of expected){
+  const t=C.lives[key].death,j=C.jdn(E,t);
+  assert.equal(new URL(t.civil.source).protocol,'https:');
+  assert.deepEqual(E.julianFromJdn(j),julian);
+  assert.equal(E.describe(j).civil.conventional,civil);
+  assert(C.simulated(t));
+  assert(!C.matches(E,t,j+365));
+  for(let day=t.civil.lo;day<=t.civil.hi;day++)assert(C.matches(E,t,C.jdn(E,t,day)));
+  assert(!C.matches(E,t,C.jdn(E,t,t.civil.lo)-1));
+  assert(!C.matches(E,t,C.jdn(E,t,t.civil.hi)+1));
+  assert.throws(()=>C.jdn(E,t,t.civil.hi+1));
  }
 });

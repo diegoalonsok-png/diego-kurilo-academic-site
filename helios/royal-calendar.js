@@ -82,6 +82,30 @@
  pt('Ptolemy XIII',bc(61),bc(47,1,14),'ptolemy-xiii');
  pt('Ptolemy XIV',approx(59),range(44,8,1,'después del 26 jul 44','after 26 Jul 44'),'ptolemy-xiv');
  pt('Ptolemy XV Caesarion',hypothesis(47,6,23),bc(30),'ptolemy-xv-caesarion');
+ // The text dates an Egyptian day. The absolute year used for projection
+ // has its own source. These paired references must travel with each sky.
+ add('12|Amenemhat I',null,approx(1952),'https://www.metmuseum.org/es/toah/hd/phar/hd_phar.htm');
+ function nativeDay(id,reg,month,lo,hi,source,es,en){
+  const t=lives[id].death;
+  t.kind='egypt';
+  t.civil={reg,month,lo,hi,source,es,en};
+ }
+ nativeDay('12|Amenemhat I',30,3,7,7,
+  'https://sites.cs.st-andrews.ac.uk/people/mn31/egyptian/texts/corpus/pdf/Sinuhe.pdf#page=4',
+  'El relato de Sinuhé sitúa la muerte en esta fecha. Es un testimonio literario. Solo para observar el cielo se adopta el último año de la cronología del Met.',
+  'The Tale of Sinuhe places the death on this date. This is literary evidence. The final year in the Met chronology is adopted only to illustrate the sky.');
+ nativeDay('18|Thutmose III',54,7,30,30,
+  'https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Egypt-Libya/EgyptianRecords2-Breasted1906.pdf#page=263',
+  'Inscripción de Amenemheb, edición de Breasted II, §592. El último día del tercer mes de Peret es el día 30. El año absoluto depende de la cronología elegida.',
+  'Amenemheb inscription, Breasted II, §592. The final day of the third month of Peret is day 30. The absolute year depends on the chosen chronology.');
+ nativeDay('19|Ramesses II',67,2,3,13,
+  'https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Egypt-Libya/EgyptianChronology2-Tetley2014.pdf#page=260',
+  'Intervalo propuesto por A. J. Peden para el ascenso de Merneptah (GM 140, 1994, p. 69), citado por Tetley. Se explora la sucesión con el año aproximado de la otra fuente. El día de la muerte sigue incierto.',
+  'A. J. Peden’s proposed interval for Merneptah’s accession (GM 140, 1994, p. 69), cited by Tetley. We explore the succession using the approximate year from the other source. The death day remains uncertain.');
+ nativeDay('20|Ramesses III',32,11,15,15,
+  'https://www.cambridge.org/core/books/abs/cambridge-ancient-history/egypt-from-the-death-of-ramesses-iii-to-the-end-of-the-twentyfirst-dynasty/6F448BD8E6C53F2ECACBE46E38FB726C',
+  'Cambridge Ancient History, cap. XXXV, indica el año 32, tercer mes de Shemu, día 15. El año de referencia sigue a Hawass y colaboradores (BMJ, 2012).',
+  'Cambridge Ancient History, chapter XXXV, gives year 32, third month of Shemu, day 15. The year used here follows Hawass et al. (BMJ, 2012).');
  const rome=[
   ['Augustus','Augusto','Augustus',[-63,9,23],[14,8,19]],
   ['Tiberius','Tiberio','Tiberius',[-42,11,16],[37,3,16]],
@@ -100,12 +124,35 @@
  const persian='Adukanaiša Thûravâhara Thâigaciš Garmapada Turnabaziš Karbašiyaš Bâgayâdiš Markâsanaš Âçiyâdiya Anâmaka Samiyamaš Viyaxana'.split(' ');
  const aramaic='Nisan Iyyar Sivan Tammuz Ab Elul Tishri Marcheshvan Kislev Tebeth Shebat Adar'.split(' ');
  const astronomical=y=>y<0?y+1:y;
- const jdn=(EC,t)=>EC.jdnFromJulian(astronomical(t.y),t.m||7,t.d||(t.m?15:1));
+ function jdn(EC,t,chosenDay){
+  const y=astronomical(t.y);
+  if(!t.civil)return EC.jdnFromJulian(y,t.m||7,t.d||(t.m?15:1));
+  const {month,lo,hi}=t.civil,d=chosenDay??Math.floor((hi+lo)/2);
+  if(!Number.isInteger(d)||d<lo||d>hi)throw RangeError('Outside documented interval');
+  const first=EC.jdnFromJulian(y,1,1);
+  const n=EC.civilFromJdn(first).nabonassar;
+  let j=EC.jdnFromCivil(n,month,d);
+  if(j<first)j=EC.jdnFromCivil(n+1,month,d);
+  if(EC.julianFromJdn(j)[0]!==y)throw RangeError('Unmatched civil day');
+  return j;
+ }
+ function matches(EC,t,j){
+  if(!t.civil)return jdn(EC,t)===j;
+  const c=EC.civilFromJdn(j);
+  return c.month===t.civil.month&&c.day>=t.civil.lo&&c.day<=t.civil.hi&&jdn(EC,t,c.day)===j;
+ }
  const simulated=t=>!['day','proposed'].includes(t.kind);
  function pretty(t,lang){
   const es=lang==='es';
   if(!t)return es?'sin fecha en las fuentes reunidas':'undated in the sources collected';
   const era=t.y<0?(es?' a. C.':' BCE'):(es?' d. C.':' CE');
+  if(t.civil){
+   const {reg,month,lo,hi}=t.civil;
+   const season=['ꜣḫt','prt','šmw'][Math.floor((month-1)/4)];
+   const ordinal=['I','II','III','IV'][(month-1)%4];
+   return (es?'año ':'year ')+reg+' · '+ordinal+' '+season+' '+lo+(hi>lo?'–'+hi+' ?':'')+
+    (es?' · cielo hacia ':' · sky around ')+Math.abs(t.y)+era;
+  }
   if(t.kind==='range')return t[lang]+era;
   const months=(es?'ene feb mar abr may jun jul ago sep oct nov dic':'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ');
   return (t.kind==='approx'?'c. ':'')+(t.d?t.d+' ':'')+(t.m?months[t.m-1]+' ':'')+Math.abs(t.y)+era+
@@ -139,5 +186,5 @@
    certainty_label:{es:'Se ilustra el 1 de julio desde Menfis. La cronología del índice puede diferir en un año.',en:'July 1 is illustrative, viewed from Memphis. The catalogue chronology may differ by one year.'},
    sky:{place:'memphis',lat:29.85,lon:31.25,lmt_hour:21},t:bc(342,7,1),illustration:true}
  ];
- return {key,groups,lives,rome,persian,aramaic,astronomical,jdn,pretty,simulated,roman,extra,sources};
+ return {key,groups,lives,rome,persian,aramaic,astronomical,jdn,matches,pretty,simulated,roman,extra,sources};
 });

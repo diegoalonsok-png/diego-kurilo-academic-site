@@ -28,15 +28,21 @@ module.exports=async(browser,root)=>{
   await page.locator('#royal-day form button').click();
   await page.selectOption('#pd','');
   await page.selectOption('#ps','life');
-  assert.equal(await size('.royal-row'),50);
+  assert.equal(await size('.royal-row'),51);
   const [download]=await Promise.all([page.waitForEvent('download'),page.click('#royal-csv')]);
   const csv=fs.readFileSync(await download.path(),'utf8');
   assert(csv.includes('1303')&&csv.includes('nationalgeographic.com'));
   await go('lives');
-  assert.equal(await size('#rt-person option'),48);
+  assert.equal(await size('#rt-person option'),49);
   const birth=await href('#rt-bio .rt-sky a');
   assert.equal(birth.searchParams.get('date'),'-1302-07-01');
   assert.equal(birth.searchParams.get('witness'),'life-birth');
+  const succession=await href('#rt-bio details .rt-sky a');
+  assert.equal(await size('#rt-bio details .rt-sky a'),11);
+  assert.equal(succession.searchParams.get('date'),'-1212-07-24');
+  await page.selectOption('#rt-person','0');
+  assert.match(await page.textContent('#rt-bio'),/III ꜣḫt 7/);
+  assert.equal(new URL(page.url()).searchParams.get('life'),'12|Amenemhat I');
   await go('heliopolis');
   await page.selectOption('#rt-day','30');await page.selectOption('#rt-month','13');
   assert.equal(await size('#rt-day option'),5);
@@ -66,7 +72,7 @@ module.exports=async(browser,root)=>{
   assert(page.url().startsWith(url));
   await fits();
   if(width!==1280){
-   for(const [target,category] of [[battle,'event_illustration'],[kadesh,'event_correlation'],[birth,'life_illustration'],[augustus,'life_illustration']]){
+   for(const [target,category] of [[succession,'life_illustration'],[battle,'event_illustration'],[kadesh,'event_correlation'],[birth,'life_illustration'],[augustus,'life_illustration']]){
     await page.goto(target.href);
     await page.locator('#royal-observation summary').waitFor({state:'visible'});
     if(!await page.isVisible('#royal-observation button'))await page.click('#royal-observation summary');
@@ -74,6 +80,11 @@ module.exports=async(browser,root)=>{
     const rec=JSON.parse(fs.readFileSync(await file.path(),'utf8'));
     assert.equal(rec.classification,category);
     assert.equal(rec.event.id,target.searchParams.get('witness'));
+    if(target===succession){
+     assert.equal(rec.event.sources.length,2);
+     assert.equal(rec.date.egyptian_civil_projection,'II ꜣḫt 3');
+     assert.match(await page.textContent('#epochOrigin'),/Peden/);
+    }
     assert.equal(rec.date.local_mean_time.slice(0,5),'21:00');
     assert(rec.directions.length>=7);
    }
