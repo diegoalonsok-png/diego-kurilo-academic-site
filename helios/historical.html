@@ -114,7 +114,7 @@ $('historyKind').value=q.get('event')==='nazareth'?'nazareth':q.get('event')==='
  const validInitialSky=apply();
  if(validInitialSky&&q.has('royal')){
   const script=document.createElement('script');
-  script.src=new URL('royal-observation.js?v=2',document.baseURI).href;
+  script.src=new URL('royal-observation.js?v=3',document.baseURI).href;
   script.onload=()=>window.setupRoyalObservation?.({q,L,en,HA,initial,read:()=>clock&&observer&&!active?{clock,observer,computed,lastTime}:null});
   const initial={ms:+clock,lat:observer.latitude,lon:observer.longitude};
   document.head.append(script);

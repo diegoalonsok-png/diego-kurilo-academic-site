@@ -29,13 +29,17 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
   const a=keyLife(k);
   return ['birth','death'].map(p=>'<small>'+dateName(p)+' · '+esc(fmt(a?.[p]))+'</small>').join('');
  };
- const toCSV=k=>{const a=keyLife(k);return [groupCount(k.d),fmt(a?.birth),fmt(a?.death),a?.birth?a.url:'',a?.death?a.deathURL:'']};
+ const toCSV=k=>{const a=keyLife(k);return [groupCount(k.d),fmt(a?.birth),fmt(a?.death),a?.birth?a.url:'',a?.death?a.deathURL:'',a?.death?.civil?.source||'']};
  const nav=[
   ['dynasties',L('Por dinastía','By dynasty')],['lives',L('Nacimientos y muertes','Births and deaths')],
   ['events',L('Acontecimientos','Events')],['heliopolis',places.heliopolis],['persia',L('Persia','Persia')],['rome',L('Egipto romano','Roman Egypt')]
  ];
+ const groupNotes={
+  '28':L('1 rey y 8 poderes locales o rivales','1 king and 8 local or rival rulers'),
+  '31':L('3 persas y Khabebesh','3 Persians and Khabebesh')
+ };
  const single=[...groups].map(([d,g])=>'<button type="button" data-dyn="'+d+'"><span>'+esc(label(d))+'</span><b>'+g.names.size+'</b>'+
-   (g.reigns!==g.names.size?'<small>'+g.reigns+L(' fichas',' entries')+'</small>':'')+'</button>').join('');
+   (groupNotes[d]?'<small>'+groupNotes[d]+'</small>':g.reigns!==g.names.size?'<small>'+g.reigns+L(' fichas',' entries')+'</small>':'')+'</button>').join('');
  const labName=L('Dinastías, calendarios y cielo','Dynasties, calendars and sky');
  holder.innerHTML='<h2>'+labName+'</h2><p class="rt-summary"><b>'+total+'</b>'+L(' nombres en ',' names in ')+'<b>'+groups.size+'</b>'+L(' grupos · ',' groups · ')+'<b>'+kings.length+'</b>'+L(' fichas de reinado',' reign records')+'</p>'+
   '<div class="rt-nav" role="group" aria-label="'+labName+'">'+nav.map(([id,t])=>btn(id,t)).join('')+'</div>'+
@@ -57,11 +61,20 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
    const head='<article><h4>'+dateName(p)+'</h4><strong>'+esc(fmt(t))+'</strong>';
    if(!t)return head+'</article>';
    const j=C.jdn(EC,t),o=EC.describe(j);
-   const rc=imperial?'<div class="rt-roman">'+C.roman(...o.julian)+'</div>'+
+   const [gy,gm,gd]=o.gregorian,pad=n=>String(n).padStart(2,'0');
+   const gregorian=(gy<0?'-':'')+String(Math.abs(gy)).padStart(4,'0')+'-'+pad(gm)+'-'+pad(gd);
+   const rc=imperial?'<div class="rt-roman">'+route(prefix+'roman-calendar.html?date='+gregorian+'#form',C.roman(...o.julian))+'</div>'+
     (o.alexandrian?'<div>'+L('Alejandrino','Alexandrian')+' · '+o.alexandrian[2]+' '+(EC.MONTHS[o.alexandrian[1]-1]||L('epagómenos','epagomenal'))+'</div>':''):'';
-   return head+'<p>'+sourceAt(url)+'</p>'+
+   const doc=t.civil;
+   const witness=doc?'<p class="rt-caution">'+esc(doc[lang])+' '+route(doc.source,L('Testimonio y datación','Dating evidence'))+'</p>':'';
+   const range=doc&&doc.hi>doc.lo?'<details><summary>'+L('Ver los 11 cielos del intervalo','View all 11 skies in this interval')+'</summary>'+
+    Array.from({length:doc.hi-doc.lo+1},(_,i)=>{
+     const day=doc.lo+i,n=C.jdn(EC,t,day);
+     return '<div class="rt-sky">'+skyA(n,h,site[0],site[1],EC.describe(n).civil.conventional+' · '+fdj(n),'event',true,k,'life-death')+'</div>';
+    }).join('')+'</details>':'';
+   return head+'<p>'+sourceAt(url)+'</p>'+witness+
     '<div class="rt-line">'+(C.simulated(t)?L('Ejemplo para el cielo','Illustrative sky date'):L('Fecha de la fuente','Source date'))+'</div>'+
-    rc+civil(j)+'<div class="rt-sky">'+linkSky(j,h,site,imperial?{imperialId:'rome|'+k.king}:k,'life-'+p)+'</div></article>';
+    rc+civil(j)+'<div class="rt-sky">'+linkSky(j,h,site,imperial?{imperialId:'rome|'+k.king}:k,'life-'+p)+'</div>'+range+'</article>';
   }).join('')+'</div>';
  }
  const help=L('La cronología de cada fuente puede diferir de la del reinado. Si solo se conoce el año se ilustra el 1 de julio y, si se conoce el mes, el día 15. En un intervalo se muestra un ejemplo dentro de él. El lugar es un punto de observación elegido.',
@@ -78,7 +91,7 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
    '<p>'+(roman?L('Cómputo romano inclusivo desde las calendas, nonas o idus. AUC usa la era varroniana. Para los nacimientos anteriores a nuestra era se proyecta la fecha nominal sobre el juliano regular por las reformas y las primeras intercalaciones irregulares.',
     'Inclusive Roman counting to the Kalends, Nones or Ides. AUC uses the Varronian era. BCE birthdays are nominal dates projected onto a regular Julian calendar because of calendar reform and irregular early intercalation.')+' '+route(prefix+'roman-calendar.html',L('Calendario romano','Roman calendar'))+' · '+route('https://penelope.uchicago.edu/encyclopaedia_romana/calendar/romancalendar.html','Encyclopaedia Romana'):help)+'</p>';
   const person=$('rt-person'),view=$('rt-view');
-  const request=new URLSearchParams(location.search).get('life');
+  const request=location.hash==='#royal-ramesses'?null:new URLSearchParams(location.search).get('life');
   const selected=items.findIndex(k=>roman?k.king===request:C.key(k)===request);
   person.value=selected>=0?String(selected):roman?'0':String(entries.findIndex(k=>C.key(k)==='19|Ramesses II'));
   if(roman)view.value='1';
@@ -86,7 +99,12 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
    const k=items[+person.value],site=[helio,alex,[25.7,32.65,places.thebes],[27.65,30.90,'Amarna'],[41.9,12.5,L('Roma','Rome')],[32.54,44.42,places.babylon]][+view.value];
    $('rt-bio').innerHTML=(roman?'':'<p>'+route(prefix+'pharaohs.html?dyn='+k.d+'&q='+encodeURIComponent(name(k))+'#search',L('Ver reinado y testimonios','Reign and witnesses'))+'</p>')+lifeCards(k,site,21,roman);
   }
-  person.onchange=view.onchange=refresh;refresh();
+  person.onchange=()=>{
+   const u=new URL(location.href),k=items[+person.value];
+   u.searchParams.set('life',roman?k.king:C.key(k));u.hash=roman?'royal-rome':'royal-lives';
+   history.replaceState(null,'',u.href);refresh();
+  };
+  view.onchange=refresh;refresh();
  }
  function heliopolis(){
   pane.innerHTML='<h3>'+L('Calendario solar egipcio · Heliópolis','Egyptian solar calendar · Heliopolis')+'</h3><p>'+

@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-20 · Royal death dates in Egyptian civil notation
+
+- Added the literary date of Amenemhat I in the Tale of Sinuhe. The index now has 49 names with biographical or literary evidence, including 28 births and one literary death for which the final regnal year is used only as the sky scenario.
+- Replaced generic July examples with separate civil and absolute references for Thutmose III and Ramesses III. The succession of Ramesses II has eleven possible civil days under the Peden hypothesis. Each has a distinct sky, and the central day is only a sample.
+- Displayed the historical context at the sky map and added the Egyptian reference URL to the CSV and JSON. Clearly split XXVIII and XXXI by rival claimants. Linked Roman dates to their individual comparison day.
+
 ## 2026-12-20 · Olympia register and calendar comparison
 
 - Added 293 conventional four-year cycle starts, 274 from 700 BCE, filtered CSV and synchronized links to Greek, Roman and sky views. The calendar comparison uses an illustrative 15 July Julian.
