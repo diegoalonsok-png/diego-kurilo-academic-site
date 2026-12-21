@@ -1,7 +1,11 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const C=require('../royal-calendar.js'),E=require('../helios-egyptcal.js'),ev=require('../data/egyptian-events.json');
-const K=require('../egypt-kings.js');
+// The browser register extends the catalogue in place. Preserve the unextended
+// module used by the ancient-calendar regression suite in this Node process.
+const context={};
+require('node:vm').runInNewContext(require('node:fs').readFileSync(require.resolve('../egypt-kings.js'),'utf8'),context);
+const K=context.HeliosKings;
 require('../egypt-register.js')(K,require('../egypt-kinglists.js'),require('../egypt-pharaohs.js'));
 const ids=new Set(K.kings.map(C.key));
 test('Royal index distinguishes distinct names within a group from reigns',()=>{
