@@ -10,6 +10,7 @@ https://helios-sky.org/cameras
 https://helios-sky.org/chronos
 https://helios-sky.org/cycles
 https://helios-sky.org/deep-space
+https://helios-sky.org/dendera
 https://helios-sky.org/earth-dual
 https://helios-sky.org/earth-live
 https://helios-sky.org/eclipse-calculator
@@ -26,6 +27,7 @@ https://helios-sky.org/es/cameras
 https://helios-sky.org/es/chronos
 https://helios-sky.org/es/cycles
 https://helios-sky.org/es/deep-space
+https://helios-sky.org/es/dendera
 https://helios-sky.org/es/earth-dual
 https://helios-sky.org/es/earth-live
 https://helios-sky.org/es/eclipse-calculator
@@ -62,12 +64,12 @@ https://helios-sky.org/es/sextant
 https://helios-sky.org/es/sky
 https://helios-sky.org/es/solar
 https://helios-sky.org/es/sothic-dating
-https://helios-sky.org/es/dendera
 https://helios-sky.org/es/spaceflight
 https://helios-sky.org/es/starman
 https://helios-sky.org/es/stellar
 https://helios-sky.org/es/stellarium
 https://helios-sky.org/es/teaching
+https://helios-sky.org/es/temples
 https://helios-sky.org/es/vitruvius
 https://helios-sky.org/es/volcanoes
 https://helios-sky.org/es/weather
@@ -105,12 +107,12 @@ https://helios-sky.org/sextant
 https://helios-sky.org/sky
 https://helios-sky.org/solar
 https://helios-sky.org/sothic-dating
-https://helios-sky.org/dendera
 https://helios-sky.org/spaceflight
 https://helios-sky.org/starman
 https://helios-sky.org/stellar
 https://helios-sky.org/stellarium
 https://helios-sky.org/teaching
+https://helios-sky.org/temples
 https://helios-sky.org/vitruvius
 https://helios-sky.org/volcanoes
 https://helios-sky.org/weather

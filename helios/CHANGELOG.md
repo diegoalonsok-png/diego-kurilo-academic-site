@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Temple axes, and a site-wide check
+
+- New bilingual module: 34 axes of Egyptian temples (Karnak, Luxor, Heliopolis, Dendera, Abu Simbel and others) compared with solstices, equinoxes and the rising of Sirius at the epoch of construction. Twelve axes are drawn on historical plans (Lepsius, Mariette, Irby and Mangles, Baedeker; public domain) turned to the measured azimuth. Azimuths come from Shaltout and Belmonte (2005) and Gabolde and Laisney (2024). CSV export.
+- Checks: obliquity and the declination of Sirius against ERFA at four dates (better than 0.001°); ten published declinations of the survey reproduced within 0.2°; the two foundation sunrises proposed for Heliopolis reproduced within 0.05°, with the same Egyptian civil day.
+- Errata. In the Spanish edition, 304 names in the king lists linked to the home page instead of the record. The methodological register omitted the Dendera module; it now covers 58 pages. Text and form fields that overflowed on phones were corrected in the Bayesian, gnomonics, Greek calendar, radiation and stellar chronology pages. Several controls lacked an accessible name. Three font files referenced by Cosmic Nucleogenesis were missing. Colloquial Spanish forms were replaced.
+
 ## 2026-12-22 · Dendera zodiac and an external check of the ancient sky
 
 - New bilingual module: the circular zodiac of Dendera over the engraving of the Description de l’Égypte (public domain), with published identifications, a civil-calendar dial of 36 decades and five epagomenal days, and computed planets for 55–47 BCE. The planets’ places are compared with the relief; the astronomical date (Aubourg 1995) and the exaltation reading are both stated.

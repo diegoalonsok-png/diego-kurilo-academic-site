@@ -191,7 +191,7 @@ function mount({$,L,A,H,C,skyLink,date,jul,clock,selected}){
     for(const id of ['sky','png','link'])field(id).hidden=!valid;
     canvas.hidden=!valid;
     if(!valid){
-      warning.textContent=L('Revisá la fecha juliana. Intervalo de 3000 a. C. a 300 d. C., sin año cero.','Check the Julian date. Range 3000 BCE to 300 CE, without a year zero.');
+      warning.textContent=L('Revise la fecha juliana. Intervalo de 3000 a. C. a 300 d. C., sin año cero.','Check the Julian date. Range 3000 BCE to 300 CE, without a year zero.');
       readout.textContent='';return;
     }
     warning.textContent=year<10?L('Ensayo retrospectivo. La fecha precede al límite de terminación publicado por el Met. La escena no acredita la existencia del edificio en ese momento.','Retrospective scenario before the Met’s completion bound. The scene does not establish that the building existed at this date.'):'';

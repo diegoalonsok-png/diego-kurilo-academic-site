@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "edited": "2026-12-20",
+  "edited": "2026-12-22",
   "categories": {
     "test": {
       "es": "Contraste cuantitativo",
@@ -881,6 +881,36 @@
         "title": "Weather and ocean",
         "record": "Provider, coordinates, forecast issue time and validity time.",
         "limit": "Distinguish a forecast from a local weather observation."
+      }
+    },
+    {
+      "id": "dendera",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Zodíaco de Dendera interactivo",
+        "record": "Fecha juliana, día civil, planeta, longitud de la fecha y lugar en el relieve.",
+        "limit": "La fecha astronómica del relieve es una hipótesis discutida; el traslado de longitudes al dibujo es esquemático."
+      },
+      "en": {
+        "title": "Interactive Dendera zodiac",
+        "record": "Julian date, civil day, planet, longitude of date and place on the relief.",
+        "limit": "The astronomical date of the relief is a disputed hypothesis; longitudes are carried onto the drawing schematically."
+      }
+    },
+    {
+      "id": "temples",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Orientación de los templos egipcios: Sol, solsticios y Sirio",
+        "record": "Templo, azimut y su fuente, altura del horizonte, año del cálculo, definición del orto y diferencia con el objetivo.",
+        "limit": "Una coincidencia de azimut no prueba intención ni fecha el edificio. El error del relevamiento es de unos ½°."
+      },
+      "en": {
+        "title": "Orientation of Egyptian temples: Sun, solstices and Sirius",
+        "record": "Temple, azimuth and its source, horizon altitude, year of the calculation, definition of sunrise and difference from the target.",
+        "limit": "Agreement in azimuth neither proves intention nor dates the building. The survey error is about ½°."
       }
     }
   ]
