@@ -141,7 +141,7 @@
 <button id="t-import">Usar el día de la rueda egipcia</button>
 <label>Hora solar media local<output id="t-clock" for="t-time"></output><input type="range" id="t-time" aria-label="Hora solar media local" min="0" max="1439" value="510"></label>
 <label>Giro de cámara<output id="t-angle" for="t-turn"></output><input type="range" min="0" max="359" value="135" id="t-turn" aria-label="Rumbo de la vista"></label>
-<label>Elevación de cámara<output id="t-elevation" for="t-tilt"></output><input type="range" min="0" max="90" value="27" id="t-tilt"></label>
+<label>Elevación de cámara<output id="t-elevation" for="t-tilt"></output><input type="range" min="0" max="90" value="27" aria-label="Inclinación de la vista" id="t-tilt"></label>
 <div id="temple-warning" role="alert"></div>
 <div class="actions"><a id="t-sky">Abrir cielo histórico</a><button id="t-png">PNG</button><a id="t-link">Enlace a la vista</a></div></div></div>
 <details><summary>Medidas, hipótesis y fuentes del modelo</summary>
@@ -218,7 +218,7 @@
 <div class="pair">
 <article><h3>Doce o trece meses</h3>
 <p>El primer creciente visible después de la puesta del Sol indicaba el comienzo de un mes de 29 o 30 días. Añadir un mes en siete de cada diecinueve años permitía mantener la relación con las estaciones. Prueba los años 3, 17 y 19.</p>
-<label>Año del ciclo <output id="banum"></output><input type="range" min="1" max="19" value="3" id="ba"></label>
+<label>Año del ciclo <output id="banum"></output><input type="range" min="1" max="19" value="3" aria-label="Año del ciclo de 19 años" id="ba"></label>
 <div id="sequence"></div><p id="bastats"></p></article>
 <article><h3>235 lunaciones</h3>
 <p id="baerror"></p>

@@ -18,3 +18,7 @@ near((6*20000+179)*.5236/1000,62.9,.05,'iteru of 20,000');near((6*4000+179)*.523
 // Both editions: same texts, plates present
 for(const f of ['akhetaten.html','es/akhetaten.html']){const s=fs.readFileSync(`${__dirname}/../${f}`,'utf8');assert.equal(s.match(/class="ak-t"/g).length,44,f);const v=[...s.matchAll(/<li value="(\d+)">/g)].map(x=>+x[1]);assert.deepEqual(v,[...Array(103)].map((_,i)=>i+1),f+' hymn verses');assert.equal(s.match(/class="ak-c"/g).length,13,f);assert.equal(s.match(/class="ak-h"/g).length,17,f);assert.ok(s.match(/<i style="width:/g).length>250,f);for(const i of s.matchAll(/assets\/amarna\/[a-z0-9-]+\.webp/g))assert.ok(fs.existsSync(`${__dirname}/../${i[0]}`),i[0])}
 console.log('amarna: ok');
+
+// 13.4° (Sparavigna 2012): hour angle of solstice sunrise, not its azimuth
+{const as=require('node:assert/strict'),T=require('../temples-core.js'),H=require('../helios-astrometry.js'),R=Math.PI/180,e=T.obliquity(H,-1345),lat=27.645;
+as(Math.abs(Math.asin(Math.tan(lat*R)*Math.tan(e*R))/R-13.4)<.05);as(Math.abs(T.azimuth(-e,lat,T.trueAltitude(0))-116.8)<.05);console.log('amarna: 13.4° is an hour angle')}
