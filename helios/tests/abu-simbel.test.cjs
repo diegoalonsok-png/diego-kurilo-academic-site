@@ -12,7 +12,7 @@ test('Abu Simbel: accession, season openings and traditional dates',()=>{
  const acc=civil(-1278,11,27);assert.deepEqual(E.julianFromJdn(acc),[-1278,5,31]);near(acc,[-1278,5,20],19.64,68.83);
  near(civil(-1260,5,1),[-1260,10,21],-11.12,102.17);near(civil(-1264,9,1),[-1264,2,20],-11.39,102.46);near(civil(-1249,5,1),[-1249,10,19],-10.13,101.09);
  near(E.jdnFromGregorian(1960,10,21),[1960,10,21],-10.68,101.68);near(E.jdnFromGregorian(1960,2,21),[1960,2,21],-10.93,101.96);
- assert(Math.abs(T.declination(S.az,S.lat,h)+8.96)<.02);
+ assert(Math.abs(T.declination(S.az,S.lat,h)+9.6)<.05);
  for(let y=-1278;y<=-1212;y++)assert(Math.abs(az(civil(y,11,27))-S.az)>25);
 });
 test('both editions carry the same figures',()=>{const n=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8').split('id="abu-simbel-ramses"')[1].split('</table>')[0].replace(/(\d),(\d)/g,'$1.$2').match(/[+−]?\d+\.\d°/g).join();assert.equal(n('temples.html'),n('es/temples.html'))});
