@@ -9,20 +9,20 @@ window.setupRoyalObservation=async function({q,L,en,HA,initial,read}){
  document.getElementById('visible').after(panel);
  const load=src=>new Promise((ok,fail)=>{const s=el('script');s.src=url(src);s.onload=ok;s.onerror=fail;document.head.append(s)});
  let events=null,papers=[];
- const wid=q.get('witness')||'',bio=/^life-(birth|death)$/.test(wid),extra=['pelusium','behistun','reconquest'].includes(wid);
+ const wid=q.get('witness')||'',bio=/^life-(birth|death|accession|end)$/.test(wid),extra=['pelusium','behistun','reconquest'].includes(wid);
  const imperial=q.get('royal')?.startsWith('rome|');
  try{
-  await Promise.all([load('egypt-kings.js?v=4'),load('egypt-pharaohs.js?v=2'),load('egypt-kinglists.js?v=4'),load('helios-egyptcal.js?v=2'),
-   bio||extra||imperial?load('royal-calendar.js?v=2'):null,
+  await Promise.all([load('egypt-kings.js?v=4'),load('egypt-pharaohs.js?v=3'),load('egypt-kinglists.js?v=5'),load('helios-egyptcal.js?v=2'),
+   bio||extra||imperial?load('royal-calendar.js?v=3'):null,
    wid&&!bio&&!extra?fetch(url('data/egyptian-events.json')).then(r=>r.json()).then(x=>{events=x.events;papers=x.double_dates}).catch(()=>{}):null]);
-  await load('egypt-register.js?v=1');
+  await load('egypt-register.js?v=2');
  }catch{return}
  const K=window.HeliosKings,C=window.HeliosEgyptCal;
  const R=window.HeliosRoyalCalendar;
- const caesar=imperial&&R?.rome.find(r=>'rome|'+r.king===q.get('royal'));
+ const caesar=imperial&&R?.emperors.find(r=>'rome|'+r.king===q.get('royal'));
  const k=caesar?{name:caesar[lang],d:'rome'}:K?.kings.find(x=>K.reignKey(x)===q.get('royal'));
  if(!k||!C)return;
- const name=!en&&(k.onomastics?.es||k.xe?.es)||k.name.replace('Ajenatón / ','');
+ const name=(en?k.onomastics?.en:k.onomastics?.es||k.xe?.es)||k.name.replace('Ajenatón / ','');
  const dyn=({rome:L('Egipto romano','Roman Egypt'),pt:L('Ptolemaica','Ptolemaic'),mac:L('Macedónica','Macedonian'),abydos:L('Abidos','Abydos')})[k.d]||L('Dinastía ','Dynasty ')+k.d.split('-').map(d=>K.roman[+d]||d).join('–');
  const title=dyn+' · '+name;
  const royalURL=new URL(page('pharaohs'));royalURL.searchParams.set('dyn',k.d);royalURL.searchParams.set('q',name);
@@ -53,8 +53,8 @@ window.setupRoyalObservation=async function({q,L,en,HA,initial,read}){
   if(custom&&custom.sky.lat===lat&&custom.sky.lon===lon&&R.jdn(C,custom.t)===j){
    witness={...custom,day:{jdn:j},sources:[custom.source],details:custom.source,category:custom.illustration?'event_illustration':'event_correlation'};
   }else if(stamp&&R.matches(C,stamp,j)){
-   const ref=part==='death'?life.deathURL||life.url:life.url;
-   const term=part==='birth'?L('Nacimiento','Birth'):L('Muerte','Death');
+   const ref=part==='death'?life.deathURL||life.url:part==='birth'?life.url:life.reignURL;
+   const term={birth:L('Nacimiento','Birth'),death:L('Muerte','Death'),accession:L('Inicio del reinado','Accession'),end:L('Fin del reinado','End of reign')}[part];
    const info=stamp.civil?stamp.civil[lang]:R.simulated(stamp)?L('Ejemplo para ilustrar la época. El día no está acreditado.','Illustrative date. The day is not established.'):
     L('Día de la cronología citada. El lugar de observación es elegido.','Day in the cited chronology. The viewpoint is selected.');
    witness={id:wid,category:R.simulated(stamp)?'life_illustration':'life_date',title:{[lang]:term},attested:{[lang]:R.pretty(stamp,lang)},

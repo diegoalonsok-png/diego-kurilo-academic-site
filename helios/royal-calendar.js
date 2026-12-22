@@ -121,6 +121,48 @@
   ['Antoninus','Antonino Pío','Antoninus Pius',[86,9,19],[161,3,7]]
  ].map(([king,es,en,b,d],i)=>({king,es,en,birth:date(...b,b[0]<0?'nominal':'day'),death:date(...d,i===8?'proposed':'day'),
   url:'https://www.livius.org/articles/misc/list-of-roman-emperors/'+(i<10?'':'list-of-roman-emperors-2/')}));
+ // Reigns counted in Egypt. The first twelve belong to the Canon; the others carried a pharaonic titulary.
+ const list='https://en.wikipedia.org/wiki/List_of_Roman_emperors';
+ const spans=[[[-30,8,1],[14,8,19]],[[14,9,17],[37,3,16]],[[37,3,18],[41,1,24]],[[41,1,24],[54,10,13]],[[54,10,13],[68,6,9]],[[69,7,1],[79,6,23]],
+  [[79,6,24],[81,9,13]],[[81,9,14],[96,9,18]],[[96,9,18],[98,1,27]],[[98,1,28],[117,8,7]],[[117,8,11],[138,7,10]],[[138,7,10],[161,3,7]]];
+ const stamp=a=>!a?null:typeof a==='number'?date(a,0,0,'approx'):a[2]?date(...a,'day'):date(a[0],a[1],0,'month');
+ rome.forEach((r,i)=>{r.accession=stamp(spans[i][0]);r.end=stamp(spans[i][1]);r.reignURL=list});
+ const later=[
+  ['Galba','Galba','Galba',[-3,12,24],[69,1,15],[68,6,8],[69,1,15]],
+  ['Otho','Otón','Otho',[32,4,28],[69,4,16],[69,1,15],[69,4,16]],
+  ['Lucius Verus','Lucio Vero','Lucius Verus',[130,12,15],[169,1],[161,3,7],[169,1]],
+  ['Marcus Aurelius','Marco Aurelio','Marcus Aurelius',[121,4,26],[180,3,17],[161,3,7],[180,3,17]],
+  ['Commodus','Cómodo','Commodus',[161,8,31],[192,12,31],[180,3,17],[192,12,31]],
+  ['Septimius Severus','Septimio Severo','Septimius Severus',[145,4,11],[211,2,4],[193,4,9],[211,2,4]],
+  ['Caracalla','Caracalla','Caracalla',[188,4,4],[217,4,8],[211,2,4],[217,4,8]],
+  ['Geta','Geta','Geta',[189,3,7],[211,12,26],[211,2,4],[211,12,26]],
+  ['Macrinus','Macrino','Macrinus',165,[218,6],[217,4,11],[218,6,8]],
+  ['Diadumenianus','Diadumeniano','Diadumenian',[208,9,14],[218,6],[218,5],[218,6]],
+  ['Philippus','Filipo el Árabe','Philip the Arab',204,[249,9],[244,2],[249,9]],
+  ['Decius','Decio','Decius',195,[251,6],[249,9],[251,6]],
+  ['Valerianus','Valeriano','Valerian',200,null,[253,9],[260,6]],
+  ['Probus','Probo','Probus',[232,8,19],[282,9],[276,6],[282,9]],
+  ['Diocletianus','Diocleciano','Diocletian',243,311,[284,11,20],[305,5,1]],
+  ['Maximianus','Maximiano','Maximian',250,[310,7],[286,4,1],[305,5,1]],
+  ['Galerius','Galerio','Galerius',258,[311,5],[305,5,1],[311,5]],
+  ['Maximinus Daza','Maximino Daya','Maximinus Daza',270,[313,7],310,[313,7]]
+ ].map(([king,es,en,b,d,a,e])=>({king,es,en,birth:stamp(b),death:stamp(d),accession:stamp(a),end:stamp(e),url:list,reignURL:list,later:true}));
+ later[0].birth.kind='nominal';
+ const emperors=[...rome,...later].sort((a,b)=>a.accession.y-b.accession.y||a.accession.m-b.accession.m||a.accession.d-b.accession.d);
+ // Accession days that survive in the documents. Month counts from Thoth (1) to Mesore (12).
+ const accessions={'18|Thutmose III':[9,4],'18|Amenhotep II':[4,1],'19|Ramesses II':[11,27],'20|Ramesses III':[9,26],'20|Ramesses IV':[11,15]};
+ // First full year of the Achaemenid kings in the Babylonian reckoning (BCE).
+ const persianYearOne={'27|Cambyses':529,'27|Darius I':521,'27|Xerxes I':485,'27|Artaxerxes I':464,'27|Darius II':423,
+  '31|Artaxerxes III Ochus':358,'31|Arses':337,'31|Darius III Codoman':335};
+ /* 1 Nisannu: day after the first evening on which the crescent can be seen at Babylon, taken as the second civil day
+    after conjunction. Tested against the fifteen Elephantine papyri; it may differ from the ancient month by a day. */
+ function nisan(EC,bce){
+  const lo=EC.jdnFromJulian(1-bce,3,26);
+  for(let k=EC.lunationNear(lo)-1;;k++){
+   const [d,h]=EC.localDay(EC.newMoonUT(k),44.42),j=d+(h<1?1:2);
+   if(j>=lo)return j;
+  }
+ }
  const persian='Adukanaiša Thûravâhara Thâigaciš Garmapada Turnabaziš Karbašiyaš Bâgayâdiš Markâsanaš Âçiyâdiya Anâmaka Samiyamaš Viyaxana'.split(' ');
  const aramaic='Nisan Iyyar Sivan Tammuz Ab Elul Tishri Marcheshvan Kislev Tebeth Shebat Adar'.split(' ');
  const astronomical=y=>y<0?y+1:y;
@@ -186,5 +228,5 @@
    certainty_label:{es:'Se ilustra el 1 de julio desde Menfis. La cronología del índice puede diferir en un año.',en:'July 1 is illustrative, viewed from Memphis. The catalogue chronology may differ by one year.'},
    sky:{place:'memphis',lat:29.85,lon:31.25,lmt_hour:21},t:bc(342,7,1),illustration:true}
  ];
- return {key,groups,lives,rome,persian,aramaic,astronomical,jdn,matches,pretty,simulated,roman,extra,sources};
+ return {key,groups,lives,rome,later,emperors,accessions,persianYearOne,nisan,persian,aramaic,astronomical,jdn,matches,pretty,simulated,roman,extra,sources};
 });

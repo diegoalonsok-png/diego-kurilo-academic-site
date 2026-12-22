@@ -20,7 +20,7 @@ const base=process.argv[2]||'http://localhost:8080/';
    await p.fill('#hx-q',lang?'Ramses 2':'Ramesses II');
    await p.tap('#hx-hits a[href*="pharaohs"][href*="q="]');
    await p.waitForURL(/pharaohs.*q=/);
-   await p.waitForFunction(()=>document.querySelectorAll('#pr tr').length===1);
+   await p.waitForFunction(()=>document.querySelectorAll('#pr>tr').length===1);
    await p.tap('#pr .open-epoch a');
    await p.waitForSelector('#dome');
    assert.equal(await p.inputValue('#day'),'-1278-07-09');

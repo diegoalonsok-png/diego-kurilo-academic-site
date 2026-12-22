@@ -186,7 +186,7 @@
     loading=true;
     count.textContent=L('Cargando directorio…','Loading directory…');
     items=index(localMenu());list();
-    fetch(new URL('data/royal-search.json?v=1',root),{signal:AbortSignal.timeout(5000)})
+    fetch(new URL('data/royal-search.json?v=2',root),{signal:AbortSignal.timeout(5000)})
       .then(r=>r.json()).then(rows=>{royal=rows.map(s=>royalKey(s).split(' '));if(dialog.open&&!hits.contains(document.activeElement))list();})
       .catch(()=>{});
     try{
