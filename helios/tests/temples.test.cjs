@@ -10,6 +10,10 @@ const h=get('heliopolis');for(const [y,day,az] of [[-1935,9,106.8475],[-1918,13,
 const r=id=>{const a=T.assess(H,get(id));return a.level+' '+a.best.key};
 assert.equal(r('karnak-e'),'match ws');assert.equal(r('karnak-w'),'near ss');assert.equal(r('dendera-isis'),'match sirius');assert.equal(r('satet'),'near ws');assert.equal(r('abu-simbel-re'),'match ws');assert.ok(r('heliopolis').startsWith('none'));assert.ok(r('abu-simbel').startsWith('none'));
 near(T.azimuth(-20,25,-.5),360-T.azimuth(-20,25,-.5,true),1e-9,'rise and set');assert.equal(T.azimuth(80,30,0),null);
-assert.equal(new Set(T.TEMPLES.map(t=>t.id)).size,T.TEMPLES.length);assert.equal(T.TEMPLES.length,34);
+assert.equal(new Set(T.TEMPLES.map(t=>t.id)).size,T.TEMPLES.length);assert.equal(T.TEMPLES.length,36);
 for(const m of fs.readFileSync(__dirname+'/../temples.js','utf8').matchAll(/\{f:'([a-z-]+)'/g))assert.ok(fs.existsSync(`${__dirname}/../assets/temples/${m[1]}.webp`),m[1]);
+// Every temple has a complete bilingual record; the departure from the river's perpendicular follows from the published Δ
+const TD=require('../temples-data.js');assert.deepEqual([...TD.ids].sort(),T.TEMPLES.map(t=>t.id).sort());
+for(const id of TD.ids){const q=TD.get(id);for(const k of ['type','gods','built','later'])assert.ok(q[k].length===2&&q[k].every(x=>x.length>2),id+' '+k)}
+near(TD.get('karnak-w').off,1.25,1e-9,'Karnak');near(TD.get('karnak-montu').off,89,1e-9,'Montu');near(TD.get('edfu').off,74.75,1e-9,'Edfu');
 console.log('temples: ok');
