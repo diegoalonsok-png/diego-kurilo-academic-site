@@ -1,5 +1,10 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · The Great Hymn to the Aten
+
+- The Akhetaten module now carries the complete Great Hymn from the tomb of Ay: facsimile of the thirteen columns (Davies 1908, VI, pl. XXVII), transliteration (University College London, five verses corrected from the facsimile) and translation.
+- Added a statement of the sources consulted directly and of the standard editions that could not be consulted. Errata: two spellings and one omitted word (ḥb) in the transliteration of the second proclamation.
+
 ## 2026-12-22 · Akhetaten: temples of the Aten and boundary stelae
 
 - New bilingual module on the city of Akhenaten. An interactive eastern horizon compares the axes of the two Aten temples (Shaltout, Belmonte and Fekri 2007) with sunrise on any day, solstices, equinoxes and Sirius; Thuban is shown to be circumpolar. IV Peret 13, the date of the stelae, is converted for the absolute years proposed.
