@@ -190,7 +190,7 @@
       .then(r=>r.json()).then(rows=>{royal=rows.map(s=>royalKey(s).split(' '));if(dialog.open&&!hits.contains(document.activeElement))list();})
       .catch(()=>{});
     try{
-      const result=await fetch(new URL('module-index.json?v=1',root),{signal:AbortSignal.timeout(5000)});
+      const result=await fetch(new URL('module-index.json?v=2',root),{signal:AbortSignal.timeout(5000)});
       if(!result.ok)throw Error('Unavailable');
       items=index(await result.json());ready=true;
     }catch{/* Keep header links usable when offline. */}
