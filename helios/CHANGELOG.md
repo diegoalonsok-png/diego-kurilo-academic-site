@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Akhetaten: temples of the Aten and boundary stelae
+
+- New bilingual module on the city of Akhenaten. An interactive eastern horizon compares the axes of the two Aten temples (Shaltout, Belmonte and Fekri 2007) with sunrise on any day, solstices, equinoxes and Sirius; Thuban is shown to be circumpolar. IV Peret 13, the date of the stelae, is converted for the absolute years proposed.
+- The second proclamation (year 6) with the renewal of year 8 is given complete, with transliteration, and the first proclamation (year 5) and the oath of stelae A and B after Davies and Griffith (1908). Working versions, not a critical edition. Two slips in the online transcription were corrected after Davies.
+- The compact DE441 files were rebuilt with the rounding remainders. The largest separation from JPL Horizons falls from 0.022″ to 0.012″.
+
 ## 2026-12-22 · Ephemerides, frames and ΔT stated explicitly
 
 - The methodology page now separates the two planetary theories in use, with the frame, time scale, reference and residual of each. Remarks by J. D. Giorgini (JPL) prompted the change; no review or endorsement is implied.

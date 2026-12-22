@@ -1,6 +1,7 @@
 https://helios-sky.org/
 https://helios-sky.org/academic-ai
 https://helios-sky.org/academic-standards
+https://helios-sky.org/akhetaten
 https://helios-sky.org/ancient-calendars
 https://helios-sky.org/anexo
 https://helios-sky.org/antikythera
@@ -18,6 +19,7 @@ https://helios-sky.org/egyptian-events
 https://helios-sky.org/es/
 https://helios-sky.org/es/academic-ai
 https://helios-sky.org/es/academic-standards
+https://helios-sky.org/es/akhetaten
 https://helios-sky.org/es/ancient-calendars
 https://helios-sky.org/es/anexo
 https://helios-sky.org/es/antikythera

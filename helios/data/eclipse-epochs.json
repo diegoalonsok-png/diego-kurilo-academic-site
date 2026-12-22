@@ -10,17 +10,17 @@
   "sha256": {
     "data/historical-eclipses.json": "211b54455a54f225787677593071f7d1d7b23a07453deff4ddf8158de9ad5742",
     "data/lunar-benchmark.json": "11c4080752b1acb79c68b7cdd13d4ae84461befffb560802e4b1ab80be2a92ea",
-    "data/de441/manifest.json": "73747ee33007907e5d5e736430c1da52c7975404076e041a93b52084c0c55297",
+    "data/de441/manifest.json": "665281d8f0cd3b20ea6a76e87fca1c6cd795d33558040cf92c04e1cedd6706c2",
     "helios-de441.js": "6e44033f1b0273d834fe6bc2f3e19e087abcad8439d0f3c8528f4ce9b92cd1e9",
     "helios-eclipse.js": "d4e82b5007e73378384ad90e850cd486923a8435c60bbe32990be2c2a128508c",
     "helios-astrometry.js": "5baa3cf5bd76110433c42b8e26597a415f2174a91a84ee29464cf71ee5239b01",
     "vendor/astronomy.browser.min.js": "f41139a87941ea017ab902b954c9389fa27ea72083d7fab4971756d7769d14e6",
-    "data/de441/c-28.bin": "9a1c511264e9a763397153b0dccc2e92b0614456718e7cb19b67d3ccc2ef9c98",
-    "data/de441/c-27.bin": "b533d5c80daf2405ee235993b88f65db2f7e0bc8a4e47981de05596ad02b7bc2",
-    "data/de441/c-26.bin": "1535d09d90137840242b57aafa8d5cb26c9f3ce3bc934b2a7c67305b583fac55",
-    "data/de441/c-25.bin": "c1866ab97a44996d54254566f6fb148935782d47a5d40ac19a8a82f68aa29c64",
-    "data/de441/c-24.bin": "409329df5d835bb09c2f20e8783f4df3c7ed079e33d18b8db9715b64064bd2fb",
-    "data/de441/c-22.bin": "9a42c13888cd71adbe0d28aa466adafb5e03a04c3f75209ac54e42794f86ca6d"
+    "data/de441/c-28.bin": "efbb2d39704ee84848e8924dd3de6d5ad3ee2796dd9036095c9adc5d373544d2",
+    "data/de441/c-27.bin": "d16185decb9f5747d60208a4633fbf287ec94319c1038a5816c35cc6547692d9",
+    "data/de441/c-26.bin": "78c0fe3857f0eab88983b53300d469f71ccc67c7e2e520a7fe4d5b79ff72ec75",
+    "data/de441/c-25.bin": "099991bfe766fd1b7be1b802d8ba569dc4446827bcd912c56b16d9865adf76e0",
+    "data/de441/c-24.bin": "7ceede9e1b02ab435d92c7b7911497c266b9081164a9bb8854fa7116b00679b1",
+    "data/de441/c-22.bin": "68a06e039dd943d06953331f442eb73cae93ed3ce8b5a7283086006e59595c99"
   },
   "cases": [
     {
@@ -36,7 +36,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 109.76,
-          "delta_km": -2542.8
+          "delta_km": -2544.7
         },
         "Moon": {
           "arcsec": 1811.08,
@@ -44,23 +44,23 @@
         },
         "Mercury": {
           "arcsec": 360.83,
-          "delta_km": -31901.4
+          "delta_km": -31902.8
         },
         "Venus": {
           "arcsec": 73.42,
-          "delta_km": -4916.2
+          "delta_km": -4918.5
         },
         "Mars": {
           "arcsec": 282.75,
-          "delta_km": -27696.3
+          "delta_km": -27699.5
         },
         "Jupiter": {
           "arcsec": 186.16,
-          "delta_km": 887794.1
+          "delta_km": 887789.5
         },
         "Saturn": {
           "arcsec": 591.97,
-          "delta_km": -1474286
+          "delta_km": -1474247.6
         }
       }
     },
@@ -99,31 +99,31 @@
       "bodies": {
         "Sun": {
           "arcsec": 96.36,
-          "delta_km": 2248
+          "delta_km": 2252.4
         },
         "Moon": {
-          "arcsec": 1404.2,
+          "arcsec": 1404.19,
           "delta_km": -233.1
         },
         "Mercury": {
           "arcsec": 39.71,
-          "delta_km": -68411.9
+          "delta_km": -68407.4
         },
         "Venus": {
-          "arcsec": 710.54,
-          "delta_km": 47989.3
+          "arcsec": 710.53,
+          "delta_km": 47993.6
         },
         "Mars": {
           "arcsec": 66.59,
-          "delta_km": 32643.1
+          "delta_km": 32652.5
         },
         "Jupiter": {
           "arcsec": 152.07,
-          "delta_km": -911617
+          "delta_km": -911644.9
         },
         "Saturn": {
           "arcsec": 376.9,
-          "delta_km": -498303
+          "delta_km": -498309.4
         }
       }
     },
@@ -162,7 +162,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 111.62,
-          "delta_km": 3322.5
+          "delta_km": 3320.2
         },
         "Moon": {
           "arcsec": 1259.38,
@@ -170,23 +170,23 @@
         },
         "Mercury": {
           "arcsec": 96.67,
-          "delta_km": -75878.4
+          "delta_km": -75880.4
         },
         "Venus": {
           "arcsec": 37.46,
-          "delta_km": 13535.4
+          "delta_km": 13534.2
         },
         "Mars": {
           "arcsec": 352.16,
-          "delta_km": 68957.7
+          "delta_km": 68962.6
         },
         "Jupiter": {
           "arcsec": 140.38,
-          "delta_km": -942128.2
+          "delta_km": -942135.1
         },
         "Saturn": {
           "arcsec": 372.63,
-          "delta_km": -424419.1
+          "delta_km": -424383.4
         }
       }
     },
@@ -225,31 +225,31 @@
       "bodies": {
         "Sun": {
           "arcsec": 164.77,
-          "delta_km": -6136.6
+          "delta_km": -6131
         },
         "Moon": {
-          "arcsec": 1840.64,
+          "arcsec": 1840.63,
           "delta_km": -79.1
         },
         "Mercury": {
           "arcsec": 222.3,
-          "delta_km": 7855.5
+          "delta_km": 7860
         },
         "Venus": {
           "arcsec": 527.25,
-          "delta_km": -5856.8
+          "delta_km": -5853.9
         },
         "Mars": {
           "arcsec": 121.99,
-          "delta_km": -30698.7
+          "delta_km": -30696.6
         },
         "Jupiter": {
-          "arcsec": 244.4,
-          "delta_km": -666154.2
+          "arcsec": 244.39,
+          "delta_km": -666137.4
         },
         "Saturn": {
           "arcsec": 375.3,
-          "delta_km": -802572.9
+          "delta_km": -802541.4
         }
       }
     },
@@ -266,7 +266,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 61.88,
-          "delta_km": 3413.6
+          "delta_km": 3413.5
         },
         "Moon": {
           "arcsec": 1720.2,
@@ -274,23 +274,23 @@
         },
         "Mercury": {
           "arcsec": 138.73,
-          "delta_km": -28669.8
+          "delta_km": -28669.7
         },
         "Venus": {
-          "arcsec": 85.63,
-          "delta_km": 31393.7
+          "arcsec": 85.64,
+          "delta_km": 31390.2
         },
         "Mars": {
-          "arcsec": 44.89,
-          "delta_km": -14541.2
+          "arcsec": 44.9,
+          "delta_km": -14540.5
         },
         "Jupiter": {
           "arcsec": 198.35,
-          "delta_km": -761953
+          "delta_km": -761926.1
         },
         "Saturn": {
           "arcsec": 736.29,
-          "delta_km": -1664116.3
+          "delta_km": -1664134.4
         }
       }
     },
@@ -329,7 +329,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 26.7,
-          "delta_km": 675.8
+          "delta_km": 677.1
         },
         "Moon": {
           "arcsec": 1169.76,
@@ -337,23 +337,23 @@
         },
         "Mercury": {
           "arcsec": 103.9,
-          "delta_km": -44898.7
+          "delta_km": -44898.6
         },
         "Venus": {
           "arcsec": 39.59,
-          "delta_km": 20032.4
+          "delta_km": 20034.9
         },
         "Mars": {
           "arcsec": 102.7,
-          "delta_km": 23768.2
+          "delta_km": 23769
         },
         "Jupiter": {
           "arcsec": 313.19,
-          "delta_km": 688622.5
+          "delta_km": 688619.6
         },
         "Saturn": {
           "arcsec": 576.43,
-          "delta_km": -752609.5
+          "delta_km": -752633.2
         }
       }
     },
@@ -370,7 +370,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 58.66,
-          "delta_km": -1185.5
+          "delta_km": -1185
         },
         "Moon": {
           "arcsec": 1640.02,
@@ -378,23 +378,23 @@
         },
         "Mercury": {
           "arcsec": 193.04,
-          "delta_km": -25315.5
+          "delta_km": -25316.9
         },
         "Venus": {
-          "arcsec": 198.77,
-          "delta_km": 27300
+          "arcsec": 198.78,
+          "delta_km": 27301.1
         },
         "Mars": {
           "arcsec": 65.99,
-          "delta_km": 13901
+          "delta_km": 13898.6
         },
         "Jupiter": {
           "arcsec": 305.24,
-          "delta_km": 728834.6
+          "delta_km": 728815.4
         },
         "Saturn": {
           "arcsec": 1101.15,
-          "delta_km": -437271.2
+          "delta_km": -437265
         }
       }
     },
@@ -406,7 +406,7 @@
       "lon_east": 44.42,
       "ut": "-0522-07-16T20:32:24",
       "tt": "-0522-07-17T01:24:28",
-      "jd_tt": 1530594.5586631,
+      "jd_tt": 1530594.558663,
       "altitude_deg": 32.9,
       "delta_t_s": 17524.7,
       "u1_ut": "-0522-07-16T19:09:41",
@@ -433,31 +433,31 @@
       "bodies": {
         "Sun": {
           "arcsec": 137.89,
-          "delta_km": -4215.8
+          "delta_km": -4216.9
         },
         "Moon": {
-          "arcsec": 1100.25,
+          "arcsec": 1100.24,
           "delta_km": -107.5
         },
         "Mercury": {
           "arcsec": 189.89,
-          "delta_km": -4393.3
+          "delta_km": -4394.1
         },
         "Venus": {
-          "arcsec": 680.99,
-          "delta_km": 35705.8
+          "arcsec": 680.98,
+          "delta_km": 35704.1
         },
         "Mars": {
           "arcsec": 28.83,
-          "delta_km": 5686.2
+          "delta_km": 5684.8
         },
         "Jupiter": {
           "arcsec": 111.15,
-          "delta_km": 383758.8
+          "delta_km": 383731.4
         },
         "Saturn": {
           "arcsec": 666.24,
-          "delta_km": 1296324.4
+          "delta_km": 1296298.1
         }
       }
     },
@@ -469,11 +469,11 @@
       "lon_east": 44.42,
       "ut": "-0501-11-19T20:56:06",
       "tt": "-0501-11-20T01:42:53",
-      "jd_tt": 1538390.571443,
+      "jd_tt": 1538390.5714429,
       "altitude_deg": 76.5,
       "delta_t_s": 17206.2,
       "u1_ut": "-0501-11-19T20:03:26",
-      "u4_ut": "-0501-11-19T21:48:47",
+      "u4_ut": "-0501-11-19T21:48:48",
       "alt_u1_deg": 72.9,
       "alt_u4_deg": 71.6,
       "sigma_s": 431,
@@ -496,7 +496,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 18.5,
-          "delta_km": -4032.3
+          "delta_km": -4033.2
         },
         "Moon": {
           "arcsec": 1054.98,
@@ -504,23 +504,23 @@
         },
         "Mercury": {
           "arcsec": 46.3,
-          "delta_km": 86367.1
+          "delta_km": 86366.6
         },
         "Venus": {
           "arcsec": 49.4,
-          "delta_km": -22316.1
+          "delta_km": -22315.2
         },
         "Mars": {
-          "arcsec": 36.84,
-          "delta_km": -26328.5
+          "arcsec": 36.83,
+          "delta_km": -26334.9
         },
         "Jupiter": {
-          "arcsec": 358.39,
-          "delta_km": 411303.7
+          "arcsec": 358.4,
+          "delta_km": 411317.2
         },
         "Saturn": {
-          "arcsec": 731.45,
-          "delta_km": -679418.8
+          "arcsec": 731.44,
+          "delta_km": -679376.8
         }
       }
     },
@@ -559,7 +559,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 17.65,
-          "delta_km": -160.2
+          "delta_km": -157.1
         },
         "Moon": {
           "arcsec": 1295.11,
@@ -567,23 +567,23 @@
         },
         "Mercury": {
           "arcsec": 31.05,
-          "delta_km": 3239.7
+          "delta_km": 3244.6
         },
         "Venus": {
-          "arcsec": 211.86,
-          "delta_km": 22080.6
+          "arcsec": 211.85,
+          "delta_km": 22080.8
         },
         "Mars": {
           "arcsec": 100.73,
-          "delta_km": 6477.7
+          "delta_km": 6472.5
         },
         "Jupiter": {
           "arcsec": 215.62,
-          "delta_km": 533909.6
+          "delta_km": 533890.5
         },
         "Saturn": {
-          "arcsec": 349.38,
-          "delta_km": 1649341.5
+          "arcsec": 349.37,
+          "delta_km": 1649332
         }
       }
     },
@@ -600,7 +600,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 139.96,
-          "delta_km": -3872.8
+          "delta_km": -3877
         },
         "Moon": {
           "arcsec": 1170.27,
@@ -608,23 +608,23 @@
         },
         "Mercury": {
           "arcsec": 273.79,
-          "delta_km": 20658.9
+          "delta_km": 20655
         },
         "Venus": {
           "arcsec": 30.08,
-          "delta_km": -8003.4
+          "delta_km": -8009.2
         },
         "Mars": {
-          "arcsec": 24.9,
-          "delta_km": -4110.4
+          "arcsec": 24.91,
+          "delta_km": -4112
         },
         "Jupiter": {
           "arcsec": 162.33,
-          "delta_km": 532106.6
+          "delta_km": 532108.7
         },
         "Saturn": {
           "arcsec": 126,
-          "delta_km": 1497075.1
+          "delta_km": 1497044.7
         }
       }
     },
@@ -635,7 +635,7 @@
       "lon_east": 15.29,
       "ut": "-0412-08-27T20:54:48",
       "tt": "-0412-08-28T01:16:37",
-      "jd_tt": 1570814.5532094,
+      "jd_tt": 1570814.5532095,
       "altitude_deg": 32.4,
       "delta_t_s": 15709.2,
       "u1_ut": "-0412-08-27T19:13:33",
@@ -662,7 +662,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 135.78,
-          "delta_km": -4206.1
+          "delta_km": -4203.6
         },
         "Moon": {
           "arcsec": 1197.18,
@@ -670,23 +670,23 @@
         },
         "Mercury": {
           "arcsec": 202.78,
-          "delta_km": 30931.2
+          "delta_km": 30932.6
         },
         "Venus": {
-          "arcsec": 525,
-          "delta_km": 1780.7
+          "arcsec": 524.99,
+          "delta_km": 1783
         },
         "Mars": {
-          "arcsec": 492.44,
-          "delta_km": -25048.5
+          "arcsec": 492.42,
+          "delta_km": -25055.7
         },
         "Jupiter": {
           "arcsec": 22.54,
-          "delta_km": -578339.1
+          "delta_km": -578335.7
         },
         "Saturn": {
           "arcsec": 230.13,
-          "delta_km": -510615
+          "delta_km": -510568.5
         }
       }
     },
@@ -698,7 +698,7 @@
       "lon_east": 44.42,
       "ut": "-0382-12-23T05:02:18",
       "tt": "-0382-12-23T09:16:19",
-      "jd_tt": 1581888.886329,
+      "jd_tt": 1581888.8863291,
       "altitude_deg": -10.2,
       "delta_t_s": 15241.2,
       "u1_ut": "-0382-12-23T04:13:05",
@@ -725,7 +725,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 59.04,
-          "delta_km": -3568.4
+          "delta_km": -3566.5
         },
         "Moon": {
           "arcsec": 1289.22,
@@ -733,23 +733,23 @@
         },
         "Mercury": {
           "arcsec": 22.85,
-          "delta_km": 34778.4
+          "delta_km": 34782.1
         },
         "Venus": {
           "arcsec": 105.89,
-          "delta_km": 13128.6
+          "delta_km": 13126.1
         },
         "Mars": {
-          "arcsec": 63.59,
-          "delta_km": 37744
+          "arcsec": 63.6,
+          "delta_km": 37744.5
         },
         "Jupiter": {
           "arcsec": 101.61,
-          "delta_km": 522721
+          "delta_km": 522718.9
         },
         "Saturn": {
           "arcsec": 214.55,
-          "delta_km": -429376.2
+          "delta_km": -429327
         }
       }
     },
@@ -761,7 +761,7 @@
       "lon_east": 44.42,
       "ut": "-0381-06-18T18:10:10",
       "tt": "-0381-06-18T22:24:04",
-      "jd_tt": 1582066.4333815,
+      "jd_tt": 1582066.4333816,
       "altitude_deg": 21,
       "delta_t_s": 15233.9,
       "u1_ut": "-0381-06-18T16:50:36",
@@ -788,7 +788,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 86.21,
-          "delta_km": -2273.5
+          "delta_km": -2278.4
         },
         "Moon": {
           "arcsec": 970.95,
@@ -796,23 +796,23 @@
         },
         "Mercury": {
           "arcsec": 308.64,
-          "delta_km": -25741.6
+          "delta_km": -25745.2
         },
         "Venus": {
           "arcsec": 195.19,
-          "delta_km": 23160
+          "delta_km": 23157.7
         },
         "Mars": {
           "arcsec": 42.23,
-          "delta_km": 2735.2
+          "delta_km": 2730.8
         },
         "Jupiter": {
-          "arcsec": 14.04,
-          "delta_km": 498350.4
+          "arcsec": 14.05,
+          "delta_km": 498339.6
         },
         "Saturn": {
           "arcsec": 204.82,
-          "delta_km": -311102.4
+          "delta_km": -311090.3
         }
       }
     },
@@ -824,7 +824,7 @@
       "lon_east": 44.42,
       "ut": "-0381-12-12T20:03:02",
       "tt": "-0381-12-13T00:16:48",
-      "jd_tt": 1582243.5116684,
+      "jd_tt": 1582243.5116683,
       "altitude_deg": 73.8,
       "delta_t_s": 15226.5,
       "u1_ut": "-0381-12-12T18:20:13",
@@ -851,7 +851,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 42.52,
-          "delta_km": -4472.9
+          "delta_km": -4471.6
         },
         "Moon": {
           "arcsec": 1378.57,
@@ -859,23 +859,23 @@
         },
         "Mercury": {
           "arcsec": 33.79,
-          "delta_km": 39363.2
+          "delta_km": 39366
         },
         "Venus": {
           "arcsec": 20.66,
-          "delta_km": -14499.2
+          "delta_km": -14495.8
         },
         "Mars": {
           "arcsec": 39.2,
-          "delta_km": -41316.8
+          "delta_km": -41314.8
         },
         "Jupiter": {
           "arcsec": 20.58,
-          "delta_km": 405093.3
+          "delta_km": 405077.6
         },
         "Saturn": {
           "arcsec": 282.81,
-          "delta_km": -58246.4
+          "delta_km": -58229.3
         }
       }
     },
@@ -886,7 +886,7 @@
       "lon_east": 43.45,
       "ut": "-0330-09-20T18:23:56",
       "tt": "-0330-09-20T22:25:21",
-      "jd_tt": 1600788.4342745,
+      "jd_tt": 1600788.4342746,
       "altitude_deg": 35.7,
       "delta_t_s": 14485.2,
       "u1_ut": "-0330-09-20T16:45:16",
@@ -913,31 +913,31 @@
       "bodies": {
         "Sun": {
           "arcsec": 107.84,
-          "delta_km": -3665.9
+          "delta_km": -3667
         },
         "Moon": {
-          "arcsec": 1315.67,
-          "delta_km": 28.6
+          "arcsec": 1315.66,
+          "delta_km": 28.7
         },
         "Mercury": {
           "arcsec": 80.9,
-          "delta_km": -10892.8
+          "delta_km": -10894.5
         },
         "Venus": {
-          "arcsec": 35.7,
-          "delta_km": -23674.9
+          "arcsec": 35.71,
+          "delta_km": -23672.9
         },
         "Mars": {
           "arcsec": 26.93,
-          "delta_km": -25410.9
+          "delta_km": -25405.5
         },
         "Jupiter": {
           "arcsec": 93.95,
-          "delta_km": -401821.7
+          "delta_km": -401834.7
         },
         "Saturn": {
           "arcsec": 334.49,
-          "delta_km": -789399.8
+          "delta_km": -789411.1
         }
       }
     },
@@ -953,8 +953,8 @@
       "delta_t_s": 14193.7,
       "bodies": {
         "Sun": {
-          "arcsec": 129.1,
-          "delta_km": -3683.9
+          "arcsec": 129.09,
+          "delta_km": -3676.4
         },
         "Moon": {
           "arcsec": 1274.14,
@@ -962,23 +962,23 @@
         },
         "Mercury": {
           "arcsec": 89.18,
-          "delta_km": 25700.7
+          "delta_km": 25709
         },
         "Venus": {
           "arcsec": 53.67,
-          "delta_km": -12438.6
+          "delta_km": -12431.4
         },
         "Mars": {
           "arcsec": 93.08,
-          "delta_km": -19997.4
+          "delta_km": -19994
         },
         "Jupiter": {
           "arcsec": 100.17,
-          "delta_km": 381725.7
+          "delta_km": 381751.8
         },
         "Saturn": {
           "arcsec": 435.08,
-          "delta_km": 926561.7
+          "delta_km": 926508.1
         }
       }
     },
@@ -995,7 +995,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 68.06,
-          "delta_km": 2326.6
+          "delta_km": 2321.2
         },
         "Moon": {
           "arcsec": 1073.4,
@@ -1003,23 +1003,23 @@
         },
         "Mercury": {
           "arcsec": 27.86,
-          "delta_km": -12302.3
+          "delta_km": -12306
         },
         "Venus": {
           "arcsec": 165.5,
-          "delta_km": -7476.6
+          "delta_km": -7479.1
         },
         "Mars": {
           "arcsec": 121.25,
-          "delta_km": 18357.7
+          "delta_km": 18354.9
         },
         "Jupiter": {
           "arcsec": 147.38,
-          "delta_km": 151626.4
+          "delta_km": 151659.5
         },
         "Saturn": {
           "arcsec": 302.08,
-          "delta_km": 369642.2
+          "delta_km": 369680.2
         }
       }
     },
@@ -1036,7 +1036,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 68.05,
-          "delta_km": 2326.5
+          "delta_km": 2321.1
         },
         "Moon": {
           "arcsec": 1073.09,
@@ -1044,23 +1044,23 @@
         },
         "Mercury": {
           "arcsec": 27.9,
-          "delta_km": -12332.2
+          "delta_km": -12335.9
         },
         "Venus": {
           "arcsec": 165.44,
-          "delta_km": -7473.6
+          "delta_km": -7476.2
         },
         "Mars": {
           "arcsec": 121.24,
-          "delta_km": 18354.5
+          "delta_km": 18351.7
         },
         "Jupiter": {
-          "arcsec": 147.39,
-          "delta_km": 151604.5
+          "arcsec": 147.38,
+          "delta_km": 151637.6
         },
         "Saturn": {
           "arcsec": 302.08,
-          "delta_km": 369636.3
+          "delta_km": 369674.3
         }
       }
     },
@@ -1071,7 +1071,7 @@
       "lon_east": 22.6,
       "ut": "-0167-06-21T18:38:26",
       "tt": "-0167-06-21T22:04:59",
-      "jd_tt": 1660233.4201247,
+      "jd_tt": 1660233.4201245,
       "altitude_deg": 6,
       "delta_t_s": 12393.2,
       "u1_ut": "-0167-06-21T16:47:40",
@@ -1097,8 +1097,8 @@
       },
       "bodies": {
         "Sun": {
-          "arcsec": 76.1,
-          "delta_km": -3372.5
+          "arcsec": 76.09,
+          "delta_km": -3373.9
         },
         "Moon": {
           "arcsec": 816.12,
@@ -1106,23 +1106,23 @@
         },
         "Mercury": {
           "arcsec": 64.53,
-          "delta_km": -21182.5
+          "delta_km": -21183.2
         },
         "Venus": {
-          "arcsec": 346.38,
-          "delta_km": 19251
+          "arcsec": 346.37,
+          "delta_km": 19247.6
         },
         "Mars": {
-          "arcsec": 23.24,
-          "delta_km": 15802.6
+          "arcsec": 23.25,
+          "delta_km": 15804.6
         },
         "Jupiter": {
-          "arcsec": 93.97,
-          "delta_km": 464848.6
+          "arcsec": 93.96,
+          "delta_km": 464845.7
         },
         "Saturn": {
-          "arcsec": 436.11,
-          "delta_km": 621540.8
+          "arcsec": 436.12,
+          "delta_km": 621491.7
         }
       }
     },
@@ -1139,7 +1139,7 @@
       "bodies": {
         "Sun": {
           "arcsec": 14.98,
-          "delta_km": -2887
+          "delta_km": -2888.5
         },
         "Moon": {
           "arcsec": 1016.74,
@@ -1147,23 +1147,23 @@
         },
         "Mercury": {
           "arcsec": 57.93,
-          "delta_km": 40460.7
+          "delta_km": 40459.6
         },
         "Venus": {
           "arcsec": 73.56,
-          "delta_km": -9831.6
+          "delta_km": -9832.6
         },
         "Mars": {
           "arcsec": 48.98,
-          "delta_km": 24446.8
+          "delta_km": 24443.5
         },
         "Jupiter": {
           "arcsec": 82.08,
-          "delta_km": -589542.1
+          "delta_km": -589515.2
         },
         "Saturn": {
-          "arcsec": 140.11,
-          "delta_km": 873635.8
+          "arcsec": 140.12,
+          "delta_km": 873584.2
         }
       }
     },
@@ -1180,31 +1180,31 @@
       "bodies": {
         "Sun": {
           "arcsec": 14.97,
-          "delta_km": -2887.1
+          "delta_km": -2888.6
         },
         "Moon": {
-          "arcsec": 1017.03,
+          "arcsec": 1017.02,
           "delta_km": -112.3
         },
         "Mercury": {
           "arcsec": 57.92,
-          "delta_km": 40493.7
+          "delta_km": 40492.6
         },
         "Venus": {
           "arcsec": 73.55,
-          "delta_km": -9831.9
+          "delta_km": -9833
         },
         "Mars": {
           "arcsec": 48.98,
-          "delta_km": 24456.2
+          "delta_km": 24452.8
         },
         "Jupiter": {
           "arcsec": 82.08,
-          "delta_km": -589540
+          "delta_km": -589513.1
         },
         "Saturn": {
-          "arcsec": 140.11,
-          "delta_km": 873625.8
+          "arcsec": 140.12,
+          "delta_km": 873574.2
         }
       }
     }
