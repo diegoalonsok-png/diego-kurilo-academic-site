@@ -4,7 +4,9 @@ Reads the official DE441 SPK files (JPL SSD), evaluates barycentric positions (I
 and refits each body with Chebyshev polynomials over equal sub-intervals of one Julian century
 (36 525 d). One binary file per century: helios/data/de441/c<k>.bin, k = −51 … 10, where century
 k covers JD(TDB) 2451545 + 36525·k … +36525. Coefficients are little-endian float32, ordered
-body → segment → axis (x, y, z) → coefficient. The manifest lists the layout and the fit error
+body → segment → axis (x, y, z) → coefficient. A float32 rounds a coordinate of 1 AU by up to
+9 km, so the rounding remainders of the first LOW coefficients of every axis follow at the end of
+the file, in the same order, as a second float32 (double-single). The manifest lists the layout and the fit error
 measured against DE441 at points between the fitting nodes.
 
 Bodies: SSB-centred Sun (10), Earth–Moon barycentre (3), Mercury (1), Venus (2), Mars (4),
@@ -23,6 +25,7 @@ FILES = ['de441.bsp']
 J2000, CENT = 2451545.0, 36525.0
 EMRAT = 81.30056907419062  # Earth/Moon mass ratio of DE440/DE441 (Park et al. 2021)
 # name, (center, target) pairs, segments per century, coefficients per axis
+LOW = 3  # leading coefficients per axis stored with a second float32
 BODIES = [
     ('sun',     [(0, 10)],          285, 9),
     ('emb',     [(0, 3)],           571, 13),
@@ -71,7 +74,7 @@ def pos(kernels, pairs, jd):
 
 def fit_century(kernels, k):
     t0 = J2000 + CENT * k
-    blobs, errs = [], {}
+    blobs, lows, errs = [], [], {}
     for name, pairs, nseg, ncoef in BODIES:
         L = CENT / nseg
         # Chebyshev–Gauss nodes on [-1, 1], 2·ncoef samples per segment
@@ -83,15 +86,18 @@ def fit_century(kernels, k):
         V = C.chebvander(u, ncoef - 1)                     # m × ncoef
         pinv = np.linalg.pinv(V)                            # ncoef × m
         coef = np.einsum('cm,anm->nac', pinv, P)            # nseg × 3 × ncoef
-        blobs.append(coef.astype('<f4').ravel())
+        hi = coef.astype('<f4')
+        lo = (coef[:, :, :LOW] - hi[:, :, :LOW].astype(float)).astype('<f4')
+        blobs.append(hi.ravel()); lows.append(lo.ravel())
+        stored = hi.astype(float); stored[:, :, :LOW] += lo
         # independent check at midpoints between nodes, in kilometres and in arcseconds at 1 AU
         uc = np.cos(np.pi * np.arange(1, m) / m)
         jdc = (starts[:, None] + (uc[None, :] + 1) * L / 2).ravel()
         Pc = pos(kernels, pairs, jdc).reshape(3, nseg, m - 1)
         Vc = C.chebvander(uc, ncoef - 1)
-        Pf = np.einsum('mc,nac->anm', Vc, coef.astype('<f4').astype(float))
+        Pf = np.einsum('mc,nac->anm', Vc, stored)
         errs[name] = float(np.abs(Pf - Pc).max())
-    data = np.concatenate(blobs).tobytes()
+    data = np.concatenate(blobs + lows).tobytes()
     return data, errs
 
 def main():
@@ -100,7 +106,7 @@ def main():
     manifest = {
         'source': 'JPL DE441 (Park, Folkner, Williams & Boggs 2021, AJ 161, 105), files ' + ', '.join(FILES),
         'frame': 'ICRF, barycentric (Moon geocentric), km', 'time': 'TDB, JD',
-        'century_origin_jd': J2000, 'century_days': CENT, 'emrat': EMRAT,
+        'century_origin_jd': J2000, 'century_days': CENT, 'emrat': EMRAT, 'low_order_remainders': LOW,
         'layout': [{'name': n, 'segments': s, 'coefficients': c} for n, _, s, c in BODIES],
         'files': {}, 'max_fit_error_km': {}}
     for k in range(-51, 11):
