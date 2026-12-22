@@ -141,7 +141,7 @@
 <button id="t-import">Use Egyptian wheel date</button>
 <label>Local mean solar time<output id="t-clock" for="t-time"></output><input type="range" id="t-time" aria-label="Local mean solar time" min="0" max="1439" value="510"></label>
 <label>Camera bearing<output id="t-angle" for="t-turn"></output><input type="range" min="0" max="359" value="135" id="t-turn" aria-label="Camera bearing"></label>
-<label>Camera elevation<output id="t-elevation" for="t-tilt"></output><input type="range" min="0" max="90" value="27" id="t-tilt"></label>
+<label>Camera elevation<output id="t-elevation" for="t-tilt"></output><input type="range" min="0" max="90" value="27" aria-label="View tilt" id="t-tilt"></label>
 <div id="temple-warning" role="alert"></div>
 <div class="actions"><a id="t-sky">Open historical sky</a><button id="t-png">PNG</button><a id="t-link">Link to view</a></div></div></div>
 <details><summary>Dimensions, assumptions and model sources</summary>
@@ -218,7 +218,7 @@
 <div class="pair">
 <article><h3>Twelve or thirteen months</h3>
 <p>The first crescent visible after sunset marked the beginning of a 29- or 30-day month. Adding a month in seven years out of nineteen kept the calendar in step with the seasons. Try years 3, 17 and 19.</p>
-<label>Cycle year <output id="banum"></output><input type="range" min="1" max="19" value="3" id="ba"></label>
+<label>Cycle year <output id="banum"></output><input type="range" min="1" max="19" value="3" aria-label="Year of the 19-year cycle" id="ba"></label>
 <div id="sequence"></div><p id="bastats"></p></article>
 <article><h3>235 lunations</h3>
 <p id="baerror"></p>

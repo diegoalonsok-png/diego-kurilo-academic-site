@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Academic review of the whole site
+
+- Errata. The historical sky page stated that stellar proper motion was not included, although the method applies it; its description gave a range to +3000, while the page accepts years to 2500. The eclipse calculator placed the start of the ΔT extrapolation at 500 BCE instead of 720 BCE. The observatories page described its approximate coordinates as published and exact. The teaching page has twelve exercises, not ten.
+- The modern test cases of the eclipse calculator were recomputed with the new ΔT. For Dallas (8 April 2024) the second and third contacts differ from NASA by 3 s and 1 s; the earlier differences of 8 s and 7 s came from the 2006 polynomial, which overstated ΔT by 5 s in 2024.
+- Wording revised throughout to a neutral academic register. Labels added to two controls; a wide table on the stellar chronology page now scrolls on phones.
+
 ## 2026-12-22 · ΔT of Morrison and others (2021) and the books on Akhenaten
 
 - HELIOS now uses Table S15.2020 of Morrison, Stephenson, Hohenkerk and Zawilski (2021), the revision of Stephenson, Morrison and Hohenkerk (2016), in every page (`helios-deltat.js`). It replaces the polynomials of Espenak and Meeus (2006). Agreement with Skyfield 1.55 is better than 0.001 s from −3000 to 1972. The joins outside the published interval are stated in the file and in the methodology.
