@@ -16,5 +16,5 @@ const J=C.jdnFromJulian(-1345,1,1),D=[...Array(365)].map((_,i)=>Math.abs(M.sunDe
 // Measure of the second proclamation, in cubits and km
 near((6*20000+179)*.5236/1000,62.9,.05,'iteru of 20,000');near((6*4000+179)*.5236/1000,12.7,.05,'iteru of 4,000');
 // Both editions: same texts, plates present
-for(const f of ['akhetaten.html','es/akhetaten.html']){const s=fs.readFileSync(`${__dirname}/../${f}`,'utf8');assert.equal(s.match(/class="ak-t"/g).length,31,f);assert.equal(s.match(/class="ak-h"/g).length,17,f);assert.ok(s.match(/<i style="width:/g).length>250,f);for(const i of s.matchAll(/assets\/amarna\/[a-z0-9-]+\.webp/g))assert.ok(fs.existsSync(`${__dirname}/../${i[0]}`),i[0])}
+for(const f of ['akhetaten.html','es/akhetaten.html']){const s=fs.readFileSync(`${__dirname}/../${f}`,'utf8');assert.equal(s.match(/class="ak-t"/g).length,44,f);const v=[...s.matchAll(/<li value="(\d+)">/g)].map(x=>+x[1]);assert.deepEqual(v,[...Array(103)].map((_,i)=>i+1),f+' hymn verses');assert.equal(s.match(/class="ak-c"/g).length,13,f);assert.equal(s.match(/class="ak-h"/g).length,17,f);assert.ok(s.match(/<i style="width:/g).length>250,f);for(const i of s.matchAll(/assets\/amarna\/[a-z0-9-]+\.webp/g))assert.ok(fs.existsSync(`${__dirname}/../${i[0]}`),i[0])}
 console.log('amarna: ok');
