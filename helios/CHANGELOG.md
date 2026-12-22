@@ -3,6 +3,7 @@
 ## 2026-12-22 · Akhetaten: temples of the Aten and boundary stelae
 
 - New bilingual module on the city of Akhenaten. An interactive eastern horizon compares the axes of the two Aten temples (Shaltout, Belmonte and Fekri 2007) with sunrise on any day, solstices, equinoxes and Sirius; Thuban is shown to be circumpolar. IV Peret 13, the date of the stelae, is converted for the absolute years proposed.
+- The hieroglyphic text of the second proclamation accompanies each passage (facsimile of stela S, Davies 1908, pls. XXVII–XXVIII), with the complete facsimiles of stelae S and K and the closing lines of A and B. Critical apparatus, formal model and error budget.
 - The second proclamation (year 6) with the renewal of year 8 is given complete, with transliteration, and the first proclamation (year 5) and the oath of stelae A and B after Davies and Griffith (1908). Working versions, not a critical edition. Two slips in the online transcription were corrected after Davies.
 - The compact DE441 files were rebuilt with the rounding remainders. The largest separation from JPL Horizons falls from 0.022″ to 0.012″.
 
