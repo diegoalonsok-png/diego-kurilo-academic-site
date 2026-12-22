@@ -30,7 +30,7 @@ library only.
 * `lunar.py` computes true new moons with Meeus, *Astronomical Algorithms* (1998), ch. 49, corrected by
   a cubic in time fitted to 960 conjunctions computed with JPL DE441 from −3000 to +3000 (residuals:
   rms 1.8 min, largest 6.4 min; `tests/lunar-de441.json`), and converts them to Universal Time with the
-  ΔT of Espenak and Meeus (2006); σ(ΔT) = 0.8 t² s is reported with each result. The lunar day is
+  ΔT of Morrison and others (2021), Table S15.2020; σ(ΔT) = 0.8 t² s is reported with each result. The lunar day is
   counted from the civil day of conjunction at a given longitude; Parker's psḏntyw (first morning of
   invisibility of the old crescent) falls on that day or the day before, which is not modelled. The
   25-year cycle of Papyrus Carlsberg 9 (309 months = 9125 days) is evaluated against true new moons.

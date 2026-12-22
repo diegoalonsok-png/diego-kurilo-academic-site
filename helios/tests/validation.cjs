@@ -66,7 +66,7 @@ test('Historical eclipse uses dynamical time and proleptic Gregorian date',()=>{
   assert.equal(e.kind,'total');
   assert.equal(e.gregorianTT.slice(0,22),'-000584-05-22T18:43:55');
   assert.equal(Math.round(e.differenceSeconds),-2695);
-  assert.equal(Math.round(e.deltaT),18468);
+  assert.equal(Math.round(e.deltaT),18213);
   assert.equal(Math.floor(e.jdTT+.5),1507900);
 });
 test('Published comparison tables agree with both manifests',async()=>{

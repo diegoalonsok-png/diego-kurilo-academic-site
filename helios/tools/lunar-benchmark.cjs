@@ -3,7 +3,7 @@ const fs=require('node:fs'), path=require('node:path'), assert=require('node:ass
 const A=require('../vendor/astronomy.browser.min.js');
 const {jdFromCalendar}=require('../helios-astrometry.js');
 const archive=require('../data/historical-eclipses.json');
-A.SetDeltaTFunction(A.DeltaT_EspenakMeeus);
+require('../helios-deltat.js').install(A);
 // NASA/GSFC Five Millennium Catalog of Lunar Eclipses, greatest eclipse (TD).
 const records=[
  ['babylon-721','03072','-0799--0700',-720,3,20,'00:20:20',1.5227],
@@ -25,7 +25,7 @@ const cases=records.map(([id,number,century,y,m,d,td,umag])=>{
  helios:{tt:clock,umag:+peak.umag.toFixed(4)},helios_minus_nasa_s:delta};
 });
 assert.equal(cases.length,archive.cases.filter(c=>c.de441.nominal.umag!=null).length);
-const data={source:'NASA/GSFC Five Millennium Catalog of Lunar Eclipses, transcribed 2026-12-20',input:'historical-eclipses.json',method:'Julian calendar, astronomical years. Global greatest eclipse. HELIOS DE441 nominal UT to TT via Astronomy Engine Espenak-Meeus. NASA TD compared as TT. Nearest second. umag = umbral magnitude. No fitted offsets.',cases};
+const data={source:'NASA/GSFC Five Millennium Catalog of Lunar Eclipses, transcribed 2026-12-20',input:'historical-eclipses.json',method:'Julian calendar, astronomical years. Global greatest eclipse. HELIOS DE441 maximum in TT, independent of the ΔT model (archived UT converted back with helios-deltat.js). NASA TD compared as TT. Nearest second. umag = umbral magnitude. No fitted offsets.',cases};
 function check(file,content){
  const p=path.join(__dirname,'..',file);
  if(process.argv.includes('--write'))fs.writeFileSync(p,content);

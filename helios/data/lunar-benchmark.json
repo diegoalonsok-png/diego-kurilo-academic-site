@@ -1,7 +1,7 @@
 {
   "source": "NASA/GSFC Five Millennium Catalog of Lunar Eclipses, transcribed 2026-12-20",
   "input": "historical-eclipses.json",
-  "method": "Julian calendar, astronomical years. Global greatest eclipse. HELIOS DE441 nominal UT to TT via Astronomy Engine Espenak-Meeus. NASA TD compared as TT. Nearest second. umag = umbral magnitude. No fitted offsets.",
+  "method": "Julian calendar, astronomical years. Global greatest eclipse. HELIOS DE441 maximum in TT, independent of the ΔT model (archived UT converted back with helios-deltat.js). NASA TD compared as TT. Nearest second. umag = umbral magnitude. No fitted offsets.",
   "cases": [
     {
       "id": "babylon-721",

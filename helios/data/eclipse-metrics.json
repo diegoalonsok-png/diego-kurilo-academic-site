@@ -1,195 +1,226 @@
 {
  "source": "historical-eclipses.json",
- "alternative": "Stephenson, Morrison & Hohenkerk 2016, Table S15, first interval only, evaluated at nominal JD(UT)",
+ "alternative": "Espenak and Meeus 2006 ΔT polynomials, all else equal",
  "rows": [
   {
    "id": "babylon-721",
-   "deltaT_s": 20622.7,
+   "deltaT_s": 20367.8,
    "sigma_s": 516.1,
+   "extrapolated": false,
    "engineMag": null,
    "engineObsc": null,
-   "de441Mag": 1.523605529956749,
+   "de441Mag": 1.5236055182696244,
    "de441Obsc": null,
    "alternative": {
-    "deltaT_s": 20546.913527964374,
-    "mag": 1.523605529988467,
+    "deltaT_s": 20622.628586366773,
+    "kind": "total",
+    "mag": 1.5236055185035007,
     "obsc": null,
-    "maximumUT_JD": 1458156.2774768223
+    "maximumUT_JD": 1458156.2766004787
    }
   },
   {
    "id": "bur-saggile-763",
-   "deltaT_s": 21307.1,
+   "deltaT_s": 21051.5,
    "sigma_s": 533.3,
-   "engineMag": 1.0068775262878122,
-   "engineObsc": 1,
-   "de441Mag": 0.9849791331140885,
-   "de441Obsc": 0.9891004253342738,
-   "alternative": null
+   "extrapolated": true,
+   "engineMag": 0.9969145023974483,
+   "engineObsc": 0.9988068737681458,
+   "de441Mag": 0.9791421118067574,
+   "de441Obsc": 0.9831565477437268,
+   "alternative": {
+    "deltaT_s": 21307.061114162207,
+    "kind": "partial",
+    "mag": 0.9849787185725226,
+    "obsc": 0.9891000218661689,
+    "maximumUT_JD": 1442902.8251164153
+   }
   },
   {
    "id": "archilochus-648",
-   "deltaT_s": 19452.3,
+   "deltaT_s": 19201.2,
    "sigma_s": 486.9,
-   "engineMag": 0.8728801910410305,
-   "engineObsc": 0.853771479247889,
-   "de441Mag": 0.9962965852101264,
-   "de441Obsc": 0.9985597052500584,
+   "extrapolated": false,
+   "engineMag": 0.8814038602419824,
+   "engineObsc": 0.8646504124551978,
+   "de441Mag": 1.0070481873005943,
+   "de441Obsc": 1,
    "alternative": {
-    "deltaT_s": 19209.19804585505,
-    "mag": 1.0067041049777388,
-    "obsc": 1,
-    "maximumUT_JD": 1484836.843150912
+    "deltaT_s": 19452.291944995522,
+    "kind": "partial",
+    "mag": 0.996295848807864,
+    "obsc": 0.9985592881522556,
+    "maximumUT_JD": 1484836.839376137
    }
   },
   {
    "id": "thales-585",
-   "deltaT_s": 18468.2,
+   "deltaT_s": 18213.2,
    "sigma_s": 462.3,
-   "engineMag": 0.9898153164065027,
-   "engineObsc": 0.9938572023569887,
-   "de441Mag": 0.9636082103323899,
-   "de441Obsc": 0.9664020619448556,
+   "extrapolated": false,
+   "engineMag": 0.9985340998216734,
+   "engineObsc": 0.9996284549592904,
+   "de441Mag": 0.9535093447012167,
+   "de441Obsc": 0.954496796386555,
    "alternative": {
-    "deltaT_s": 18128.3460873087,
-    "mag": 0.9501302960197213,
-    "obsc": 0.9504350027442132,
-    "maximumUT_JD": 1507900.1679681088
+    "deltaT_s": 18468.144677951932,
+    "kind": "partial",
+    "mag": 0.9636085370353743,
+    "obsc": 0.9664024427359933,
+    "maximumUT_JD": 1507900.1640856382
    }
   },
   {
    "id": "thucydides-431",
-   "deltaT_s": 15997.9,
+   "deltaT_s": 15897.3,
    "sigma_s": 405,
-   "engineMag": 0.6971303657388128,
-   "engineObsc": 0.6169119639265493,
-   "de441Mag": 0.8744753924325855,
-   "de441Obsc": 0.8349269151790519,
+   "extrapolated": false,
+   "engineMag": 0.7014474562034076,
+   "engineObsc": 0.622099334382105,
+   "de441Mag": 0.8780905696192665,
+   "de441Obsc": 0.8394134814054226,
    "alternative": {
-    "deltaT_s": 15751.903797412298,
-    "mag": 0.8832634505831464,
-    "obsc": 0.8458331805246319,
-    "maximumUT_JD": 1564215.167664927
+    "deltaT_s": 15997.823657467961,
+    "kind": "partial",
+    "mag": 0.8744744565584867,
+    "obsc": 0.83492575655341,
+    "maximumUT_JD": 1564215.1648777782
    }
   },
   {
    "id": "nicias-413",
-   "deltaT_s": 15709.3,
+   "deltaT_s": 15636.1,
    "sigma_s": 398.5,
+   "extrapolated": false,
    "engineMag": null,
    "engineObsc": null,
-   "de441Mag": 1.0807770776273722,
+   "de441Mag": 1.0807776392609039,
    "de441Obsc": null,
    "alternative": {
-    "deltaT_s": 15495.457459336112,
-    "mag": 1.0807770779445565,
+    "deltaT_s": 15709.223472699523,
+    "kind": "total",
+    "mag": 1.0807776392644266,
     "obsc": null,
-    "maximumUT_JD": 1570814.3738638675
+    "maximumUT_JD": 1570814.3713897425
    }
   },
   {
    "id": "gaugamela-331",
-   "deltaT_s": 14485.2,
+   "deltaT_s": 14480.4,
    "sigma_s": 369.8,
+   "extrapolated": false,
    "engineMag": null,
    "engineObsc": null,
-   "de441Mag": 1.2100029190403252,
+   "de441Mag": 1.210002529576567,
    "de441Obsc": null,
    "alternative": {
-    "deltaT_s": 14382.089932666826,
-    "mag": 1.2100029191670723,
+    "deltaT_s": 14485.183863714337,
+    "kind": "total",
+    "mag": 1.2100025296724315,
     "obsc": null,
-    "maximumUT_JD": 1600788.267815048
+    "maximumUT_JD": 1600788.266621952
    }
   },
   {
    "id": "agathocles-310",
-   "deltaT_s": 14193.7,
+   "deltaT_s": 14194.5,
    "sigma_s": 362.6,
-   "engineMag": 1.0016527923065428,
+   "extrapolated": false,
+   "engineMag": 1.001673308258375,
    "engineObsc": 1,
-   "de441Mag": 1.0024200511938086,
-   "de441Obsc": 1,
+   "de441Mag": 1.0024369393661472,
+   "de441Obsc": 1.0000000000000002,
    "alternative": {
-    "deltaT_s": 14111.17108524763,
-    "mag": 1.000662032979141,
-    "obsc": 1,
-    "maximumUT_JD": 1608421.7763051945
+    "deltaT_s": 14193.71510669589,
+    "kind": "total",
+    "mag": 1.0024201733323843,
+    "obsc": 0.9999999999999998,
+    "maximumUT_JD": 1608421.7751724178
    }
   },
   {
    "id": "pydna-168",
-   "deltaT_s": 12393.2,
+   "deltaT_s": 12354.5,
    "sigma_s": 315.9,
+   "extrapolated": false,
    "engineMag": null,
    "engineObsc": null,
-   "de441Mag": 1.2513179080705157,
+   "de441Mag": 1.2513158381970761,
    "de441Obsc": null,
    "alternative": {
-    "deltaT_s": 12389.516897293637,
-    "mag": 1.2513179079705854,
+    "deltaT_s": 12393.164050206542,
+    "kind": "total",
+    "mag": 1.251315837880953,
     "obsc": null,
-    "maximumUT_JD": 1660233.2767274634
+    "maximumUT_JD": 1660233.276685161
    }
   },
   {
    "id": "hipparchus-129",
-   "deltaT_s": 11939.9,
+   "deltaT_s": 11876.8,
    "sigma_s": 303.6,
-   "engineMag": 0.9589430803312201,
-   "engineObsc": 0.9504174067897673,
-   "de441Mag": 0.9992400136207377,
-   "de441Obsc": 0.9996257492664073,
+   "extrapolated": false,
+   "engineMag": 0.960180183373799,
+   "engineObsc": 0.9519749496605564,
+   "de441Mag": 0.9975941724908258,
+   "de441Obsc": 0.9981635124248188,
    "alternative": {
-    "deltaT_s": 11942.717088010417,
-    "mag": 0.9993133287917859,
-    "obsc": 0.999676275017482,
-    "maximumUT_JD": 1674630.0760224897
+    "deltaT_s": 11939.894410595298,
+    "kind": "partial",
+    "mag": 0.9992396684366407,
+    "obsc": 0.9996255069035774,
+    "maximumUT_JD": 1674630.0760632984
    }
   },
   {
    "id": "hipparchus-129-alex",
-   "deltaT_s": 11939.9,
+   "deltaT_s": 11876.8,
    "sigma_s": 303.6,
-   "engineMag": 0.8523309879581396,
-   "engineObsc": 0.8151256058573391,
-   "de441Mag": 0.7882105470704218,
-   "de441Obsc": 0.7342514128455403,
+   "extrapolated": false,
+   "engineMag": 0.8505211376874249,
+   "engineObsc": 0.8128212997576657,
+   "de441Mag": 0.7861052635640264,
+   "de441Obsc": 0.7316080912294262,
    "alternative": {
-    "deltaT_s": 11942.716788034482,
-    "mag": 0.7883044424352955,
-    "obsc": 0.7343693300727935,
-    "maximumUT_JD": 1674630.0858206921
+    "deltaT_s": 11939.894108846784,
+    "kind": "partial",
+    "mag": 0.7882102678633466,
+    "obsc": 0.7342510682054779,
+    "maximumUT_JD": 1674630.0858595045
    }
   },
   {
    "id": "hipparchus-190",
-   "deltaT_s": 12657.5,
+   "deltaT_s": 12631.2,
    "sigma_s": 322.9,
-   "engineMag": 0.9073636148021045,
-   "engineObsc": 0.8898983894716964,
-   "de441Mag": 0.9937001302167593,
-   "de441Obsc": 0.9958236686021165,
+   "extrapolated": false,
+   "engineMag": 0.9077898923082088,
+   "engineObsc": 0.8904474321142346,
+   "de441Mag": 0.99439226355827,
+   "de441Obsc": 0.9964415438079529,
    "alternative": {
-    "deltaT_s": 12647.544375165664,
-    "mag": 0.9939612385941461,
-    "obsc": 0.9960593495318417,
-    "maximumUT_JD": 1652097.7735478831
+    "deltaT_s": 12657.505977898836,
+    "kind": "partial",
+    "mag": 0.9937013873890647,
+    "obsc": 0.995824810631175,
+    "maximumUT_JD": 1652097.7734091133
    }
   },
   {
    "id": "hipparchus-190-alex",
-   "deltaT_s": 12657.5,
+   "deltaT_s": 12631.2,
    "sigma_s": 322.9,
-   "engineMag": 0.9940717346178596,
-   "engineObsc": 0.9960703028291601,
-   "de441Mag": 0.9051188940010406,
-   "de441Obsc": 0.8879513864645958,
+   "extrapolated": false,
+   "engineMag": 0.993617196815546,
+   "engineObsc": 0.9956553760021415,
+   "de441Mag": 0.9043519064143082,
+   "de441Obsc": 0.886982353313187,
    "alternative": {
-    "deltaT_s": 12647.544690523075,
-    "mag": 0.9048295179291308,
-    "obsc": 0.8875857925527809,
-    "maximumUT_JD": 1652097.7636867685
+    "deltaT_s": 12657.506309822202,
+    "kind": "partial",
+    "mag": 0.9051176738976897,
+    "obsc": 0.8879498475235973,
+    "maximumUT_JD": 1652097.7635464459
    }
   }
  ]

@@ -47,7 +47,7 @@ function compute(p){
  const bodies=[['Sun','Sol','#ffd36b'],['Moon','Luna','#e9e4d4'],['Mercury','Mercurio','#c9b8a3'],['Venus','Venus','#fff1c4'],['Mars','Marte','#ff8a62'],['Jupiter','Júpiter','#f2d2a0'],['Saturn','Saturno','#e8d28c']].map(([b,n,c])=>{const e=A.Equator(b,t,obs,false,true),ra=e.ra*15*R,dec=e.dec*R;const h=toHor([Math.cos(dec)*Math.cos(ra),Math.cos(dec)*Math.sin(ra),Math.sin(dec)]);return {name:ES?n:b,color:c,...h,mag:b==='Sun'?-26:b==='Moon'?-10:A.Illumination(b,t).mag}});
  // estrella brillante más próxima al polo celeste visible del hemisferio
  const pole=p.lat>=0?90:-90;let best=null;for(const x of sp){if(x.s.mag>4)continue;const sep=Math.abs(pole-x.dec);if(!best||sep<best.sep)best={sep,x}}
- const dT=A.DeltaT_EspenakMeeus?((t.tt-t.ut)*86400):null,sig=H.deltaTSigma(civil.year);
+ const dT=A.SetDeltaTFunction?((t.tt-t.ut)*86400):null,sig=H.deltaTSigma(civil.year);
  let mark=null;if(p.mark){const ra=p.mark.ra*R,dec=p.mark.dec*R;mark={...toHor([Math.cos(dec)*Math.cos(ra),Math.cos(dec)*Math.sin(ra),Math.sin(dec)]),name:p.mark.name}}
  return {p,sp,lp,bodies,best,civil,hourShown,scale,jd,jdtt,epj,dT,sig,dut1:th.dut1,tscale:th.scale,mark};
 }
