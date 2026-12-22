@@ -28,6 +28,7 @@ jobs:
           node --test helios/tests/titulary.test.cjs
           node --test helios/tests/dendera.test.cjs
           node --test helios/tests/temples.test.cjs
+          node --test helios/tests/amarna.test.cjs
           python3 helios/tests/test_public_urls.py
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium

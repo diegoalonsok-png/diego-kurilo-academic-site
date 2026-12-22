@@ -912,6 +912,21 @@
         "record": "Temple, azimuth and its source, horizon altitude, year of the calculation, definition of sunrise and difference from the target.",
         "limit": "Agreement in azimuth neither proves intention nor dates the building. The survey error is about ½°."
       }
+    },
+    {
+      "id": "akhetaten",
+      "category": "history",
+      "files": [],
+      "es": {
+        "title": "Akhetatón: templos de Atón y estelas de demarcación",
+        "record": "Año adoptado, fecha civil y juliana, altura del horizonte, azimut del orto, y estela y edición de cada texto citado.",
+        "limit": "La coincidencia del amanecer no fecha la fundación ni prueba la intención. Las traducciones son versiones de trabajo, no una edición crítica."
+      },
+      "en": {
+        "title": "Akhetaten: temples of the Aten and boundary stelae",
+        "record": "Year adopted, civil and Julian date, horizon altitude, azimuth of sunrise, and the stela and edition of each text cited.",
+        "limit": "Agreement of the sunrise neither dates the foundation nor proves intention. The translations are working versions, not a critical edition."
+      }
     }
   ]
 }
