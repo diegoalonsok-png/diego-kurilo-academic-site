@@ -16,3 +16,8 @@ test('Abu Simbel: accession, season openings and traditional dates',()=>{
  for(let y=-1278;y<=-1212;y++)assert(Math.abs(az(civil(y,11,27))-S.az)>25);
 });
 test('both editions carry the same figures',()=>{const n=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8').split('id="abu-simbel-ramses"')[1].split('</table>')[0].replace(/(\d),(\d)/g,'$1.$2').match(/[+−]?\d+\.\d°/g).join();assert.equal(n('temples.html'),n('es/temples.html'))});
+test('Karnak, Amarna and Abu Simbel: axis against winter solstice sunrise',()=>{
+ const M=require('../amarna.js'),K=T.TEMPLES.find(t=>t.id==='karnak-e');
+ for(const [y,lat,a,h0,ws,sep] of [[K.year,K.lat,K.az,K.h,116.4,.3],[-1345,M.LAT,M.GREAT,0,116.8,14.1],[S.year,S.lat,S.az,S.h,116.1,15.6]]){
+  const w=T.azimuth(-T.obliquity(H,y),lat,T.trueAltitude(h0));assert(Math.abs(w-ws)<.06,'ws '+w);assert(Math.abs(Math.abs(w-a)-sep)<.06,'sep '+(w-a))}
+});

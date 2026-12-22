@@ -1,5 +1,9 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Karnak, Amarna and Abu Simbel compared
+
+- The temples page compares the three axes by one criterion. Only Karnak agrees with winter solstice sunrise; latitude moves that sunrise by 0.4° between Karnak and Amarna and cannot account for the 14° between their axes.
+
 ## 2026-12-22 · Academic review of the whole site
 
 - Errata. The historical sky page stated that stellar proper motion was not included, although the method applies it; its description gave a range to +3000, while the page accepts years to 2500. The eclipse calculator placed the start of the ΔT extrapolation at 500 BCE instead of 720 BCE. The observatories page described its approximate coordinates as published and exact. The teaching page has twelve exercises, not ten.
