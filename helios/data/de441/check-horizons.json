@@ -1,15 +1,15 @@
 {
- "checked": "2026-12-20T13:51:10.366Z",
+ "checked": "2026-12-22T12:40:37.969Z",
  "max_sep_arcsec": {
-  "Mars": 0.022,
-  "Jupiter": 0.012,
-  "Saturn": 0.008,
-  "Uranus": 0.007,
-  "Neptune": 0.006,
-  "Pluto": 0.008,
-  "Sun": 0.008,
-  "Mercury": 0.007,
-  "Venus": 0.021,
-  "Moon": 0.007
+  "Mars": 0.00015,
+  "Jupiter": 0.00005,
+  "Saturn": 0.00019,
+  "Uranus": 0.00009,
+  "Neptune": 0.00009,
+  "Pluto": 0.00008,
+  "Sun": 0.00064,
+  "Mercury": 0.00013,
+  "Venus": 0.01184,
+  "Moon": 0.01227
  }
 }
