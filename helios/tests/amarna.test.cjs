@@ -22,3 +22,11 @@ console.log('amarna: ok');
 // 13.4° (Sparavigna 2012): hour angle of solstice sunrise, not its azimuth
 {const as=require('node:assert/strict'),T=require('../temples-core.js'),H=require('../helios-astrometry.js'),R=Math.PI/180,e=T.obliquity(H,-1345),lat=27.645;
 as(Math.abs(Math.asin(Math.tan(lat*R)*Math.tan(e*R))/R-13.4)<.05);as(Math.abs(T.azimuth(-e,lat,T.trueAltitude(0))-116.8)<.05);console.log('amarna: 13.4° is an hour angle')}
+// Table of hypotheses: season openings, Orion's belt and the Plough
+{const as=require('node:assert/strict'),A=require('../vendor/astronomy.browser.min.js');require('../helios-deltat.js').install(A);
+const T=require('../temples-core.js'),H=require('../helios-astrometry.js'),E=require('../helios-egyptcal.js'),M=require('../amarna.js'),R=Math.PI/180,L=M.LAT;
+const near=(a,b)=>as(Math.abs(a-b)<.06,a+' '+b),day=(y,m)=>{for(let j=E.jdnFromJulian(y,1,1);;j++){const c=E.civilFromJdn(j);if(c.month===m&&c.day===1)return j}};
+const sun=(y,m)=>T.azimuth(M.sunDec(A,H,day(y,m)),L,T.trueAltitude(0));near(sun(-1345,1),64.2);near(sun(-1345,5),110.0);near(sun(-1345,9),94.3);as(Math.abs(sun(-1268,5)-103)<.5);as(Math.abs(sun(-1260,9)-103)<.5);
+const belt=[[83.00166706,-.29909511,1991.25,.64,-.69,4.71,16],[85.18969443,-1.94257359,1991.25,3.19,2.03,4.43,18]].map(r=>M.starDec(H,r,-1345));
+near(T.azimuth(belt[0],L,T.trueAltitude(0)),99.8);near(T.azimuth(belt[1],L,T.trueAltitude(0)),100.9);near(T.azimuth(belt[0],L,T.trueAltitude(5)),102.7);near(T.azimuth(belt[1],L,T.trueAltitude(5)),103.8);
+const reach=r=>Math.asin(Math.cos(M.starDec(H,r,-1345)*R)/Math.cos(L*R))/R;near(reach([193.50728997,55.95982296,1991.25,111.91,-8.24,39.51,-9]),18.2);near(reach([206.88515734,49.31326506,1991.25,-121.17,-14.91,31.38,-11]),25.6);console.log('amarna: hypotheses table')}
