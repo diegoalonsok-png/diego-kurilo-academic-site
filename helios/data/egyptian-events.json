@@ -68,7 +68,7 @@
     "lon": 44.42,
     "lmt_hour": 21,
     "jd_ut": 1458156.25161,
-    "delta_t_s": 20621,
+    "delta_t_s": 20368,
     "delta_t_sigma_s": 516
    }
   },
@@ -338,7 +338,7 @@
     "lon": 31.25,
     "lmt_hour": 4.5,
     "jd_ut": 1038602.60069,
-    "delta_t_s": 43514,
+    "delta_t_s": 44015,
     "delta_t_sigma_s": 1088
    }
   },
@@ -607,7 +607,7 @@
     "lon": 32.65,
     "lmt_hour": 4.5,
     "jd_ut": 1159500.59681,
-    "delta_t_s": 36051,
+    "delta_t_s": 36424,
     "delta_t_sigma_s": 902
    }
   },
@@ -666,7 +666,7 @@
     "lon": 35.185,
     "lmt_hour": 5,
     "jd_ut": 1189382.6106,
-    "delta_t_s": 34315,
+    "delta_t_s": 34649,
     "delta_t_sigma_s": 858
    },
    "lunar": {
@@ -677,7 +677,7 @@
      5,
      9
     ],
-    "conjunction_hour_lmt": 13.8,
+    "conjunction_hour_lmt": 13.7,
     "sigma_hours": 0.24
    }
   },
@@ -736,7 +736,7 @@
     "lon": 36.52,
     "lmt_hour": 21,
     "jd_ut": 1256226.27356,
-    "delta_t_s": 30585,
+    "delta_t_s": 30761,
     "delta_t_sigma_s": 765
    }
   },
@@ -803,7 +803,7 @@
     "lon": 28.04,
     "lmt_hour": 18,
     "jd_ut": 1507900.17211,
-    "delta_t_s": 18467,
+    "delta_t_s": 18213,
     "delta_t_sigma_s": 462
    }
   },
@@ -869,7 +869,7 @@
     "lon": 15.29,
     "lmt_hour": 22,
     "jd_ut": 1570814.37419,
-    "delta_t_s": 15708,
+    "delta_t_s": 15636,
     "delta_t_sigma_s": 398
    }
   },
@@ -936,7 +936,7 @@
     "lon": 30.06,
     "lmt_hour": 21,
     "jd_ut": 1634559.2915,
-    "delta_t_s": 13248,
+    "delta_t_s": 13244,
     "delta_t_sigma_s": 338
    }
   },
@@ -1003,7 +1003,7 @@
     "lon": 31.25,
     "lmt_hour": 21,
     "jd_ut": 1649920.28819,
-    "delta_t_s": 12728,
+    "delta_t_s": 12706,
     "delta_t_sigma_s": 325
    }
   },
@@ -1070,7 +1070,7 @@
     "lon": 20.77,
     "lmt_hour": 21,
     "jd_ut": 1710345.31731,
-    "delta_t_s": 10884,
+    "delta_t_s": 10759,
     "delta_t_sigma_s": 274
    }
   },
@@ -1137,7 +1137,7 @@
     "lon": 29.92,
     "lmt_hour": 21,
     "jd_ut": 1710678.29189,
-    "delta_t_s": 10874,
+    "delta_t_s": 10749,
     "delta_t_sigma_s": 273
    }
   },
@@ -1208,7 +1208,7 @@
     "lon": 29.92,
     "lmt_hour": 4.5,
     "jd_ut": 1713627.60439,
-    "delta_t_s": 10791,
+    "delta_t_s": 10661,
     "delta_t_sigma_s": 271
    }
   },
@@ -1271,7 +1271,7 @@
     "lon": 29.92,
     "lmt_hour": 4.5,
     "jd_ut": 1825029.60439,
-    "delta_t_s": 7829,
+    "delta_t_s": 7620,
     "delta_t_sigma_s": 189
    }
   }
@@ -1315,7 +1315,7 @@
      8,
      24
     ],
-    "hour_lmt": 18.1
+    "hour_lmt": 18.2
    },
    "days_after_conjunction": 2,
    "flag": "",
@@ -1368,7 +1368,7 @@
      12,
      15
     ],
-    "hour_lmt": 0.8
+    "hour_lmt": 0.9
    },
    "days_after_conjunction": 1,
    "flag": "restored",
@@ -1421,7 +1421,7 @@
      6,
      16
     ],
-    "hour_lmt": 13.9
+    "hour_lmt": 14.0
    },
    "days_after_conjunction": 1,
    "flag": "",
@@ -2057,7 +2057,7 @@
      2,
      16
     ],
-    "hour_lmt": 20.4
+    "hour_lmt": 20.5
    },
    "days_after_conjunction": 2,
    "flag": "",

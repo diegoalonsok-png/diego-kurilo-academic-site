@@ -12,7 +12,7 @@ window.setupRoyalObservation=async function({q,L,en,HA,initial,read}){
  const wid=q.get('witness')||'',bio=/^life-(birth|death|accession|end)$/.test(wid),extra=['pelusium','behistun','reconquest'].includes(wid);
  const imperial=q.get('royal')?.startsWith('rome|');
  try{
-  await Promise.all([load('egypt-kings.js?v=4'),load('egypt-pharaohs.js?v=3'),load('egypt-kinglists.js?v=5'),load('helios-egyptcal.js?v=2'),
+  await Promise.all([load('egypt-kings.js?v=4'),load('egypt-pharaohs.js?v=3'),load('egypt-kinglists.js?v=5'),load('helios-egyptcal.js?v=3'),
    bio||extra||imperial?load('royal-calendar.js?v=3'):null,
    wid&&!bio&&!extra?fetch(url('data/egyptian-events.json')).then(r=>r.json()).then(x=>{events=x.events;papers=x.double_dates}).catch(()=>{}):null]);
   await load('egypt-register.js?v=2');

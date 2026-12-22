@@ -8,7 +8,7 @@
    - Nutation: IAU 2000B, all 77 luni-solar terms + fixed planetary offsets
      (McCarthy & Luzum 2003; port of iauNut00b).
    - Time: UTC→UT1 from IERS finals2000A (1973 → end of predictions); outside that span
-     the input is UT and TT−UT follows Espenak & Meeus (2006); σ(ΔT) after Morrison & Stephenson (2004).
+     the input is UT and TT−UT follows Morrison and others (2021) through helios-deltat.js; σ(ΔT) after Morrison & Stephenson (2004).
    Validated against pyerfa 2.0.1.5 (see helios/tests/astrometry-erfa.json). */
 (function(root){'use strict';
 const AS=Math.PI/648000,D2R=Math.PI/180,TURNAS=1296000,DJ00=2451545,DJC=36525,AU_KM=149597870.7,C_AU_D=173.1446326846693;
@@ -48,7 +48,7 @@ function dut1(ms){const m=mjdFromMs(ms),a=ut1Tai(m),l=taiUtc(m);return a==null||
 function deltaT(ut,fallback){const mjd=ut+51544.5,a=ut1Tai(mjd);if(a!=null)return 32.184-a;const fb=fallback(ut);if(iers&&mjd>iers.endMJD){const end=32.184-iers.ut1_tai[iers.ut1_tai.length-1],w=Math.min(1,(mjd-iers.endMJD)/730);return end*(1-w)+fb*w}return fb}
 function deltaTSigma(year){if(year>=1973)return 0.0002;if(year>=1900)return 0.1;if(year>=1800)return 1;if(year>=1700)return 5;if(year>=1600)return 20;const t=(year-1820)/100;return Math.max(20,0.8*t*t)}
 /* Install the IERS-based Delta T into Astronomy Engine and return a UTC→AstroTime helper. */
-function install(A){if(!A||!A.SetDeltaTFunction)return null;const fb=A.DeltaT_EspenakMeeus;A.SetDeltaTFunction(ut=>deltaT(ut,fb));return {time:date=>{const ms=+date,d=dut1(ms);return {time:A.MakeTime(new Date(ms+(d||0)*1000)),dut1:d,scale:d==null?'UT':'UTC+IERS'}}}}
+function install(A){if(!A||!A.SetDeltaTFunction)return null;const fb=A.DeltaT_Helios||A.DeltaT_EspenakMeeus;A.SetDeltaTFunction(ut=>deltaT(ut,fb));return {time:date=>{const ms=+date,d=dut1(ms);return {time:A.MakeTime(new Date(ms+(d||0)*1000)),dut1:d,scale:d==null?'UT':'UTC+IERS'}}}}
 /* Full apparent place of date for a catalogue star: returns {ra (h), dec (deg)} of date. */
 function starOfDate(A,rec,time){const jdtt=time.tt+DJ00,epj=julianEpoch(jdtt),st=A.BaryState(A.Body.Earth,time),earth={pos:[st.x,st.y,st.z],vel:[st.vx,st.vy,st.vz]},u=mxv(bpn(jdtt),apparentICRS(rec,epj,earth));return toRaDec(u)}
 function toRaDec(u){return {ra:((Math.atan2(u[1],u[0])/D2R+360)%360)/15,dec:Math.asin(Math.max(-1,Math.min(1,u[2]/norm(u))))/D2R}}
@@ -64,7 +64,7 @@ function jdFromMs(ms){return ms/86400000+2440587.5}
 function yearLabel(y){return y<=0?(1-y)+' a. C.':y+' d. C.'}
 /* For pages that pass civil UTC directly to Astronomy Engine as "UT": makes TT exact (TT − UTC from
    leap seconds) inside the IERS span; Earth rotation then carries the |UT1 − UTC| ≤ 0.9 s offset, reported by dut1(). */
-function installUTC(A){if(!A||!A.SetDeltaTFunction)return false;const fb=A.DeltaT_EspenakMeeus;A.SetDeltaTFunction(ut=>{const ms=(ut+10957.5)*86400000,l=taiUtc(mjdFromMs(ms)),a=ut1Tai(mjdFromMs(ms));return a!=null&&l!=null?32.184+l:deltaT(ut,fb)});return true}
+function installUTC(A){if(!A||!A.SetDeltaTFunction)return false;const fb=A.DeltaT_Helios||A.DeltaT_EspenakMeeus;A.SetDeltaTFunction(ut=>{const ms=(ut+10957.5)*86400000,l=taiUtc(mjdFromMs(ms)),a=ut1Tai(mjdFromMs(ms));return a!=null&&l!=null?32.184+l:deltaT(ut,fb)});return true}
 /* Propagate atlas records to a Julian epoch: barycentric ICRS direction {ra (deg), dec (deg)} (no annual parallax/aberration). */
 function catalogPlace(rec,epj){const v=starVector(rec,epj),n=norm(v);return {ra:(Math.atan2(v[1],v[0])/D2R+360)%360,dec:Math.asin(v[2]/n)/D2R}}
 const api={installUTC,catalogPlace,jdFromCalendar,calendarFromJd,msFromJd,jdFromMs,yearLabel,ltp,ltpb,ltpecl,ltpequ,obliquity,nut00b,nutationMatrix,bpn,julianEpoch,starVector,apparentICRS,aberrate,setIERS,dut1,deltaT,deltaTSigma,install,starOfDate,eqjToDate,toRaDec,mxv,version:'1.0.0'};

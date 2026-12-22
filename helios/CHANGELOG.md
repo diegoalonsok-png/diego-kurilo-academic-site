@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · ΔT of Morrison and others (2021) and the books on Akhenaten
+
+- HELIOS now uses Table S15.2020 of Morrison, Stephenson, Hohenkerk and Zawilski (2021), the revision of Stephenson, Morrison and Hohenkerk (2016), in every page (`helios-deltat.js`). It replaces the polynomials of Espenak and Meeus (2006). Agreement with Skyfield 1.55 is better than 0.001 s from −3000 to 1972. The joins outside the published interval are stated in the file and in the methodology.
+- The historical eclipses, the Egyptian events and their JSON files were recalculated, with the 2006 ΔT kept as a comparison. At Thasos in 648 BCE the nominal eclipse is now total (it was 0.996). The comparison with the NASA lunar catalogue, made in Terrestrial Time, does not change. `tools/eclipse-archive.cjs` regenerates the archive and reproduces the previous edition as a control.
+- The Akhetaten module offers the Spanish, French and German editions of the author's book to read and download, with full reference and ISBN.
+
 ## 2026-12-22 · The Great Hymn to the Aten
 
 - The Akhetaten module now carries the complete Great Hymn from the tomb of Ay: facsimile of the thirteen columns (Davies 1908, VI, pl. XXVII), transliteration (University College London, five verses corrected from the facsimile) and translation.

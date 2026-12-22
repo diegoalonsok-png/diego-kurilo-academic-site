@@ -1,7 +1,8 @@
 /* HELIOS · local circumstances of solar and lunar eclipses with JPL DE441 (−3000 to +3000).
    Candidate syzygies come from Astronomy Engine's mean-phase search; each one is then evaluated with the DE441
    geocentric Sun and Moon (helios-de441.js): topocentric for solar eclipses, geocentric shadow for lunar eclipses.
-   Universal Time follows from TT through the ΔT of Espenak and Meeus (2006), optionally shifted by an offset in seconds,
+   Universal Time follows from TT through ΔT: Morrison and others (2021) where helios-deltat.js is
+   loaded (the pages), Espenak and Meeus (2006) otherwise (the archived comparisons with the NASA canons), optionally shifted by an offset in seconds,
    so that the effect of the uncertainty of Earth rotation can be shown separately.
    Solar: magnitude = fraction of the solar diameter covered, obscuration = fraction of the disc area; contacts C1–C4
    are the instants at which the topocentric limbs touch. Lunar: umbral and penumbral magnitudes with Danjon's
@@ -17,7 +18,7 @@
       - 0.5 * Math.sqrt((-d + r1 + r2) * (d + r1 - r2) * (d - r1 + r2) * (d + r1 + r2));
   }
   function make(A, D) {
-    const base = A.DeltaT_EspenakMeeus;
+    const base = A.DeltaT_Helios || A.DeltaT_EspenakMeeus;
     let offset = 0;
     function setOffset(s) { offset = s; A.SetDeltaTFunction(u => base(u) + offset); }
     const time = ut => new A.AstroTime(ut);

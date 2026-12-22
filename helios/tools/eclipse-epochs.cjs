@@ -7,6 +7,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const A = require('../vendor/astronomy.browser.min.js');
 const D = require('../helios-de441.js');
+require('../helios-deltat.js').install(A);
 const E = require('../helios-eclipse.js').make(A,D);
 const {jdFromCalendar,calendarFromJd} = require('../helios-astrometry.js');
 const archive = require('../data/historical-eclipses.json');
@@ -135,12 +136,12 @@ async function calculate() {
   assert.equal(new Set(cases.map(c=>c.id)).size,22);
   assert.equal(cases.filter(c=>c.almagest).length,10);
   const sources=['data/historical-eclipses.json','data/lunar-benchmark.json','data/de441/manifest.json',
-    'helios-de441.js','helios-eclipse.js','helios-astrometry.js','vendor/astronomy.browser.min.js'];
+    'helios-de441.js','helios-eclipse.js','helios-deltat.js','helios-astrometry.js','vendor/astronomy.browser.min.js'];
   return {
-    edition:'2026-12-20',reference:'HELIOS compact JPL DE441, Park et al. 2021, doi:10.3847/1538-3881/abd414',
+    edition:'2026-12-22',reference:'HELIOS compact JPL DE441, Park et al. 2021, doi:10.3847/1538-3881/abd414',
     records:'https://webspace.science.uu.nl/~gent0113/babylon/babybibl_sunmoon.htm',
     catalogue:'NASA/GSFC Five Millennium Catalog of Lunar Eclipses, Espenak & Meeus, read 2026-12-20',
-    calendar:'Julian, astronomical years. TT used as TDB approximation. UT via Espenak-Meeus. Topocentric altitudes use Astronomy Engine normal refraction. U1 sensitivity at minus and plus 0.8*((Julian astronomical year-1820)/100)^2 seconds relative to nominal delta T.',
+    calendar:'Julian, astronomical years. TT used as TDB approximation. UT via Morrison and others 2021, Table S15.2020 (helios-deltat.js), extrapolated before -720. Topocentric altitudes use Astronomy Engine normal refraction. U1 sensitivity at minus and plus 0.8*((Julian astronomical year-1820)/100)^2 seconds relative to nominal delta T.',
     epochs:'Global lunar maxima computed from full phase and DE441 shadow. Solar epochs are archived nominal local maxima. Same eclipse at two sites counts as two epochs.',
     positions:'Geometric geocentric vectors in EQJ (Astronomy Engine 2.1.19) vs ICRF (compact DE441). No light time, aberration or frame bias correction. DE planetary system barycentres (1 to 6 except 3) may differ from planet centres.',
     residuals:'Unsigned separation in arcsec. Signed range in km = analytic minus DE441. Lunar time = nearest second HELIOS TT minus NASA TD. Umbral difference at four decimals. These are model comparisons, not errors of ancient observations.',

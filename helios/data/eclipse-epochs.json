@@ -1,19 +1,20 @@
 {
-  "edition": "2026-12-20",
+  "edition": "2026-12-22",
   "reference": "HELIOS compact JPL DE441, Park et al. 2021, doi:10.3847/1538-3881/abd414",
   "records": "https://webspace.science.uu.nl/~gent0113/babylon/babybibl_sunmoon.htm",
   "catalogue": "NASA/GSFC Five Millennium Catalog of Lunar Eclipses, Espenak & Meeus, read 2026-12-20",
-  "calendar": "Julian, astronomical years. TT used as TDB approximation. UT via Espenak-Meeus. Topocentric altitudes use Astronomy Engine normal refraction. U1 sensitivity at minus and plus 0.8*((Julian astronomical year-1820)/100)^2 seconds relative to nominal delta T.",
+  "calendar": "Julian, astronomical years. TT used as TDB approximation. UT via Morrison and others 2021, Table S15.2020 (helios-deltat.js), extrapolated before -720. Topocentric altitudes use Astronomy Engine normal refraction. U1 sensitivity at minus and plus 0.8*((Julian astronomical year-1820)/100)^2 seconds relative to nominal delta T.",
   "epochs": "Global lunar maxima computed from full phase and DE441 shadow. Solar epochs are archived nominal local maxima. Same eclipse at two sites counts as two epochs.",
   "positions": "Geometric geocentric vectors in EQJ (Astronomy Engine 2.1.19) vs ICRF (compact DE441). No light time, aberration or frame bias correction. DE planetary system barycentres (1 to 6 except 3) may differ from planet centres.",
   "residuals": "Unsigned separation in arcsec. Signed range in km = analytic minus DE441. Lunar time = nearest second HELIOS TT minus NASA TD. Umbral difference at four decimals. These are model comparisons, not errors of ancient observations.",
   "sha256": {
-    "data/historical-eclipses.json": "211b54455a54f225787677593071f7d1d7b23a07453deff4ddf8158de9ad5742",
-    "data/lunar-benchmark.json": "11c4080752b1acb79c68b7cdd13d4ae84461befffb560802e4b1ab80be2a92ea",
+    "data/historical-eclipses.json": "abad5ebf875db2476ac0ff0b1e74d47ae894beffcff37c37922fbb0a2cd1c301",
+    "data/lunar-benchmark.json": "9f7fc455a977c5fb5db46794955543aa618366394651f32de4c3714302dbb594",
     "data/de441/manifest.json": "665281d8f0cd3b20ea6a76e87fca1c6cd795d33558040cf92c04e1cedd6706c2",
     "helios-de441.js": "6e44033f1b0273d834fe6bc2f3e19e087abcad8439d0f3c8528f4ce9b92cd1e9",
-    "helios-eclipse.js": "d4e82b5007e73378384ad90e850cd486923a8435c60bbe32990be2c2a128508c",
-    "helios-astrometry.js": "5baa3cf5bd76110433c42b8e26597a415f2174a91a84ee29464cf71ee5239b01",
+    "helios-eclipse.js": "d2da00c797cb607f5ab41dbd4120aaa4d88ffff52d3ff90a6275daa3b2a3a919",
+    "helios-deltat.js": "376961e1bcb80f06c75792940402777782813948e15903ed0631432b16d945a6",
+    "helios-astrometry.js": "2e9d1ad24d8477895b86e9545c75c9d71e75a3e79bf5cf068056a31c7b03e720",
     "vendor/astronomy.browser.min.js": "f41139a87941ea017ab902b954c9389fa27ea72083d7fab4971756d7769d14e6",
     "data/de441/c-28.bin": "efbb2d39704ee84848e8924dd3de6d5ad3ee2796dd9036095c9adc5d373544d2",
     "data/de441/c-27.bin": "d16185decb9f5747d60208a4633fbf287ec94319c1038a5816c35cc6547692d9",
@@ -28,39 +29,39 @@
       "type": "solar",
       "lat": 36.36,
       "lon_east": 43.15,
-      "ut": "-0762-06-15T07:48:10",
-      "tt": "-0762-06-15T13:43:17",
-      "jd_tt": 1442903.0717258,
-      "altitude_deg": 69.4,
-      "delta_t_s": 21307.1,
+      "ut": "-0762-06-15T07:54:44",
+      "tt": "-0762-06-15T13:45:35",
+      "jd_tt": 1442903.0733242,
+      "altitude_deg": 70.5,
+      "delta_t_s": 21051.5,
       "bodies": {
         "Sun": {
           "arcsec": 109.76,
-          "delta_km": -2544.7
+          "delta_km": -2544.8
         },
         "Moon": {
-          "arcsec": 1811.08,
-          "delta_km": 176.5
+          "arcsec": 1811,
+          "delta_km": 176.6
         },
         "Mercury": {
-          "arcsec": 360.83,
-          "delta_km": -31902.8
+          "arcsec": 360.82,
+          "delta_km": -31898
         },
         "Venus": {
-          "arcsec": 73.42,
-          "delta_km": -4918.5
+          "arcsec": 73.43,
+          "delta_km": -4919.5
         },
         "Mars": {
-          "arcsec": 282.75,
-          "delta_km": -27699.5
+          "arcsec": 282.76,
+          "delta_km": -27698.9
         },
         "Jupiter": {
           "arcsec": 186.16,
-          "delta_km": 887789.5
+          "delta_km": 887786.6
         },
         "Saturn": {
           "arcsec": 591.97,
-          "delta_km": -1474247.6
+          "delta_km": -1474237.1
         }
       }
     },
@@ -70,19 +71,19 @@
       "almagest": "IV.6",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0720-03-19T18:38:18",
+      "ut": "-0720-03-19T18:42:33",
       "tt": "-0720-03-20T00:22:01",
       "jd_tt": 1458156.5152883,
-      "altitude_deg": 42.8,
-      "delta_t_s": 20622.6,
-      "u1_ut": "-0720-03-19T16:45:31",
-      "u4_ut": "-0720-03-19T20:31:08",
-      "alt_u1_deg": 21.3,
-      "alt_u4_deg": 58.2,
+      "altitude_deg": 43.6,
+      "delta_t_s": 20367.8,
+      "u1_ut": "-0720-03-19T16:49:46",
+      "u4_ut": "-0720-03-19T20:35:23",
+      "alt_u1_deg": 22.2,
+      "alt_u4_deg": 58.6,
       "sigma_s": 516.1,
       "u1_sensitivity_deg": [
-        23.1,
-        19.5
+        23.9,
+        20.4
       ],
       "lunar": {
         "nasa": {
@@ -133,19 +134,19 @@
       "almagest": "IV.6, IV.9",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0719-03-08T20:50:25",
+      "ut": "-0719-03-08T20:54:39",
       "tt": "-0719-03-09T02:33:52",
       "jd_tt": 1458510.6068468,
-      "altitude_deg": 64.6,
-      "delta_t_s": 20606.9,
-      "u1_ut": "-0719-03-08T20:09:53",
-      "u4_ut": "-0719-03-08T21:30:59",
-      "alt_u1_deg": 60.9,
-      "alt_u4_deg": 65.2,
+      "altitude_deg": 64.9,
+      "delta_t_s": 20352.2,
+      "u1_ut": "-0719-03-08T20:14:08",
+      "u4_ut": "-0719-03-08T21:35:14",
+      "alt_u1_deg": 61.5,
+      "alt_u4_deg": 65.1,
       "sigma_s": 515.7,
       "u1_sensitivity_deg": [
-        62,
-        59.8
+        62.5,
+        60.4
       ],
       "lunar": {
         "nasa": {
@@ -196,19 +197,19 @@
       "almagest": "IV.6",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0719-09-01T17:01:14",
+      "ut": "-0719-09-01T17:05:29",
       "tt": "-0719-09-01T22:44:33",
       "jd_tt": 1458687.4476076,
-      "altitude_deg": 16.1,
-      "delta_t_s": 20599,
-      "u1_ut": "-0719-09-01T15:50:05",
-      "u4_ut": "-0719-09-01T18:12:26",
-      "alt_u1_deg": 2.7,
-      "alt_u4_deg": 28.4,
+      "altitude_deg": 16.9,
+      "delta_t_s": 20344.4,
+      "u1_ut": "-0719-09-01T15:54:20",
+      "u4_ut": "-0719-09-01T18:16:40",
+      "alt_u1_deg": 3.5,
+      "alt_u4_deg": 29.1,
       "sigma_s": 515.7,
       "u1_sensitivity_deg": [
-        4.4,
-        1.1
+        5.2,
+        1.9
       ],
       "lunar": {
         "nasa": {
@@ -258,39 +259,39 @@
       "type": "solar",
       "lat": 40.78,
       "lon_east": 24.71,
-      "ut": "-0647-04-06T08:08:42",
-      "tt": "-0647-04-06T13:32:54",
-      "jd_tt": 1484837.0645184,
-      "altitude_deg": 41.9,
-      "delta_t_s": 19452.3,
+      "ut": "-0647-04-06T08:14:19",
+      "tt": "-0647-04-06T13:34:20",
+      "jd_tt": 1484837.065512,
+      "altitude_deg": 42.7,
+      "delta_t_s": 19201.2,
       "bodies": {
         "Sun": {
-          "arcsec": 61.88,
-          "delta_km": 3413.5
+          "arcsec": 61.87,
+          "delta_km": 3413.4
         },
         "Moon": {
-          "arcsec": 1720.2,
-          "delta_km": -60.4
+          "arcsec": 1720.21,
+          "delta_km": -60.3
         },
         "Mercury": {
           "arcsec": 138.73,
-          "delta_km": -28669.7
+          "delta_km": -28660.7
         },
         "Venus": {
           "arcsec": 85.64,
-          "delta_km": 31390.2
+          "delta_km": 31390.4
         },
         "Mars": {
           "arcsec": 44.9,
-          "delta_km": -14540.5
+          "delta_km": -14540
         },
         "Jupiter": {
           "arcsec": 198.35,
-          "delta_km": -761926.1
+          "delta_km": -761926.7
         },
         "Saturn": {
           "arcsec": 736.29,
-          "delta_km": -1664134.4
+          "delta_km": -1664130.9
         }
       }
     },
@@ -300,19 +301,19 @@
       "almagest": "V.14",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0620-04-22T02:03:29",
+      "ut": "-0620-04-22T02:07:41",
       "tt": "-0620-04-22T07:20:37",
       "jd_tt": 1494714.8059814,
-      "altitude_deg": 6.4,
-      "delta_t_s": 19027.7,
-      "u1_ut": "-0620-04-22T01:16:53",
-      "u4_ut": "-0620-04-22T02:50:02",
-      "alt_u1_deg": 15.5,
-      "alt_u4_deg": -2.5,
+      "altitude_deg": 5.6,
+      "delta_t_s": 18775.6,
+      "u1_ut": "-0620-04-22T01:21:05",
+      "u4_ut": "-0620-04-22T02:54:14",
+      "alt_u1_deg": 14.7,
+      "alt_u4_deg": -3.4,
       "sigma_s": 476.3,
       "u1_sensitivity_deg": [
-        14,
-        17.1
+        13.1,
+        16.3
       ],
       "lunar": {
         "nasa": {
@@ -362,11 +363,11 @@
       "type": "solar",
       "lat": 40,
       "lon_east": 34,
-      "ut": "-0584-05-28T15:56:17",
-      "tt": "-0584-05-28T21:04:05",
-      "jd_tt": 1507900.3778376,
-      "altitude_deg": 9.1,
-      "delta_t_s": 18468.1,
+      "ut": "-0584-05-28T16:00:29",
+      "tt": "-0584-05-28T21:04:02",
+      "jd_tt": 1507900.3778026,
+      "altitude_deg": 8.5,
+      "delta_t_s": 18213.2,
       "bodies": {
         "Sun": {
           "arcsec": 58.66,
@@ -378,7 +379,7 @@
         },
         "Mercury": {
           "arcsec": 193.04,
-          "delta_km": -25316.9
+          "delta_km": -25316.7
         },
         "Venus": {
           "arcsec": 198.78,
@@ -390,11 +391,11 @@
         },
         "Jupiter": {
           "arcsec": 305.24,
-          "delta_km": 728815.4
+          "delta_km": 728815.5
         },
         "Saturn": {
           "arcsec": 1101.15,
-          "delta_km": -437265
+          "delta_km": -437265.3
         }
       }
     },
@@ -404,19 +405,19 @@
       "almagest": "V.14",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0522-07-16T20:32:24",
+      "ut": "-0522-07-16T20:36:46",
       "tt": "-0522-07-17T01:24:28",
-      "jd_tt": 1530594.558663,
-      "altitude_deg": 32.9,
-      "delta_t_s": 17524.7,
-      "u1_ut": "-0522-07-16T19:09:41",
-      "u4_ut": "-0522-07-16T21:55:10",
-      "alt_u1_deg": 27.3,
-      "alt_u4_deg": 32.3,
+      "jd_tt": 1530594.5586629,
+      "altitude_deg": 33.1,
+      "delta_t_s": 17262.2,
+      "u1_ut": "-0522-07-16T19:14:04",
+      "u4_ut": "-0522-07-16T21:59:33",
+      "alt_u1_deg": 27.7,
+      "alt_u4_deg": 32.1,
       "sigma_s": 438.8,
       "u1_sensitivity_deg": [
-        28,
-        26.5
+        28.4,
+        27
       ],
       "lunar": {
         "nasa": {
@@ -467,19 +468,19 @@
       "almagest": "IV.9",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0501-11-19T20:56:06",
+      "ut": "-0501-11-19T21:00:32",
       "tt": "-0501-11-20T01:42:53",
       "jd_tt": 1538390.5714429,
-      "altitude_deg": 76.5,
-      "delta_t_s": 17206.2,
-      "u1_ut": "-0501-11-19T20:03:26",
-      "u4_ut": "-0501-11-19T21:48:48",
-      "alt_u1_deg": 72.9,
-      "alt_u4_deg": 71.6,
+      "altitude_deg": 76.4,
+      "delta_t_s": 16940.8,
+      "u1_ut": "-0501-11-19T20:07:52",
+      "u4_ut": "-0501-11-19T21:53:13",
+      "alt_u1_deg": 73.5,
+      "alt_u4_deg": 70.9,
       "sigma_s": 431,
       "u1_sensitivity_deg": [
-        73.8,
-        71.8
+        74.4,
+        72.5
       ],
       "lunar": {
         "nasa": {
@@ -530,19 +531,19 @@
       "almagest": "IV.9",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0490-04-25T19:39:11",
+      "ut": "-0490-04-25T19:43:05",
       "tt": "-0490-04-26T00:22:50",
-      "jd_tt": 1542200.5158591,
-      "altitude_deg": 42.2,
-      "delta_t_s": 17019.7,
-      "u1_ut": "-0490-04-25T19:05:17",
-      "u4_ut": "-0490-04-25T20:13:17",
-      "alt_u1_deg": 38.6,
-      "alt_u4_deg": 44.8,
+      "jd_tt": 1542200.5158594,
+      "altitude_deg": 42.6,
+      "delta_t_s": 16784.8,
+      "u1_ut": "-0490-04-25T19:09:12",
+      "u4_ut": "-0490-04-25T20:17:12",
+      "alt_u1_deg": 39.1,
+      "alt_u4_deg": 45,
       "sigma_s": 426.9,
       "u1_sensitivity_deg": [
-        39.5,
-        37.6
+        40,
+        38.2
       ],
       "lunar": {
         "nasa": {
@@ -592,11 +593,11 @@
       "type": "solar",
       "lat": 37.97,
       "lon_east": 23.73,
-      "ut": "-0430-08-03T15:57:25",
-      "tt": "-0430-08-03T20:24:03",
-      "jd_tt": 1564215.3500378,
-      "altitude_deg": 17.6,
-      "delta_t_s": 15997.8,
+      "ut": "-0430-08-03T15:59:04",
+      "tt": "-0430-08-03T20:24:01",
+      "jd_tt": 1564215.3500155,
+      "altitude_deg": 17.4,
+      "delta_t_s": 15897.3,
       "bodies": {
         "Sun": {
           "arcsec": 139.96,
@@ -620,7 +621,7 @@
         },
         "Jupiter": {
           "arcsec": 162.33,
-          "delta_km": 532108.7
+          "delta_km": 532108.8
         },
         "Saturn": {
           "arcsec": 126,
@@ -633,19 +634,19 @@
       "type": "lunar",
       "lat": 37.08,
       "lon_east": 15.29,
-      "ut": "-0412-08-27T20:54:48",
+      "ut": "-0412-08-27T20:56:01",
       "tt": "-0412-08-28T01:16:37",
       "jd_tt": 1570814.5532095,
-      "altitude_deg": 32.4,
-      "delta_t_s": 15709.2,
-      "u1_ut": "-0412-08-27T19:13:33",
-      "u4_ut": "-0412-08-27T22:35:59",
-      "alt_u1_deg": 17.5,
+      "altitude_deg": 32.6,
+      "delta_t_s": 15636.1,
+      "u1_ut": "-0412-08-27T19:14:46",
+      "u4_ut": "-0412-08-27T22:37:12",
+      "alt_u1_deg": 17.7,
       "alt_u4_deg": 40.6,
       "sigma_s": 398.5,
       "u1_sensitivity_deg": [
-        18.6,
-        16.3
+        18.8,
+        16.6
       ],
       "lunar": {
         "nasa": {
@@ -696,19 +697,19 @@
       "almagest": "IV.11",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0382-12-23T05:02:18",
+      "ut": "-0382-12-23T05:02:56",
       "tt": "-0382-12-23T09:16:19",
-      "jd_tt": 1581888.8863291,
-      "altitude_deg": -10.2,
-      "delta_t_s": 15241.2,
-      "u1_ut": "-0382-12-23T04:13:05",
-      "u4_ut": "-0382-12-23T05:51:22",
-      "alt_u1_deg": -1.7,
-      "alt_u4_deg": -17.9,
+      "jd_tt": 1581888.8863292,
+      "altitude_deg": -10.3,
+      "delta_t_s": 15203.1,
+      "u1_ut": "-0382-12-23T04:13:43",
+      "u4_ut": "-0382-12-23T05:52:00",
+      "alt_u1_deg": -1.9,
+      "alt_u4_deg": -18,
       "sigma_s": 387.9,
       "u1_sensitivity_deg": [
-        -2.9,
-        -0.5
+        -3.1,
+        -0.6
       ],
       "lunar": {
         "nasa": {
@@ -759,19 +760,19 @@
       "almagest": "IV.11",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0381-06-18T18:10:10",
+      "ut": "-0381-06-18T18:10:48",
       "tt": "-0381-06-18T22:24:04",
       "jd_tt": 1582066.4333816,
-      "altitude_deg": 21,
-      "delta_t_s": 15233.9,
-      "u1_ut": "-0381-06-18T16:50:36",
-      "u4_ut": "-0381-06-18T19:29:48",
-      "alt_u1_deg": 9,
-      "alt_u4_deg": 29.8,
+      "altitude_deg": 21.1,
+      "delta_t_s": 15196.2,
+      "u1_ut": "-0381-06-18T16:51:14",
+      "u4_ut": "-0381-06-18T19:30:26",
+      "alt_u1_deg": 9.1,
+      "alt_u4_deg": 29.9,
       "sigma_s": 387.6,
       "u1_sensitivity_deg": [
-        10.1,
-        7.9
+        10.2,
+        8
       ],
       "lunar": {
         "nasa": {
@@ -822,19 +823,19 @@
       "almagest": "IV.11",
       "lat": 32.54,
       "lon_east": 44.42,
-      "ut": "-0381-12-12T20:03:02",
+      "ut": "-0381-12-12T20:03:39",
       "tt": "-0381-12-13T00:16:48",
       "jd_tt": 1582243.5116683,
-      "altitude_deg": 73.8,
-      "delta_t_s": 15226.5,
-      "u1_ut": "-0381-12-12T18:20:13",
-      "u4_ut": "-0381-12-12T21:45:50",
-      "alt_u1_deg": 53.7,
-      "alt_u4_deg": 76.6,
+      "altitude_deg": 73.9,
+      "delta_t_s": 15189.4,
+      "u1_ut": "-0381-12-12T18:20:50",
+      "u4_ut": "-0381-12-12T21:46:27",
+      "alt_u1_deg": 53.9,
+      "alt_u4_deg": 76.5,
       "sigma_s": 387.6,
       "u1_sensitivity_deg": [
-        55.1,
-        52.4
+        55.3,
+        52.5
       ],
       "lunar": {
         "nasa": {
@@ -884,15 +885,15 @@
       "type": "lunar",
       "lat": 36.55,
       "lon_east": 43.45,
-      "ut": "-0330-09-20T18:23:56",
+      "ut": "-0330-09-20T18:24:01",
       "tt": "-0330-09-20T22:25:21",
       "jd_tt": 1600788.4342746,
       "altitude_deg": 35.7,
-      "delta_t_s": 14485.2,
-      "u1_ut": "-0330-09-20T16:45:16",
-      "u4_ut": "-0330-09-20T20:02:35",
+      "delta_t_s": 14480.4,
+      "u1_ut": "-0330-09-20T16:45:21",
+      "u4_ut": "-0330-09-20T20:02:40",
       "alt_u1_deg": 18.6,
-      "alt_u4_deg": 47.9,
+      "alt_u4_deg": 48,
       "sigma_s": 369.8,
       "u1_sensitivity_deg": [
         19.8,
@@ -946,11 +947,11 @@
       "type": "solar",
       "lat": 37.2,
       "lon_east": 15,
-      "ut": "-0309-08-15T06:36:15",
-      "tt": "-0309-08-15T10:32:49",
-      "jd_tt": 1608421.9394515,
+      "ut": "-0309-08-15T06:36:14",
+      "tt": "-0309-08-15T10:32:48",
+      "jd_tt": 1608421.9394497,
       "altitude_deg": 28.1,
-      "delta_t_s": 14193.7,
+      "delta_t_s": 14194.5,
       "bodies": {
         "Sun": {
           "arcsec": 129.09,
@@ -987,11 +988,11 @@
       "type": "solar",
       "lat": 31.2,
       "lon_east": 29.92,
-      "ut": "-0189-03-14T06:19:30",
-      "tt": "-0189-03-14T09:50:28",
-      "jd_tt": 1652097.9100452,
-      "altitude_deg": 24.4,
-      "delta_t_s": 12657.5,
+      "ut": "-0189-03-14T06:20:02",
+      "tt": "-0189-03-14T09:50:34",
+      "jd_tt": 1652097.9101118,
+      "altitude_deg": 24.5,
+      "delta_t_s": 12631.2,
       "bodies": {
         "Sun": {
           "arcsec": 68.06,
@@ -1003,7 +1004,7 @@
         },
         "Mercury": {
           "arcsec": 27.86,
-          "delta_km": -12306
+          "delta_km": -12306.2
         },
         "Venus": {
           "arcsec": 165.5,
@@ -1015,11 +1016,11 @@
         },
         "Jupiter": {
           "arcsec": 147.38,
-          "delta_km": 151659.5
+          "delta_km": 151659.4
         },
         "Saturn": {
           "arcsec": 302.08,
-          "delta_km": 369680.2
+          "delta_km": 369680.1
         }
       }
     },
@@ -1028,11 +1029,11 @@
       "type": "solar",
       "lat": 40.2,
       "lon_east": 26.4,
-      "ut": "-0189-03-14T06:33:43",
-      "tt": "-0189-03-14T10:04:40",
-      "jd_tt": 1652097.919908,
-      "altitude_deg": 20.9,
-      "delta_t_s": 12657.5,
+      "ut": "-0189-03-14T06:34:14",
+      "tt": "-0189-03-14T10:04:45",
+      "jd_tt": 1652097.9199701,
+      "altitude_deg": 21,
+      "delta_t_s": 12631.2,
       "bodies": {
         "Sun": {
           "arcsec": 68.05,
@@ -1044,7 +1045,7 @@
         },
         "Mercury": {
           "arcsec": 27.9,
-          "delta_km": -12335.9
+          "delta_km": -12336.1
         },
         "Venus": {
           "arcsec": 165.44,
@@ -1056,11 +1057,11 @@
         },
         "Jupiter": {
           "arcsec": 147.38,
-          "delta_km": 151637.6
+          "delta_km": 151637.5
         },
         "Saturn": {
           "arcsec": 302.08,
-          "delta_km": 369674.3
+          "delta_km": 369674.2
         }
       }
     },
@@ -1069,19 +1070,19 @@
       "type": "lunar",
       "lat": 40.39,
       "lon_east": 22.6,
-      "ut": "-0167-06-21T18:38:26",
+      "ut": "-0167-06-21T18:39:04",
       "tt": "-0167-06-21T22:04:59",
       "jd_tt": 1660233.4201245,
-      "altitude_deg": 6,
-      "delta_t_s": 12393.2,
-      "u1_ut": "-0167-06-21T16:47:40",
-      "u4_ut": "-0167-06-21T20:29:09",
-      "alt_u1_deg": -11,
+      "altitude_deg": 6.1,
+      "delta_t_s": 12354.5,
+      "u1_ut": "-0167-06-21T16:48:18",
+      "u4_ut": "-0167-06-21T20:29:48",
+      "alt_u1_deg": -10.9,
       "alt_u4_deg": 19.1,
       "sigma_s": 315.9,
       "u1_sensitivity_deg": [
-        -10.1,
-        -11.9
+        -10,
+        -11.8
       ],
       "lunar": {
         "nasa": {
@@ -1131,11 +1132,11 @@
       "type": "solar",
       "lat": 40.2,
       "lon_east": 26.4,
-      "ut": "-0128-11-20T13:49:32",
-      "tt": "-0128-11-20T17:08:32",
-      "jd_tt": 1674630.2142566,
-      "altitude_deg": 10.5,
-      "delta_t_s": 11939.9,
+      "ut": "-0128-11-20T13:50:51",
+      "tt": "-0128-11-20T17:08:48",
+      "jd_tt": 1674630.2144398,
+      "altitude_deg": 10.4,
+      "delta_t_s": 11876.8,
       "bodies": {
         "Sun": {
           "arcsec": 14.98,
@@ -1147,7 +1148,7 @@
         },
         "Mercury": {
           "arcsec": 57.93,
-          "delta_km": 40459.6
+          "delta_km": 40460.2
         },
         "Venus": {
           "arcsec": 73.56,
@@ -1155,15 +1156,15 @@
         },
         "Mars": {
           "arcsec": 48.98,
-          "delta_km": 24443.5
+          "delta_km": 24443.6
         },
         "Jupiter": {
           "arcsec": 82.08,
-          "delta_km": -589515.2
+          "delta_km": -589515.1
         },
         "Saturn": {
           "arcsec": 140.12,
-          "delta_km": 873584.2
+          "delta_km": 873584
         }
       }
     },
@@ -1172,23 +1173,23 @@
       "type": "solar",
       "lat": 31.2,
       "lon_east": 29.92,
-      "ut": "-0128-11-20T14:03:38",
-      "tt": "-0128-11-20T17:22:38",
-      "jd_tt": 1674630.2240531,
-      "altitude_deg": 10.8,
-      "delta_t_s": 11939.9,
+      "ut": "-0128-11-20T14:04:55",
+      "tt": "-0128-11-20T17:22:52",
+      "jd_tt": 1674630.2242084,
+      "altitude_deg": 10.6,
+      "delta_t_s": 11876.8,
       "bodies": {
         "Sun": {
           "arcsec": 14.97,
           "delta_km": -2888.6
         },
         "Moon": {
-          "arcsec": 1017.02,
+          "arcsec": 1017.03,
           "delta_km": -112.3
         },
         "Mercury": {
           "arcsec": 57.92,
-          "delta_km": 40492.6
+          "delta_km": 40493.1
         },
         "Venus": {
           "arcsec": 73.55,
@@ -1196,7 +1197,7 @@
         },
         "Mars": {
           "arcsec": 48.98,
-          "delta_km": 24452.8
+          "delta_km": 24453
         },
         "Jupiter": {
           "arcsec": 82.08,
@@ -1204,7 +1205,7 @@
         },
         "Saturn": {
           "arcsec": 140.12,
-          "delta_km": 873574.2
+          "delta_km": 873574.1
         }
       }
     }
