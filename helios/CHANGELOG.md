@@ -1,5 +1,10 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Dendera zodiac and an external check of the ancient sky
+
+- New bilingual module: the circular zodiac of Dendera over the engraving of the Description de l’Égypte (public domain), with published identifications, a civil-calendar dial of 36 decades and five epagomenal days, and computed planets for 55–47 BCE. The planets’ places are compared with the relief; the astronomical date (Aubourg 1995) and the exaltation reading are both stated.
+- The historical sky was compared at ten dates between 2560 and 50 BCE with Swiss Ephemeris (Moshier), ERFA long-term precession and an independently integrated sidereal time: median 0.005° for 177 stars, and at most 0.07° for the Sun and planets. Four planetary observations in the Almagest are reproduced within 1°. The results are on the Dendera page.
+
 ## 2026-12-22 · Royal names, king lists and calendars
 
 - Royal names are drawn as vector cartouches and serekhs with grouped signs, so they no longer depend on a hieroglyphic font. 285 of the 344 entries carry at least one collated writing; the others say that none was collated. Sources: titularies in the English Wikipedia (after von Beckerath and Leprohon) and pharaoh.se, consulted 22 December 2026.
