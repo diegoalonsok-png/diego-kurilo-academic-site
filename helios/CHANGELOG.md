@@ -4,6 +4,7 @@
 
 - Errata. The historical sky page stated that stellar proper motion was not included, although the method applies it; its description gave a range to +3000, while the page accepts years to 2500. The eclipse calculator placed the start of the ΔT extrapolation at 500 BCE instead of 720 BCE. The observatories page described its approximate coordinates as published and exact. The teaching page has twelve exercises, not ten.
 - The modern test cases of the eclipse calculator were recomputed with the new ΔT. For Dallas (8 April 2024) the second and third contacts differ from NASA by 3 s and 1 s; the earlier differences of 8 s and 7 s came from the 2006 polynomial, which overstated ΔT by 5 s in 2024.
+- New section on Abu Simbel. The accession date of Ramesses II (III Shemu 27) fell when the Sun rose 32° from the axis, so the illumination does not mark his coronation; no birth date is attested in the sources consulted. The agreement with I Peret 1 and I Shemu 1 proposed by Shaltout and Belmonte is reproduced (`tests/abu-simbel.test.cjs`).
 - Wording revised throughout to a neutral academic register. Labels added to two controls; a wide table on the stellar chronology page now scrolls on phones.
 
 ## 2026-12-22 · ΔT of Morrison and others (2021) and the books on Akhenaten
