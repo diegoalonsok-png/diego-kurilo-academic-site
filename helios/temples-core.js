@@ -67,7 +67,9 @@ const TEMPLES=[
 ['kalabsha',['Kalabsha, Mandulis','Kalabsha, Mandulis'],['Romano','Roman'],-20,23.56,32.86,104.5,0,S1],
 ['abu-simbel',['Abu Simbel, templo mayor','Abu Simbel, Great Temple'],['Dinastía XIX','Dynasty XIX'],-1255,22.34,31.62,100.5,.75,S1],
 ['abu-simbel-re',['Abu Simbel, capilla de Ra-Horajty','Abu Simbel, chapel of Re-Horakhty'],['Dinastía XIX','Dynasty XIX'],-1255,22.34,31.62,116.5,.75,S1],
-['abu-simbel-n',['Abu Simbel, Nefertari','Abu Simbel, Nefertari'],['Dinastía XIX','Dynasty XIX'],-1255,22.34,31.62,142.5,.75,S1]
+['abu-simbel-n',['Abu Simbel, Nefertari','Abu Simbel, Nefertari'],['Dinastía XIX','Dynasty XIX'],-1255,22.34,31.62,142.5,.75,S1],
+['amarna-great',['Amarna, Gran Templo de Atón (hacia el este)','Amarna, Great Temple of the Aten (to the east)'],['Dinastía XVIII','Dynasty XVIII'],-1345,27.65,30.90,102.75,0,'SBF07'],
+['amarna-small',['Amarna, Pequeño Templo de Atón (hacia el este)','Amarna, Small Temple of the Aten (to the east)'],['Dinastía XVIII','Dynasty XVIII'],-1345,27.645,30.896,103.25,0,'SBF07']
 ].map(r=>({id:r[0],name:r[1],period:r[2],year:r[3],lat:r[4],lon:r[5],az:r[6],h:r[7],src:r[8],sig:r[9]||.5}));
 const api={HELIOPOLIS,SIRIUS,VIS,SUN_LIMB,TEMPLES,norm,diff,refraction,trueAltitude,azimuth,declination,obliquity,siriusDec,targets,separation,assess,chance,sunDays,jd};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.HeliosTemples=api;

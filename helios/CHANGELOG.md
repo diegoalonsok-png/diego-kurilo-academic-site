@@ -1,5 +1,9 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Records of the temples
+
+- Each of the 36 axes now carries coordinates, relation to the Nile (angle Δ of Shaltout and Belmonte 2005), period, builders, type, deities, condition and later use, also in the CSV export. The two temples of the Aten join the list.
+
 ## 2026-12-22 · Akhetaten: the hypotheses on the axis weighed
 
 - Nine explanations of the axis of the Aten temples are tabulated with the computed figures (`tests/amarna.test.cjs`). Solstice, season openings, Sirius and Thuban are ruled out; the foundation day, the opening of the Royal Wadi and the perpendicular to the Nile hold; Orion's belt is geometrically possible at an altitude of about 4° and has no textual support.
