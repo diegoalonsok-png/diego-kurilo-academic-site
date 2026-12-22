@@ -1,5 +1,9 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Akhetaten: the hypotheses on the axis weighed
+
+- Nine explanations of the axis of the Aten temples are tabulated with the computed figures (`tests/amarna.test.cjs`). Solstice, season openings, Sirius and Thuban are ruled out; the foundation day, the opening of the Royal Wadi and the perpendicular to the Nile hold; Orion's belt is geometrically possible at an altitude of about 4° and has no textual support.
+
 ## 2026-12-22 · Karnak, Amarna and Abu Simbel compared
 
 - The temples page compares the three axes by one criterion. Only Karnak agrees with winter solstice sunrise; latitude moves that sunrise by 0.4° between Karnak and Amarna and cannot account for the 14° between their axes.
