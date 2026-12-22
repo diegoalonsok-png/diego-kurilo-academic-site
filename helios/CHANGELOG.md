@@ -1,5 +1,13 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Royal names, king lists and calendars
+
+- Royal names are drawn as vector cartouches and serekhs with grouped signs, so they no longer depend on a hieroglyphic font. 285 of the 344 entries carry at least one collated writing; the others say that none was collated. Sources: titularies in the English Wikipedia (after von Beckerath and Leprohon) and pharaoh.se, consulted 22 December 2026.
+- Errata. Corrected the writings of Taharqa, Necho I and II, Shabaka, Sheshonq I, Ramesses III and others. The Abydos list had lost repeated signs (Teti, Den, Kakai, Pepiseneb and others); its 76 cartouches were rebuilt from the published transcription.
+- Errata. In the Turin Canon, rows 7.15 and 7.19 pointed to the wrong Sobekhotep under Ryholt’s numbering. Thirteen further rows now link to their king.
+- Every entry has a table with modern, Egyptian civil (Heliopolis) and Julian dates. Achaemenid kings add 1 Nisannu of year 1, calculated from the first crescent at Babylon within one day. Undated kings show an individual estimate or the range of their dynasty, labelled as such. 1 Thoth marks the civil New Year, not an accession.
+- Roman Egypt grows from 12 to 30 emperors, down to Maximinus Daza, with accession and end of reign.
+
 ## 2026-12-20 · Royal death dates in Egyptian civil notation
 
 - Added the literary date of Amenemhat I in the Tale of Sinuhe. The index now has 49 names with biographical or literary evidence, including 28 births and one literary death for which the final regnal year is used only as the sky scenario.

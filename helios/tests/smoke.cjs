@@ -612,14 +612,14 @@ async function checkSpanishLessons(page) {
     await extra.locator('#site').selectOption('thebes');
     assert.match(await extra.locator('#sky-message').innerText(),/13 jul/i);
     await extra.goto(new URL(edition+'pharaohs.html?dyn=15',root).href);
-    assert.equal(await extra.locator('#pr tr').count(),6);
+    assert.equal(await extra.locator('#pr>tr').count(),6);
     await extra.locator('#pd').selectOption('18');
     await extra.locator('#pq').fill('Amenhotep IV');
-    assert.equal(await extra.locator('#pr tr').count(),1);
+    assert.equal(await extra.locator('#pr>tr').count(),1);
     assert.equal(await extra.locator('#edt tr').count(),22);
     assert.match(await extra.locator('#coverage').textContent(),/344/);
     await extra.locator('#ps').selectOption('dated');
-    assert.equal(await extra.locator('#pr tr').count(),1);
+    assert.equal(await extra.locator('#pr>tr').count(),1);
     await extra.setViewportSize({width:390,height:820});
     const entry=extra.locator('#pr .open-epoch a').first();
     assert.ok((await entry.boundingBox()).x<390);

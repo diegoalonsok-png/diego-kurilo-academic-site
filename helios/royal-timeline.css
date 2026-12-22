@@ -48,3 +48,36 @@
  #royal-lab select{white-space:nowrap;text-overflow:ellipsis}
 }
 @media print{.royal-row{content-visibility:visible}}
+
+/* Drawn cartouches and the table of calendars. */
+.hg{vertical-align:middle;margin:2px 7px 2px 0;font-size:19px;max-width:100%}
+.hg path,.hg rect{fill:currentColor}
+.hg .hgf{fill:none;stroke:#cfb27a;stroke-width:15}
+.hgs{display:inline-block;min-height:42px;min-width:90px}
+.royal-hg{margin:4px 0;line-height:1}
+.glyphs .hg{font-size:18px}
+.ph-table td.glyphs{white-space:normal;min-width:190px}
+.ph-none{font:13px/1.4 system-ui;color:#9aa6b2}
+.royal-row .royal-dates{grid-column:1/-1;flex-basis:100%;min-width:0}
+.royal-dates summary{cursor:pointer;color:#eed099;padding:10px 0;min-height:24px}
+.rd{overflow-x:auto;max-width:100%;margin:8px 0}
+.rd table{border-collapse:collapse;font:13.5px/1.4 system-ui;min-width:520px}
+.rd th,.rd td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid #33434f;white-space:nowrap}
+.rd thead th{color:#9fb0bc;font-weight:600}
+.rd .rd-n td{white-space:normal;color:#a9b8c2;font-size:12.5px;max-width:520px}
+.rd p{font:12.5px/1.45 system-ui;color:#a9b8c2;margin:6px 0;max-width:560px;white-space:normal}
+.glyphs small{font:12.5px/1.4 system-ui}
+.rd thead th,.rd tbody th{letter-spacing:0;text-transform:none;background:none}
+@media(max-width:800px){
+ .royal-row .rd{overflow:visible}
+ .royal-row .rd table{min-width:0;width:100%}
+ .royal-row .rd table,.royal-row .rd tbody{display:block}
+ .royal-row .rd thead{display:none}
+ .royal-row .rd tr{display:block;padding:8px 0;border-bottom:1px solid #33434f}
+ .royal-row .rd th,.royal-row .rd td{display:block;border:0;padding:2px 0;white-space:normal;background:none}
+ .royal-row .rd tbody th{color:#eed099;font-size:15px}
+ .royal-row .rd td[data-l]{display:grid;grid-template-columns:9.5em 1fr;gap:8px;font-size:14.5px}
+ .royal-row .rd td[data-l]::before{content:attr(data-l);color:#9fb0bc}
+ .royal-row .rd td br{display:none}
+ .royal-row .rd td small{display:inline;margin-left:.4em}
+}

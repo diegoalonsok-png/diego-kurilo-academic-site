@@ -11,7 +11,7 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
   thebes:L('Tebas','Thebes'),kadesh:'Kadesh',megiddo:L('Megido','Megiddo'),pelusium:L('Pelusio','Pelusium'),sardis:L('Sardes','Sardis'),
   babylon:L('Babilonia','Babylon'),syracuse:L('Siracusa','Syracuse'),canopus:L('Canopo','Canopus'),actium:L('Accio','Actium')};
  const helio=[30.13,31.31,places.heliopolis],alex=[31.2,29.92,places.alexandria];
- const fmt=t=>C.pretty(t,lang),dateName=p=>p==='birth'?L('Nacimiento','Birth'):L('Muerte','Death');
+ const fmt=t=>C.pretty(t,lang),dateName=p=>({birth:L('Nacimiento','Birth'),death:L('Muerte','Death'),accession:L('Inicio del reinado','Accession'),end:L('Fin del reinado','End of reign')})[p];
  const route=(u,t)=>'<a href="'+esc(u)+'">'+esc(t)+'</a>';
  const btn=(id,t)=>'<button type="button" data-rt="'+id+'">'+esc(t)+'</button>';
  const option=(v,t)=>'<option value="'+esc(String(v))+'">'+esc(t)+'</option>';
@@ -48,16 +48,16 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
  const pane=$('rt-pane');
  function counts(){
   pane.innerHTML='<h3>'+L('Faraones por dinastía','Pharaohs by dynasty')+'</h3><p>'+L(
-   'Elegí un grupo para ver todas sus fichas. Cada cifra cuenta nombres distintos dentro del grupo. Incluye corregentes y atribuciones discutidas.',
+   'Seleccione un grupo para ver todas sus fichas. Cada cifra cuenta nombres distintos dentro del grupo. Incluye corregentes y atribuciones discutidas.',
    'Choose a group to see its entries. Each figure counts distinct names in that group, including co-rulers and disputed attributions.')+'</p>'+
-   '<div class="rt-counts">'+single+'</div><details><summary>'+L('Cómo se cuentan los soberanos y los rivales','How rulers and rivals are counted')+'</summary><p>'+
+   '<div class="rt-counts">'+single+'<button type="button" data-rt="rome"><span>'+L('Egipto romano','Roman Egypt')+'</span><b>'+C.emperors.length+'</b><small>'+L('emperadores, aparte del recuento','emperors, counted apart')+'</small></button></div><details><summary>'+L('Cómo se cuentan los soberanos y los rivales','How rulers and rivals are counted')+'</summary><p>'+
    L('La serie 0 incluye atribuciones predinásticas. VII–VIII y IX–X se conservan agrupadas. La XXVIII reúne a Amirteo II y ocho poderes locales o rivales. La XXXI reúne tres reyes persas y a Khabebesh. El grupo ptolemaico incluye gobernantes locales y dos reinados separados tanto para Ptolomeo IX como para Ptolomeo XII. El recuento describe el índice y está sujeto a revisión.',
      'Group 0 includes predynastic attributions. VII–VIII and IX–X remain grouped. XXVIII includes Amyrtaios II and eight local or rival rulers. XXXI includes three Persian kings and Khabebesh. The Ptolemaic group includes local rulers and two separate entries each for Ptolemy IX and XII. Counts describe the current register and are subject to revision.')+' '+route(K.refs.met[1],'The Met')+'</p></details>';
  }
  function lifeCards(k,site,h,imperial=false){
   const a=imperial?k:keyLife(k);
-  return '<div class="rt-cards">'+['birth','death'].map(p=>{
-   const t=a?.[p],url=p==='death'?a?.deathURL||a?.url:a?.url;
+  return '<div class="rt-cards">'+(imperial?['accession','end','birth','death']:['birth','death']).map(p=>{
+   const t=a?.[p],url=p==='death'?a?.deathURL||a?.url:p==='birth'?a?.url:a?.reignURL;
    const head='<article><h4>'+dateName(p)+'</h4><strong>'+esc(fmt(t))+'</strong>';
    if(!t)return head+'</article>';
    const j=C.jdn(EC,t),o=EC.describe(j);
@@ -80,13 +80,13 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
  const help=L('La cronología de cada fuente puede diferir de la del reinado. Si solo se conoce el año se ilustra el 1 de julio y, si se conoce el mes, el día 15. En un intervalo se muestra un ejemplo dentro de él. El lugar es un punto de observación elegido.',
   'Source chronologies can differ from the reign chronology. For years alone we illustrate July 1, for months the 15th. An interval is illustrated by a sample day within it. The site is a selected viewpoint.');
  function bio(roman){
-  const items=roman?C.rome:entries;
+  const items=roman?C.emperors:entries;
   pane.innerHTML='<h3>'+(roman?L('Egipto bajo Roma','Egypt under Rome'):L('Fechas biográficas','Biographical dates'))+'</h3><p>'+
-   (roman?L('Los 12 emperadores de la sección romana del Canon de Ptolomeo, de Augusto a Antonino Pío. Este canon omite reinados breves.',
-     'The 12 emperors in the Roman section of Ptolemy’s Canon, from Augustus to Antoninus Pius. The Canon skips short reigns.'):
+   (roman?L('Treinta emperadores, de Augusto a Maximino Daya. Doce proceden del Canon de Ptolomeo, que termina aquí con Antonino Pío y omite reinados breves; los otros dieciocho recibieron titulatura faraónica. El inicio de Augusto es la toma de Alejandría, el 1 de agosto de 30 a. C.',
+     'Thirty emperors, from Augustus to Maximinus Daza. Twelve come from Ptolemy’s Canon, which ends here with Antoninus Pius and skips short reigns; the other eighteen received a pharaonic titulary. Augustus begins with the capture of Alexandria on 1 August 30 BCE.'):
     items.length+L(' nombres con al menos una fecha biográfica y una fuente. Las fichas restantes indican qué datos faltan.',
     ' names with at least one sourced life date. The remaining entries identify missing dates.'))+'</p>'+
-   '<div class="rt-fields">'+dropdown('person',roman?L('Emperador','Emperor'):L('Dinastía y nombre','Dynasty and name'),items.map((k,i)=>option(i,roman?k[lang]:dlabel(k.d)+' · '+name(k))).join(''))+
+   '<div class="rt-fields">'+dropdown('person',roman?L('Emperador','Emperor'):L('Dinastía y nombre','Dynasty and name'),items.map((k,i)=>option(i,roman?k[lang]+' · '+fmt(k.accession).replace(/^\d+ \S+ /,''):dlabel(k.d)+' · '+name(k))).join(''))+
    dropdown('view',L('Observar desde','View from'),[helio,alex,[25.7,32.65,places.thebes],[27.65,30.90,'Amarna'],[41.9,12.5,L('Roma','Rome')],[32.54,44.42,places.babylon]].map((s,i)=>option(i,s[2])).join(''))+'</div><div id="rt-bio" aria-live="polite"></div>'+
    '<p>'+(roman?L('Cómputo romano inclusivo desde las calendas, nonas o idus. AUC usa la era varroniana. Para los nacimientos anteriores a nuestra era se proyecta la fecha nominal sobre el juliano regular por las reformas y las primeras intercalaciones irregulares.',
     'Inclusive Roman counting to the Kalends, Nones or Ides. AUC uses the Varronian era. BCE birthdays are nominal dates projected onto a regular Julian calendar because of calendar reform and irregular early intercalation.')+' '+route(prefix+'roman-calendar.html',L('Calendario romano','Roman calendar'))+' · '+route('https://penelope.uchicago.edu/encyclopaedia_romana/calendar/romancalendar.html','Encyclopaedia Romana'):help)+'</p>';
@@ -120,7 +120,7 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
   function update(){
    const max=+m.value===13?5:30,old=+d.value||1;
    if(d.length!==max){d.innerHTML=Array.from({length:max},(_,i)=>option(i+1,i+1)).join('');d.value=String(Math.min(old,max))}
-   if(!y.value||!y.validity.valid){out.textContent=L('Ingresá un año de 1 a 3000 a. C.','Enter a year between 1 and 3000 BCE.');return}
+   if(!y.value||!y.validity.valid){out.textContent=L('Escriba un año de 1 a 3000 a. C.','Enter a year between 1 and 3000 BCE.');return}
    const jan=EC.jdnFromJulian(1-y.value,1,1),n=EC.civilFromJdn(jan).nabonassar;
    const first=n+(EC.jdnFromCivil(n,1,1)<jan?1:0);
    out.innerHTML='<div class="rt-cards">'+[0,40].map(offset=>{
@@ -145,7 +145,7 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
  function eventList(){
   const ev=events(),list=[...(ev?.events||[]),...extras];
   if(!ev&&lastEvent==='kadesh'){pane.innerHTML='<p>'+L('Cargando testimonios…','Loading witnesses…')+'</p>'+route(ep+'#ev-kadesh',L('Abrir archivo egipcio','Open Egyptian archive'));return}
-  pane.innerHTML=dropdown('event',L('Elegí un acontecimiento','Select an event'),list.map(e=>option(e.id,(e.id==='kadesh'?'Kadesh · ':'')+e.title[lang])).join(''))+'<div id="rt-event-day" aria-live="polite"></div>';
+  pane.innerHTML=dropdown('event',L('Seleccione un acontecimiento','Select an event'),list.map(e=>option(e.id,(e.id==='kadesh'?'Kadesh · ':'')+e.title[lang])).join(''))+'<div id="rt-event-day" aria-live="polite"></div>';
   const sel=$('rt-event');sel.value=lastEvent;
   const change=()=>{
    lastEvent=sel.value;
@@ -224,7 +224,7 @@ window.royalTimeline=function({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events
  show('dynasties');initial();window.addEventListener('hashchange',initial);
  return {groupCount,basics,toCSV,dialog,unavailable(){
   const note=document.createElement('p');note.className='rt-caution';
-  note.textContent=L('No se pudo cargar el archivo de acontecimientos y papiros. Volvé a cargar la página para reintentar.','The event and papyrus archive could not load. Reload the page to retry.');
+  note.textContent=L('No se pudo cargar el archivo de acontecimientos y papiros. Vuelva a cargar la página para reintentar.','The event and papyrus archive could not load. Reload the page to retry.');
   holder.prepend(note);
   if(current==='events'&&lastEvent==='kadesh'){lastEvent='pelusium';show('events')}
  },loaded(){if(current==='events'||current==='persia')show(current)}};

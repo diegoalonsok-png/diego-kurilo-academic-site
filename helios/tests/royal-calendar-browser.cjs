@@ -57,9 +57,9 @@ module.exports=async(browser,root)=>{
   await go('behistun');
   assert.equal((await href('#rt-event-day .rt-sky a')).searchParams.get('date'),'-0521-09-29');
   await go('rome');
-  assert.equal(await size('#rt-person option'),12);
+  assert.equal(await size('#rt-person option'),30);
   assert.match(await page.textContent('#rt-bio'),/691 AUC/);
-  const augustus=await href('#rt-bio .rt-sky a');
+  const augustus=await href('#rt-bio .rt-sky a[href*="life-birth"]');
   await fits();
   await go('kadesh');
   assert.equal(await size('#rt-event option'),16);

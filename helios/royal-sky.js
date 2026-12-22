@@ -1,12 +1,12 @@
 // Shared ES/EN directory. The register owns chronology, the calendar owns conversions.
-window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALEXC,skyA,fdj,thothIn,yrsE,events}){
- const name=k=>es&&k.x.es?k.x.es:k.name.replace('Ajenatón / ','');
+window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALEXC,skyA,fdj,thothIn,yrsE,events,G,RD}){
+ const name=k=>(es?k.x.es:k.x.en)||k.name.replace('Ajenatón / ','');
  const dates=k=>k.from?'c. '+k.from+(k.to===k.from?'':'–'+k.to)+L(' a. C.',' BCE'):L('Reinado sin fechas individuales','Individual reign undated');
  const greg=j=>{const [y,m,d]=EC.gregorianFromJdn(j);return d+'/'+m+'/'+yrsE(y)};
  const start=y=>EC.jdnFromCivil(thothIn(1-y),1,1);
  const places=[...SEATC.map(c=>c.slice(1)),ALEXC,[27.65,30.90,'Amarna','Amarna'],[30.13,31.31,'Heliópolis','Heliopolis']];
  const lang=es?'es':'en',dir=$('royal-directory'),dlg=$('royal-day');
- const other=k=>[k.x.pre,k.x.nom].filter(Boolean).join(' · ')||
+ const other=k=>[k.x.hor,k.x.pre,k.x.nom].filter(Boolean).join(' · ')||
   (k.cart?L('Abidos · ','Abydos · ')+k.cart:name(k)!==k.name?k.name:'');
  const label=d=>['abydos','mac','pt'].includes(d)?dlabel(d):L('Dinastía ','Dynasty ')+dlabel(d);
  const timeline=window.HeliosRoyalCalendar&&window.royalTimeline?.({$,K,EC,kings,L,es,esc,dlabel,skyA,fdj,yrsE,events,name,label});
@@ -22,14 +22,16 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
    const ref=K.refs[k.ref];
    const extra=other(k);
    return (first?'<h3>'+esc(label(group))+(timeline?'<small> · '+matched.get(group).names.size+L(' de ',' of ')+timeline.groupCount(group)+L(' nombres',' names')+'</small>':'')+'</h3>':'')+
-   '<div class="royal-row"><div><strong>'+esc(name(k))+'</strong>'+(extra?'<small>'+esc(extra)+'</small>':'')+
+   '<div class="royal-row"><div><strong>'+esc(name(k))+'</strong><div class="royal-hg">'+G.names(k.x)+'</div>'+(extra?'<small>'+esc(extra)+'</small>':'')+
    '<small><a href="'+esc(ref[1])+'">'+esc(ref[0])+'</a> · <a href="'+esc(location.pathname+location.search)+'#royal-detail-'+i+'" data-detail="'+i+'">'+L('Ficha','Entry')+'</a></small></div>'+
    '<div>'+L('Reinado · ','Reign · ')+dates(k)+(timeline?.basics(k)||'')+'<small>'+L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example')+' · '+esc(L(a,b))+' · 21:00</small></div>'+
-   '<div>'+skyA(j,21,lat,lon,L('Abrir cielo','Open sky'),s.scope,true,k)+'<small>1 Thot'+(es?'':'h')+' · '+fdj(j)+L(' jul.',' Jul.')+'</small></div>'+
-   '<button type="button" data-day="'+i+'">'+L('Elegir día y lugar','Choose day and place')+'</button></div>';
+   '<div>'+skyA(j,21,lat,lon,L('Abrir cielo','Open sky'),s.scope,true,k)+'<small>1 Thot'+(es?'':'h')+' · '+fdj(j)+L(' jul.',' Jul.')+' · '+greg(j)+L(' greg.',' Greg.')+'</small></div>'+
+   '<button type="button" data-day="'+i+'">'+L('Elegir día y lugar','Choose day and place')+'</button>'+(RD?'<details class="royal-dates" data-dates="'+i+'"><summary>'+L('Fechas en cada calendario','Dates in each calendar')+'</summary></details>':'')+'</div>';
   }).join('');
+  G.lazy(dir);
   $('royal-csv').disabled=!rows.length;
  }
+ dir.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.dataset.dates&&!d.dataset.done){d.dataset.done='1';d.insertAdjacentHTML('beforeend',RD.table(current[+d.dataset.dates]))}},true);
  $('rs-jump').onchange=e=>{
   if(e.target.value==='')return;
   dir.querySelector('[data-day="'+e.target.value+'"]').click();
@@ -38,11 +40,11 @@ window.royalSkyDirectory=function({$,K,EC,kings,L,es,esc,dlabel,seatOf,SEATC,ALE
  $('royal-csv').onclick=()=>{
   const lines=[L(['Dinastía','Nombre','Referencia nominal','Trono','Nacimiento (nombre)','Desde a. C.','Hasta a. C.','Fuente','Tipo','Lugar','Juliano','Gregoriano proléptico','Cielo 1 Thot 21 h'],
    ['Dynasty','Name','Index name','Throne name','Birth name','From BCE','To BCE','Source','Type','Place','Julian','Proleptic Gregorian','Sky 1 Thoth 21 h'])];
-  if(timeline)lines[0].push(...L(['Nombres en el grupo','Fecha de nacimiento','Fecha de muerte','Fuente de nacimiento','Fuente de muerte','Fuente de la fecha civil egipcia'],['Names in group','Birth date','Death date','Birth source','Death source','Egyptian civil date source']));
+  if(timeline)lines[0].push(...L(['Nombres en el grupo','Fecha de nacimiento','Fecha de muerte','Fuente de nacimiento','Fuente de muerte','Fuente de la fecha civil egipcia','Nombre de Horus','1 de Thot del inicio (gregoriano)','Fecha egipcia','Año 1 persa, 1 Nisannu (gregoriano)','Signos del trono (Gardiner)','Signos del nacimiento (Gardiner)'],['Names in group','Birth date','Death date','Birth source','Death source','Egyptian civil date source','Horus name','1 Thoth of the first year (Gregorian)','Egyptian date','Persian year 1, 1 Nisannu (Gregorian)','Throne name signs (Gardiner)','Birth name signs (Gardiner)']));
   const links=dir.querySelectorAll('.royal-row div:nth-child(3) a');
   current.forEach((k,i)=>{
    const j=start(K.scenario(k,year).year),[, ,a,b]=seatOf(k);
-   lines.push([label(k.d),name(k),k.name,k.x.pre,k.x.nom,k.from,k.to,K.refs[k.ref][1],L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example'),L(a,b),fdj(j),greg(j),links[i].href,...(timeline?.toCSV(k)||[])]);
+   lines.push([label(k.d),name(k),k.name,k.x.pre,k.x.nom,k.from,k.to,K.refs[k.ref][1],L(k.from?'Simulación':'Ejemplo de época',k.from?'Simulation':'Period example'),L(a,b),fdj(j),greg(j),links[i].href,...(timeline?.toCSV(k)||Array(6).fill('')),k.x.hor,...(RD?RD.line(k):['','','']),k.x.qp,k.x.qn]);
   });
   const csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='HELIOS-'+lang+'-pharaohs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
