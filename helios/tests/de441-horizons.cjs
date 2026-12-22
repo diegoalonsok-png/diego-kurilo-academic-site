@@ -14,7 +14,7 @@ const sep = (a, b) => { const na = Math.hypot(...a), nb = Math.hypot(...b); cons
     const r = JSON.parse(s.raw).result, rows = r.slice(r.indexOf('$$SOE') + 5, r.indexOf('$$EOE')).trim().split('\n').map(l => l.split(',').map(x => x.trim()));
     let m = 0;
     for (const c of rows) { const jd = +c[0]; await D.ensure(jd); const g = D.geo(name, jd), e = sep(g, [+c[2], +c[3], +c[4]]); m = Math.max(m, e); if (name === 'Moon' && process.env.DE441_DEBUG) console.log('Moon', jd, e.toFixed(3), JSON.stringify(g.map(x => +(x * 149597870.7).toFixed(3))), JSON.stringify([+c[2], +c[3], +c[4]].map(x => +(x * 149597870.7).toFixed(3)))); }
-    out[name] = +m.toFixed(3); worst = Math.max(worst, m);
+    out[name] = +m.toFixed(5); worst = Math.max(worst, m);
   }
   console.log(JSON.stringify(out));
   fs.writeFileSync(path.join(dir, 'de441', 'check-horizons.json'), JSON.stringify({checked: new Date().toISOString(), max_sep_arcsec: out}, null, 1));

@@ -1,5 +1,11 @@
 # HELIOS — Scientific change log
 
+## 2026-12-22 · Ephemerides, frames and ΔT stated explicitly
+
+- The methodology page now separates the two planetary theories in use, with the frame, time scale, reference and residual of each. Remarks by J. D. Giorgini (JPL) prompted the change; no review or endorsement is implied.
+- Errata. The 0.022″ residual of the compact DE441 files came from storing Chebyshev coefficients as float32. The leading coefficients now carry their rounding remainder. The evaluator still reads the earlier files.
+- Added a comparison of the ΔT model in use with the Stephenson, Morrison and Hohenkerk analysis (2016, revised 2021).
+
 ## 2026-12-22 · Temple axes, and a site-wide check
 
 - New bilingual module: 34 axes of Egyptian temples (Karnak, Luxor, Heliopolis, Dendera, Abu Simbel and others) compared with solstices, equinoxes and the rising of Sirius at the epoch of construction. Twelve axes are drawn on historical plans (Lepsius, Mariette, Irby and Mangles, Baedeker; public domain) turned to the measured azimuth. Azimuths come from Shaltout and Belmonte (2005) and Gabolde and Laisney (2024). CSV export.

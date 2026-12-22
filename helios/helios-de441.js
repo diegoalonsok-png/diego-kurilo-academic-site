@@ -16,9 +16,12 @@
   function offsets() {
     let o = 0; const r = {};
     for (const b of manifest.layout) { r[b.name] = {o, n: b.segments, c: b.coefficients}; o += b.segments * 3 * b.coefficients; }
+    // float32 remainders of the leading coefficients follow the main block (absent in files built before 22 December 2026)
+    total = o; low = manifest.low_order_remainders || 0;
+    for (const b of manifest.layout) { r[b.name].lo = o; o += b.segments * 3 * low; }
     return r;
   }
-  let lay = null;
+  let lay = null, total = 0, low = 0;
   async function init(opts = {}) {
     base = opts.base || base; fetcher = opts.fetch || ((u) => fetch(u).then(r => { if (!r.ok) throw Error(u + ' ' + r.status); return r; }));
     manifest = opts.manifest || await (await fetcher(base + 'manifest.json')).json();
@@ -45,14 +48,14 @@
      one polynomial and its fit error cancels instead of jumping at a segment or century boundary. */
   function evalBody(name, jd, ref) {
     const r = ref === undefined ? jd : ref;
-    const k = centuryOf(r), a = chunks.get(k); if (!a) throw Error('DE441 century ' + k + ' not loaded');
+    const k = centuryOf(r), a = chunks.get(k), nl = a && a.length > total ? low : 0; if (!a) throw Error('DE441 century ' + k + ' not loaded');
     const L = lay[name], len = CENT / L.n, t0 = J2000 + CENT * k;
     let s = Math.floor((r - t0) / len); if (s >= L.n) s = L.n - 1; if (s < 0) s = 0;
     const u = 2 * (jd - t0 - s * len) / len - 1, out = [0, 0, 0];
     for (let ax = 0; ax < 3; ax++) { // Clenshaw recurrence
-      const o = L.o + (s * 3 + ax) * L.c; let b1 = 0, b2 = 0;
-      for (let j = L.c - 1; j >= 1; j--) { const b0 = 2 * u * b1 - b2 + a[o + j]; b2 = b1; b1 = b0; }
-      out[ax] = (u * b1 - b2 + a[o]) / AU;
+      const o = L.o + (s * 3 + ax) * L.c, l = L.lo + (s * 3 + ax) * low, c = j => j < nl ? a[o + j] + a[l + j] : a[o + j]; let b1 = 0, b2 = 0;
+      for (let j = L.c - 1; j >= 1; j--) { const b0 = 2 * u * b1 - b2 + c(j); b2 = b1; b1 = b0; }
+      out[ax] = (u * b1 - b2 + c(0)) / AU;
     }
     return out;
   }
