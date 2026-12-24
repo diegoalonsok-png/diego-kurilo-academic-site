@@ -41,10 +41,11 @@
   });
   // Older editions of the shared header predate the calendars page.
   document.addEventListener('DOMContentLoaded', () => {
-    const menu = document.querySelector('.hx-menu a[href$="greek-calendar.html"]')?.parentElement;
+    const GREEK = 'a[href$="greek-calendar.html"],a[href$="greek-calendar"]';
+    const menu = document.querySelector('.hx-menu ' + GREEK.replace(',', ',.hx-menu '))?.parentElement;
     if (menu && !menu.querySelector('a[href*="ancient-calendars"]')) {
       const a = document.createElement('a');
-      const greek = menu.querySelector('a[href$="greek-calendar.html"]');
+      const greek = menu.querySelector(GREEK);
       a.href = new URL('ancient-calendars.html', greek.href).href;
       a.textContent = es ? 'Egipto y Mesopotamia' : 'Egypt and Mesopotamia';
       greek.before(a);
@@ -61,14 +62,28 @@
   // Keep GitHub Pages file paths intact. On the custom domain use the final URL
   // directly, including when a visitor has a previous offline worker installed.
   if (here.hostname === 'helios-sky.org' || here.hostname === 'www.helios-sky.org') {
+    // Links that modules write later (calendars, lunar days, scenarios) get the same
+    // treatment, so a crawler never meets a link that answers with a redirect.
+    const clean = (a) => {
+      if (!a.href || typeof a.href !== 'string' || !a.href.startsWith(here.origin + '/')) return;
+      const url = new URL(a.href, document.baseURI);
+      if (url.origin !== here.origin || !/^\/(es\/)?[\w-]+\.html$/.test(url.pathname)) return;
+      url.pathname = url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      if (a.href !== url.href) a.href = url.href;
+    };
+    const sweep = (root) => {
+      if (root.nodeType !== 1) return;
+      if (root.matches('a[href]')) clean(root);
+      for (const a of root.querySelectorAll('a[href]')) clean(a);
+    };
     document.addEventListener('DOMContentLoaded', () => {
-      for (const a of document.querySelectorAll('a[href]')) {
-        if (!a.href || typeof a.href !== 'string' || !a.href.startsWith(here.origin + '/')) continue;
-        const url = new URL(a.href, document.baseURI);
-        if (url.origin !== here.origin || !/^\/(es\/)?[\w-]+\.html$/.test(url.pathname)) continue;
-        url.pathname = url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-        a.href = url.href;
-      }
+      sweep(document.documentElement);
+      new MutationObserver((records) => {
+        for (const r of records) {
+          if (r.type === 'attributes') clean(r.target);
+          else for (const n of r.addedNodes) sweep(n);
+        }
+      }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
     });
   }
   document.addEventListener('DOMContentLoaded', () => {

@@ -59,7 +59,7 @@
   }
   // On the Spanish page the base URL is ../. A current-page URL preserves clean
   // Cloudflare paths, the GitHub mirror and query parameters for in-page links.
-  for(const a of document.querySelectorAll('#hx-main a[href*="historical-eclipses.html#"]')){
+  for(const a of document.querySelectorAll('#hx-main a[href*="historical-eclipses.html#"],#hx-main a[href*="historical-eclipses#"]')){
     const target=new URL(location.href);
     target.hash=a.hash;a.href=target.href;
     a.addEventListener('click',()=>{if(location.hash===a.hash)jump()});
