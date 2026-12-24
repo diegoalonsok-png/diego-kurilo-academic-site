@@ -4,7 +4,7 @@
 const ORIGIN='https://diego-kurilo-academic-site.pages.dev';
 const LOCAL=/^((?:\.{1,2}\/)*)((?:es\/)?)([A-Za-z0-9_-]+)\.html((?:[?#].*)?)$/;
 const ABS=/^https:\/\/helios-sky\.org\/((?:es\/)?)([A-Za-z0-9_-]+)\.html((?:[?#].*)?)$/;
-export function clean(href){
+function clean(href){
   if(!href) return href;
   let m=href.match(LOCAL);
   if(m){const [,up,es,name,rest]=m; if(name==='index') return (up+es||'./')+rest; return up+es+name+rest;}
