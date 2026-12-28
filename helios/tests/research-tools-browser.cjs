@@ -4,6 +4,57 @@ const root=process.env.HELIOS_URL||'http://127.0.0.1:8765/helios/';
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}: {})});
  try{
+  // Academic review: keep the civic-calendar controls and distinguish the two
+  // published Antikythera comparisons in both editions and mobile/desktop layouts.
+  for(const [lang,width] of [['en',1440],['es',390],['en',390],['es',1440]]){
+   const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'}),page=await context.newPage();
+   try{
+    const base=root+(lang==='es'?'es/':'');
+    await page.goto(base+'greek-calendar.html',{waitUntil:'domcontentloaded'});
+    await page.locator('#table tr').last().waitFor();
+    assert.equal(await page.locator('#table tr').count(),12);
+    assert.equal(await page.locator('#table tr td').count(),48);
+    assert.equal(await page.locator('#table tr').filter({hasText:'Phoinikaios'}).count(),0);
+    await page.locator('#month').selectOption('2');
+    assert.match(await page.locator('#table tr.active').innerText(),/Boedromion/);
+    assert.match(await page.locator('#monthResult').innerText(),lang==='es'?/sin día moderno establecido/:/no modern-day equivalent/);
+    await page.locator('#month').selectOption('5');
+    await page.locator('#intercalation').selectOption('yes');
+    assert.match(await page.locator('#monthResult').innerText(),lang==='es'?/13 meses/:/13-month/);
+    await page.locator('#day').fill('31');
+    assert.match(await page.locator('#monthResult').innerText(),lang==='es'?/1 a 30/:/1 to 30/);
+    await page.locator('#reset-calendar').click();
+    assert.equal(await page.locator('#month').inputValue(),'0');
+    await page.locator('#example-ol').click();
+    assert.match(await page.locator('#olResult').innerText(),/Ol\. 75\.1/);
+    const comp=page.locator('#mechanism-comparison');
+    assert.match(await comp.innerText(),/17 (?:of|de) 19/);
+    assert.match(await comp.innerText(),/2 (?:of|de) 19/);
+    await comp.locator('summary').click();
+    assert.equal(await comp.locator('tbody tr').count(),12);
+    assert.match(await comp.locator('tbody tr').nth(1).innerText(),/Phoinikaios/);
+    assert.equal(await comp.locator('tbody tr.active').count(),0);
+    assert(await comp.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'separate comparison overflow');
+    await page.goto(base+'antikythera.html',{waitUntil:'domcontentloaded'});
+    await page.locator('#machine text').first().waitFor();
+    assert.match(await page.locator('main').innerText(),/Halieia/);
+    assert.equal(await page.locator('#calendarRing').inputValue(),'365');
+    await page.locator('#front').click();
+    assert.match(await page.locator('#machine').textContent(),/365 (?:divisions|divisiones)/);
+    await page.locator('#calendarRing').selectOption('354');
+    assert.match(await page.locator('#machine').textContent(),/354 (?:divisions|divisiones)/);
+    assert.match(await page.locator('#calendarRing option[value="354"]').textContent(),lang==='es'?/modelo alternativo/:/alternative hole-count/);
+    await page.locator('#back').click();
+    assert.equal(await page.locator('#back').getAttribute('aria-pressed'),'true');
+    await page.goto(base+'index.html',{waitUntil:'domcontentloaded'});
+    const scope=page.locator('#helios-scope');
+    assert.match(await scope.innerText(),/Stellarium/);
+    assert.equal(await scope.locator('a').count(),2);
+    assert.equal(await scope.locator('a').first().getAttribute('href'),(lang==='es'?'es/':'')+'greek-calendar.html');
+    assert.equal(await scope.locator('a').last().getAttribute('href'),(lang==='es'?'es/':'')+'antikythera.html');
+    console.log('PASS Greek calendar/Antikythera academic revision '+lang+' '+width+'px');
+   }finally{await context.close()}
+  }
   await require('./eclipse-atlas-browser.cjs')(browser,root);
   await require('./royal-calendar-browser.cjs')(browser,root);
   await require('./olympia-browser.cjs')(browser,root);
