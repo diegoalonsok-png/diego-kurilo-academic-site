@@ -69,6 +69,23 @@ test('Historical eclipse uses dynamical time and proleptic Gregorian date',()=>{
   assert.equal(Math.round(e.deltaT),18213);
   assert.equal(Math.floor(e.jdTT+.5),1507900);
 });
+test('Thales eclipse: DE441 global maximum against NASA 03379, with a modern control',async()=>{
+  const D=require('../helios-de441.js'),manifest=require('../data/de441/manifest.json'),crypto=require('node:crypto');
+  const bin=async u=>{const name=path.basename(u),entry=Object.values(manifest.files).find(e=>e.file===name),b=await fs.readFile(path.join(__dirname,'../data/de441',name));
+    assert.equal(crypto.createHash('sha256').update(b).digest('hex'),entry.sha256);return {arrayBuffer:()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}};
+  await D.init({manifest,fetch:bin});
+  const r=await glob.de441(D);
+  assert.equal(r.clockTT,'19:29:57');
+  assert.equal(Math.round(r.differenceSeconds),67);
+  assert.ok(Math.abs(r.gamma-0.3201)<0.001);
+  assert.equal(Math.floor(r.jdTT+.5),1507900);
+  // Seeded from the Astronomy Engine maximum, the search converges on the same instant.
+  assert.ok(Math.abs((await glob.de441(D,glob(A).jdTT)).jdTT-r.jdTT)*86400<1);
+  // NASA 09561, 8 April 2024: greatest eclipse 18:18:29 TD, gamma 0.3431.
+  const m=await glob.de441(D,2460409.2628);
+  assert.ok(Math.abs((m.jdTT-2460408.5)*86400-(18*3600+18*60+29))<2);
+  assert.ok(Math.abs(m.gamma-0.3431)<0.0005);
+});
 test('Published comparison tables agree with both manifests',async()=>{
   const series=await Promise.all(['jpl-epochs','jpl-reference'].map(async f=>JSON.parse(await read('data/'+f+'/manifest.json')).entries));
   for(const file of ['planetario.html','methodology.html']) {
