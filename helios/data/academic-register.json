@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "edited": "2026-12-22",
+  "edited": "2026-12-29",
   "categories": {
     "test": {
       "es": "Contraste cuantitativo",
@@ -67,17 +67,18 @@
       "category": "test",
       "files": [
         "lunar-benchmark.json",
+        "eclipse-epochs.json",
         "historical-eclipses.json"
       ],
       "es": {
         "title": "Eclipses documentados: prueba del cielo histórico con JPL DE441",
         "record": "Número de catálogo, escala temporal, lugar, ΔT y definición de magnitud.",
-        "limit": "Separar reproducción interna y contraste externo. En cuatro máximos lunares, HELIOS menos NASA da entre +45 y +101 s en tiempo terrestre."
+        "limit": "Separar reproducción interna y contraste externo. En 13 máximos lunares, HELIOS menos NASA da entre +45 y +101 s en tiempo terrestre, con mediana de +72 s."
       },
       "en": {
         "title": "Documented eclipses: testing the historical sky with JPL DE441",
         "record": "Catalogue number, time scale, site, ΔT and magnitude definition.",
-        "limit": "Separate internal replication from external comparison. For four lunar maxima, HELIOS minus NASA ranges from +45 to +101 s in terrestrial time."
+        "limit": "Separate internal replication from external comparison. For 13 lunar maxima, HELIOS minus NASA ranges from +45 to +101 s in terrestrial time, median +72 s."
       }
     },
     {

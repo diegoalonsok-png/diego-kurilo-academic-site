@@ -208,7 +208,8 @@ async function checkSpanishLessons(page) {
     await test(label+'Herodotus, dynamical time and calendars',async()=>{
       await page.goto(root+'methodology.html?lang='+lang+'#thales',{waitUntil:'domcontentloaded'});
       await page.locator('#thalesRun').click();
-      assert.match(await page.locator('#thalesOutput').innerText(),/18:43:55 TT.*-2695 s/);
+      await page.locator('#thalesOutput').filter({hasText:'NASA'}).waitFor();
+      assert.match(await page.locator('#thalesOutput').innerText(),/19:29:57 TT.*\+67 s.*18:43:55 TT, −2695 s/);
       await fits();
       await page.locator('#thales a[href*="roman-calendar"]').click();
       await page.locator('#year').waitFor();

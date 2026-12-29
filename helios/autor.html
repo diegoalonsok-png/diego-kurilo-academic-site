@@ -34,6 +34,13 @@
 <li><strong><a href="https://vitruvius-digital-library.org/">Vitruvius Digital Library</a></strong>: critical edition of Vitruvius, <i>De architectura</i>. Book IX (gnomonics, the analemma, water clocks and the calendar) is the textual source of the <a href="horologia.html">Horologia</a> module.</li>
 </ul>
 <h2 id="cambios">Change log</h2>
+<h3>29 December 2026 · Corrections after an academic review</h3>
+<ul>
+<li><a href="methodology.html">Methodology</a>, errata. Sections 2, 3 and 7 still described the earlier pipeline (J2000 stars precessed without proper motion, the engine’s own ΔT model). They now state the version 3.0 chain and say, module by module, where it applies: the planetarium and its 100-figure atlas still compute the Sun, Moon and planets with Astronomy Engine without DE441, and the 360° sky still draws J2000 stars without proper motion. The limit on the ancient Moon from Astronomy Engine is now quantified (up to 2.0° against DE441) instead of “arc minutes”. Sections 1–8 of the English page are now in English.</li>
+<li>Thales case study: the global maximum of eclipse 03379 is now computed with DE441, 19:29:57 TT against 19:28:50 TD in the NASA catalogue (+67 s, γ 0.3198 against 0.3201). The Astronomy Engine value (18:43:55 TT, 44 min 55 s early) is kept only as an illustration. The same procedure reproduces 8 April 2024 to 0.4 s.</li>
+<li><a href="academic-standards.html#record-historical-eclipses">Academic standards register</a>, erratum: the lunar comparison covers 13 maxima (+45 to +101 s, median +72 s), not four.</li>
+<li>Home page: the Gaia → ERFA row is now labelled as a test of agreement between two implementations of the same algorithm on the same data, not of accuracy. The planetarium’s source note no longer says that stars lack proper motion.</li>
+</ul>
 <h3>20 December 2026 · Historical sky and atlas</h3>
 <ul>
 <li><a href="historical-eclipses.html#epoch-atlas">Documented eclipses</a>. Nine more Babylonian records, 13 lunar maxima compared with NASA/GSFC and 154 geometric comparisons against DE441. The median timing residual of +72 s remains unexplained.</li>
