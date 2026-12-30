@@ -43,7 +43,7 @@ const root=process.env.HELIOS_URL||'http://127.0.0.1:8765/helios/';
     assert.match(await page.locator('#machine').textContent(),/365 (?:divisions|divisiones)/);
     await page.locator('#calendarRing').selectOption('354');
     assert.match(await page.locator('#machine').textContent(),/354 (?:divisions|divisiones)/);
-    assert.match(await page.locator('#calendarRing option[value="354"]').textContent(),lang==='es'?/modelo alternativo/:/alternative hole-count/);
+    assert.match(await page.locator('#calendarRing option[value="354"]').textContent(),lang==='es'?/hipótesis minoritaria/:/minority hole-count hypothesis/);
     await page.locator('#back').click();
     assert.equal(await page.locator('#back').getAttribute('aria-pressed'),'true');
     await page.goto(base+'index.html',{waitUntil:'domcontentloaded'});
